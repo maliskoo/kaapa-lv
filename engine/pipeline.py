@@ -99,8 +99,19 @@ def parse(raw: bytes, fmt: str) -> list[dict]:
 
 
 # ----------------------------------------------------------------------------- matching
+GENERIC = {"hoodie", "hooded", "hood", "hoody", "sweat", "sweatshirt", "jacket", "jeans", "shoes", "shoe", "sneaker", "sneakers",
+           "trainers", "mens", "men", "womens", "women", "unisex", "the", "and", "with"}
+SYNONYM = {"ox": "low", "high": "hi"}
+
+
 def tokens(s):
-    return {w for w in re.findall(r"[a-z0-9]+", N.norm_text(s)) if len(w) > 1}
+    """Model words only: garment words are dropped (category is checked separately), synonyms unified."""
+    out = set()
+    for w in re.findall(r"[a-z0-9]+", N.norm_text(s)):
+        w = SYNONYM.get(w, w)
+        if len(w) > 1 and w not in GENERIC:
+            out.add(w)
+    return out
 
 
 def match(row, products):

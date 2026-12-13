@@ -70,7 +70,7 @@ KEYS = {
     "nb530": [["new-balance", "530"], ["mr530"]], "nb550": [["new-balance", "550"], ["bb550"]], "nb9060": [["9060"]],
     "chuck70h": [["chuck", "70"]], "chuck70l": [["chuck", "70"]], "oldskool": [["old-skool"]], "gel1130": [["gel-1130"], ["gel1130"]],
     "l501": [["levi", "501"]], "l511": [["levi", "511"]], "ck90": [["90s", "straight"]], "nup": [["nuptse"]], "saik": [["saikuru"]],
-    "colp": [["puffect"]], "colp4": [["puffect"]], "club": [["nike", "club", "hood"], ["club-fleece"]], "chase": [["chase"]],
+    "colp": [["puffect"]], "colp4": [["puffect"]], "club": [["nike", "club", "hood"], ["club-fleece"]], "chase": [["carhartt", "chase"], ["hooded-chase"]],
     "caras": [["american-script"]], "tref": [["trefoil", "hood"]], "trefl": [["trefoil", "loose"]],
 }
 SEARCH_Q = {"af1": "nike air force 1 07", "dunk": "nike dunk low retro", "am90": "nike air max 90", "samba": "adidas samba og",
@@ -313,6 +313,15 @@ def parse_page(html, url, cat="shoes"):
         r["currency"] = meta.get("product:price:currency") or meta.get("pricecurrency") or r["currency"]
     if not r["brand"]:
         r["brand"] = meta.get("product:brand", "")
+    if not r["brand"]:  # e.g. Sportland: brand only inside the name ("NIKE AIR MAX 90 SHOES")
+        nm = N.norm_text(r["name"])
+        r["brand"] = next((b for b in ("the north face", "new balance", "carhartt wip", "calvin klein", "tommy hilfiger", "levi's", "levis",
+                                       "nike", "adidas", "converse", "vans", "asics", "columbia", "puma") if nm.startswith(b) or f" {b} " in f" {nm} "), "")
+    if not r["color"]:  # visible "Krāsa: Melna" / "Colour: Black" on the page
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+        m = re.search(r"(?:Krāsa|Krasa|Colou?r|Цвет)\s*:\s*([A-Za-zĀ-žа-я]+(?:\s*/\s*[A-Za-zĀ-žа-я]+){0,2})", text)
+        if m:
+            r["color"] = m.group(1).strip()
     if not r["name"] or not r["price"] or str(r["currency"]).upper() != "EUR":
         return None
     r["price"] = round(r["price"], 2)
@@ -339,7 +348,9 @@ def sitemap_urls(polite, url, depth=0, budget=[0]):
     budget[0] += len(raw)
     text = raw.decode("utf-8", errors="replace")
     locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
-    if "<sitemapindex" in text:
+    if not locs:  # plain-text sitemap: one URL per line (About You)
+        locs = [l.strip() for l in text.splitlines() if l.strip().startswith("http")]
+    if "<sitemapindex" in text or (locs and all(re.search(r"sitemap[^/]*\.(xml|txt)(\.gz)?$", l) for l in locs[:5])):
         prio = sorted(locs, key=lambda l: (0 if re.search(r"product|item|p-|pdp", l, re.I) else 1))
         for child in prio[:60]:
             yield from sitemap_urls(polite, unescape(child), depth + 1, budget)

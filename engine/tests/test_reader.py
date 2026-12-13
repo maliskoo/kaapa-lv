@@ -66,3 +66,22 @@ def test_white_does_not_match_white_black():
 def test_article_number_wins():
     p, tier, _ = match(row("AIR FORCE 1 ´07", url="https://ballzy.eu/en/product/air-force-1-07-cw2288-111-8-5-cnf"), PRODUCTS)
     assert p["id"] == "af1w" and tier == "B"
+
+
+def test_sportland_style_page_colour_and_brand_from_text():
+    html = """<script type="application/ld+json">{"@type":"Product","name":"NIKE AIR MAX 90 SHOES brīvā laika apavi","offers":{"price":"149.99","priceCurrency":"EUR"}}</script>
+    <div class="attr"><span>Krāsa:</span> <span>Melna</span></div>"""
+    r = parse_page(html, "u")
+    assert r["brand"] == "nike" and r["color"].startswith("Melna")
+    am90 = [dict(id="am90b", fam="am90", brand="Nike", name="Air Max 90", cat="shoes", color="black", code="", offers=[])]
+    row = dict(name=r["name"], url="u", price=1, old=None, image="", brand=r["brand"], ean="", mpn="", color=r["color"], category="", stock="")
+    assert match(row, am90)[0]["id"] == "am90b"
+
+
+def test_generic_words_and_synonyms():
+    chase = [dict(id="chaseb", fam="chase", brand="Carhartt WIP", name="Chase Hoodie", cat="hoodie", color="black", code="", offers=[])]
+    row = dict(name="HOODED CHASE SWEAT", url="u", price=1, old=None, image="", brand="Carhartt WIP", ean="", mpn="", color="Black", category="", stock="")
+    assert match(row, chase)[0]["id"] == "chaseb"
+    low = [dict(id="c", fam="c", brand="Converse", name="Chuck 70 Low", cat="shoes", color="black", code="", offers=[])]
+    row.update(name="CHUCK 70 OX", brand="Converse")
+    assert match(row, low)[0]["id"] == "c"
