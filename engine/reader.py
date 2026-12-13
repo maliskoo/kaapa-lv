@@ -45,6 +45,7 @@ UA = "Mozilla/5.0 (compatible; kaapa.lv price reader/1.0; +https://kaapa.lv/bot.
 ROBOTS_UA = "kaapa"
 MAX_PAGES = 120
 MIN_DELAY = 3.0
+SHOP_BUDGET = 11 * 60  # seconds per shop per run, so the whole job stays well under GitHub's limit
 
 SHOPS = {
     "ballzy":   dict(base="https://ballzy.eu", sitemaps=["https://ballzy.eu/en/pub/media/sitemap/en_sitemap.xml"],
@@ -57,7 +58,7 @@ SHOPS = {
                      product=r"^https://www\.mysport\.lv/[^?#]+\.html$", render="static"),
     "sportland": dict(base="https://sportland.lv", sitemaps=["https://sportland.lv/media/sitemap_LV.xml"],
                       product=r"^https://sportland\.lv/product/[^?#]+$", render="browser"),
-    "zalando":  dict(base="https://www.zalando.lv", sitemaps=[],
+    "zalando":  dict(base="https://www.zalando.lv", sitemaps=[], delay=9,
                      search=["https://www.zalando.lv/apavi/?q={q}", "https://www.zalando.lv/apgerbs/?q={q}"],
                      product=r"^https://www\.zalando\.lv/[a-z0-9-]+-[a-z0-9]{9}-[a-z0-9]{3}\.html$", render="static"),
 }
@@ -84,7 +85,8 @@ class Polite:
     def __init__(self, shop, cfg):
         self.shop, self.cfg = shop, cfg
         self.rp = urllib.robotparser.RobotFileParser(cfg["base"] + "/robots.txt")
-        self.delay, self.last, self.blocks, self.count = MIN_DELAY, 0.0, 0, 0
+        self.delay, self.last, self.blocks, self.count = max(MIN_DELAY, cfg.get("delay", 0)), 0.0, 0, 0
+        self.deadline = time.time() + SHOP_BUDGET
         self.ok = True
         # Fetch robots.txt with our own identity (Python's default one is refused by many shops).
         try:
@@ -107,8 +109,11 @@ class Polite:
     def allowed(self, url):
         return self.ok and self.rp.can_fetch(ROBOTS_UA, url)
 
+    def out_of_time(self):
+        return time.time() > self.deadline
+
     def get(self, url, binary=False):
-        if not self.allowed(url) or self.blocks >= 2:
+        if not self.allowed(url) or self.blocks >= 2 or self.out_of_time():
             return None
         wait = self.last + self.delay - time.time()
         if wait > 0:
@@ -153,7 +158,7 @@ class Browser:
         self.lock = threading.Lock()
 
     def html(self, polite, url):
-        if not polite.allowed(url) or polite.blocks >= 2:
+        if not polite.allowed(url) or polite.blocks >= 2 or polite.out_of_time():
             return None
         with self.lock:
             if self.browser is None:
@@ -171,13 +176,16 @@ class Browser:
             polite.count += 1
             page = self.browser.new_page(user_agent=UA, locale="lv-LV")
             try:
-                resp = page.goto(url, wait_until="networkidle", timeout=45000)
+                resp = page.goto(url, wait_until="domcontentloaded", timeout=20000)
                 if resp and resp.status in (403, 429):
                     polite.blocks += 1
                     return None
                 if resp and resp.status in (404, 410):
                     return {"gone": True}
-                page.wait_for_timeout(1500)
+                try:  # product data is usually injected by the app shortly after load
+                    page.wait_for_selector('script[type="application/ld+json"], meta[property="product:price:amount"], [itemprop=price]', state="attached", timeout=8000)
+                except Exception:
+                    page.wait_for_timeout(1500)
                 return page.content()
             except Exception as e:
                 log(polite.shop, f"render error {type(e).__name__} on {url[:90]}")
@@ -391,7 +399,7 @@ def run(shops, max_pages):
         fetch = (lambda u: browser.html(polite, u)) if cfg["render"] == "browser" else polite.get
 
         for p, o in known:  # 1. refresh existing offers
-            if polite.count >= max_pages or polite.blocks >= 2:
+            if polite.count >= max_pages or polite.blocks >= 2 or polite.out_of_time():
                 break
             html = fetch(o["url"])
             if isinstance(html, dict) and html.get("gone"):
@@ -407,22 +415,30 @@ def run(shops, max_pages):
                 if s["failed"] <= 2:
                     log(shop, f"could not read price on {o['url'][:90]} (got {'page' if isinstance(html, str) else html!r:.20})")
 
-        if polite.count < max_pages and polite.blocks < 2:  # 2. discover new offers
+        if polite.count < max_pages and polite.blocks < 2 and not polite.out_of_time():  # 2. discover new offers
             cand = discover(shop, cfg, polite, families, known_urls | set(st["nomatch"]))
             s["discovered"] = len(cand)
             for u, fams in cand.items():
-                if polite.count >= max_pages or polite.blocks >= 2:
+                if polite.count >= max_pages or polite.blocks >= 2 or polite.out_of_time():
                     break
                 fam_products = [p for p in products if p["fam"] in fams]
                 cat = fam_products[0]["cat"] if fam_products else "shoes"
-                r = parse_page(fetch(u), u, cat)
+                html = fetch(u)
+                r = parse_page(html, u, cat)
                 if not r:
-                    st["nomatch"][u] = TODAY
+                    s["unreadable"] = s.get("unreadable", 0) + 1
+                    if s["unreadable"] <= 2:
+                        log(shop, f"no price data on {u[:90]} (got {'page' if isinstance(html, str) else html!r:.20})")
+                    if isinstance(html, str):
+                        st["nomatch"][u] = TODAY
                     continue
                 row = dict(name=r["name"], url=u, price=r["price"], old=None, image=r["image"], brand=r["brand"],
                            ean=r["gtin"], mpn=r["mpn"], color=r["color"], category="", stock="")
                 p, tier, why = match(row, fam_products or products)
                 if p is None:
+                    s["nomatch"] = s.get("nomatch", 0) + 1
+                    if s["nomatch"] <= 3:
+                        log(shop, f"no catalogue match: {r['brand']!r} {r['name'][:60]!r} colour={r['color']!r}")
                     st["nomatch"][u] = TODAY
                     continue
                 results.append(("new", p, dict(shop=shop, title=r["name"], url=u, match=tier, why=why), r))
