@@ -86,13 +86,22 @@ class Polite:
         self.rp = urllib.robotparser.RobotFileParser(cfg["base"] + "/robots.txt")
         self.delay, self.last, self.blocks, self.count = MIN_DELAY, 0.0, 0, 0
         self.ok = True
+        # Fetch robots.txt with our own identity (Python's default one is refused by many shops).
         try:
-            self.rp.read()
+            req = urllib.request.Request(cfg["base"] + "/robots.txt", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                self.rp.parse(r.read().decode("utf-8", errors="replace").splitlines())
             cd = self.rp.crawl_delay(ROBOTS_UA)
             if cd:
                 self.delay = max(self.delay, float(cd))
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):  # the shop refuses us even robots.txt: respect that, read nothing
+                log(shop, f"robots.txt refused ({e.code}); skipping shop")
+                self.ok = False
+            else:  # no robots.txt (404 etc.) means no restrictions
+                self.rp.parse([])
         except Exception as e:  # robots.txt unreachable -> do not read this shop today
-            log(shop, f"robots.txt unreachable ({e}); skipping shop")
+            log(shop, f"robots.txt unreachable ({type(e).__name__}); skipping shop")
             self.ok = False
 
     def allowed(self, url):
@@ -395,6 +404,8 @@ def run(shops, max_pages):
                 s["refreshed"] += 1
             else:
                 s["failed"] += 1
+                if s["failed"] <= 2:
+                    log(shop, f"could not read price on {o['url'][:90]} (got {'page' if isinstance(html, str) else html!r:.20})")
 
         if polite.count < max_pages and polite.blocks < 2:  # 2. discover new offers
             cand = discover(shop, cfg, polite, families, known_urls | set(st["nomatch"]))
