@@ -1,0 +1,12 @@
+numpy>=1.26
+pillow>=10.0
+opencv-python-headless>=4.9
+rapidfuzz>=3.6
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+# image AI (SigLIP/CLIP embeddings + vector search)
+torch>=2.2
+open_clip_torch>=2.24
+faiss-cpu>=1.8
+pytest>=8.0
