@@ -1326,5 +1326,70 @@
     }
    ]
   }
- ]
+ ],
+ "reader": {
+  "date": "2026-12-13",
+  "shops": {
+   "ballzy": {
+    "refreshed": 0,
+    "new": 0,
+    "gone": 0,
+    "failed": 6,
+    "discovered": 0,
+    "blocked": false,
+    "robots_ok": true,
+    "pages": 0
+   },
+   "aboutyou": {
+    "refreshed": 0,
+    "new": 0,
+    "gone": 0,
+    "failed": 0,
+    "discovered": 0,
+    "blocked": false,
+    "robots_ok": true,
+    "pages": 0
+   },
+   "mysport": {
+    "refreshed": 0,
+    "new": 0,
+    "gone": 0,
+    "failed": 0,
+    "discovered": 0,
+    "blocked": false,
+    "robots_ok": true,
+    "pages": 0
+   },
+   "sportland": {
+    "refreshed": 0,
+    "new": 0,
+    "gone": 0,
+    "failed": 0,
+    "discovered": 0,
+    "blocked": false,
+    "robots_ok": true,
+    "pages": 0
+   },
+   "aio": {
+    "refreshed": 0,
+    "new": 0,
+    "gone": 0,
+    "failed": 0,
+    "discovered": 0,
+    "blocked": false,
+    "robots_ok": true,
+    "pages": 0
+   },
+   "zalando": {
+    "refreshed": 0,
+    "new": 0,
+    "gone": 0,
+    "failed": 43,
+    "discovered": 0,
+    "blocked": false,
+    "robots_ok": true,
+    "pages": 0
+   }
+  }
+ }
 }
