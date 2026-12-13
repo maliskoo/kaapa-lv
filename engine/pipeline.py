@@ -25,6 +25,7 @@ import csv
 import io
 import json
 import os
+import functools
 import re
 import sys
 import urllib.request
@@ -104,6 +105,7 @@ GENERIC = {"hoodie", "hooded", "hood", "hoody", "sweat", "sweatshirt", "jacket",
 SYNONYM = {"ox": "low", "high": "hi"}
 
 
+@functools.lru_cache(maxsize=200_000)
 def tokens(s):
     """Model words only: garment words are dropped (category is checked separately), synonyms unified."""
     out = set()
@@ -241,6 +243,19 @@ def check_links(products):
 SHOPNAMES = {}
 
 
+CAT_LV = {"shoes": "Apavi", "jeans": "Džinsi", "jacket": "Jakas", "hoodie": "Džemperi"}
+COLOUR_LV = {"white": "balta", "black": "melna", "grey": "pelēka", "navy": "tumši zila", "blue": "zila", "green": "zaļa", "beige": "bēša",
+             "red": "sarkana", "brown": "brūna", "pink": "rozā", "yellow": "dzeltena", "orange": "oranža", "purple": "violeta", "multi": "daudzkrāsaina"}
+
+
+def colour_lv(c):
+    return " / ".join(COLOUR_LV.get(x.strip().lower(), x.strip()) for x in str(c or "").split("/"))
+
+
+def eur(v):
+    return f"€{v:.2f}".replace(".", ",")
+
+
 def write_pages(products, updated):
     """One real page per product: readable content + schema.org Product/AggregateOffer for search engines."""
     os.makedirs(os.path.join(ROOT, "p"), exist_ok=True)
@@ -258,8 +273,10 @@ def write_pages(products, updated):
         offs = sorted(p["offers"], key=lambda o: o["price"])
         lo, hi = offs[0]["price"], offs[-1]["price"]
         img = p.get("image") or next((o.get("image") for o in offs if o.get("image")), "")
-        title = f'{p["brand"]} {p["name"]} {p["color"]}: compare prices from €{lo:.2f}'
-        desc = f'{p["brand"]} {p["name"]} in {p["color"]} at {len(offs)} shop{"s" if len(offs) > 1 else ""} in Latvia, from €{lo:.2f}. Prices checked {updated}.'
+        cl = colour_lv(p["color"])
+        nshops = f'{len(offs)} {"veikalā" if len(offs) % 10 == 1 and len(offs) % 100 != 11 else "veikalos"}'
+        title = f'{p["brand"]} {p["name"]} ({cl}): cenas no {eur(lo)}'
+        desc = f'{p["brand"]} {p["name"]}, krāsa {cl}, {nshops} Latvijā, no {eur(lo)}. Cenas pārbaudītas {updated}.'
         ld = {"@context": "https://schema.org", "@type": "Product", "name": f'{p["brand"]} {p["name"]}', "brand": {"@type": "Brand", "name": p["brand"]},
               "color": p["color"], "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": f"{lo:.2f}", "highPrice": f"{hi:.2f}",
                                               "offerCount": len(offs), "offers": [{"@type": "Offer", "price": f'{o["price"]:.2f}', "priceCurrency": "EUR", "url": o["url"],
@@ -270,9 +287,9 @@ def write_pages(products, updated):
             ld["image"] = img
         if p.get("eans"):
             ld["gtin13"] = p["eans"][0]
-        rows = "".join(f'<tr><td>{escape(SHOPNAMES.get(o["shop"], o["shop"]))}</td><td><b>€{o["price"]:.2f}</b></td><td>{escape(o.get("checked") or "")}</td>'
-                       f'<td><a href="{escape(o["url"])}" rel="nofollow sponsored noopener" target="_blank">Go to shop</a></td></tr>' for o in offs)
-        html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+        rows = "".join(f'<tr><td>{escape(SHOPNAMES.get(o["shop"], o["shop"]))}</td><td><b>{eur(o["price"])}</b></td><td>{escape(o.get("checked") or "")}</td>'
+                       f'<td><a href="{escape(o["url"])}" rel="nofollow sponsored noopener" target="_blank">Uz veikalu</a></td></tr>' for o in offs)
+        html = f"""<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · kaapa</title><meta name="description" content="{escape(desc)}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{SITE}/p/{p['id']}.html">
 {f'<meta property="og:image" content="{escape(img)}">' if img else ''}<link rel="canonical" href="{SITE}/p/{p['id']}.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -280,14 +297,14 @@ def write_pages(products, updated):
 <style>body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#16110f;background:#fff}}header{{background:#9e1b32;color:#fff;padding:14px 20px}}header a{{color:#fff;font-weight:800;text-decoration:none;font-size:22px}}
 main{{max-width:860px;margin:0 auto;padding:20px}}h1{{font-size:28px;line-height:1.15;margin:8px 0}}img{{max-width:100%;max-height:340px;display:block;margin:10px 0;object-fit:contain}}
 table{{width:100%;border-collapse:collapse;margin:16px 0}}td{{padding:10px 6px;border-top:1px solid #e8e2df}}td a{{color:#9e1b32;font-weight:700}}.cta{{display:inline-block;background:#9e1b32;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}}p{{color:#6b625f}}</style></head>
-<body><header><a href="../">kaapa</a></header><main><p>{escape(p["brand"])} · {escape(p["cat"])}</p><h1>{escape(p["brand"] + " " + p["name"])} ({escape(p["color"])})</h1>
+<body><header><a href="../">kaapa</a></header><main><p>{escape(p["brand"])} · {CAT_LV.get(p["cat"], p["cat"])}</p><h1>{escape(p["brand"] + " " + p["name"])} ({escape(cl)})</h1>
 {f'<img src="{escape(img)}" alt="{escape(p["brand"] + " " + p["name"])}" referrerpolicy="no-referrer">' if img else ''}
-<p><b style="color:#9e1b32;font-size:22px">from €{lo:.2f}</b> at {len(offs)} shop{"s" if len(offs) > 1 else ""}{f" · article number {escape(p['code'])}" if p.get("code") else ""}</p>
-<table>{rows}</table><a class="cta" href="../#p-{p['id']}">Compare with promo codes and delivery on kaapa</a>
-<p>Prices are read from the shops' Latvian websites and can change at any time; the price at the shop's checkout counts.</p></main></body></html>"""
+<p><b style="color:#9e1b32;font-size:22px">no {eur(lo)}</b> {nshops}{f" · artikula nr. {escape(p['code'])}" if p.get("code") else ""}</p>
+<table>{rows}</table><a class="cta" href="../#p-{p['id']}">Salīdzināt ar atlaižu kodiem un piegādi kaapa</a>
+<p>Cenas nolasām no veikalu Latvijas mājaslapām, un tās var mainīties jebkurā brīdī; noteicošā ir veikala cena norēķinos.</p></main></body></html>"""
         with open(os.path.join(ROOT, "p", f'{p["id"]}.html'), "w", encoding="utf-8") as f:
             f.write(html)
-    urls = [f"{SITE}/"] + [f'{SITE}/p/{p["id"]}.html' for p in live]
+    urls = [f"{SITE}/", f"{SITE}/about.html"] + [f'{SITE}/p/{p["id"]}.html' for p in live]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         f.writelines(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n" for u in urls)
@@ -298,12 +315,12 @@ table{{width:100%;border-collapse:collapse;margin:16px 0}}td{{padding:10px 6px;b
             if o.get("ref") and o["price"] < o["ref"]:
                 deals.append((1 - o["price"] / o["ref"], p, o))
     deals.sort(key=lambda x: -x[0])
-    items = "".join(f"""<item><title>{escape(f'-{round(d*100)}% {p["brand"]} {p["name"]} ({p["color"]}) €{o["price"]:.2f}')}</title>
+    items = "".join(f"""<item><title>{escape(f'-{round(d*100)}% {p["brand"]} {p["name"]} ({colour_lv(p["color"])}) {eur(o["price"])}')}</title>
 <link>{SITE}/p/{p['id']}.html</link><guid isPermaLink="false">{p['id']}-{o['shop']}-{o['price']}</guid>
-<description>{escape(f'€{o["price"]:.2f} instead of €{o["ref"]:.2f} at {o["shop"]}')}</description></item>\n""" for d, p, o in deals[:40])
+<description>{escape(f'{eur(o["price"])} iepriekš {eur(o["ref"])} · {SHOPNAMES.get(o["shop"], o["shop"])}')}</description></item>\n""" for d, p, o in deals[:40])
     with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
-        f.write(f"""<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>kaapa.lv real discounts</title><link>{SITE}/</link>
-<description>Clothing prices below the shop's own reference price, updated daily.</description><lastBuildDate>{updated}</lastBuildDate>\n{items}</channel></rss>\n""")
+        f.write(f"""<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>kaapa.lv īstas atlaides</title><link>{SITE}/</link>
+<description>Apģērbu un apavu cenas zem veikala paša atsauces cenas, atjauno katru dienu.</description><lastBuildDate>{updated}</lastBuildDate>\n{items}</channel></rss>\n""")
 
 
 def main(argv=None):
@@ -354,8 +371,10 @@ def main(argv=None):
                 else:
                     s.append([TODAY, min(fresh)])
     pj["products"] = products
+    live = {p["id"] for p in products}
+    hist = {k: v[-180:] for k, v in hist.items() if k in live}  # half a year per product is enough for "30-day" and trends
     with open(os.path.join(DATA, "products.json"), "w", encoding="utf-8") as f:
-        json.dump(pj, f, ensure_ascii=False, indent=1)
+        json.dump(pj, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(DATA, "history.json"), "w", encoding="utf-8") as f:
         json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
     write_pages(products, pj["updated"])

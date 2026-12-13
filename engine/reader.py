@@ -9,10 +9,14 @@ Rules it always follows
   * reads only what a visitor sees: name, price, availability, sizes, product photo address
 
 How it finds products
-  * refreshes every offer already on kaapa (known product page addresses)
-  * discovers new offers for kaapa's catalogue from the shops' own sitemaps (or, for Zalando,
-    which publishes none, its allowed search pages), filtered by model keywords
-  * remembers pages that did not match, so they are not re-read for 30 days
+  * refreshes offers already on kaapa, oldest-checked first (about 60% of the day's pages)
+  * discovers more products from the shops' own sitemaps (or, for Zalando, which publishes none,
+    its allowed search pages): first pages for kaapa's hand-picked models, then any page of a
+    followed brand (catalog.BRANDS)
+  * a page that matches no kaapa product becomes a new kaapa product (catalog.make_product) when
+    brand, category, colour, price and photo are all clear; the same model from other shops then
+    joins it by barcode, article number or name + colour
+  * remembers pages it could not use, so they are not re-read for 30 days
 
 Each run reads at most MAX_PAGES pages per shop; coverage grows day by day.
 Run: python engine/reader.py [--shops ballzy,aio] [--max 120]
@@ -37,18 +41,22 @@ from html import unescape
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
 from pipeline import match, variant_conflict  # noqa: E402
+from catalog import make_product, url_has_brand  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
 TODAY = date.today().isoformat()
 UA = "Mozilla/5.0 (compatible; kaapa.lv price reader/1.0; +https://kaapa.lv/bot.html)"
 ROBOTS_UA = "kaapa"
-MAX_PAGES = 120
+MAX_PAGES = 700
 MIN_DELAY = 3.0
-SHOP_BUDGET = 11 * 60  # seconds per shop per run, so the whole job stays well under GitHub's limit
+SHOP_BUDGET = 38 * 60  # seconds per shop per run (shops run side by side), so the job stays under its 75-minute limit
+REFRESH_SHARE = 0.6    # share of the day's pages for re-checking known offers; the rest finds new products
+STALE_DAYS = 30        # an offer not seen for this long is removed
+MAX_PRODUCTS = 6000    # safety cap for the automatic catalogue
 
 SHOPS = {
-    "ballzy":   dict(base="https://ballzy.eu", sitemaps=["https://ballzy.eu/en/pub/media/sitemap/en_sitemap.xml"],
+    "ballzy":   dict(base="https://ballzy.eu", sitemaps=["https://ballzy.eu/en/pub/media/sitemap/en_sitemap.xml"], all_pages=True,
                      product=r"^https://ballzy\.eu/en/(product/)?[a-z0-9-]+-cnf(\.html)?$", render="static"),
     "aboutyou": dict(base="https://www.aboutyou.lv", sitemaps=["https://www.aboutyou.lv/sitemap/lv/sitemap-index.xml"],
                      product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="browser"),
@@ -364,11 +372,18 @@ def discover(shop, cfg, polite, families, seen):
     pat = re.compile(cfg["product"])
     if cfg.get("sitemaps"):
         for sm in cfg["sitemaps"]:
+            extra = {}
             for u in sitemap_urls(polite, sm, budget=[0]):
                 if pat.match(u) and u not in seen:
                     fams = wanted(u, families)
                     if fams:
                         found[u] = fams
+                    elif cfg.get("all_pages") or url_has_brand(u):
+                        extra[u] = []
+            # pages for kaapa's own models first, then the rest; footwear/jeans/jackets/hoodies before other pages
+            cat_rx = re.compile(r"apav|sneaker|shoe|kedas|boot|zabak|dzins|jeans|denim|jaka|jacket|parka|puffer|hood|dzemper|sweat|fleece", re.I)
+            for u in sorted(extra, key=lambda x: 0 if cat_rx.search(N.norm_text(x)) else 1):
+                found.setdefault(u, [])
     for tpl in cfg.get("search", []):
         for fam, q in SEARCH_Q.items():
             if fam not in families:
@@ -390,7 +405,10 @@ def run(shops, max_pages):
     products = pj["products"]
     state_path = os.path.join(DATA, "reader-state.json")
     state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
-    families = sorted({p["fam"] for p in products})
+    families = sorted({p["fam"] for p in products if not p.get("auto")})
+    by_brand = {}
+    for p in products:
+        by_brand.setdefault(N.norm_brand(p["brand"]), []).append(p)
     stats = {}
 
     def work(shop):
@@ -410,17 +428,19 @@ def run(shops, max_pages):
         browser = Browser() if cfg["render"] == "browser" else None  # one browser per shop thread
         fetch = (lambda u: browser.html(polite, u)) if browser else polite.get
 
-        for p, o in known:  # 1. refresh existing offers
-            if polite.count >= max_pages or polite.blocks >= 2 or polite.out_of_time():
+        refresh_cap = int(max_pages * REFRESH_SHARE)
+        refresh_deadline = polite.deadline - SHOP_BUDGET * (1 - REFRESH_SHARE)
+        for p, o in known:  # 1. refresh existing offers (oldest first), leaving time to find new products
+            if polite.count >= refresh_cap or polite.blocks >= 2 or time.time() > refresh_deadline:
                 break
             html = fetch(o["url"])
             if isinstance(html, dict) and html.get("gone"):
-                results.append(("gone", p, o, None))
+                results.append(("gone", p, o, None, None))
                 s["gone"] += 1
                 continue
             r = parse_page(html, o["url"], p["cat"])
             if r:
-                results.append(("refresh", p, o, r))
+                results.append(("refresh", p, o, r, None))
                 s["refreshed"] += 1
             else:
                 s["failed"] += 1
@@ -434,7 +454,7 @@ def run(shops, max_pages):
                 if polite.count >= max_pages or polite.blocks >= 2 or polite.out_of_time():
                     break
                 fam_products = [p for p in products if p["fam"] in fams]
-                cat = fam_products[0]["cat"] if fam_products else "shoes"
+                cat = fam_products[0]["cat"] if fam_products else N.guess_category(u)
                 html = fetch(u)
                 r = parse_page(html, u, cat)
                 if not r:
@@ -446,14 +466,21 @@ def run(shops, max_pages):
                     continue
                 row = dict(name=r["name"], url=u, price=r["price"], old=None, image=r["image"], brand=r["brand"],
                            ean=r["gtin"], mpn=r["mpn"], color=r["color"], category="", stock="")
-                p, tier, why = match(row, fam_products or products)
+                p, tier, why = match(row, fam_products or products) if fam_products else (None, None, None)
                 if p is None:
-                    s["nomatch"] = s.get("nomatch", 0) + 1
-                    if s["nomatch"] <= 3:
-                        log(shop, f"no catalogue match: {r['brand']!r} {r['name'][:60]!r} colour={r['color']!r}")
-                    st["nomatch"][u] = TODAY
+                    p, tier, why = match(row, by_brand.get(N.norm_brand(r["brand"]), products) if r["brand"] else products)
+                if p is None:  # not on kaapa yet: becomes a new product if it can be described exactly
+                    np_, reason = make_product(r, u, set())
+                    if np_ is None:
+                        s["skipped"] = s.get("skipped", 0) + 1
+                        if s["skipped"] <= 3:
+                            log(shop, f"not added ({reason}): {r['brand']!r} {r['name'][:60]!r} colour={r['color']!r}")
+                        st["nomatch"][u] = TODAY
+                        continue
+                    results.append(("create", np_, dict(shop=shop, title=r["name"], url=u, match="N", why="Read from the shop's page"), r, row))
+                    s["created"] = s.get("created", 0) + 1
                     continue
-                results.append(("new", p, dict(shop=shop, title=r["name"], url=u, match=tier, why=why), r))
+                results.append(("new", p, dict(shop=shop, title=r["name"], url=u, match=tier, why=why), r, row))
                 s["new"] += 1
         if browser:
             browser.close()
@@ -466,7 +493,26 @@ def run(shops, max_pages):
     with ThreadPoolExecutor(max_workers=len(shops)) as ex:
         all_results = [r for res in ex.map(work, shops) for r in res]
 
-    for kind, p, o, r in all_results:  # apply on the main thread
+    ids = {p["id"] for p in products}
+    for i, (kind, p, o, r, row) in enumerate(all_results):  # new products: join one another across shops, or start a product
+        if kind != "create":
+            continue
+        brand_list = [x for x in products if N.norm_brand(x["brand"]) == N.norm_brand(p["brand"])]
+        q, tier, why = match(row, brand_list)
+        if q is not None:
+            o.update(match=tier, why=why)
+            all_results[i] = ("new", q, o, r, row)
+        elif len(products) < MAX_PRODUCTS:
+            p, _ = make_product(r, o["url"], ids)
+            ids.add(p["id"])
+            products.append(p)
+            all_results[i] = ("new", p, o, r, row)
+        else:
+            all_results[i] = ("skip", p, o, r, row)
+
+    for kind, p, o, r, row in all_results:  # apply on the main thread
+        if kind == "skip":
+            continue
         if kind == "refresh" and o.get("match") == "N" and variant_conflict(p["name"], r["name"] or o.get("title", ""), o["url"]):
             print(f"[{o['shop']}] dropping earlier match, shop name shows a different variant: {r['name'][:70]!r}")
             p["offers"] = [x for x in p["offers"] if x is not o]
@@ -502,10 +548,18 @@ def run(shops, max_pages):
             if r["gtin"] not in p["eans"]:
                 p["eans"].append(r["gtin"])
 
+    cutoff = (date.today() - timedelta(days=STALE_DAYS)).isoformat()
+    for p in products:  # offers nobody could confirm for a month are removed; empty automatic products too
+        p["offers"] = [o for o in p["offers"] if (o.get("checked") or TODAY) >= cutoff]
+    pj["products"] = products = [p for p in products if p["offers"] or not p.get("auto")]
+    for p in products:  # the product photo must come from one of its current offers (not from a removed wrong match)
+        imgs = [o["image"] for o in p["offers"] if o.get("image")]
+        if imgs and p.get("image") not in imgs:
+            p["image"] = imgs[0]
     pj["updated"] = TODAY
     pj["reader"] = {"date": TODAY, "shops": stats}
     with open(os.path.join(DATA, "products.json"), "w", encoding="utf-8") as f:
-        json.dump(pj, f, ensure_ascii=False, indent=1)
+        json.dump(pj, f, ensure_ascii=False, separators=(",", ":"))
     with open(state_path, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, separators=(",", ":"))
     print(json.dumps(stats, indent=1))

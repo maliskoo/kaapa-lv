@@ -10,6 +10,7 @@ The functions here reduce all three to:
 """
 from __future__ import annotations
 
+import functools
 import re
 import unicodedata
 
@@ -73,6 +74,7 @@ WASH_WORDS = ["rinse", "raw", "dark wash", "mid wash", "medium stonewash", "ligh
               "stonewash", "bleached", "vintage"]
 
 
+@functools.lru_cache(maxsize=100_000)
 def norm_color(raw: str | None) -> tuple[str | None, str | None]:
     """Returns (primary canonical colour, secondary colour or None).
     "white/black" -> ("white","black"); "Weiß" -> ("white", None)."""

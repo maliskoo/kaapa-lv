@@ -1,0 +1,153 @@
+"""
+Automatic catalogue: turns a product page that no kaapa product matches yet into a new kaapa product.
+
+A page becomes a product only when kaapa can describe it exactly:
+  * a known brand (see BRANDS), a supported category (sneakers, jeans, jackets, hoodies),
+  * a clear colour, a price in euro and a product photo.
+The model name is cleaned of shop wording ("brīvā laika apavi", "UNISEX - Sporta apavi - black") so the
+same model from another shop matches it later by article number, barcode or name + colour.
+"""
+from __future__ import annotations
+
+import re
+
+from matcher import normalize as N
+
+# canonical brand -> how kaapa shows it. Words as they appear in shop page addresses are derived from these.
+BRANDS = {
+    "nike": "Nike", "adidas": "adidas", "new balance": "New Balance", "converse": "Converse", "vans": "Vans",
+    "asics": "ASICS", "puma": "PUMA", "reebok": "Reebok", "jordan": "Jordan", "salomon": "Salomon", "hoka": "HOKA",
+    "saucony": "Saucony", "on running": "On", "timberland": "Timberland", "dr. martens": "Dr. Martens", "dr martens": "Dr. Martens",
+    "ugg": "UGG", "birkenstock": "Birkenstock", "crocs": "Crocs", "veja": "Veja", "karhu": "Karhu", "mizuno": "Mizuno",
+    "the north face": "The North Face", "columbia": "Columbia", "helly hansen": "Helly Hansen", "napapijri": "Napapijri",
+    "fjallraven": "Fjällräven", "patagonia": "Patagonia", "carhartt wip": "Carhartt WIP", "carhartt": "Carhartt WIP",
+    "levis": "Levi's", "levi's": "Levi's", "calvin klein": "Calvin Klein", "tommy hilfiger": "Tommy Hilfiger",
+    "ralph lauren": "Ralph Lauren", "lacoste": "Lacoste", "hugo boss": "BOSS", "boss": "BOSS", "champion": "Champion",
+    "fila": "FILA", "kappa": "Kappa", "ellesse": "Ellesse", "stone island": "Stone Island", "stussy": "Stüssy",
+    "dickies": "Dickies", "wrangler": "Wrangler", "lee": "Lee", "g-star": "G-Star RAW", "diesel": "Diesel",
+    "jack & jones": "Jack & Jones", "jack jones": "Jack & Jones", "under armour": "Under Armour", "guess": "GUESS",
+}
+CANON = {"carhartt": "carhartt wip", "levi's": "levis", "dr martens": "dr. martens", "jack jones": "jack & jones", "boss": "hugo boss"}
+SUPPORTED = ("shoes", "jeans", "jacket", "hoodie")
+
+
+def canon_brand(raw: str, name: str = "") -> str | None:
+    """'ADIDAS ORIGINALS' -> 'adidas'; brand from the name when the shop gives none. None if not a kaapa brand."""
+    for text in (raw, name):
+        b = N.norm_brand(text)
+        if not b:
+            continue
+        for k in sorted(BRANDS, key=len, reverse=True):
+            nk = N.norm_text(k)
+            if b == nk or b.startswith(nk + " ") or (text is name and (" " + nk + " ") in (" " + N.norm_text(name) + " ")):
+                return CANON.get(k, k)
+    return None
+
+
+def url_has_brand(url: str) -> bool:
+    u = N.norm_text(url).replace("_", "-")
+    for k in BRANDS:
+        slug = re.sub(r"[^a-z0-9]+", "-", N.norm_text(k)).strip("-")
+        if len(slug) >= 3 and re.search(rf"(^|[/-]){re.escape(slug)}($|[/-])", u):
+            return True
+    return False
+
+
+SHOP_WORDS = [
+    # Latvian shop wording
+    "brivā laika apavi", "brīvā laika apavi", "sporta apavi", "skriešanas apavi", "augstie sporta apavi", "zemie sporta apavi",
+    "zemie brīvā laika apavi", "augstie brīvā laika apavi", "apavi", "kedas", "zābaki", "džinsi", "džemperis", "jaka", "virsjaka",
+    "ziemas jaka", "starpsezonu jaka", "parka", "mētelis", "jaka ar kapuci", "sporta džemperis", "džemperis ar kapuci", "zemie", "augstie",
+    "vīriešu", "sieviešu", "bērnu", "unisex",
+    # English shop wording
+    "sneakers", "sneaker", "trainers", "shoes", "shoe", "hoodie", "hooded sweatshirt", "sweatshirt", "jacket", "jeans",
+    "mens", "men's", "womens", "women's", "kids", "originals", "sportswear", "performance", "lifestyle",
+]
+KEEP_UPPER = {"og", "gtx", "lx", "se", "sp", "nn", "xt", "wip", "ii", "iii", "iv", "gs", "td", "ps", "lv8", "prm", "x"}
+
+
+def model_name(name: str, brand: str) -> str:
+    """Shop title -> clean model name. "ADIDAS ORIGINALS Brīvā laika apavi 'SAMBA OG'" -> "Samba OG"."""
+    s = re.sub(r"\s+", " ", re.sub(r"[®™©]", "", name or "")).strip()
+    m = re.search(r"['‘’\"“”]([^'‘’\"“”]{2,60})['‘’\"“”]", s)
+    if m:  # About You puts the model in quotes
+        s = m.group(1)
+    s = re.split(r"\s+[-–|]\s+", s)[0]  # Zalando: "MODEL UNISEX - Sporta apavi - black"
+    words_out = [N.norm_text(w) for w in SHOP_WORDS]
+    aliases = [N.norm_text(a) for a, c in N.BRAND_ALIASES.items() if c == brand] + [N.norm_text(k) for k, c in BRANDS.items() if CANON.get(k, k) == brand]
+    for w in sorted(set(aliases + words_out), key=len, reverse=True):
+        rx = re.compile(rf"(?<![\w]){re.escape(w)}(?![\w])", re.I)
+        while True:  # match without accents, cut in the original (same length for Latvian letters)
+            plain = N.strip_accents(s)
+            mm = rx.search(plain) if len(plain) == len(s) else rx.search(s)
+            if not mm:
+                break
+            s = s[:mm.start()] + " " + s[mm.end():]
+    s = re.sub(r"\s+", " ", s).strip(" -·,|/")
+    if not s:
+        return ""
+    shout = s.upper() == s
+    out = []
+    for w in s.split(" "):
+        lw = w.lower()
+        if lw in KEEP_UPPER:
+            out.append(lw.upper())
+        elif any(ch.isdigit() for ch in w):
+            out.append(lw if len(w) <= 6 else w)
+        elif shout or w.islower():
+            out.append(w[:1].upper() + w[1:].lower())
+        else:
+            out.append(w)
+    return " ".join(out)
+
+
+HEX = {"white": ["#f4f3ef", "#e8e6e0", "#d6d3cc"], "black": ["#1f1f21", "#2b2b2e", "#9a9a9a"], "navy": ["#24305a", "#1b2540", "#e9e6df"],
+       "blue": ["#5e7fae", "#4f6f9c", "#c99a3c"], "grey": ["#8d8d92", "#7d7d82", "#e9e6df"], "green": ["#4f6a45", "#43593a", "#e9e6df"],
+       "beige": ["#c8b79a", "#b9a787", "#3a3a3a"], "red": ["#a3242f", "#8d1f29", "#e9e6df"], "brown": ["#6b4a33", "#5a3e2b", "#e9e6df"],
+       "pink": ["#e7b7c0", "#d79aa6", "#f4f3ef"], "yellow": ["#e3c34f", "#cfae3a", "#2b2b2e"], "orange": ["#e07b39", "#c96a2d", "#f4f3ef"],
+       "purple": ["#7a5b9a", "#684d85", "#f4f3ef"]}
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", N.norm_text(s)).strip("-")
+
+
+def article_code(brand: str, *texts: str) -> str:
+    a, b = N.parse_style_code(brand, *[re.sub(r"[_/.]", " ", t or "") for t in texts])
+    if not a:
+        return ""
+    if brand in ("nike", "levis") and b:
+        return f"{a}-{b}"
+    if brand == "new balance" and b:
+        return a + b
+    return a
+
+
+def make_product(r: dict, url: str, existing_ids: set) -> tuple[dict | None, str]:
+    """Product from a parsed page, or (None, reason)."""
+    brand = canon_brand(r.get("brand", ""), r.get("name", ""))
+    if not brand:
+        return None, "brand not followed"
+    cat = N.guess_category(f"{r.get('name', '')} {url}")
+    if cat not in SUPPORTED:
+        return None, f"category {cat}"
+    color, color2 = N.norm_color(r.get("color") or "")
+    if not color:
+        color, color2 = N.norm_color(r.get("name") or "")
+    if not color:
+        return None, "no colour"
+    if not r.get("image"):
+        return None, "no photo"
+    name = model_name(r.get("name", ""), brand)
+    if len(name) < 2 or len(name) > 60:
+        return None, "unclear model name"
+    fam = slug(f"{BRANDS.get(brand, brand)} {name}")[:50]
+    pid = slug(f"{fam} {color} {color2 or ''}")[:60]
+    base, i = pid, 2
+    while pid in existing_ids:
+        pid, i = f"{base}-{i}", i + 1
+    p = dict(id=pid, fam=fam, brand=BRANDS.get(brand, brand), name=name, cat=cat,
+             color=f"{color}/{color2}" if color2 else color, hex=HEX.get(color, ["#9a9a9a", "#7d7d82", "#e9e6df"]),
+             code=article_code(brand, r.get("mpn", ""), r.get("name", ""), url), eans=[r["gtin"]] if r.get("gtin") else [],
+             image=r["image"], auto=True, offers=[])
+    return p, ""

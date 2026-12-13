@@ -112,3 +112,47 @@ def test_women_snow_rugged_variants():
     assert variant_conflict("Campus 00s", "ADIDAS ORIGINALS Sniega apavi 'Campus 00s'", "")
     assert variant_conflict("Chuck 70 Hi", "CHUCK 70 RUGGED HI", "")
     assert not variant_conflict("Old Skool", "VANS OLD SKOOL SNEAKERS", "https://sportland.lv/product/vans_womens_old_skool_shoes_vn000d6wy281")
+
+
+def _page(name, brand, price, color, img, mpn=""):
+    import json as _j
+    ld = {"@type": "Product", "name": name, "brand": {"name": brand}, "image": img, "color": color, "mpn": mpn,
+          "offers": {"price": price, "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}}
+    return f'<html><script type="application/ld+json">{_j.dumps(ld)}</script></html>'
+
+
+def test_auto_catalogue_creates_and_joins(tmp_path, monkeypatch):
+    """Two shops, one model unknown to kaapa: it becomes one product with both offers; a kids page is not merged."""
+    import json, reader
+    (tmp_path / "products.json").write_text(json.dumps({"products": []}))
+    pages = {
+        "https://a.test/sitemap.xml": "<urlset><loc>https://a.test/p/nike-air-max-plus-black-1</loc><loc>https://a.test/p/nike-air-max-plus-j-2</loc></urlset>",
+        "https://a.test/p/nike-air-max-plus-black-1": _page("NIKE AIR MAX PLUS SHOES brīvā laika apavi", "Nike", 180, "Melna", "https://img/1.jpg"),
+        "https://a.test/p/nike-air-max-plus-j-2": _page("NIKE AIR MAX PLUS GS SHOES", "Nike", 120, "Melna", "https://img/2.jpg"),
+        "https://b.test/sitemap.xml": "<urlset><loc>https://b.test/p/nike/air-max-plus-99</loc></urlset>",
+        "https://b.test/p/nike/air-max-plus-99": _page("Nike Sportswear Sneakers 'AIR MAX PLUS'", "Nike Sportswear", 169.9, "melns", "https://img/3.jpg"),
+    }
+
+    class FakePolite:
+        def __init__(self, shop, cfg):
+            self.ok, self.count, self.blocks, self.deadline = True, 0, 0, 9e18
+
+        def out_of_time(self):
+            return False
+
+        def get(self, url, binary=False):
+            self.count += 1
+            t = pages.get(url)
+            return t.encode() if binary and t else t
+
+    monkeypatch.setattr(reader, "DATA", str(tmp_path))
+    monkeypatch.setattr(reader, "Polite", FakePolite)
+    monkeypatch.setattr(reader, "SHOPS", {
+        "sa": dict(base="https://a.test", sitemaps=["https://a.test/sitemap.xml"], product=r"^https://a\.test/p/.+$", render="static"),
+        "sb": dict(base="https://b.test", sitemaps=["https://b.test/sitemap.xml"], product=r"^https://b\.test/p/.+$", render="static")})
+    reader.run(["sa", "sb"], 50)
+    P = json.loads((tmp_path / "products.json").read_text())["products"]
+    plus = [p for p in P if p["name"] == "Air Max Plus"]
+    assert len(plus) == 1 and sorted(o["shop"] for o in plus[0]["offers"]) == ["sa", "sb"]
+    assert plus[0]["brand"] == "Nike" and plus[0]["color"] == "black" and plus[0]["cat"] == "shoes"
+    assert any(p["name"] == "Air Max Plus GS" for p in P)  # kids version stays separate
