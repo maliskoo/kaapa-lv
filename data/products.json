@@ -32,11 +32,11 @@
       "38.5": false,
       "39": false,
       "40": false,
-      "40.5": true,
+      "40.5": false,
       "41": false,
       "42": false,
       "42.5": false,
-      "43": true,
+      "43": false,
       "44": false,
       "44.5": false,
       "45": false,
@@ -346,7 +346,7 @@
     },
     {
      "shop": "sportland",
-     "title": "ADIDAS ORIGINALS SAMBA OG SHOES | Brīvā laika apavi | Sportland",
+     "title": "ADIDAS ORIGINALS SAMBA OG SHOES brīvā laika apavi",
      "url": "https://sportland.lv/product/adidas_originals_mens_samba_og_shoes_b75806",
      "match": "B",
      "why": "Article number B75806 in the shop's product data",
@@ -509,6 +509,18 @@
       "49.3": false
      },
      "image": "https://img01.ztat.net/article/spp-media-p1/b390e3e3654c47c9b7e2b3925b6479c6/a21d1d0ca7fe429c8dde422890b6dc50.jpg?imwidth=200&filter=packshot"
+    },
+    {
+     "shop": "ballzy",
+     "title": "SAMBA OG W",
+     "url": "https://ballzy.eu/en/product/samba-og-w-ji2725-4-cnf",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 94.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-samba-og-w-valge-5xyh.jpg"
     }
    ],
    "image": "https://img01.ztat.net/article/spp-media-p1/b390e3e3654c47c9b7e2b3925b6479c6/a21d1d0ca7fe429c8dde422890b6dc50.jpg?imwidth=200&filter=packshot"
@@ -735,44 +747,6 @@
      "image": "https://img01.ztat.net/article/spp-media-p1/ff455cd72f354cd49205f7ada3f9e168/c5ca7d9e80e646acb4052d6136b9ee03.jpg?imwidth=200&filter=packshot"
     },
     {
-     "shop": "ballzy",
-     "title": "CAMPUS 00s W",
-     "url": "https://ballzy.eu/en/product/campus-00s-w-ih2659-4-cnf",
-     "match": "N",
-     "why": "Model name and colour match",
-     "price": 54.0,
-     "checked": "2026-12-13",
-     "how": "reader",
-     "inStock": true,
-     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-campus-00s-w-must-szos.jpg"
-    },
-    {
-     "shop": "aboutyou",
-     "title": "ADIDAS ORIGINALS Sniega apavi 'Campus 00s'",
-     "url": "https://www.aboutyou.lv/p/adidas-originals/sniega-apavi-campus-00s-32196516",
-     "match": "N",
-     "why": "Model name and colour match",
-     "price": 59.93,
-     "checked": "2026-12-13",
-     "how": "reader",
-     "inStock": true,
-     "sizes": {
-      "28": false,
-      "28.5": false,
-      "29": false,
-      "30": false,
-      "30.5": false,
-      "31": true,
-      "31.5": true,
-      "32": false,
-      "33": false,
-      "33.5": false,
-      "34": false,
-      "35": false
-     },
-     "image": "https://cdn.aboutstatic.com/file/images/466e56df7f94d287e872f55946b74347.png?bg=F4F4F5&quality=75&trim=1"
-    },
-    {
      "shop": "sportland",
      "title": "ADIDAS ORIGINALS CAMPUS 00S SHOES brīvā laika apavi",
      "url": "https://sportland.lv/product/originals_campus_00s_jp9995",
@@ -782,6 +756,41 @@
      "checked": "2026-12-13",
      "how": "reader",
      "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/J/P/JP9995_a546.jpg"
+    },
+    {
+     "shop": "ballzy",
+     "title": "CAMPUS 00S",
+     "url": "https://ballzy.eu/en/product/campus-00s-jr7287-10-cnf",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 94.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-campus-00s-must-faxq.jpg"
+    },
+    {
+     "shop": "aboutyou",
+     "title": "ADIDAS ORIGINALS Zemie brīvā laika apavi 'Campus 00S'",
+     "url": "https://www.aboutyou.lv/p/adidas-originals/zemie-br-va-laika-apavi-campus-00s-9577719",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 83.3,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "sizes": {
+      "35.5": true,
+      "36": true,
+      "38": true,
+      "40": true,
+      "42": true,
+      "44": true,
+      "46": true,
+      "48": true,
+      "50": false
+     },
+     "image": "https://cdn.aboutstatic.com/file/images/e03860f77c9fbafea3b70bd4ce2a4934.png?bg=F4F4F5&quality=75&trim=1"
     }
    ],
    "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-campus-00s-w-must-szos.jpg"
@@ -934,7 +943,7 @@
     },
     {
      "shop": "sportland",
-     "title": "NEW BALANCE 530 SNEAKERS | Brīvā laika apavi | Buy online - Sportland",
+     "title": "NEW BALANCE 530 SNEAKERS brīvā laika apavi | Sportland",
      "url": "https://sportland.lv/product/new_balance_530_sneakers_mr530sg_wbl",
      "match": "B",
      "why": "Article number MR530SG in the shop's product data",
@@ -1118,7 +1127,7 @@
     },
     {
      "shop": "sportland",
-     "title": "NEW BALANCE 9060 SNEAKERS brīvā laika apavi",
+     "title": "NEW BALANCE 9060 SNEAKERS | Brīvā laika apavi | Sportland",
      "url": "https://sportland.lv/product/new_balance_9060_sneakers_u9060blk_bla",
      "match": "N",
      "why": "Model name and colour match",
@@ -1238,15 +1247,15 @@
     },
     {
      "shop": "ballzy",
-     "title": "CHUCK 70 RUGGED HI",
-     "url": "https://ballzy.eu/en/product/chuck-70-rugged-hi-a14672c-001-10-cnf",
+     "title": "CHUCK 70 HI",
+     "url": "https://ballzy.eu/en/product/chuck-70-hi-x-dragon-ball-z-a21841c-001-10-cnf",
      "match": "N",
      "why": "Model name and colour match",
-     "price": 103.2,
+     "price": 75.2,
      "checked": "2026-12-13",
      "how": "reader",
      "inStock": true,
-     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/c/o/converse-chuck-70-rugged-hi-must-386o.jpg"
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/c/o/converse-chuck-70-hi-must-vm2c.jpg"
     }
    ],
    "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/c/o/converse-chuck-70-rugged-hi-must-386o.jpg"
@@ -2314,8 +2323,28 @@
      "how": "live",
      "match": "N",
      "why": "Model name and colour match"
+    },
+    {
+     "shop": "aboutyou",
+     "title": "Carhartt WIP Peldšorti 'Chase'",
+     "url": "https://www.aboutyou.lv/p/carhartt-wip/peldsorti-chase-24401229",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 55.25,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "sizes": {
+      "S": true,
+      "M": false,
+      "L": false,
+      "XL": false,
+      "XXL": true
+     },
+     "image": "https://cdn.aboutstatic.com/file/images/af536ec59bd5beaa403164f30c91fe24.png?bg=F4F4F5&quality=75&trim=1"
     }
-   ]
+   ],
+   "image": "https://cdn.aboutstatic.com/file/images/af536ec59bd5beaa403164f30c91fe24.png?bg=F4F4F5&quality=75&trim=1"
   },
   {
    "id": "chaseg",
@@ -2342,8 +2371,29 @@
      "how": "live",
      "match": "N",
      "why": "Model name and colour match"
+    },
+    {
+     "shop": "aboutyou",
+     "title": "Carhartt WIP Sportiska jaka 'Chase'",
+     "url": "https://www.aboutyou.lv/p/carhartt-wip/sportiska-jaka-chase-19377613",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 95.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "sizes": {
+      "XS": true,
+      "S": true,
+      "M": true,
+      "L": true,
+      "XL": true,
+      "XXL": true
+     },
+     "image": "https://cdn.aboutstatic.com/file/images/f0b2c61cf888721bfaf8054568803da4.png?bg=F4F4F5&quality=75&trim=1"
     }
-   ]
+   ],
+   "image": "https://cdn.aboutstatic.com/file/images/f0b2c61cf888721bfaf8054568803da4.png?bg=F4F4F5&quality=75&trim=1"
   },
   {
    "id": "chasel",
@@ -2398,8 +2448,29 @@
      "how": "live",
      "match": "N",
      "why": "Model name and colour match"
+    },
+    {
+     "shop": "aboutyou",
+     "title": "Carhartt WIP Sportiska jaka 'American Script'",
+     "url": "https://www.aboutyou.lv/p/carhartt-wip/sportiska-jaka-american-script-15599184",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 119.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "sizes": {
+      "XS": true,
+      "S": true,
+      "M": true,
+      "L": true,
+      "XL": true,
+      "XXL": false
+     },
+     "image": "https://cdn.aboutstatic.com/file/images/b1c237d52e4b68a69d6366285ab32c0a.png?bg=F4F4F5&quality=75&trim=1"
     }
-   ]
+   ],
+   "image": "https://cdn.aboutstatic.com/file/images/b1c237d52e4b68a69d6366285ab32c0a.png?bg=F4F4F5&quality=75&trim=1"
   },
   {
    "id": "trefb",
@@ -2482,48 +2553,48 @@
    },
    "ballzy": {
     "refreshed": 12,
-    "new": 13,
+    "new": 11,
     "gone": 0,
     "failed": 0,
-    "discovered": 15,
+    "discovered": 13,
     "blocked": false,
     "robots_ok": true,
     "nomatch": 2,
-    "pages": 28
+    "pages": 26
+   },
+   "sportland": {
+    "refreshed": 10,
+    "new": 36,
+    "gone": 0,
+    "failed": 0,
+    "discovered": 160,
+    "blocked": false,
+    "robots_ok": true,
+    "unreadable": 1,
+    "nomatch": 72,
+    "pages": 120
+   },
+   "aboutyou": {
+    "refreshed": 4,
+    "new": 19,
+    "gone": 0,
+    "failed": 0,
+    "discovered": 946,
+    "blocked": false,
+    "robots_ok": true,
+    "nomatch": 79,
+    "unreadable": 1,
+    "pages": 120
    },
    "zalando": {
     "refreshed": 30,
     "new": 0,
     "gone": 0,
-    "failed": 2,
+    "failed": 5,
     "discovered": 0,
     "blocked": true,
     "robots_ok": true,
-    "pages": 32
-   },
-   "sportland": {
-    "refreshed": 11,
-    "new": 26,
-    "gone": 0,
-    "failed": 0,
-    "discovered": 240,
-    "blocked": false,
-    "robots_ok": true,
-    "unreadable": 1,
-    "nomatch": 81,
-    "pages": 120
-   },
-   "aboutyou": {
-    "refreshed": 5,
-    "new": 7,
-    "gone": 0,
-    "failed": 0,
-    "discovered": 1036,
-    "blocked": false,
-    "robots_ok": true,
-    "nomatch": 87,
-    "unreadable": 4,
-    "pages": 120
+    "pages": 35
    }
   }
  }
