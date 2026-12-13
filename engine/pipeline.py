@@ -119,10 +119,10 @@ VARIANT = {"beta", "lv8", "se", "prm", "premium", "prem", "lx", "mid", "high", "
            "next", "nature", "nn", "crsnt", "shadow", "platform", "bold", "stack", "indoor", "pro", "wtr", "gs", "ps", "td", "kids",
            "kid", "junior", "jr", "plus", "lift", "move", "wide", "vintage", "deluxe", "dlx", "tech", "utility", "react", "sp", "lo",
            "mule", "slip", "boot", "winter", "ess", "trnd", "velvet", "ltr", "leather", "suede", "fleece", "crsnt", "jacquard", "knit",
-           "parka", "vest", "gilet", "short", "shorts", "pant", "pants", "tee", "shirt", "polo", "zip", "crew", "baby", "toddler", "bungee"}
+           "parka", "vest", "gilet", "short", "shorts", "pant", "pants", "tee", "shirt", "polo", "zip", "crew", "baby", "toddler", "bungee","rugged","lugged","cord","sniega","ziemas","zabaki","siltinati"}
 
 
-KIDS_MARK = re.compile(r"(?<![A-Za-z0-9])(J|C|I|EL|CF|K)(?![A-Za-z0-9])")
+KIDS_MARK = re.compile(r"(?<![A-Za-z0-9])(J|C|I|EL|CF|K|W|M)(?![A-Za-z0-9])")
 
 
 def url_words(url):

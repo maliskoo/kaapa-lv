@@ -104,3 +104,11 @@ def test_variant_in_url_and_kids_letter():
     assert not variant_conflict("Campus 00s", "CAMPUS 00S", "https://ballzy.eu/en/product/campus-00s-hq8708-10-cnf")
     assert variant_conflict("Campus 00s", "ADIDAS ORIGINALS Sporta apavi 'Campus 00s J'", "")
     assert not variant_conflict("Air Force 1 '07", "Nike Sportswear AIR FORCE 1 07 - Sporta apavi - white", "")
+
+
+def test_women_snow_rugged_variants():
+    from pipeline import variant_conflict
+    assert variant_conflict("Campus 00s", "CAMPUS 00s W", "")
+    assert variant_conflict("Campus 00s", "ADIDAS ORIGINALS Sniega apavi 'Campus 00s'", "")
+    assert variant_conflict("Chuck 70 Hi", "CHUCK 70 RUGGED HI", "")
+    assert not variant_conflict("Old Skool", "VANS OLD SKOOL SNEAKERS", "https://sportland.lv/product/vans_womens_old_skool_shoes_vn000d6wy281")
