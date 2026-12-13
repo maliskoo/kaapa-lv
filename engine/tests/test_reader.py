@@ -85,3 +85,14 @@ def test_generic_words_and_synonyms():
     low = [dict(id="c", fam="c", brand="Converse", name="Chuck 70 Low", cat="shoes", color="black", code="", offers=[])]
     row.update(name="CHUCK 70 OX", brand="Converse")
     assert match(row, low)[0]["id"] == "c"
+
+
+def test_variant_words_block_false_matches():
+    camp = [dict(id="campb", fam="campus", brand="adidas", name="Campus 00s", cat="shoes", color="black", code="", offers=[])]
+    row = dict(name="CAMPUS 00S BETA", url="u", price=54, old=None, image="", brand="adidas", ean="", mpn="", color="Black", category="", stock="")
+    assert match(row, camp)[0] is None
+    row["name"] = "adidas Originals CAMPUS 00S UNISEX - Sporta apavi - core black"
+    assert match(row, camp)[0]["id"] == "campb"
+    am = [dict(id="am90b", fam="am90", brand="Nike", name="Air Max 90", cat="shoes", color="black", code="", offers=[])]
+    row.update(name="NIKE AIR MAX 90 LTR GS SHOES", brand="nike")
+    assert match(row, am)[0] is None

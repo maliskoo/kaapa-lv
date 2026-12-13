@@ -36,7 +36,7 @@ from html import unescape
 
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
-from pipeline import match  # noqa: E402
+from pipeline import match, variant_conflict  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
@@ -465,6 +465,10 @@ def run(shops, max_pages):
     browser.close()
 
     for kind, p, o, r in all_results:  # apply on the main thread
+        if kind == "refresh" and o.get("match") == "N" and variant_conflict(p["name"], r["name"] or o.get("title", "")):
+            print(f"[{o['shop']}] dropping earlier match, shop name shows a different variant: {r['name'][:70]!r}")
+            p["offers"] = [x for x in p["offers"] if x is not o]
+            continue
         if kind == "gone":
             p["offers"] = [x for x in p["offers"] if x is not o]
             continue

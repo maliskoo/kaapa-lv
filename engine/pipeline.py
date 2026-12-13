@@ -114,6 +114,20 @@ def tokens(s):
     return out
 
 
+# Words that turn a model into a different product (variant, kids size, material edition).
+VARIANT = {"beta", "lv8", "se", "prm", "premium", "prem", "lx", "mid", "high", "hi", "low", "gtx", "gore", "tex", "goretex", "flyease",
+           "next", "nature", "nn", "crsnt", "shadow", "platform", "bold", "stack", "indoor", "pro", "wtr", "gs", "ps", "td", "kids",
+           "kid", "junior", "jr", "plus", "lift", "move", "wide", "vintage", "deluxe", "dlx", "tech", "utility", "react", "sp", "lo",
+           "mule", "slip", "boot", "winter", "ess", "trnd", "velvet", "ltr", "leather", "suede", "fleece", "crsnt", "jacquard", "knit",
+           "parka", "vest", "gilet", "short", "shorts", "pant", "pants", "tee", "shirt", "polo", "zip", "crew", "baby", "toddler", "bungee"}
+
+
+def variant_conflict(product_name, row_name):
+    """True when the shop's name has a variant word that the kaapa product does not (e.g. 'Campus 00s BETA')."""
+    pt, rt = tokens(product_name), tokens(row_name)
+    return bool((rt - pt) & VARIANT)
+
+
 def match(row, products):
     """Returns (product, tier, why) or (None, ...). EAN > article number > name + colour."""
     brand = N.norm_brand(row["brand"]) if row["brand"] else None
@@ -137,6 +151,8 @@ def match(row, products):
         if nums_p and nums_r and not nums_p <= nums_r:
             continue
         if not pt or len(pt & rt) / len(pt) < 1:
+            continue
+        if variant_conflict(p["name"], row["name"]):
             continue
         pc, pc2 = N.norm_color(p["color"])
         if pc and rc and pc == rc and pc2 == rc2:  # both colours must agree: white != white/black
