@@ -36,7 +36,7 @@
       "41": false,
       "42": false,
       "42.5": false,
-      "43": false,
+      "43": true,
       "44": false,
       "44.5": false,
       "45": false,
@@ -346,7 +346,7 @@
     },
     {
      "shop": "sportland",
-     "title": "ADIDAS ORIGINALS SAMBA OG SHOES brīvā laika apavi",
+     "title": "ADIDAS ORIGINALS SAMBA OG SHOES | Brīvā laika apavi | Sportland",
      "url": "https://sportland.lv/product/adidas_originals_mens_samba_og_shoes_b75806",
      "match": "B",
      "why": "Article number B75806 in the shop's product data",
@@ -443,32 +443,6 @@
      "how": "reader",
      "inStock": true,
      "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-samba-og-must-xptx.jpg"
-    },
-    {
-     "shop": "aboutyou",
-     "title": "ADIDAS ORIGINALS Brīvā laika apavi 'SAMBA OG'",
-     "url": "https://www.aboutyou.lv/p/adidas-originals/br-va-laika-apavi-samba-og-32061736",
-     "match": "N",
-     "why": "Model name and colour match",
-     "price": 47.9,
-     "checked": "2026-12-13",
-     "how": "reader",
-     "inStock": true,
-     "sizes": {
-      "28": false,
-      "28.5": false,
-      "29": true,
-      "30": false,
-      "30.5": false,
-      "31": false,
-      "31.5": false,
-      "32": true,
-      "33": false,
-      "33.5": false,
-      "34": false,
-      "35": false
-     },
-     "image": "https://cdn.aboutstatic.com/file/images/59c0e76eb46d8732094f6e47717d8ca8.png?bg=F4F4F5&quality=75&trim=1"
     },
     {
      "shop": "sportland",
@@ -612,17 +586,6 @@
       "48": false
      },
      "image": "https://cdn.aboutstatic.com/file/e23d87079f676b5351b9feb30a53f1d1?bg=F4F4F5&quality=75&trim=1"
-    },
-    {
-     "shop": "sportland",
-     "title": "ADIDAS ORIGINALS GAZELLE SHOES brīvā laika apavi",
-     "url": "https://sportland.lv/product/jr_gazelle_indoor_jq8701",
-     "match": "N",
-     "why": "Model name and colour match",
-     "price": 72.0,
-     "checked": "2026-12-13",
-     "how": "reader",
-     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/J/Q/JQ8701_f55d.jpg"
     }
    ],
    "image": "https://img01.ztat.net/article/spp-media-p1/aaea3ce41aa94d4d8a63429686f79169/402339cfb82e4321beaed9bd48ed63d0.jpg?imwidth=200&filter=packshot"
@@ -785,30 +748,40 @@
     },
     {
      "shop": "aboutyou",
-     "title": "ADIDAS ORIGINALS čības 'Campus 00S'",
-     "url": "https://www.aboutyou.lv/p/adidas-originals/c-bas-campus-00s-29345211",
+     "title": "ADIDAS ORIGINALS Sniega apavi 'Campus 00s'",
+     "url": "https://www.aboutyou.lv/p/adidas-originals/sniega-apavi-campus-00s-32196516",
      "match": "N",
      "why": "Model name and colour match",
-     "price": 31.41,
+     "price": 59.93,
      "checked": "2026-12-13",
      "how": "reader",
      "inStock": true,
      "sizes": {
-      "38": true,
-      "42": false
+      "28": false,
+      "28.5": false,
+      "29": false,
+      "30": false,
+      "30.5": false,
+      "31": true,
+      "31.5": true,
+      "32": false,
+      "33": false,
+      "33.5": false,
+      "34": false,
+      "35": false
      },
-     "image": "https://cdn.aboutstatic.com/file/images/0457a6d8f96a9bedb243e6bdb0a7d264.jpg?brightness=0.96&quality=75&trim=1"
+     "image": "https://cdn.aboutstatic.com/file/images/466e56df7f94d287e872f55946b74347.png?bg=F4F4F5&quality=75&trim=1"
     },
     {
      "shop": "sportland",
      "title": "ADIDAS ORIGINALS CAMPUS 00S SHOES brīvā laika apavi",
-     "url": "https://sportland.lv/product/originals_campus_00s_jr7287",
+     "url": "https://sportland.lv/product/originals_campus_00s_jp9995",
      "match": "N",
      "why": "Model name and colour match",
-     "price": 120.0,
+     "price": 72.0,
      "checked": "2026-12-13",
      "how": "reader",
-     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/J/R/JR7287_ff7c.jpg"
+     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/J/P/JP9995_a546.jpg"
     }
    ],
    "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-campus-00s-w-must-szos.jpg"
@@ -961,7 +934,7 @@
     },
     {
      "shop": "sportland",
-     "title": "NEW BALANCE 530 SNEAKERS brīvā laika apavi | Sportland",
+     "title": "NEW BALANCE 530 SNEAKERS | Brīvā laika apavi | Buy online - Sportland",
      "url": "https://sportland.lv/product/new_balance_530_sneakers_mr530sg_wbl",
      "match": "B",
      "why": "Article number MR530SG in the shop's product data",
@@ -2136,7 +2109,7 @@
     },
     {
      "shop": "sportland",
-     "title": "THE NORTH FACE 1996 RETRO NUPTSE JACKET | Jakas un Parkas | Sportland",
+     "title": "THE NORTH FACE 1996 RETRO NUPTSE JACKET jakas un parkas",
      "url": "https://sportland.lv/product/the_north_face_mens_1996_retro_nuptse_jacket_nf0a3c8d_4g3",
      "match": "B",
      "why": "Article number NF0A3C8D in the shop's product data",
@@ -2509,14 +2482,14 @@
    },
    "ballzy": {
     "refreshed": 12,
-    "new": 15,
+    "new": 13,
     "gone": 0,
     "failed": 0,
-    "discovered": 25,
+    "discovered": 15,
     "blocked": false,
     "robots_ok": true,
-    "nomatch": 10,
-    "pages": 38
+    "nomatch": 2,
+    "pages": 28
    },
    "zalando": {
     "refreshed": 30,
@@ -2528,28 +2501,28 @@
     "robots_ok": true,
     "pages": 32
    },
-   "aboutyou": {
-    "refreshed": 0,
-    "new": 10,
+   "sportland": {
+    "refreshed": 11,
+    "new": 26,
     "gone": 0,
     "failed": 0,
-    "discovered": 1134,
+    "discovered": 240,
     "blocked": false,
     "robots_ok": true,
-    "nomatch": 90,
-    "unreadable": 3,
+    "unreadable": 1,
+    "nomatch": 81,
     "pages": 120
    },
-   "sportland": {
-    "refreshed": 7,
-    "new": 22,
+   "aboutyou": {
+    "refreshed": 5,
+    "new": 7,
     "gone": 0,
     "failed": 0,
-    "discovered": 333,
+    "discovered": 1036,
     "blocked": false,
     "robots_ok": true,
-    "unreadable": 3,
     "nomatch": 87,
+    "unreadable": 4,
     "pages": 120
    }
   }
