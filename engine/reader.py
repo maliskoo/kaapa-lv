@@ -467,13 +467,21 @@ def run(shops, max_pages):
         all_results = [r for res in ex.map(work, shops) for r in res]
 
     for kind, p, o, r in all_results:  # apply on the main thread
-        if kind == "refresh" and o.get("match") == "N" and variant_conflict(p["name"], r["name"] or o.get("title", "")):
+        if kind == "refresh" and o.get("match") == "N" and variant_conflict(p["name"], r["name"] or o.get("title", ""), o["url"]):
             print(f"[{o['shop']}] dropping earlier match, shop name shows a different variant: {r['name'][:70]!r}")
             p["offers"] = [x for x in p["offers"] if x is not o]
             continue
         if kind == "gone":
             p["offers"] = [x for x in p["offers"] if x is not o]
             continue
+        others = sorted(x["price"] for x in p["offers"] if x is not o and x.get("price"))
+        if others and o.get("match", "N") == "N":
+            mid = others[len(others) // 2]
+            if not (0.6 * mid <= r["price"] <= 1.7 * mid):
+                print(f"[{o['shop']}] price {r['price']} too far from {mid} for {p['id']}: treating as a different variant")
+                if kind == "refresh":
+                    p["offers"] = [x for x in p["offers"] if x is not o]
+                continue
         if kind == "new":
             if any(x["shop"] == o["shop"] for x in p["offers"]):
                 continue  # one offer per shop per product: keep the existing one

@@ -96,3 +96,11 @@ def test_variant_words_block_false_matches():
     am = [dict(id="am90b", fam="am90", brand="Nike", name="Air Max 90", cat="shoes", color="black", code="", offers=[])]
     row.update(name="NIKE AIR MAX 90 LTR GS SHOES", brand="nike")
     assert match(row, am)[0] is None
+
+
+def test_variant_in_url_and_kids_letter():
+    from pipeline import variant_conflict
+    assert variant_conflict("Campus 00s", "CAMPUS 00S", "https://ballzy.eu/en/product/campus-00s-beta-js3790-10-cnf")
+    assert not variant_conflict("Campus 00s", "CAMPUS 00S", "https://ballzy.eu/en/product/campus-00s-hq8708-10-cnf")
+    assert variant_conflict("Campus 00s", "ADIDAS ORIGINALS Sporta apavi 'Campus 00s J'", "")
+    assert not variant_conflict("Air Force 1 '07", "Nike Sportswear AIR FORCE 1 07 - Sporta apavi - white", "")

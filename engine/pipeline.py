@@ -122,10 +122,23 @@ VARIANT = {"beta", "lv8", "se", "prm", "premium", "prem", "lx", "mid", "high", "
            "parka", "vest", "gilet", "short", "shorts", "pant", "pants", "tee", "shirt", "polo", "zip", "crew", "baby", "toddler", "bungee"}
 
 
-def variant_conflict(product_name, row_name):
-    """True when the shop's name has a variant word that the kaapa product does not (e.g. 'Campus 00s BETA')."""
-    pt, rt = tokens(product_name), tokens(row_name)
-    return bool((rt - pt) & VARIANT)
+KIDS_MARK = re.compile(r"(?<![A-Za-z0-9])(J|C|I|EL|CF|K)(?![A-Za-z0-9])")
+
+
+def url_words(url):
+    """Words of the last part of a product URL, without article codes ('campus-00s-beta-js3790-10-cnf' -> campus 00s beta)."""
+    slug = re.sub(r"[?#].*$", "", url or "").rstrip("/").split("/")[-1]
+    return " ".join(w for w in re.split(r"[-_.]", slug) if w and not re.search(r"\d.*[a-z]|[a-z].*\d", w) or w in ("00s", "1906"))
+
+
+def variant_conflict(product_name, row_name, url=""):
+    """True when the shop's name or page address shows a variant the kaapa product is not:
+    'Campus 00s BETA', kids sizes ('Campus 00s J', 'GS'), editions ('LTR', 'SE')."""
+    pt = tokens(product_name)
+    rt = tokens(row_name) | tokens(url_words(url))
+    if (rt - pt) & VARIANT:
+        return True
+    return bool(KIDS_MARK.search(row_name or "")) and not KIDS_MARK.search(product_name)
 
 
 def match(row, products):
@@ -152,7 +165,7 @@ def match(row, products):
             continue
         if not pt or len(pt & rt) / len(pt) < 1:
             continue
-        if variant_conflict(p["name"], row["name"]):
+        if variant_conflict(p["name"], row["name"], row.get("url", "")):
             continue
         pc, pc2 = N.norm_color(p["color"])
         if pc and rc and pc == rc and pc2 == rc2:  # both colours must agree: white != white/black
