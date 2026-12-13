@@ -1,0 +1,38 @@
+name: kaapa daily prices
+# Free on public repositories. Runs every morning, on demand, and whenever feeds.json changes.
+on:
+  schedule:
+    - cron: "17 3 * * *"        # 05:17 Riga time (winter)
+    - cron: "41 2 * * 1"        # Mondays: also check that shop links still work
+  workflow_dispatch:
+  push:
+    paths: ["data/feeds.json", "engine/**"]
+permissions:
+  contents: write
+concurrency: kaapa-prices
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pillow
+      - name: Update prices from feeds
+        env:
+          FEEDS_JSON: ${{ secrets.FEEDS_JSON }}   # optional: private affiliate feed URLs
+        run: |
+          if [ "${{ github.event.schedule }}" = "41 2 * * 1" ]; then
+            python engine/pipeline.py --check-links
+          else
+            python engine/pipeline.py
+          fi
+      - name: Save changes
+        run: |
+          git config user.name "kaapa-bot"
+          git config user.email "kaapa-bot@users.noreply.github.com"
+          git add data p sitemap.xml feed.xml
+          git diff --cached --quiet || git commit -m "Daily prices $(date -u +%F)"
+          git push
