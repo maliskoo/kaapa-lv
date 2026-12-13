@@ -1,5 +1,6 @@
 name: kaapa daily prices
-# Free on public repositories. Runs every morning, on demand, and whenever feeds.json changes.
+# Free on public repositories. Every morning: read shop pages (robots.txt-compliant), load feeds,
+# update history, product pages, RSS and sitemap. Also runs on demand.
 on:
   schedule:
     - cron: "17 3 * * *"        # 05:17 Riga time (winter)
@@ -13,14 +14,17 @@ concurrency: kaapa-prices
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy pillow
-      - name: Update prices from feeds
+      - run: pip install numpy pillow playwright && python -m playwright install --with-deps chromium
+      - name: Read shop pages
+        continue-on-error: true
+        run: python engine/reader.py
+      - name: Feeds, history, pages
         env:
           FEEDS_JSON: ${{ secrets.FEEDS_JSON }}   # optional: private affiliate feed URLs
         run: |
@@ -34,5 +38,7 @@ jobs:
           git config user.name "kaapa-bot"
           git config user.email "kaapa-bot@users.noreply.github.com"
           git add data p sitemap.xml feed.xml
-          git diff --cached --quiet || git commit -m "Daily prices $(date -u +%F)"
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily prices $(date -u +%F)"
+          git pull --rebase
           git push
