@@ -51,7 +51,7 @@ SHOPS = {
     "ballzy":   dict(base="https://ballzy.eu", sitemaps=["https://ballzy.eu/en/pub/media/sitemap/en_sitemap.xml"],
                      product=r"^https://ballzy\.eu/en/(product/)?[a-z0-9-]+-cnf(\.html)?$", render="static"),
     "aboutyou": dict(base="https://www.aboutyou.lv", sitemaps=["https://www.aboutyou.lv/sitemap/lv/sitemap-index.xml"],
-                     product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="static"),
+                     product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="browser"),
     "aio":      dict(base="https://aio.lv", sitemaps=["https://aio.lv/export/sitemap.xml"],
                      product=r"^https://aio\.lv/(lv/|en/|ru/)?product--[^?#]+$", render="static"),
     "mysport":  dict(base="https://www.mysport.lv", sitemaps=["https://www.mysport.lv/media/sitemap_lv.xml"],
@@ -391,7 +391,6 @@ def run(shops, max_pages):
     state_path = os.path.join(DATA, "reader-state.json")
     state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
     families = sorted({p["fam"] for p in products})
-    browser = Browser()
     stats = {}
 
     def work(shop):
@@ -405,9 +404,11 @@ def run(shops, max_pages):
             stats[shop] = s
             return []
         known = [(p, o) for p in products for o in p["offers"] if o["shop"] == shop]
+        known.sort(key=lambda x: x[1].get("checked") or "")  # oldest first: shops that cut us off still rotate through all offers
         known_urls = {o["url"] for _, o in known}
         results = []
-        fetch = (lambda u: browser.html(polite, u)) if cfg["render"] == "browser" else polite.get
+        browser = Browser() if cfg["render"] == "browser" else None  # one browser per shop thread
+        fetch = (lambda u: browser.html(polite, u)) if browser else polite.get
 
         for p, o in known:  # 1. refresh existing offers
             if polite.count >= max_pages or polite.blocks >= 2 or polite.out_of_time():
@@ -454,6 +455,8 @@ def run(shops, max_pages):
                     continue
                 results.append(("new", p, dict(shop=shop, title=r["name"], url=u, match=tier, why=why), r))
                 s["new"] += 1
+        if browser:
+            browser.close()
         s["blocked"] = polite.blocks >= 2
         s["pages"] = polite.count
         stats[shop] = s
@@ -462,7 +465,6 @@ def run(shops, max_pages):
 
     with ThreadPoolExecutor(max_workers=len(shops)) as ex:
         all_results = [r for res in ex.map(work, shops) for r in res]
-    browser.close()
 
     for kind, p, o, r in all_results:  # apply on the main thread
         if kind == "refresh" and o.get("match") == "N" and variant_conflict(p["name"], r["name"] or o.get("title", "")):
