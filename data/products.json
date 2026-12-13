@@ -32,7 +32,7 @@
       "38.5": false,
       "39": false,
       "40": false,
-      "40.5": false,
+      "40.5": true,
       "41": false,
       "42": false,
       "42.5": false,
@@ -124,18 +124,6 @@
      "image": "https://img01.ztat.net/article/spp-media-p1/131ee8b629e44e5d9efa59978986dfc9/92d6826c676f4eadb1873bae290cada6.jpg?imwidth=200"
     },
     {
-     "shop": "ballzy",
-     "title": "AIR FORCE 1 MID ´07",
-     "url": "https://ballzy.eu/en/product/air-force-1-mid-07-cw2289-001-8-cnf",
-     "match": "N",
-     "why": "Model name and colour match",
-     "price": 119.2,
-     "checked": "2026-12-13",
-     "how": "reader",
-     "inStock": true,
-     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/i/nike-air-force-1-mid-07-must-sxkf.jpg"
-    },
-    {
      "shop": "sportland",
      "title": "NIKE AIR FORCE 1 ",
      "url": "https://sportland.lv/product/nike_air_force_1_07_cw2288_001",
@@ -145,6 +133,18 @@
      "checked": "2026-12-13",
      "how": "reader",
      "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/C/W/CW2288_001_f4d9.jpg"
+    },
+    {
+     "shop": "ballzy",
+     "title": "WMNS AIR FORCE 1 ´07",
+     "url": "https://ballzy.eu/en/product/wmns-air-force-1-07-dd8959-001-6-5-cnf",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 107.2,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/i/nike-wmns-air-force-1-07-must-pzvr.jpg"
     }
    ],
    "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/i/nike-air-force-1-mid-07-must-sxkf.jpg"
@@ -354,6 +354,22 @@
      "checked": "2026-12-13",
      "how": "reader",
      "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/B/7/B75806_83db.jpg"
+    },
+    {
+     "shop": "aboutyou",
+     "title": "ADIDAS ORIGINALS Brīvā laika apavi 'SAMBA OG'",
+     "url": "https://www.aboutyou.lv/p/adidas-originals/br-va-laika-apavi-samba-og-32118280",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 76.42,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "sizes": {
+      "36": true,
+      "38": true
+     },
+     "image": "https://cdn.aboutstatic.com/file/images/c17f0090ddb6315c311f52a86c1859e8.png?bg=F4F4F5&quality=75&trim=1"
     }
    ],
    "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-samba-og-valge-3plk.jpg"
@@ -427,6 +443,43 @@
      "how": "reader",
      "inStock": true,
      "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-samba-og-must-xptx.jpg"
+    },
+    {
+     "shop": "aboutyou",
+     "title": "ADIDAS ORIGINALS Brīvā laika apavi 'SAMBA OG'",
+     "url": "https://www.aboutyou.lv/p/adidas-originals/br-va-laika-apavi-samba-og-32061736",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 47.9,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "sizes": {
+      "28": false,
+      "28.5": false,
+      "29": true,
+      "30": false,
+      "30.5": false,
+      "31": false,
+      "31.5": false,
+      "32": true,
+      "33": false,
+      "33.5": false,
+      "34": false,
+      "35": false
+     },
+     "image": "https://cdn.aboutstatic.com/file/images/59c0e76eb46d8732094f6e47717d8ca8.png?bg=F4F4F5&quality=75&trim=1"
+    },
+    {
+     "shop": "sportland",
+     "title": "ADIDAS ORIGINALS SAMBA OG SHOES brīvā laika apavi",
+     "url": "https://sportland.lv/product/originals_w_samba_og_b75807",
+     "match": "B",
+     "why": "Article number B75807 in the shop's product data",
+     "price": 96.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/B/7/B75807_668a.jpg"
     }
    ],
    "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-samba-og-must-xptx.jpg"
@@ -537,6 +590,39 @@
       "49.3": false
      },
      "image": "https://img01.ztat.net/article/spp-media-p1/aaea3ce41aa94d4d8a63429686f79169/402339cfb82e4321beaed9bd48ed63d0.jpg?imwidth=200&filter=packshot"
+    },
+    {
+     "shop": "aboutyou",
+     "title": "ADIDAS ORIGINALS Zemie brīvā laika apavi 'Gazelle'",
+     "url": "https://www.aboutyou.lv/p/adidas-originals/zemie-br-va-laika-apavi-gazelle-29222882",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 85.41,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "sizes": {
+      "35.5": true,
+      "36": true,
+      "38": true,
+      "40": true,
+      "42": true,
+      "44": false,
+      "46": false,
+      "48": false
+     },
+     "image": "https://cdn.aboutstatic.com/file/e23d87079f676b5351b9feb30a53f1d1?bg=F4F4F5&quality=75&trim=1"
+    },
+    {
+     "shop": "sportland",
+     "title": "ADIDAS ORIGINALS GAZELLE SHOES brīvā laika apavi",
+     "url": "https://sportland.lv/product/jr_gazelle_indoor_jq8701",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 72.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/J/Q/JQ8701_f55d.jpg"
     }
    ],
    "image": "https://img01.ztat.net/article/spp-media-p1/aaea3ce41aa94d4d8a63429686f79169/402339cfb82e4321beaed9bd48ed63d0.jpg?imwidth=200&filter=packshot"
@@ -696,6 +782,33 @@
      "how": "reader",
      "inStock": true,
      "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-campus-00s-w-must-szos.jpg"
+    },
+    {
+     "shop": "aboutyou",
+     "title": "ADIDAS ORIGINALS čības 'Campus 00S'",
+     "url": "https://www.aboutyou.lv/p/adidas-originals/c-bas-campus-00s-29345211",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 31.41,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "sizes": {
+      "38": true,
+      "42": false
+     },
+     "image": "https://cdn.aboutstatic.com/file/images/0457a6d8f96a9bedb243e6bdb0a7d264.jpg?brightness=0.96&quality=75&trim=1"
+    },
+    {
+     "shop": "sportland",
+     "title": "ADIDAS ORIGINALS CAMPUS 00S SHOES brīvā laika apavi",
+     "url": "https://sportland.lv/product/originals_campus_00s_jr7287",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 120.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/J/R/JR7287_ff7c.jpg"
     }
    ],
    "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-campus-00s-w-must-szos.jpg"
@@ -757,6 +870,29 @@
       "54.7": false
      },
      "image": "https://img01.ztat.net/article/spp-media-p1/002f5491d73744dfb26b729fb9954fbf/d16661a747104b109f37cfc5499cdcc8.jpg?imwidth=200"
+    },
+    {
+     "shop": "aboutyou",
+     "title": "ADIDAS ORIGINALS Zemie brīvā laika apavi 'Campus 00s'",
+     "url": "https://www.aboutyou.lv/p/adidas-originals/zemie-br-va-laika-apavi-campus-00s-9572890",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 94.5,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "sizes": {
+      "35.5": true,
+      "36": true,
+      "38": true,
+      "40": true,
+      "42": true,
+      "44": true,
+      "46": true,
+      "48": true,
+      "50": false
+     },
+     "image": "https://cdn.aboutstatic.com/file/images/0f27113356f4c19d5c044f94694df6ed.jpg?brightness=0.96&quality=75&trim=1"
     }
    ],
    "image": "https://img01.ztat.net/article/spp-media-p1/002f5491d73744dfb26b729fb9954fbf/d16661a747104b109f37cfc5499cdcc8.jpg?imwidth=200"
@@ -1446,6 +1582,17 @@
       "49": false
      },
      "image": "https://img01.ztat.net/article/spp-media-p1/2e195e30dea341a1a9548a59611a2e9d/87cb52329e544d87a3e7f0d7b94092ec.jpg?imwidth=200&filter=packshot"
+    },
+    {
+     "shop": "sportland",
+     "title": "ASICS GEL-1130 SHOES brīvā laika apavi | Sportland",
+     "url": "https://sportland.lv/product/gel_1130_1201a906_001",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 60.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/1/2/1201A906_001_986e.jpg"
     }
    ],
    "image": "https://img01.ztat.net/article/spp-media-p1/2e195e30dea341a1a9548a59611a2e9d/87cb52329e544d87a3e7f0d7b94092ec.jpg?imwidth=200&filter=packshot"
@@ -1989,7 +2136,7 @@
     },
     {
      "shop": "sportland",
-     "title": "THE NORTH FACE 1996 RETRO NUPTSE JACKET jakas un parkas",
+     "title": "THE NORTH FACE 1996 RETRO NUPTSE JACKET | Jakas un Parkas | Sportland",
      "url": "https://sportland.lv/product/the_north_face_mens_1996_retro_nuptse_jacket_nf0a3c8d_4g3",
      "match": "B",
      "why": "Article number NF0A3C8D in the shop's product data",
@@ -2362,46 +2509,48 @@
    },
    "ballzy": {
     "refreshed": 12,
-    "new": 25,
+    "new": 15,
     "gone": 0,
     "failed": 0,
     "discovered": 25,
     "blocked": false,
     "robots_ok": true,
+    "nomatch": 10,
     "pages": 38
-   },
-   "aboutyou": {
-    "refreshed": 0,
-    "new": 0,
-    "gone": 0,
-    "failed": 0,
-    "discovered": 1237,
-    "blocked": false,
-    "robots_ok": true,
-    "unreadable": 103,
-    "pages": 120
-   },
-   "sportland": {
-    "refreshed": 4,
-    "new": 15,
-    "gone": 0,
-    "failed": 0,
-    "discovered": 435,
-    "blocked": false,
-    "robots_ok": true,
-    "unreadable": 1,
-    "nomatch": 99,
-    "pages": 120
    },
    "zalando": {
     "refreshed": 30,
     "new": 0,
     "gone": 0,
-    "failed": 4,
+    "failed": 2,
     "discovered": 0,
     "blocked": true,
     "robots_ok": true,
-    "pages": 34
+    "pages": 32
+   },
+   "aboutyou": {
+    "refreshed": 0,
+    "new": 10,
+    "gone": 0,
+    "failed": 0,
+    "discovered": 1134,
+    "blocked": false,
+    "robots_ok": true,
+    "nomatch": 90,
+    "unreadable": 3,
+    "pages": 120
+   },
+   "sportland": {
+    "refreshed": 7,
+    "new": 22,
+    "gone": 0,
+    "failed": 0,
+    "discovered": 333,
+    "blocked": false,
+    "robots_ok": true,
+    "unreadable": 3,
+    "nomatch": 87,
+    "pages": 120
    }
   }
  }
