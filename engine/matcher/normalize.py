@@ -189,9 +189,14 @@ def norm_size(raw: str, category: str) -> str | None:
 
 
 def guess_category(title: str) -> str:
+    """shoes | jeans | jacket | hoodie | apparel. Understands English, German and Latvian shop words."""
     t = norm_text(title)
-    if re.search(r"sneaker|trainer|shoe|boot|schuh|loafer|sandal", t):
+    if re.search(r"sneaker|trainer|shoe|boot|schuh|loafer|sandal|apav|kurpe|kedas|zabak|botas", t):
         return "shoes"
-    if re.search(r"jeans|denim trousers|\b50[1-9]\b|\b51[0-9]\b", t):
+    if re.search(r"jeans|denim trousers|dzins|\b50[1-9]\b|\b51[0-9]\b", t):
         return "jeans"
+    if re.search(r"jacket|jaka|parka|coat|metel|puffer|nuptse|vest", t):
+        return "jacket"
+    if re.search(r"hood|dzemper|sweat|pullover|fleece", t):
+        return "hoodie"
     return "apparel"

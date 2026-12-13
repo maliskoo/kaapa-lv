@@ -1,0 +1,1330 @@
+{
+ "updated": "2026-12-13",
+ "source": "snapshot",
+ "products": [
+  {
+   "id": "af1w",
+   "fam": "af1",
+   "brand": "Nike",
+   "name": "Air Force 1 '07",
+   "cat": "shoes",
+   "color": "white",
+   "hex": [
+    "#f7f6f2",
+    "#ecebe6",
+    "#d8d6cf"
+   ],
+   "code": "CW2288-111",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Nike Sportswear AIR FORCE 1 07 - Sporta apavi - white",
+     "price": 107.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/nike-sportswear-air-force-1-07-sporta-apavi-white-ni112n022-a11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    },
+    {
+     "shop": "ballzy",
+     "title": "AIR FORCE 1 ´07 · White",
+     "price": 119.0,
+     "ref": 134.0,
+     "refType": "was",
+     "url": "https://ballzy.eu/en/product/air-force-1-07-cw2288-111-8-5-cnf",
+     "checked": null,
+     "how": "search",
+     "match": "B",
+     "why": "Article number CW2288-111 in the shop's product code"
+    }
+   ]
+  },
+  {
+   "id": "af1b",
+   "fam": "af1",
+   "brand": "Nike",
+   "name": "Air Force 1 '07",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#1f1f21",
+    "#2b2b2e",
+    "#111111"
+   ],
+   "code": "CW2288-001",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Nike Sportswear AIR FORCE 1 07 - Sporta apavi - black",
+     "price": 107.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/nike-sportswear-air-force-1-07-sporta-apavi-black-ni112n022-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "af1wb",
+   "fam": "af1",
+   "brand": "Nike",
+   "name": "Air Force 1 '07",
+   "cat": "shoes",
+   "color": "white/black",
+   "hex": [
+    "#f7f6f2",
+    "#1c1c1e",
+    "#1c1c1e"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Nike Sportswear AIR FORCE 1 07 - Sporta apavi - white/black",
+     "price": 89.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/nike-sportswear-air-force-1-sporta-apavi-whiteblack-ni111a0xd-a15.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "dunk",
+   "fam": "dunk",
+   "brand": "Nike",
+   "name": "Dunk Low Retro",
+   "cat": "shoes",
+   "color": "white/black",
+   "hex": [
+    "#f5f4f0",
+    "#1d1d1f",
+    "#1d1d1f"
+   ],
+   "code": "DD1391-100",
+   "offers": [
+    {
+     "shop": "ballzy",
+     "title": "NIKE DUNK LOW RETRO",
+     "price": 129.0,
+     "ref": null,
+     "refType": null,
+     "url": "https://ballzy.eu/en/nike-dunk-low-retro-dd1391-100-9-cnf",
+     "checked": null,
+     "how": "search",
+     "match": "B",
+     "why": "Article number DD1391-100 in the shop's product code"
+    }
+   ]
+  },
+  {
+   "id": "am90b",
+   "fam": "am90",
+   "brand": "Nike",
+   "name": "Air Max 90",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#202022",
+    "#3a3a3e",
+    "#e8e6e0"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Nike Sportswear AIR MAX 90 - Sporta apavi - black",
+     "price": 119.95,
+     "ref": 149.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/nike-sportswear-air-max-90-sporta-apavi-black-ni111a12e-a11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "sambaw",
+   "fam": "samba",
+   "brand": "adidas",
+   "name": "Samba OG",
+   "cat": "shoes",
+   "color": "white",
+   "hex": [
+    "#f6f4ee",
+    "#1a1a1a",
+    "#b78a56"
+   ],
+   "code": "B75806",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "adidas Originals SAMBA OG UNISEX - Treniņu apavi - footwear white/core black/clear granit",
+     "price": 89.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/adidas-originals-samba-sporta-apavi-footwear-whitecore-blackgranit-ad115o03m-a11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colourway (white/core black/clear granite = B75806) match"
+    },
+    {
+     "shop": "ballzy",
+     "title": "SAMBA OG · White",
+     "price": 88.0,
+     "ref": 129.0,
+     "refType": "was",
+     "url": "https://ballzy.eu/en/product/samba-og-b75806-8-cnf",
+     "checked": null,
+     "how": "search",
+     "match": "B",
+     "why": "Article number B75806 in the shop's product code"
+    }
+   ]
+  },
+  {
+   "id": "sambab",
+   "fam": "samba",
+   "brand": "adidas",
+   "name": "Samba OG",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#1d1d1f",
+    "#f2f0ea",
+    "#b78a56"
+   ],
+   "code": "B75807",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "adidas Originals SAMBA OG UNISEX - Sporta apavi - core black/footwear white/gum",
+     "price": 101.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/adidas-originals-samba-sporta-apavi-cblackftwwhtgum5-ad115o03m-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "sambacr",
+   "fam": "samba",
+   "brand": "adidas",
+   "name": "Samba OG W",
+   "cat": "shoes",
+   "color": "cream",
+   "hex": [
+    "#efe7d6",
+    "#1a1a1a",
+    "#c9a46b"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "adidas Originals SAMBA OG W - Sporta apavi - cream white/core black/sand strata",
+     "price": 83.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/adidas-originals-samba-sporta-apavi-cream-whitecore-black-sand-strata-ad111a2ib-a11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "gazb",
+   "fam": "gaz",
+   "brand": "adidas",
+   "name": "Gazelle",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#1d1d1f",
+    "#f2efe6",
+    "#c9a24a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "adidas Originals GAZELLE UNISEX - Sporta apavi - black",
+     "price": 87.95,
+     "ref": 109.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/adidas-originals-gazelle-sporta-apavi-black-ad112b0h9-q11.html",
+     "checked": "2026-10-15",
+     "how": "stored",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "gazn",
+   "fam": "gaz",
+   "brand": "adidas",
+   "name": "Gazelle",
+   "cat": "shoes",
+   "color": "navy",
+   "hex": [
+    "#22305a",
+    "#f2efe6",
+    "#c9a24a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "adidas Originals GAZELLE UNISEX - Sporta apavi - collegiate navy/white/gold metallic",
+     "price": 87.95,
+     "ref": 109.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/adidas-originals-gazelle-sporta-apavi-conavywhitegoldmt-ad112b0h9-k11.html",
+     "checked": "2026-10-15",
+     "how": "stored",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "gazcq",
+   "fam": "gazcq",
+   "brand": "adidas",
+   "name": "Gazelle CQ2809",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#1f1f21",
+    "#f2efe6",
+    "#e9e6df"
+   ],
+   "code": "CQ2809",
+   "offers": [
+    {
+     "shop": "ballzy",
+     "title": "GAZELLE · Black",
+     "price": 74.0,
+     "ref": 109.0,
+     "refType": "was",
+     "url": "https://ballzy.eu/en/product/gazelle-cq2809-9-cnf",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "B",
+     "why": "Article number CQ2809 in the shop's product code"
+    }
+   ]
+  },
+  {
+   "id": "campb",
+   "fam": "campus",
+   "brand": "adidas",
+   "name": "Campus 00s",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#1f1f21",
+    "#f2f0ea",
+    "#efe9dc"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "adidas Originals CAMPUS 00S UNISEX - Sporta apavi - core black/footwear white/off white",
+     "price": 89.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/adidas-originals-campus-00s-unisex-sporta-apavi-core-blackfootwear-whiteoff-white-ad115o1j7-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "campg",
+   "fam": "campus",
+   "brand": "adidas",
+   "name": "Campus 00s",
+   "cat": "shoes",
+   "color": "grey",
+   "hex": [
+    "#8f9092",
+    "#f2f0ea",
+    "#efe9dc"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "adidas Originals CAMPUS 00S UNISEX - Sporta apavi - grey three/footwear white/off white",
+     "price": 89.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/adidas-originals-campus-unisex-sporta-apavi-grey-threefootwear-whiteoff-white-ad115o1j7-c11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "nb530",
+   "fam": "nb530",
+   "brand": "New Balance",
+   "name": "530",
+   "cat": "shoes",
+   "color": "white",
+   "hex": [
+    "#f3f2ee",
+    "#b9bdc4",
+    "#1f3a6b"
+   ],
+   "code": "MR530SG",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "New Balance MR530 - Sporta apavi - white silver",
+     "price": 119.95,
+     "ref": null,
+     "refType": null,
+     "url": "https://www.zalando.lv/new-balance-530-sporta-apavi-whitesilver-118-ne211a0d8-a11.html",
+     "checked": "2026-10-15",
+     "how": "stored",
+     "match": "N",
+     "why": "Model MR530 and colour white/silver (= MR530SG) match"
+    },
+    {
+     "shop": "ballzy",
+     "title": "NEW BALANCE 530 · White",
+     "price": 99.0,
+     "ref": 124.0,
+     "refType": "was",
+     "url": "https://ballzy.eu/en/product/new-balance-530-mr530sg-8-cnf",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "B",
+     "why": "Article number MR530SG in the shop's product code"
+    }
+   ]
+  },
+  {
+   "id": "nb550",
+   "fam": "nb550",
+   "brand": "New Balance",
+   "name": "550",
+   "cat": "shoes",
+   "color": "white/black",
+   "hex": [
+    "#f4f3ef",
+    "#1d1d1f",
+    "#efe9dc"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "New Balance 550 UNISEX - Sporta apavi - white/black/off white",
+     "price": 97.95,
+     "ref": 139.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/new-balance-550-unisex-sporta-apavi-weissschwarzoff-white-ne215o05h-a37.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "nb550w",
+   "fam": "nb550",
+   "brand": "New Balance",
+   "name": "550",
+   "cat": "shoes",
+   "color": "white",
+   "hex": [
+    "#f4f3ef",
+    "#e8e6e0",
+    "#d6d3cc"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "New Balance 550 UNISEX - Sporta apavi - white",
+     "price": 139.95,
+     "ref": null,
+     "refType": null,
+     "url": "https://www.zalando.lv/new-balance-550-unisex-sporta-apavi-white-ne215o05h-a11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "nb9060b",
+   "fam": "nb9060",
+   "brand": "New Balance",
+   "name": "9060",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#202022",
+    "#3b3b3f",
+    "#77777b"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "New Balance U9060 UNISEX - Sporta apavi - black",
+     "price": 151.95,
+     "ref": 189.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/new-balance-9060-unisex-sporta-apavi-black-ne215o0bb-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "nb9060g",
+   "fam": "nb9060",
+   "brand": "New Balance",
+   "name": "9060",
+   "cat": "shoes",
+   "color": "grey",
+   "hex": [
+    "#a9a8a3",
+    "#d9d7d1",
+    "#6d6c69"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "New Balance U9060 UNISEX - Sporta apavi - grey",
+     "price": 142.95,
+     "ref": 189.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/new-balance-9060-unisex-sporta-apavi-grey-ne215o0bb-c11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "chuck70h",
+   "fam": "chuck70h",
+   "brand": "Converse",
+   "name": "Chuck 70 Hi",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#1f1f21",
+    "#f2eee3",
+    "#1f1f21"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Converse CHUCK 70 UNISEX - Augstie sporta apavi - black",
+     "price": 75.95,
+     "ref": 94.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/converse-chuck-taylor-all-star-70-hi-augsti-sporta-apavi-black-co415n01g-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "chuck70l",
+   "fam": "chuck70l",
+   "brand": "Converse",
+   "name": "Chuck 70 Low",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#1f1f21",
+    "#f2eee3",
+    "#1f1f21"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Converse CHUCK 70 UNISEX - Sporta apavi - black",
+     "price": 71.95,
+     "ref": 89.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/converse-chuck-taylor-all-star-70-sporta-apavi-black-co415o02w-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "oldskool",
+   "fam": "oldskool",
+   "brand": "Vans",
+   "name": "Old Skool",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#1d1d1f",
+    "#f4f3ef",
+    "#f4f3ef"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Vans OLD SKOOL UNISEX - Sporta apavi - black",
+     "price": 63.95,
+     "ref": 84.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/vans-old-skool-sporta-apavi-black-va215b000-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "oldskooln",
+   "fam": "oldskool",
+   "brand": "Vans",
+   "name": "Old Skool",
+   "cat": "shoes",
+   "color": "navy",
+   "hex": [
+    "#22305a",
+    "#f4f3ef",
+    "#f4f3ef"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Vans OLD SKOOL UNISEX - Sporta apavi - navy",
+     "price": 63.95,
+     "ref": 84.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/vans-old-skool-sporta-apavi-navy-va215b000-k11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "gel1130w",
+   "fam": "gel1130",
+   "brand": "ASICS",
+   "name": "GEL-1130",
+   "cat": "shoes",
+   "color": "white",
+   "hex": [
+    "#f4f3ef",
+    "#c6c8cc",
+    "#9aa0a8"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "ASICS SportStyle GEL-1130 UNISEX - Sporta apavi - white/pure silver",
+     "price": 99.95,
+     "ref": null,
+     "refType": null,
+     "url": "https://www.zalando.lv/asics-sportstyle-gel-1130-unisex-sporta-apavi-whitepure-silver-a0h15o098-a11.html",
+     "checked": "2026-10-15",
+     "how": "stored",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "gel1130b",
+   "fam": "gel1130",
+   "brand": "ASICS",
+   "name": "GEL-1130",
+   "cat": "shoes",
+   "color": "black",
+   "hex": [
+    "#1f1f21",
+    "#c6c8cc",
+    "#9aa0a8"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "ASICS SportStyle GEL-1130 UNISEX - Sporta apavi - black/pure silver",
+     "price": 74.95,
+     "ref": 99.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/asics-sportstyle-gel-1130-unisex-sporta-apavi-blackpure-silver-a0h15o07o-q11.html",
+     "checked": "2026-10-15",
+     "how": "stored",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "l501cym",
+   "fam": "l501",
+   "brand": "Levi's",
+   "name": "501 Original",
+   "cat": "jeans",
+   "color": "dark blue",
+   "hex": [
+    "#26355a",
+    "#1f2b4a",
+    "#c99a3c"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Levi's® 501® ORIGINAL - Džinsi ar taisnām starām - change your mind",
+     "price": 95.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/levis-501-levisoriginal-dzinsi-ar-taisnam-staram-change-your-mind-le221000v-k42.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "l501bs",
+   "fam": "l501",
+   "brand": "Levi's",
+   "name": "501 Original",
+   "cat": "jeans",
+   "color": "light blue",
+   "hex": [
+    "#8eaacf",
+    "#7b97bc",
+    "#c99a3c"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Levi's® 501® ORIGINAL JEANS - Džinsi ar taisnām starām - brightside",
+     "price": 89.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/levis-501-levisoriginal-dzinsi-ar-taisnam-staram-brightside-le221000v-k45.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "l501fw",
+   "fam": "l501",
+   "brand": "Levi's",
+   "name": "501 Original",
+   "cat": "jeans",
+   "color": "blue",
+   "hex": [
+    "#5e7fae",
+    "#4f6f9c",
+    "#c99a3c"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Levi's® 501® ORIGINAL - Džinsi ar taisnām starām - the fairway",
+     "price": 76.95,
+     "ref": 109.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/levis-501-levisoriginal-dzinsi-ar-taisnam-staram-the-fairway-le221000v-k39.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "l501rs",
+   "fam": "l501",
+   "brand": "Levi's",
+   "name": "501 Original",
+   "cat": "jeans",
+   "color": "black",
+   "hex": [
+    "#2a2b2f",
+    "#222326",
+    "#9a9a9a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Levi's® 501® ORIGINAL - Džinsi ar taisnām starām - rockford steel",
+     "price": 109.95,
+     "ref": null,
+     "refType": null,
+     "url": "https://www.zalando.lv/levis-501-original-dzinsi-ar-taisnam-staram-rockford-steel-le221000v-q13.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "l511wv",
+   "fam": "l511",
+   "brand": "Levi's",
+   "name": "511 Slim",
+   "cat": "jeans",
+   "color": "dark blue",
+   "hex": [
+    "#2f3f64",
+    "#263352",
+    "#c99a3c"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Levi's® 511 SLIM - Pieguloša piegriezuma džinsi - world view",
+     "price": 76.95,
+     "ref": 109.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/levis-511-slim-piegulosa-piegriezuma-dzinsi-dark-blue-denim-le222g096-k15.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "l511sa",
+   "fam": "l511",
+   "brand": "Levi's",
+   "name": "511 Slim",
+   "cat": "jeans",
+   "color": "blue",
+   "hex": [
+    "#4f6f9c",
+    "#435f88",
+    "#c99a3c"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Levi's® 511 SLIM - Pieguloša piegriezuma džinsi - a step ahead",
+     "price": 95.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/levis-511-slim-piegulosa-piegriezuma-dzinsi-a-step-ahead-le222g086-k37.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "ck90ij",
+   "fam": "ck90",
+   "brand": "Calvin Klein",
+   "name": "90s Straight",
+   "cat": "jeans",
+   "color": "indigo",
+   "hex": [
+    "#2c3a63",
+    "#243155",
+    "#9a9a9a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Calvin Klein Jeans 90S STRAIGHT - Džinsi ar taisnām starām - indigo julius",
+     "price": 79.95,
+     "ref": 99.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/calvin-klein-jeans-90s-straight-dzinsi-ar-taisnam-staram-indigo-julius-c1821n0zs-k11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "ck90so",
+   "fam": "ck90",
+   "brand": "Calvin Klein",
+   "name": "90s Straight",
+   "cat": "jeans",
+   "color": "stone blue",
+   "hex": [
+    "#7a95bb",
+    "#6a84a8",
+    "#9a9a9a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Calvin Klein Jeans 90S STRAIGHT - Džinsi ar taisnām starām - stone ocean",
+     "price": 89.95,
+     "ref": 119.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/calvin-klein-jeans-90s-straight-stone-ocean-dzinsi-ar-taisnam-staram-stone-ocean-c1822g17h-k11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "nupn",
+   "fam": "nup",
+   "brand": "The North Face",
+   "name": "1996 Retro Nuptse",
+   "cat": "jacket",
+   "color": "navy",
+   "hex": [
+    "#232f4d",
+    "#1b2540",
+    "#e9e6df"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "The North Face 1996 RETRO NUPTSE JACKET - Dūnu jaka - summit navy/black",
+     "price": 244.95,
+     "ref": 349.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/the-north-face-1996-retro-nuptse-jacket-dunu-jaka-summit-navyblack-th321u01e-e11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "nupb",
+   "fam": "nup",
+   "brand": "The North Face",
+   "name": "1996 Retro Nuptse",
+   "cat": "jacket",
+   "color": "black",
+   "hex": [
+    "#1b1b1d",
+    "#2a2a2d",
+    "#e9e6df"
+   ],
+   "code": "NF0A3C8D",
+   "offers": [
+    {
+     "shop": "ballzy",
+     "title": "M 1996 RETRO NUPTSE JACKET · Black",
+     "price": 279.0,
+     "ref": 349.0,
+     "refType": "was",
+     "url": "https://ballzy.eu/en/product/m-1996-retro-nuptse-jacket-nf0a3c8d-goe-s-cnf",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "B",
+     "why": "Article number NF0A3C8D in the shop's product code"
+    }
+   ]
+  },
+  {
+   "id": "saik",
+   "fam": "saik",
+   "brand": "The North Face",
+   "name": "Saikuru (women)",
+   "cat": "jacket",
+   "color": "black",
+   "hex": [
+    "#1d1d1f",
+    "#4a4b4f",
+    "#e9e6df"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "The North Face W SAIKURU - Ziemas jaka - TNF black/asphalt grey",
+     "price": 183.95,
+     "ref": 244.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/the-north-face-w-saikuru-ziemas-jaka-tnf-black-asphalt-grey-th321u06t-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "colpb",
+   "fam": "colp",
+   "brand": "Columbia",
+   "name": "Puffect Hooded",
+   "cat": "jacket",
+   "color": "black",
+   "hex": [
+    "#1d1d1f",
+    "#2b2b2e",
+    "#9a9a9a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Columbia PUFFECT HOODED JACKET UNISEX - Ziemas jaka - black",
+     "price": 71.95,
+     "ref": 89.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/columbia-puffect-hooded-unisex-ziemas-jaka-black-c2343f02x-q12.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "colpi",
+   "fam": "colp",
+   "brand": "Columbia",
+   "name": "Puffect Hooded",
+   "cat": "jacket",
+   "color": "grey",
+   "hex": [
+    "#55575c",
+    "#1d1d1f",
+    "#9a9a9a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Columbia PUFFECT HOODED JACKET UNISEX - Ziemas jaka - iron/black",
+     "price": 62.95,
+     "ref": 89.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/columbia-puffect-hooded-jacket-ziemas-jaka-ironblack-c2343f02x-c12.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "colp4",
+   "fam": "colp4",
+   "brand": "Columbia",
+   "name": "Puffect IV Hooded",
+   "cat": "jacket",
+   "color": "black",
+   "hex": [
+    "#1d1d1f",
+    "#2b2b2e",
+    "#9a9a9a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Columbia PUFFECT™ IV HOODED JACKET - Ziemas jaka - black",
+     "price": 118.95,
+     "ref": 169.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/columbia-puffect-iv-hooded-jacket-ziemas-jaka-black-c2322t057-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "clubwb",
+   "fam": "club",
+   "brand": "Nike",
+   "name": "Club Hoodie",
+   "cat": "hoodie",
+   "color": "white",
+   "hex": [
+    "#f2f1ed",
+    "#e4e2dc",
+    "#1d1d1f"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Nike Sportswear CLUB HOODIE UNISEX - Džemperis ar kapuci - white/black",
+     "price": 47.95,
+     "ref": 64.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/nike-sportswear-club-hoodie-dzemperis-ar-kapuci-whiteblack-ni122s0sl-a11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "clubob",
+   "fam": "club",
+   "brand": "Nike",
+   "name": "Club Hoodie",
+   "cat": "hoodie",
+   "color": "navy",
+   "hex": [
+    "#1f2740",
+    "#18203a",
+    "#f2f1ed"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Nike Sportswear CLUB HOODIE UNISEX - Džemperis ar kapuci - obsidian/white",
+     "price": 53.95,
+     "ref": 59.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/nike-sportswear-club-hoodie-dzemperis-ar-kapuci-obsidianwhite-ni122s0sl-q12.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "chaseb",
+   "fam": "chase",
+   "brand": "Carhartt WIP",
+   "name": "Chase Hoodie",
+   "cat": "hoodie",
+   "color": "black",
+   "hex": [
+    "#202022",
+    "#18181a",
+    "#c9a64a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Carhartt WIP HOODED CHASE - Džemperis ar kapuci - black/gold",
+     "price": 89.95,
+     "ref": null,
+     "refType": null,
+     "url": "https://www.zalando.lv/carhartt-wip-hooded-chase-dzemperis-ar-kapuci-schwarzgold-c1422s0ez-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "chaseg",
+   "fam": "chase",
+   "brand": "Carhartt WIP",
+   "name": "Chase Hoodie",
+   "cat": "hoodie",
+   "color": "grey",
+   "hex": [
+    "#8d8d92",
+    "#7d7d82",
+    "#c9a64a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Carhartt WIP HOODED CHASE - Džemperis ar kapuci - grey heather/gold",
+     "price": 89.95,
+     "ref": null,
+     "refType": null,
+     "url": "https://www.zalando.lv/carhartt-wip-hooded-chase-dzemperis-ar-kapuci-grey-heather-gold-c1422s0ez-c11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "chasel",
+   "fam": "chase",
+   "brand": "Carhartt WIP",
+   "name": "Chase Hoodie",
+   "cat": "hoodie",
+   "color": "green",
+   "hex": [
+    "#5f6b45",
+    "#525d3b",
+    "#c9a64a"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Carhartt WIP HOODED CHASE - Džemperis ar kapuci - leaf/gold",
+     "price": 62.95,
+     "ref": 89.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/carhartt-wip-hooded-chase-dzemperis-ar-kapuci-leafgold-coloured-c1422s0ez-m14.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "caras",
+   "fam": "caras",
+   "brand": "Carhartt WIP",
+   "name": "Hooded American Script",
+   "cat": "hoodie",
+   "color": "black",
+   "hex": [
+    "#202022",
+    "#18181a",
+    "#e9e6df"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "Carhartt WIP HOODED AMERICAN SCRIPT - Ikdienas džemperis - black",
+     "price": 99.95,
+     "ref": null,
+     "refType": null,
+     "url": "https://www.zalando.lv/carhartt-wip-hooded-american-script-ikdienas-dzemperis-black-c1422s04m-q12.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "trefb",
+   "fam": "tref",
+   "brand": "adidas",
+   "name": "Trefoil Essentials Hoodie",
+   "cat": "hoodie",
+   "color": "black",
+   "hex": [
+    "#1f1f21",
+    "#18181a",
+    "#f2f1ed"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "adidas Originals TREFOIL ESSENTIALS HOODIE - Džemperis ar kapuci - black",
+     "price": 54.95,
+     "ref": null,
+     "refType": null,
+     "url": "https://www.zalando.lv/adidas-originals-dzemperis-ar-kapuci-black-ad122s0y5-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  },
+  {
+   "id": "treflb",
+   "fam": "trefl",
+   "brand": "adidas",
+   "name": "Trefoil Essentials Loose Hoodie",
+   "cat": "hoodie",
+   "color": "black",
+   "hex": [
+    "#1f1f21",
+    "#18181a",
+    "#f2f1ed"
+   ],
+   "code": "",
+   "offers": [
+    {
+     "shop": "zalando",
+     "title": "adidas Originals TREFOIL ESSENTIALS LOOSE HOODIE UNISEX - black",
+     "price": 46.95,
+     "ref": 54.95,
+     "refType": "avg30",
+     "url": "https://www.zalando.lv/adidas-originals-loose-dzemperis-ar-kapuci-black-ad122s0y9-q11.html",
+     "checked": "2026-12-13",
+     "how": "live",
+     "match": "N",
+     "why": "Model name and colour match"
+    }
+   ]
+  }
+ ]
+}

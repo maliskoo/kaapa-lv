@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /engine/
+Disallow: /admin.html
 Sitemap: https://kaapa.lv/sitemap.xml

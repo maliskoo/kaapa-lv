@@ -1,64 +1,56 @@
 # kaapa.lv
 
-A clothing price comparison site for Latvia. It finds the same item in the same colour and size
-across 12 shops, cheapest first. Search works by name or by photo.
+Clothing price comparison for Latvia: the same item in the same colour across shops,
+ranked by the **price to your door** (promo code and delivery included).
 
-- `index.html`: the whole website. It is one file with no build step, served by GitHub Pages.
-- `engine/`: the Python matching engine (feeds → same-product clusters → search API). GitHub Pages does not run it.
-  See `engine/README.md`.
+Everything here is free: GitHub Pages hosts the site and GitHub Actions updates prices every day.
 
-> The website currently uses sample products and prices built into `index.html`.
-> To show live prices, host the engine (see "Going live" below).
+## What's where
+| Path | What it is |
+|---|---|
+| `index.html` | The whole website. It reads the files in `data/`. |
+| `admin.html` | Owner page: promo codes, affiliate links, delivery terms. Saves to `data/shops.json` through the GitHub API. |
+| `data/products.json` | Products and shop offers (real prices, links, checked date). |
+| `data/shops.json` | 13 shops: type, delivery, affiliate link, promo code. |
+| `data/feeds.json` | Public product feeds the daily job reads. |
+| `data/history.json` | Lowest price per product per day (price history). |
+| `engine/pipeline.py` | The daily job: feeds → matching → offers, history, RSS, sitemap, product pages. |
+| `engine/snapshot.py` | The real-price snapshot collected 13 Dec 2026 from zalando.lv and ballzy.eu. |
+| `engine/matcher/` | Matching engine (EAN → article number → photo → name + colour). |
+| `.github/workflows/daily.yml` | Runs the pipeline every morning, plus a weekly link check. |
+| `p/`, `feed.xml`, `sitemap.xml` | Generated: shareable product pages, real-discount RSS, sitemap. |
 
-## Publish on GitHub Pages with kaapa.lv
+## Promo-code pop-ups
+1. Open **kaapa.lv/admin.html**.
+2. Paste a GitHub fine-grained token with access to this repo and "Contents: Read and write" permission.
+3. For each shop where you are an affiliate, fill in the promo code, discount %, minimum order, expiry date and
+   your affiliate link. Put `{url}` where the product address goes.
+4. Click **Preview on the site**, then **Save to kaapa.lv**.
 
-1. **Create the repo.** On github.com, click New repository, name it `kaapa.lv` (any name works) and make it Public.
-2. **Upload the files.** Unzip this folder, then either drag every file into "uploading an existing file" on the repo page,
-   or run:
-   ```bash
-   cd kaapa.lv
-   git init && git add . && git commit -m "kaapa.lv"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/kaapa.lv.git
-   git push -u origin main
-   ```
-   Keep the hidden files `.nojekyll` and `CNAME`. On a Mac, press Cmd+Shift+. to show them in Finder.
-3. **Turn on Pages.** Go to repo Settings → Pages → Build and deployment. Under Source choose *Deploy from a branch*,
-   then pick branch `main` and folder `/ (root)` and click Save.
-   The custom domain field should already show `kaapa.lv`, because it comes from the `CNAME` file. If it is empty, type it in and Save.
-4. **Point the domain.** Add these records at the registrar or DNS host where you bought kaapa.lv. Delete any old
-   A or AAAA records for `@` first.
+Shops with a code show a pop-up with the code and a "Copy code & go to shop" button. The price to your door
+then includes the discount. Expired codes switch off by themselves. To preview the pop-up without codes,
+open `kaapa.lv/#promo-demo`.
 
-   | Type | Host | Value |
-   |---|---|---|
-   | A | @ | 185.199.108.153 |
-   | A | @ | 185.199.109.153 |
-   | A | @ | 185.199.110.153 |
-   | A | @ | 185.199.111.153 |
-   | AAAA | @ | 2606:50c0:8000::153 |
-   | AAAA | @ | 2606:50c0:8001::153 |
-   | AAAA | @ | 2606:50c0:8002::153 |
-   | AAAA | @ | 2606:50c0:8003::153 |
-   | CNAME | www | YOUR-USERNAME.github.io |
+## Prices: how they stay fresh, for free
+This is how salidzini.lv and kurpirkt.lv do it: **shops send a product feed**, and the comparison site reads it every day.
+kaapa reads the same formats, so shops can reuse the feed they already have:
 
-5. **Turn on HTTPS.** DNS can take up to 24 hours. Once Settings → Pages shows the DNS check as successful,
-   tick **Enforce HTTPS**.
-6. **Recommended: verify the domain.** Go to your GitHub profile Settings → Pages → Add a domain. This stops anyone else
-   from claiming kaapa.lv on GitHub.
+- `salidzini`: salidzini.lv XML (`<products><product>`)
+- `kurpirkt`: kurpirkt.lv / ceno.lv XML (`<root><item>`)
+- `google`: Google Merchant Center XML
+- `awin`: Awin and other affiliate CSV feeds
 
-Check the DNS from a terminal: `dig kaapa.lv +noall +answer -t A` should list the four 185.199.x.153 addresses.
+Add public feed URLs to `data/feeds.json`:
+```json
+{"feeds":[{"shop":"sportland","format":"salidzini","url":"https://example.lv/salidzini.xml"}]}
+```
+Affiliate feeds contain your API key, so put those in **Settings → Secrets and variables → Actions → New repository
+secret**, named `FEEDS_JSON`, with the same list: `[{"shop":"aboutyou","format":"awin","url":"https://productdata.awin.com/…"}]`.
 
-## Updating the site
+The workflow runs at 05:17 every day. You can also start it by hand under **Actions → kaapa daily prices → Run workflow**.
 
-Edit `index.html` and commit. Pages redeploys in about a minute.
-
-## Going live with real prices
-
-1. Join the affiliate programs for the shops. Online shops send feeds through networks like Awin.
-   Riga stores need a direct partner feed of in-store price and stock.
-2. Run the engine on a small server (any VPS, Render, Fly.io or Railway):
-   `pip install -r engine/requirements.txt`, then `python engine/ingest.py feeds/*.csv`, then `uvicorn api:app`.
-   Re-run the ingest step at least daily.
-3. Give the API a subdomain such as `api.kaapa.lv`. Then, in `index.html`, replace the sample `RAW` product list
-   with a `fetch('https://api.kaapa.lv/search?q=...')` call.
-4. Before launch, add a privacy policy page (cookies, affiliate tracking, price alerts by email) and your company details.
+## Run locally
+```bash
+python3 -m http.server 8000          # then open http://localhost:8000
+python3 engine/pipeline.py --feed sportland=salidzini=/path/to/feed.xml
+```

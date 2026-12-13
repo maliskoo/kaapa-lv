@@ -1,0 +1,288 @@
+"""
+kaapa daily pipeline: free, automated, runs on GitHub Actions (see .github/workflows/daily.yml).
+
+What it does every day:
+  1. Downloads product feeds listed in data/feeds.json (public URLs) and in the FEEDS_JSON
+     secret (private affiliate feed URLs that contain API keys).
+     Accepted formats - the same ones Latvian shops already make:
+        salidzini   <products><product>...   (salidzini.lv XML)
+        kurpirkt    <root><item>...          (kurpirkt.lv / ceno.lv XML)
+        awin        Awin / affiliate CSV
+        google      Google Merchant RSS/XML (<rss><channel><item> with g: fields)
+  2. Matches each feed row to kaapa products: EAN -> article number -> name + colour.
+     Rows that match nothing become new products (clothes and shoes only).
+  3. Replaces that shop's offers with the fresh ones (checked today).
+  4. Appends today's lowest price per product to data/history.json (only when prices were refreshed).
+  5. Optionally (--check-links, weekly) drops offers whose shop page returns 404/410.
+  6. Writes feed.xml (RSS of real discounts), sitemap.xml and a shareable page per product in p/.
+
+Run locally:  python engine/pipeline.py [--check-links] [--feed shop=format=url ...]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import os
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import date
+from html import escape
+
+sys.path.insert(0, os.path.dirname(__file__))
+from matcher import normalize as N  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+DATA = os.path.join(ROOT, "data")
+SITE = "https://kaapa.lv"
+TODAY = date.today().isoformat()
+UA = {"User-Agent": "kaapa.lv-feedbot/1.0 (+https://kaapa.lv)"}
+CLOTHING = re.compile(r"sneaker|trainer|shoe|apav|kurpe|boot|jeans|džins|dzins|denim|jacket|jaka|parka|coat|mētel|hood|džemper|dzemper|sweat|t-shirt|krekl|pants|bikse|clothing|apģērb|apgerb", re.I)
+
+
+# ----------------------------------------------------------------------------- download + parse
+def fetch(url: str) -> bytes:
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
+
+
+def _t(el, *names):
+    for n in names:
+        x = el.find(n)
+        if x is not None and (x.text or "").strip():
+            return x.text.strip()
+    return ""
+
+
+def _num(s):
+    s = (s or "").replace("EUR", "").replace("€", "").replace(",", ".").strip()
+    m = re.search(r"\d+(\.\d+)?", s)
+    return float(m.group(0)) if m else None
+
+
+def parse(raw: bytes, fmt: str) -> list[dict]:
+    rows = []
+    if fmt in ("salidzini", "kurpirkt", "ceno"):
+        root = ET.fromstring(raw)
+        for it in list(root.iter("product")) + list(root.iter("item")):
+            rows.append(dict(name=_t(it, "name"), url=_t(it, "link"), price=_num(_t(it, "price")),
+                             old=_num(_t(it, "old_price", "price_old")), image=_t(it, "image"),
+                             brand=_t(it, "manufacturer", "brand"), ean=_t(it, "ean", "gtin"),
+                             mpn=_t(it, "mpn", "model"), color=_t(it, "color"),
+                             category=_t(it, "category_full", "category"),
+                             stock=_t(it, "in_stock", "stock")))
+    elif fmt == "google":
+        ns = {"g": "http://base.google.com/ns/1.0"}
+        root = ET.fromstring(raw)
+        for it in root.iter("item"):
+            g = lambda k: (it.findtext(f"g:{k}", default="", namespaces=ns) or "").strip()
+            sale, price = _num(g("sale_price")), _num(g("price"))
+            rows.append(dict(name=_t(it, "title") or g("title"), url=_t(it, "link") or g("link"),
+                             price=sale or price, old=price if sale else None, image=g("image_link"),
+                             brand=g("brand"), ean=g("gtin"), mpn=g("mpn"), color=g("color"),
+                             category=g("product_type") or g("google_product_category"),
+                             stock=g("availability")))
+    else:  # awin / generic CSV
+        text = raw.decode("utf-8-sig", errors="replace")
+        for r in csv.DictReader(io.StringIO(text)):
+            k = lambda *ns: next((r[n] for n in ns if r.get(n)), "")
+            rows.append(dict(name=k("product_name", "name", "title"), url=k("aw_deep_link", "merchant_deep_link", "link", "url"),
+                             price=_num(k("search_price", "price", "store_price")), old=_num(k("rrp_price", "product_price_old", "old_price")),
+                             image=k("merchant_image_url", "aw_image_url", "image"), brand=k("brand_name", "brand"),
+                             ean=k("ean", "product_GTIN", "gtin"), mpn=k("mpn", "model_number"), color=k("colour", "color"),
+                             category=k("merchant_category", "category_name", "category"), stock=k("in_stock", "stock_status")))
+    return [r for r in rows if r["name"] and r["url"].startswith("http") and r["price"]]
+
+
+# ----------------------------------------------------------------------------- matching
+def tokens(s):
+    return {w for w in re.findall(r"[a-z0-9]+", N.norm_text(s)) if len(w) > 1}
+
+
+def match(row, products):
+    """Returns (product, tier, why) or (None, ...). EAN > article number > name + colour."""
+    brand = N.norm_brand(row["brand"]) if row["brand"] else None
+    blob = f'{row["name"]} {row["mpn"]} {row["url"]}'.upper()
+    for p in products:
+        if row["ean"] and row["ean"] in p.get("eans", []):
+            return p, "A", f'Same EAN barcode {row["ean"]}'
+    for p in products:
+        code = (p.get("code") or "").upper()
+        if code and len(code) >= 5 and (code in blob or code.replace("-", "_") in blob or code.replace("-", "") in blob.replace("-", "")):
+            return p, "B", f"Article number {p['code']} in the shop's product data"
+    rc, _ = N.norm_color(row["color"] or row["name"])
+    rt = tokens(row["name"])
+    for p in products:
+        if brand and N.norm_brand(p["brand"]) != brand:
+            continue
+        pt = tokens(p["name"])
+        nums_p, nums_r = N.model_numbers(pt), N.model_numbers(rt)
+        if nums_p and nums_r and not nums_p <= nums_r:
+            continue
+        if not pt or len(pt & rt) / len(pt) < 1:
+            continue
+        pc, _ = N.norm_color(p["color"])
+        if pc and rc and pc == rc:
+            return p, "N", "Model name and colour match"
+    return None, None, None
+
+
+def new_product(row, shop):
+    brand = row["brand"] or row["name"].split()[0]
+    color, _ = N.norm_color(row["color"] or row["name"])
+    cat = N.guess_category(row["name"] + " " + row["category"])
+    model = re.sub(re.escape(brand), "", row["name"], flags=re.I).strip(" -·") or row["name"]
+    pid = re.sub(r"[^a-z0-9]+", "-", N.norm_text(f"{brand} {model}"))[:48].strip("-") + "-" + shop[:2]
+    hexes = {"white": ["#f4f3ef", "#e8e6e0", "#d6d3cc"], "black": ["#1f1f21", "#2b2b2e", "#9a9a9a"], "navy": ["#24305a", "#1b2540", "#e9e6df"],
+             "blue": ["#5e7fae", "#4f6f9c", "#c99a3c"], "grey": ["#8d8d92", "#7d7d82", "#e9e6df"], "green": ["#4f6a45", "#43593a", "#e9e6df"],
+             "beige": ["#c8b79a", "#b9a787", "#3a3a3a"], "red": ["#a3242f", "#8d1f29", "#e9e6df"], "brown": ["#6b4a33", "#5a3e2b", "#e9e6df"]}
+    return dict(id=pid, fam=pid, brand=brand, name=model,
+                cat=cat if cat in ("shoes", "jeans", "jacket", "hoodie") else "hoodie", color=color or "multi",
+                hex=hexes.get(color or "", ["#9a9a9a", "#7d7d82", "#e9e6df"]), code=row["mpn"] or "", eans=[row["ean"]] if row["ean"] else [], offers=[])
+
+
+def apply_feed(products, shop, rows):
+    fresh = {}
+    added = 0
+    for r in rows:
+        if not CLOTHING.search(f'{r["name"]} {r["category"]}'):
+            continue
+        p, tier, why = match(r, products)
+        if p is None:
+            p = new_product(r, shop)
+            if any(x["id"] == p["id"] for x in products):
+                continue
+            products.append(p)
+            added += 1
+            tier, why = "A" if r["ean"] else "N", "Listed by the shop's own feed"
+        if r["ean"]:
+            p.setdefault("eans", [])
+            if r["ean"] not in p["eans"]:
+                p["eans"].append(r["ean"])
+        o = dict(shop=shop, title=r["name"], price=round(r["price"], 2), ref=r["old"] if r["old"] and r["old"] > r["price"] else None,
+                 refType="was" if r["old"] else None, url=r["url"], checked=TODAY, how="feed", match=tier, why=why)
+        if p["id"] not in fresh or o["price"] < fresh[p["id"]]["price"]:
+            fresh[p["id"]] = o
+    for p in products:
+        p["offers"] = [o for o in p["offers"] if o["shop"] != shop]
+        if p["id"] in fresh:
+            p["offers"].append(fresh[p["id"]])
+    return len(fresh), added
+
+
+# ----------------------------------------------------------------------------- link check
+def check_links(products):
+    gone = 0
+    for p in products:
+        keep = []
+        for o in p["offers"]:
+            try:
+                req = urllib.request.Request(o["url"], method="HEAD", headers=UA)
+                urllib.request.urlopen(req, timeout=20)
+                keep.append(o)
+            except urllib.error.HTTPError as e:
+                if e.code in (404, 410):
+                    gone += 1
+                else:
+                    keep.append(o)  # 403/429 = shop blocks bots; not proof the item is gone
+            except Exception:
+                keep.append(o)
+        p["offers"] = keep
+    return gone
+
+
+# ----------------------------------------------------------------------------- outputs
+def write_pages(products, updated):
+    os.makedirs(os.path.join(ROOT, "p"), exist_ok=True)
+    live = [p for p in products if p["offers"]]
+    for p in live:
+        lo = min(o["price"] for o in p["offers"])
+        title = f'{p["brand"]} {p["name"]} ({p["color"]}) from €{lo:.2f}'
+        desc = f'Compare {len(p["offers"])} shop price{"s" if len(p["offers"]) > 1 else ""} for {p["brand"]} {p["name"]} in {p["color"]} on kaapa.lv.'
+        html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)} · kaapa.lv</title><meta name="description" content="{escape(desc)}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{SITE}/p/{p['id']}.html">
+<link rel="canonical" href="{SITE}/p/{p['id']}.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta http-equiv="refresh" content="0; url=../#p-{p['id']}"></head><body><p><a href="../#p-{p['id']}">{escape(title)}</a></p></body></html>"""
+        with open(os.path.join(ROOT, "p", f'{p["id"]}.html'), "w", encoding="utf-8") as f:
+            f.write(html)
+    urls = [f"{SITE}/"] + [f'{SITE}/p/{p["id"]}.html' for p in live]
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        f.writelines(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n" for u in urls)
+        f.write("</urlset>\n")
+    deals = []
+    for p in live:
+        for o in p["offers"]:
+            if o.get("ref") and o["price"] < o["ref"]:
+                deals.append((1 - o["price"] / o["ref"], p, o))
+    deals.sort(key=lambda x: -x[0])
+    items = "".join(f"""<item><title>{escape(f'-{round(d*100)}% {p["brand"]} {p["name"]} ({p["color"]}) €{o["price"]:.2f}')}</title>
+<link>{SITE}/p/{p['id']}.html</link><guid isPermaLink="false">{p['id']}-{o['shop']}-{o['price']}</guid>
+<description>{escape(f'€{o["price"]:.2f} instead of €{o["ref"]:.2f} at {o["shop"]}')}</description></item>\n""" for d, p, o in deals[:40])
+    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
+        f.write(f"""<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>kaapa.lv real discounts</title><link>{SITE}/</link>
+<description>Clothing prices below the shop's own reference price, updated daily.</description><lastBuildDate>{updated}</lastBuildDate>\n{items}</channel></rss>\n""")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check-links", action="store_true")
+    ap.add_argument("--feed", action="append", default=[], help="shop=format=url")
+    a = ap.parse_args(argv)
+    pj = json.load(open(os.path.join(DATA, "products.json"), encoding="utf-8"))
+    products = pj["products"]
+    hist = json.load(open(os.path.join(DATA, "history.json"), encoding="utf-8")) if os.path.exists(os.path.join(DATA, "history.json")) else {}
+
+    feeds = []
+    fj = os.path.join(DATA, "feeds.json")
+    if os.path.exists(fj):
+        feeds += json.load(open(fj, encoding="utf-8")).get("feeds", [])
+    if os.environ.get("FEEDS_JSON"):
+        feeds += json.loads(os.environ["FEEDS_JSON"])
+    for f in a.feed:
+        shop, fmt, url = f.split("=", 2)
+        feeds.append(dict(shop=shop, format=fmt, url=url))
+
+    refreshed = set()
+    for f in feeds:
+        if not f.get("url"):
+            continue
+        try:
+            raw = fetch(f["url"]) if f["url"].startswith("http") else open(f["url"], "rb").read()
+            rows = parse(raw, f.get("format", "awin"))
+            n, added = apply_feed(products, f["shop"], rows)
+            refreshed.add(f["shop"])
+            print(f'{f["shop"]}: {len(rows)} rows, {n} offers, {added} new products')
+        except Exception as e:  # one broken feed must not stop the others
+            print(f'{f["shop"]}: feed failed: {e}', file=sys.stderr)
+
+    if a.check_links:
+        print(f"link check: {check_links(products)} offers removed (page gone)")
+
+    if refreshed:
+        pj["updated"] = TODAY
+        pj["source"] = "feeds"
+        for p in products:
+            fresh = [o["price"] for o in p["offers"] if o.get("checked") == TODAY]
+            if fresh:
+                s = hist.setdefault(p["id"], [])
+                if s and s[-1][0] == TODAY:
+                    s[-1][1] = min(fresh)
+                else:
+                    s.append([TODAY, min(fresh)])
+    pj["products"] = products
+    with open(os.path.join(DATA, "products.json"), "w", encoding="utf-8") as f:
+        json.dump(pj, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(DATA, "history.json"), "w", encoding="utf-8") as f:
+        json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
+    write_pages(products, pj["updated"])
+    print(f'{sum(1 for p in products if p["offers"])} products live, feeds refreshed: {sorted(refreshed) or "none"}')
+
+
+if __name__ == "__main__":
+    main()

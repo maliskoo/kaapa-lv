@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>kaapa owner page</title>
+<meta name="claude:search" content="Owner page for kaapa.lv. The site owner edits each shop's affiliate link, promo code, discount and delivery terms, previews the promo pop-up, and saves the changes straight to the GitHub repository.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131012);--ink:light-dark(#16110f,#f4efed);--mute:light-dark(#6b625f,#a99f9b);--line:light-dark(#e8e2df,#2c2527);--card:light-dark(#f6f3f1,#1d181a);--car:light-dark(#9e1b32,#b8263f);--ok:light-dark(#16794a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif}
+header{background:var(--car);color:#fff;padding:18px max(5vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font:800 22px/1 Unbounded,sans-serif}
+header span{opacity:.85}
+main{max-width:1000px;margin:0 auto;padding:24px max(5vw,16px) 80px;display:grid;gap:20px}
+section{border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{font-size:20px;margin:0 0 6px}
+p{margin:0 0 10px;color:var(--mute);font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+button{font:inherit;min-height:44px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:700;padding:0 16px;cursor:pointer}
+button.pri{background:var(--car);color:#fff}
+button.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+details{border:1px solid var(--line);border-radius:12px;margin-top:10px}
+summary{padding:12px 14px;cursor:pointer;font-weight:700;display:flex;gap:10px;align-items:center;min-height:44px}
+summary i{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--card);color:var(--mute)}
+summary i.on{background:light-dark(#e6f4ec,#173527);color:var(--ok)}
+details>div{padding:0 14px 14px}
+.msg{font-weight:600;margin-top:10px}
+code{background:var(--card);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #1f47e6;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><b>kaapa</b><span>Owner page: promo codes, affiliate links, delivery</span></header>
+<main>
+<section>
+ <h2>1. Connect to your GitHub repository</h2>
+ <p>Saving writes <code>data/shops.json</code> in your repo. GitHub Pages then updates kaapa.lv in about a minute. Create a fine-grained token at github.com → Settings → Developer settings → Fine-grained tokens, with access to this one repository and "Contents: Read and write". The token stays in this browser only.</p>
+ <div class="g">
+  <div><label for="repo">Repository</label><input id="repo" value="maliskoo/kaapa-lv" autocomplete="off"></div>
+  <div><label for="tok">Access token</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+ </div>
+ <div class="row"><button class="pri" id="load">Load shops</button><button class="ghost" id="forget">Forget token</button></div>
+ <div class="msg" id="m1" role="status"></div>
+</section>
+<section>
+ <h2>2. Shops</h2>
+ <p>Promo code empty = no pop-up, the button goes straight to the shop. Affiliate link: paste your tracking link and put <code>{url}</code> where the product address goes, for example an Awin deep link <code>https://www.awin1.com/cread.php?awinmid=…&amp;awinaffid=…&amp;ued={url}</code>.</p>
+ <div id="shops"><p>Load shops first.</p></div>
+ <div class="row"><button class="ghost" id="preview">Preview on the site</button><button class="ghost" id="clearprev">Stop preview</button><button class="pri" id="save">Save to kaapa.lv</button></div>
+ <div class="msg" id="m2" role="status"></div>
+</section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let doc=null,sha=null;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+$('#tok').value=store.get('kaapa-admin-token')||'';$('#repo').value=store.get('kaapa-admin-repo')||$('#repo').value;
+const api=(path,opt={})=>fetch(`https://api.github.com/repos/${$('#repo').value.trim()}/contents/${path}`,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${$('#tok').value.trim()}`,...(opt.headers||{})}});
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64e=s=>{const b=new TextEncoder().encode(s);let x='';b.forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
+function render(){$('#shops').innerHTML=doc.shops.map((s,i)=>{const pr=s.promo||{},af=s.affiliate||{},dl=s.delivery||{};return`<details ${i<2?'open':''}><summary>${esc(s.name)} <i class="${pr.code?'on':''}">${pr.code?'Code '+esc(pr.code):'No code'}</i><i class="${af.link?'on':''}">${af.link?'Affiliate link':'Direct link'}</i></summary><div>
+ <div class="g"><div><label for="c${i}">Promo code</label><input id="c${i}" data-i="${i}" data-f="promo.code" value="${esc(pr.code)}"></div>
+ <div><label for="t${i}">Offer text</label><input id="t${i}" data-i="${i}" data-f="promo.text" value="${esc(pr.text)}" placeholder="−10% on full-price items"></div>
+ <div><label for="p${i}">Discount %</label><input id="p${i}" data-i="${i}" data-f="promo.percent" type="number" min="0" max="90" value="${pr.percent??''}"></div>
+ <div><label for="n${i}">Minimum order €</label><input id="n${i}" data-i="${i}" data-f="promo.minSpend" type="number" min="0" value="${pr.minSpend??''}"></div>
+ <div><label for="e${i}">Valid until</label><input id="e${i}" data-i="${i}" data-f="promo.expires" type="date" value="${esc(pr.expires)}"></div>
+ <div><label for="r${i}">Terms</label><input id="r${i}" data-i="${i}" data-f="promo.terms" value="${esc(pr.terms)}" placeholder="Not valid on sale items"></div></div>
+ <label for="a${i}">Affiliate link (use {url})</label><input id="a${i}" data-i="${i}" data-f="affiliate.link" value="${esc(af.link)}">
+ <div class="g"><div><label for="w${i}">Network</label><input id="w${i}" data-i="${i}" data-f="affiliate.network" value="${esc(af.network)}" placeholder="Awin, Tradedoubler…"></div>
+ <div><label for="f${i}">Free delivery over €</label><input id="f${i}" data-i="${i}" data-f="delivery.freeOver" type="number" min="0" step="0.01" value="${dl.freeOver??''}"></div>
+ <div><label for="d${i}">Delivery fee €</label><input id="d${i}" data-i="${i}" data-f="delivery.fee" type="number" min="0" step="0.01" value="${dl.fee??''}"></div></div></div></details>`}).join('')}
+$('#shops').addEventListener('input',e=>{const t=e.target;if(!t.dataset.f)return;const s=doc.shops[+t.dataset.i];const [o,k]=t.dataset.f.split('.');s[o]=s[o]||{};
+ s[o][k]=t.type==='number'?(t.value===''?null:Number(t.value)):t.value.trim()});
+$('#load').onclick=async()=>{$('#m1').textContent='Loading…';store.set('kaapa-admin-repo',$('#repo').value.trim());if($('#tok').value)store.set('kaapa-admin-token',$('#tok').value.trim());
+ try{const r=await api('data/shops.json');if(!r.ok)throw new Error(r.status===401?'The token was refused.':r.status===404?'Repository or file not found, or the token has no access to it.':'GitHub answered '+r.status);
+  const j=await r.json();sha=j.sha;doc=JSON.parse(b64d(j.content));render();$('#m1').textContent=`Loaded ${doc.shops.length} shops.`}
+ catch(e){$('#m1').textContent=e.message}};
+$('#forget').onclick=()=>{store.del('kaapa-admin-token');$('#tok').value='';$('#m1').textContent='Token removed from this browser.'};
+$('#preview').onclick=()=>{if(!doc)return;try{localStorage.setItem('kaapa-promo-draft',JSON.stringify({shops:doc.shops}))}catch(e){}open('./#p-af1w','_blank')};
+$('#clearprev').onclick=()=>{store.del('kaapa-promo-draft');$('#m2').textContent='Preview stopped.'};
+$('#save').onclick=async()=>{if(!doc)return;$('#m2').textContent='Saving…';
+ for(const s of doc.shops){const pr=s.promo||{};if(pr.code&&!/^[A-Za-z0-9_-]{2,32}$/.test(pr.code)){$('#m2').textContent=`${s.name}: codes may only use letters, digits, - and _.`;return}if(s.affiliate&&s.affiliate.link&&!/^https:\/\//.test(s.affiliate.link)){$('#m2').textContent=`${s.name}: the affiliate link must start with https://`;return}}
+ try{const r=await api('data/shops.json',{method:'PUT',body:JSON.stringify({message:'Update promo codes and affiliate links',content:b64e(JSON.stringify(doc,null,1)+'\n'),sha})});
+  if(!r.ok)throw new Error(r.status===409?'Someone changed the file meanwhile. Load shops again.':'GitHub answered '+r.status);
+  const j=await r.json();sha=j.content.sha;store.del('kaapa-promo-draft');$('#m2').textContent='Saved. kaapa.lv updates in about a minute.'}
+ catch(e){$('#m2').textContent=e.message}};
+}
+</script>
+</body>
+</html>

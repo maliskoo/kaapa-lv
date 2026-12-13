@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaapa clothing price comparison</title>
-<meta name="claude:search" content="kaapa.lv, a clothing price comparison website prototype that finds the same item across fashion shops such as Zalando, About You, Sportland, Sports Direct and Nike Outlet Riga. Browse with filters for category, size, price, brand, colour and shop, search by name or photo, save items, set price alerts and see 90-day price history. Carmine red and white design with a cookie consent banner, like a price comparison site for fashion.">
-<meta name="description" content="kaapa.lv compares clothing prices across 12 shops that deliver to Latvia or have a store in Riga, and finds the exact same item in your size.">
+<meta name="claude:search" content="kaapa.lv, a clothing price comparison website for Latvia. It shows real prices from shops like Zalando.lv and Ballzy for sneakers, jeans, jackets and hoodies, with filters, photo search, saved items, price alerts, real-discount badges, price to your door and promo-code pop-ups before going to a shop. Carmine red and white design with a hanger logo.">
+<meta name="description" content="kaapa.lv compares clothing prices across shops that deliver to Latvia or have a store in Riga, and finds the exact same item.">
 <meta property="og:title" content="kaapa.lv: same clothes, every shop, cheapest first">
-<meta property="og:description" content="Compare clothing prices across Zalando, About You, Sportland, Sports Direct, Nike Outlet Riga and more.">
+<meta property="og:description" content="Real prices from Zalando.lv, Ballzy and more, with promo codes and price to your door.">
 <meta property="og:url" content="https://kaapa.lv/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#9e1b32">
 <link rel="canonical" href="https://kaapa.lv/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +29,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto}
+.hint{margin:0;font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -36,9 +38,9 @@ button{cursor:pointer}
 <style>
 header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
-.logo{font:800 25px/1 Unbounded,sans-serif;letter-spacing:-.03em;color:var(--car);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none}
-.logo svg{width:30px;height:30px}
-.logo small{font:500 13px/1 "Inter Tight",sans-serif;color:var(--mute);letter-spacing:0;align-self:flex-end;margin-bottom:3px}
+.logo{font:800 25px/1 Unbounded,sans-serif;letter-spacing:-.03em;color:var(--car);text-decoration:none;display:flex;align-items:center;gap:9px;flex:none}
+.logo svg{width:32px;height:32px}
+.logo small{font:500 13px/1 "Inter Tight",sans-serif;color:var(--mute);letter-spacing:0;align-self:flex-end;margin:0 0 3px -5px}
 .cats{display:flex;gap:2px;flex:1}
 .cats button{background:none;border:0;padding:10px 12px;border-radius:8px;font-weight:500;white-space:nowrap;min-height:44px}
 .cats button:hover{background:var(--card)}
@@ -51,8 +53,8 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 @media(max-width:900px){header .wrap{flex-wrap:wrap;gap:0 12px}.cats{order:3;flex-basis:100%;overflow-x:auto;padding-bottom:6px}.me span{display:none}}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 15.5 15.5 4H26v10.5L14.5 26Z" fill="currentColor"/><circle cx="21" cy="9" r="2.3" fill="#fff"/><path d="M11 16.5l5-5M13.5 19l5-5" stroke="#fff" stroke-width="2"/></svg>kaapa<small>.lv</small></a>
-  <nav class="cats" aria-label="Categories"><button data-act="nav" data-v="shoes">Sneakers</button><button data-act="nav" data-v="jeans">Jeans</button><button data-act="nav" data-v="jacket">Jackets</button><button data-act="nav" data-v="hoodie">Hoodies</button><button data-act="nav" data-v="sale" class="sale">Sale</button></nav>
+  <a class="logo" href="#top" aria-label="kaapa.lv home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8.4" r="2.5"/><path d="M16 10.9v1.9L6.6 21.3a1.3 1.3 0 0 0 .9 2.3h17a1.3 1.3 0 0 0 .9-2.3L16 12.8"/></g></svg>kaapa<small>.lv</small></a>
+  <nav class="cats" aria-label="Categories"><button data-act="nav" data-v="shoes">Sneakers</button><button data-act="nav" data-v="jeans">Jeans</button><button data-act="nav" data-v="jacket">Jackets</button><button data-act="nav" data-v="hoodie">Hoodies</button><button data-act="nav" data-v="sale" class="sale">Real discounts</button></nav>
   <div class="me">
     <button data-act="drawer" data-v="saved" aria-label="Saved items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>Saved</span><i id="nsaved"></i></button>
     <button data-act="drawer" data-v="alerts" aria-label="Price alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Alerts</span><i id="nalerts"></i></button>
@@ -75,18 +77,19 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .quick button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px}
 .quick button:hover{background:rgba(255,255,255,.25)}
+.stamp{margin-top:16px;font-size:14px;opacity:.85}
 .hart{display:block;width:100%;text-align:left;border:0;color:inherit;position:relative;background:#e2dfd9;border-radius:20px;padding:10px 10px 0;box-shadow:0 20px 50px rgba(40,0,10,.35)}
 .hart svg{display:block;width:100%;height:auto;border-radius:14px}
 .tags{display:grid;gap:6px;padding:10px 4px 12px}
-.tags div{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#16110f;border-radius:10px;padding:8px 12px;font-size:15px}
-.tags div b{font-weight:700}
+.tags div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:#16110f;border-radius:10px;padding:8px 12px;font-size:15px}
+.tags div b{font-weight:700;white-space:nowrap}
 .tags div.w{background:#16110f;color:#fff}
-.tags div.mo{background:none;color:#16110f;justify-content:center;font-weight:600;padding:4px}
 .tags div.w b::after{content:" cheapest";font-weight:500;font-size:13px;opacity:.75}
+.tags .nm{font-weight:600;background:none;padding:2px 2px 0}
 </style>
 <section class="hero band" id="top"><div class="wrap hgrid"><div>
   <h1>Same clothes, every shop, cheapest first</h1>
-  <p>Type a name or drop a photo. We find the exact model in your colour and size at each shop, and show you why we are sure it is the same item.</p>
+  <p>Type a name or drop a photo. We find the exact model in your colour at each shop, show the price to your door, and tell you why we are sure it is the same item.</p>
   <form class="sbar" id="sform" role="search">
     <input id="q" type="search" placeholder="e.g. Air Force 1 white, Levi's 501, Nuptse" aria-label="Search clothes" autocomplete="off">
     <button class="ph" type="button" id="phbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Photo</button>
@@ -94,7 +97,25 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
     <input type="file" id="file" accept="image/*" hidden>
   </form>
   <div class="quick" id="quick"></div>
-</div><button class="hart" id="hart" data-act="open" data-id="af1w" aria-label="Open Nike Air Force 1 '07 white, compared across four shops"></button></div></section>
+  <div class="stamp" id="stamp">Loading prices…</div>
+</div><button class="hart" id="hart" data-act="open" data-id="af1w" aria-label="Open Nike Air Force 1 '07 white"></button></div></section>
+
+<style>
+.deals h2{font-size:clamp(22px,2.6vw,30px)}
+.deals .hint{margin:6px 0 16px}
+.drow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.dcard{scroll-snap-align:start;border:0;text-align:left;background:var(--card);border-radius:14px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.dcard svg{display:block;width:100%;height:auto}
+.dcard span{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.dcard b{font-weight:600}
+.dcard em{font-style:normal;color:var(--car);font-weight:800;font-size:20px}
+.dcard small{color:var(--mute);font-size:13px}
+</style>
+<section class="band deals" id="deals" style="padding-bottom:0"><div class="wrap">
+  <h2>Real discounts right now</h2>
+  <p class="hint">The price is below the shop's own 30-day average or previous price, not a made-up "was" price.</p>
+  <div class="drow" id="drow"></div>
+</div></section>
 
 <style>
 .browse{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
@@ -103,14 +124,9 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 .fg{padding:14px 0;border-bottom:1px solid var(--line)}
 .fg:first-child{padding-top:0}
 .fg h3{font:700 15px/1.3 "Inter Tight",sans-serif;margin-bottom:10px}
-.hint{margin:0;font-size:14px;color:var(--mute)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:38px;display:inline-flex;align-items:center;gap:6px;font-size:15px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sizes{display:flex;gap:6px;flex-wrap:wrap}
-.sizes button{min-width:52px;min-height:42px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 9px;font-weight:500;font-size:15px}
-.sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sizes button.no{color:var(--mute);text-decoration:line-through}
 .ck{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer}
 .ck input{width:20px;height:20px;accent-color:var(--car);margin:0}
 .ck span{margin-left:auto;color:var(--mute);font-size:14px}
@@ -128,8 +144,6 @@ input[type=range]{width:100%;accent-color:var(--car);height:32px}
 @media(min-width:901px){.fshow,#fbtn{display:none!important}}
 .fhead h2{font-size:20px}
 .fhead button{background:var(--card);border:0;border-radius:10px;min-height:44px;padding:0 14px;font-weight:600}
-</style>
-<style>
 .rbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .rbar h2{font:700 20px/1.2 "Inter Tight",sans-serif;margin-right:auto}
 .rbar select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px}
@@ -162,6 +176,7 @@ input[type=range]{width:100%;accent-color:var(--car);height:32px}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 .photo{background:var(--card);border-radius:14px;padding:14px;margin-bottom:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}
+.photo.idle{grid-template-columns:minmax(0,1fr)}
 .photo img{width:84px;height:84px;object-fit:cover;border-radius:10px}
 .photo ol{margin:6px 0 0;padding-left:20px;font-size:14px}
 .photo .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;border:1px solid rgba(0,0,0,.25)}
@@ -174,10 +189,10 @@ input[type=range]{width:100%;accent-color:var(--car);height:32px}
   <div>
     <div id="photo"></div>
     <div class="rbar"><h2 id="rtitle">All products</h2><button id="fbtn" data-act="fopen">Filters</button>
-      <label for="sort" class="hint">Sort</label><select id="sort"><option value="pop">Most shops first</option><option value="low">Lowest price</option><option value="disc">Biggest discount</option><option value="match">Best photo match</option></select></div>
+      <label for="sort" class="hint">Sort</label><select id="sort"><option value="pop">Most shops first</option><option value="door">Lowest price to your door</option><option value="disc">Biggest real discount</option><option value="match">Best photo match</option></select></div>
     <div class="active" id="active"></div>
     <div class="grid" id="grid"></div>
-    <p class="note">Sample products, prices, stock and price history for this prototype. These are not live shop data.</p>
+    <p class="note" id="gnote"></p>
   </div>
 </div></section>
 
@@ -185,7 +200,7 @@ input[type=range]{width:100%;accent-color:var(--car);height:32px}
 .how{background:var(--ink);color:var(--bg)}
 .how h2{font-size:clamp(28px,3.6vw,42px);max-width:22ch}
 .how .lead{max-width:65ch;opacity:.8;margin:12px 0 28px}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
 .tier{border:1px solid color-mix(in srgb,var(--bg) 22%,transparent);border-radius:14px;padding:18px}
 .tier .t{font:800 40px/1 Unbounded,sans-serif;color:light-dark(#ff6b81,#b8263f)}
 .tier h3{font:700 18px/1.25 "Inter Tight",sans-serif;margin:10px 0 6px}
@@ -201,16 +216,17 @@ input[type=range]{width:100%;accent-color:var(--car);height:32px}
 </style>
 <section class="how band" id="how"><div class="wrap">
   <h2>An identifier beats a photo, and a photo beats a name</h2>
-  <p class="lead">Shops call the same sneaker "AIR FORCE 1 '07 - white", "Sneaker 'Air Force 1 '07' in Weiß" and "Air Force 1 07 CW2288-111". Each listing goes through three checks, strongest first. A listing joins a product only if it passes one of them. Anything weaker is shown as "similar", never as the same item.</p>
+  <p class="lead">Shops call the same sneaker "AIR FORCE 1 07 - Sporta apavi - white", "AIR FORCE 1 ´07" and "Air Force 1 07 CW2288-111". Each listing is checked, strongest proof first, and every offer on kaapa says which proof it passed.</p>
   <div class="tiers">
-    <div class="tier"><div class="t">A</div><h3>Same barcode (EAN)</h3><p>Every size of every colour has its own EAN. If two shops share one, it is the same model, colour and size.</p><div class="cbar"><i style="width:100%"></i></div><div class="cbl">Confidence 100%</div></div>
-    <div class="tier"><div class="t">B</div><h3>Same article number</h3><p>Brand style code plus colour code, e.g. Nike CW2288‑111. These are found in the feed, the title or the product URL.</p><div class="cbar"><i style="width:97%"></i></div><div class="cbl">Confidence 97%</div></div>
-    <div class="tier"><div class="t">C</div><h3>Same photo, same details</h3><p>Brand, model number, colour and wash must all agree, and the packshots must be near-duplicates: keypoint geometry, perceptual hash, and colour distance under ΔE 12.</p><div class="cbar"><i style="width:90%"></i></div><div class="cbl">Confidence 85–95%</div></div>
+    <div class="tier"><div class="t">A</div><h3>Same barcode (EAN)</h3><p>Every size of every colour has its own EAN. Affiliate feeds carry it, so a shared EAN means the same model, colour and size.</p><div class="cbar"><i style="width:100%"></i></div><div class="cbl">Confidence 100%</div></div>
+    <div class="tier"><div class="t">B</div><h3>Same article number</h3><p>The brand's style and colour code, e.g. Nike CW2288‑111, found in the shop's product code or page.</p><div class="cbar"><i style="width:97%"></i></div><div class="cbl">Confidence 97%</div></div>
+    <div class="tier"><div class="t">C</div><h3>Same photo and details</h3><p>Brand, model number and colour must agree, and the packshots must be near-duplicates in shape and colour.</p><div class="cbar"><i style="width:90%"></i></div><div class="cbl">Confidence 85–95%</div></div>
+    <div class="tier"><div class="t">N</div><h3>Same name and colour</h3><p>Used when a shop publishes no article number. Model name and colourway must both match. Shown with a softer label.</p><div class="cbar"><i style="width:80%"></i></div><div class="cbl">Confidence about 80%</div></div>
   </div>
   <div class="veto">
-    <div><h3>Instant rejections</h3><ul><li>Different brand or category</li><li>Same model, other colour code (Samba B75806 white ≠ B75807 black)</li><li>Different model numbers (Levi's 501 ≠ 511, Air Max 90 ≠ 95)</li><li>Different denim wash or colour name</li></ul></div>
-    <div><h3>How the photo search works</h3><ol><li>Cut the garment out of the background</li><li>Turn it into a 768‑number fingerprint (SigLIP image model)</li><li>Find the nearest fingerprints among all shop photos</li><li>Re-rank by the garment's real colour in CIELAB</li><li>Ask for the size, which no photo can show</li></ol></div>
-    <div><h3>Sizes on one scale</h3><ul><li>Shoes to EU: US 9 = UK 8 = EU 42.5 (Nike men's)</li><li>Jeans to W/L: "32/32" = "W32/L32"</li><li>Tops to XS–3XL; EU 48 men = M</li><li>Your size is remembered per category, if you allow it</li></ul></div>
+    <div><h3>Instant rejections</h3><ul><li>Different brand or category</li><li>Same model, other colour code (Samba B75806 white ≠ B75807 black)</li><li>Different model numbers (Levi's 501 ≠ 511, 550 ≠ 9060)</li><li>Different denim wash or colour name</li></ul></div>
+    <div><h3>Price to your door</h3><ul><li>Shop price, minus your promo code where it applies</li><li>Plus delivery when the order is under the shop's free-delivery level</li><li>Real discount: compared with the shop's own 30-day average price</li></ul></div>
+    <div><h3>How the photo search works</h3><ol><li>Cut the garment out of the background</li><li>Turn it into a fingerprint (SigLIP image model on the engine)</li><li>Find the nearest shop photos, re-rank by real colour</li></ol></div>
   </div>
 </div></section>
 
@@ -219,13 +235,20 @@ input[type=range]{width:100%;accent-color:var(--car);height:32px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .sgrid div{border:1px solid var(--line);border-radius:14px;padding:16px}
 .sgrid b{font-size:18px}
-.sgrid .st{margin:0 0 0 6px}
-.sgrid small{display:block;margin-top:6px;font-size:13px;color:var(--ink)}
 .sgrid p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.sgrid small{display:block;margin-top:6px;font-size:13px}
+.forshops{margin-top:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border-radius:14px;padding:18px}
+.forshops b{font-size:18px}.forshops p{margin:4px 0 0;color:var(--mute);font-size:15px;max-width:62ch}
+.forshops a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;background:var(--car);color:#fff;text-decoration:none;font-weight:700}
+.st{font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;background:var(--card);color:var(--mute);white-space:nowrap}
+.st.store{background:var(--soft);color:var(--car)}
+.st.live{background:light-dark(#e6f4ec,#173527);color:var(--ok)}
 footer{background:var(--car);color:#fff;padding:40px max(5vw,16px) 28px}
 .fcols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
 @media(max-width:800px){.fcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-footer .fl{font:800 30px/1 Unbounded,sans-serif;letter-spacing:-.03em}
+footer .fl{display:flex;align-items:center;gap:10px;font:800 30px/1 Unbounded,sans-serif;letter-spacing:-.03em}
+footer .fl svg{width:36px;height:36px;color:#fff}
+footer .fl svg rect{fill:#fff}footer .fl svg g{stroke:var(--car)}
 footer h3{font:700 15px/1.3 "Inter Tight",sans-serif;margin-bottom:10px;opacity:.75}
 footer p{margin:10px 0 0;font-size:14px;opacity:.88;max-width:40ch}
 footer ul{list-style:none;margin:0;padding:0}
@@ -234,18 +257,19 @@ footer li button:hover,footer li a:hover{text-decoration:underline}
 .fbase{margin-top:32px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.8}
 </style>
 <section class="shops band" id="shops"><div class="wrap">
-  <h2>12 shops, online and in Riga</h2>
-  <p class="hint" style="margin:-6px 0 18px;max-width:70ch">BestSecret is not listed, because its prices are only visible after logging in. Online shops send prices through affiliate feeds; Riga stores need a partner feed of in-store prices and stock.</p>
+  <h2>13 shops, online and in Riga</h2>
+  <p class="hint" style="margin:-6px 0 18px;max-width:70ch">Shops marked "live prices" are read from their Latvian websites. The others join as their affiliate or partner feeds are connected. BestSecret is not listed, because its prices are only visible after logging in.</p>
   <div class="sgrid" id="sgrid"></div>
+  <div class="forshops"><div><b>Run a shop?</b><p>List your products on kaapa for free. Send the same XML feed you already use for salidzini.lv, kurpirkt.lv or Google Shopping, and your prices update every morning.</p></div><a href="https://github.com/maliskoo/kaapa-lv/issues/new?title=Add%20my%20shop&amp;body=Shop%20name%3A%0AFeed%20address%3A%0AFeed%20format%20(salidzini%20%2F%20kurpirkt%20%2F%20google)%3A" target="_blank" rel="noopener">Add my shop</a></div>
 </div></section>
 <footer><div class="wrap">
   <div class="fcols">
-    <div><div class="fl">kaapa</div><p>Compares clothing prices across 12 shops that deliver to Latvia or have a store in Riga, and finds the exact same item in your size.</p></div>
-    <div><h3>Browse</h3><ul><li><button data-act="nav" data-v="shoes">Sneakers</button></li><li><button data-act="nav" data-v="jeans">Jeans</button></li><li><button data-act="nav" data-v="jacket">Jackets</button></li><li><button data-act="nav" data-v="hoodie">Hoodies</button></li><li><button data-act="nav" data-v="sale">Sale</button></li></ul></div>
-    <div><h3>Help</h3><ul><li><a href="#how">How matching works</a></li><li><a href="#shops">Shops we compare</a></li><li><button data-act="drawer" data-v="alerts">Price alerts</button></li></ul></div>
+    <div><div class="fl"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><g fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8.4" r="2.5"/><path d="M16 10.9v1.9L6.6 21.3a1.3 1.3 0 0 0 .9 2.3h17a1.3 1.3 0 0 0 .9-2.3L16 12.8"/></g></svg>kaapa</div><p>Compares clothing prices across shops that deliver to Latvia or have a store in Riga, and finds the exact same item.</p></div>
+    <div><h3>Browse</h3><ul><li><button data-act="nav" data-v="shoes">Sneakers</button></li><li><button data-act="nav" data-v="jeans">Jeans</button></li><li><button data-act="nav" data-v="jacket">Jackets</button></li><li><button data-act="nav" data-v="hoodie">Hoodies</button></li><li><button data-act="nav" data-v="sale">Real discounts</button></li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="#how">How matching works</a></li><li><a href="#shops">Shops we compare</a></li><li><button data-act="drawer" data-v="alerts">Price alerts</button></li><li><a href="feed.xml">Price drops (RSS)</a></li></ul></div>
     <div><h3>Your data</h3><ul><li><button data-act="ck-open">Cookie settings</button></li><li><button data-act="ck-forget">Delete my saved data</button></li></ul><p>Shop links can earn kaapa a commission. It never changes the order of prices.</p></div>
   </div>
-  <div class="fbase"><span>kaapa.lv · prototype</span><span>Prices and stock shown are samples</span></div>
+  <div class="fbase"><span>kaapa.lv</span><span id="fstamp"></span></div>
 </div></footer>
 
 <style>
@@ -268,39 +292,41 @@ dialog.pd{width:min(1120px,calc(100% - 32px));max-height:calc(100% - 32px);borde
 .best{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--car);color:#fff;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .best .p{font:800 34px/1 Unbounded,sans-serif}
 .best s{opacity:.7}
+.best small{flex-basis:100%;opacity:.85;font-size:13px}
 .lab{font-size:14px;font-weight:600;margin:14px 0 6px}
-.lab em{font-style:normal;font-weight:400;color:var(--mute)}
 .cols{display:flex;gap:8px;flex-wrap:wrap}
 .cols button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);padding:3px;background:var(--bg)}
 .cols button span{display:block;width:100%;height:100%;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
 .cols button[aria-pressed=true]{border-color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;font-weight:600}
 .offers h3,.hist h3{font:700 20px/1.2 "Inter Tight",sans-serif;margin-bottom:4px}
 .offers .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
 .off{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .off:last-child{border-bottom:1px solid var(--line)}
 .off .sn{font-weight:700}
 .off .raw{font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+.fresh{font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin-top:4px;display:inline-block;background:light-dark(#e6f4ec,#173527);color:var(--ok)}
+.fresh.old{background:light-dark(#fff3d6,#3a2f12);color:light-dark(#8a5a00,#f0c35a)}
 .bar{height:34px;border-radius:8px;background:var(--card);position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--soft);border-radius:8px}
 .off.win .bar i{background:var(--car)}
 .bar span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-weight:700;white-space:nowrap}
 .off.win .bar span{color:#fff}
-.bar em{font-style:normal;font-weight:500;opacity:.75;margin-left:6px;font-size:14px}
+.bar em{font-style:normal;font-weight:500;opacity:.8;margin-left:6px;font-size:14px}
 .ev{font-size:13px;margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .ev b{background:light-dark(#e6f4ec,#173527);color:var(--ok);padding:2px 8px;border-radius:999px;font-weight:600}
-.ev.c b{background:light-dark(#e8edff,#1d2547);color:var(--acc)}
-.off a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;white-space:nowrap}
-.off.out{opacity:.5}
-.off.out a{background:var(--card);color:var(--mute)}
-.instore{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-weight:600;white-space:nowrap}
-.st{font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:2px;background:var(--card);color:var(--mute);white-space:nowrap}
-.st.store{background:var(--soft);color:var(--car)}
+.ev.n b{background:light-dark(#e8edff,#1d2547);color:var(--acc)}
+.ev .promo{background:var(--soft);color:var(--car)}
+.door{font-size:13px;margin-top:4px;color:var(--mute)}
+.door b{color:var(--ink)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;white-space:nowrap}
+.go.code{background:var(--car);color:#fff}
 @media(max-width:640px){.off{grid-template-columns:minmax(0,1fr) auto}.off .bw{grid-column:1/-1;grid-row:2}}
 .more{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
 @media(max-width:700px){.more{grid-template-columns:minmax(0,1fr)}}
 .hist,.alert{background:var(--card);border-radius:14px;padding:16px}
 .hist p{margin:0 0 10px;font-size:14px;color:var(--mute)}
-.hist p b{color:var(--ok)}
 .hist svg{display:block;width:100%;height:110px}
 .hx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 .alert h3{font:700 18px/1.2 "Inter Tight",sans-serif;margin-bottom:10px}
@@ -309,10 +335,35 @@ dialog.pd{width:min(1120px,calc(100% - 32px));max-height:calc(100% - 32px);borde
 .arow div{position:relative;flex:1}
 .arow div::before{content:"€";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
 .arow input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px 0 26px}
-.arow button,.pri{min-height:46px;border:0;border-radius:10px;background:var(--car);color:#fff;font-weight:700;padding:0 16px}
+.arow button{min-height:46px;border:0;border-radius:10px;background:var(--car);color:#fff;font-weight:700;padding:0 16px}
 .alert p{margin:8px 0 0;font-size:13px;color:var(--mute)}
 </style>
 <dialog class="pd" id="pd" aria-label="Product"><button class="xbtn" data-act="close" aria-label="Close">×</button><div class="pdin" id="pdin"></div></dialog>
+
+<style>
+dialog.pm{width:min(440px,calc(100% - 32px));border-radius:22px;overflow:hidden}
+.pmtop{background:var(--car);color:#fff;padding:22px 22px 18px;position:relative}
+.pmtop small{opacity:.85;font-weight:600}
+.pmtop h2{font-size:24px;margin-top:6px}
+.pmtop .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px}
+.pmbody{padding:20px 22px 22px;display:grid;gap:14px}
+.ticket{position:relative;border:2px dashed var(--car);border-radius:14px;padding:16px;text-align:center;background:var(--card)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg);border:2px dashed var(--car)}
+.ticket::before{left:-11px;clip-path:inset(0 0 0 50%)}.ticket::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.ticket small{display:block;color:var(--mute);font-size:13px;font-weight:600}
+.ticket code{display:block;font:800 30px/1.2 Unbounded,sans-serif;letter-spacing:.06em;margin:6px 0;color:var(--ink);overflow-wrap:anywhere}
+.ticket p{margin:0;font-weight:600}
+.pmcalc{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
+.pmcalc b{text-align:right}
+.pmcalc .tot{font-weight:800;border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.pmcalc .tot b{color:var(--car);font-size:18px}
+.pmbtn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:52px;border-radius:12px;background:var(--car);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+.pmskip{text-align:center;font-size:14px;color:var(--mute)}
+.pmskip a{color:inherit}
+.pmterms{font-size:12px;color:var(--mute);margin:0}
+.demo{background:light-dark(#fff3d6,#3a2f12);color:light-dark(#8a5a00,#f0c35a);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600}
+</style>
+<dialog class="pm" id="pm" aria-labelledby="pmt"><div id="pmin"></div></dialog>
 
 <style>
 dialog.dr{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%)}
@@ -327,7 +378,7 @@ dialog.dr{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%)}
 .row svg{width:72px;height:54px;border-radius:8px;display:block}
 .row b{display:block;line-height:1.25}
 .row small{display:block;color:var(--mute);font-size:13px}
-.row .go{all:unset;cursor:pointer}
+.row .gorow{all:unset;cursor:pointer}
 .row .rm{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:40px;padding:0 10px;font-size:14px}
 .pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;margin-top:3px}
 .pill.ok{background:light-dark(#e6f4ec,#173527);color:var(--ok)}
@@ -365,63 +416,38 @@ dialog.dr{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%)}
 <script>
 {
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BG='#e2dfd9';
-// type: web = delivers to Latvia, store = shop in Riga. f = typical price factor vs RRP. b/c = brands / categories carried (null = all)
-const SHOPS={
- zalando:{n:'Zalando',t:'web',u:'https://www.zalando.lv',f:[.97,1],d:'Marketplace. Affiliate feed with EAN per size.'},
- aboutyou:{n:'About You',t:'web',u:'https://www.aboutyou.lv',f:[.9,1],d:'Marketplace. Affiliate feed with EAN per size.'},
- ayoutlet:{n:'About You Outlet',t:'web',u:'https://www.aboutyou-outlet.lv',f:[.6,.75],d:'Free membership. Weekly deals, prices shown via partner feed.'},
- answear:{n:'Answear',t:'web',u:'https://answear.com',f:[.85,1],b:['Nike','adidas','Levi\'s','Calvin Klein','Tommy Hilfiger','The North Face','Carhartt WIP','New Balance','Columbia'],d:'Premium marketplace. Feed often lacks EANs.'},
- yoox:{n:'YOOX',t:'web',u:'https://www.yoox.com/lv',f:[.6,.8],b:['Calvin Klein','Tommy Hilfiger','Levi\'s','Carhartt WIP','The North Face'],d:'Off-season designer outlet. Matched by article number and photo.'},
- sportland:{n:'Sportland',t:'both',u:'https://www.sportland.lv',f:[.9,1],b:['Nike','adidas','New Balance','The North Face','Columbia'],w:'Online and stores across Latvia',d:'Baltic sports chain. Online shop plus stores.'},
- mysport:{n:'MySport',t:'both',u:'https://www.mysport.lv',f:[.88,1],b:['Nike','adidas','New Balance','Columbia'],w:'Online and stores in Latvia',d:'Latvian sports retailer.'},
- aio:{n:'AiO.lv',t:'web',u:'https://aio.lv',f:[.85,.98],b:['Nike','adidas','New Balance','Levi\'s','Calvin Klein','Tommy Hilfiger'],d:'Latvian marketplace, delivery across Latvia.'},
- sportsdirect:{n:'Sports Direct',t:'both',u:'https://www.sportsdirect.com',f:[.75,.92],b:['Nike','adidas','The North Face','Columbia'],c:['shoes','jacket','hoodie'],w:'Store: Domina, Ieriķu iela 3, Riga',d:'Stores in Riga. Sizes listed in UK.'},
- nikeout:{n:'Nike Outlet Riga',t:'store',u:'https://www.nike.com/retail/directory/latvia',f:[.65,.8],b:['Nike'],w:'Stores: Origo, Stacijas laukums 2 · Olimpia, Āzenes iela 5',d:'Partnered outlet stores. In-store prices need a partner feed.'},
- adiout:{n:'adidas Outlet Riga',t:'store',u:null,f:[.65,.8],b:['adidas'],w:'Store: Olimpia, Āzenes iela 5, Riga',d:'Outlet store. In-store prices need a partner feed.'},
- bangbang:{n:'Bang Bang',t:'store',u:null,f:[.95,1.02],b:['Nike','adidas','New Balance','Carhartt WIP'],c:['shoes','hoodie'],w:'Store: Kalēju 18/20, Old Riga',d:'Sneaker and streetwear store in Old Riga.'}};
-const SIZES={shoes:['40','40.5','41','42','42.5','43','44','45'],jeans:['W30 L32','W31 L32','W32 L32','W33 L32','W34 L32','W36 L34'],jacket:['XS','S','M','L','XL','XXL'],hoodie:['XS','S','M','L','XL','XXL']};
 const CATN={shoes:'Sneakers',jeans:'Jeans',jacket:'Jackets',hoodie:'Hoodies'};
-const CATW={shoes:['Sneaker low','Sneaker'],jeans:['Jeans Straight Leg','Jeans'],jacket:['Down jacket','Winterjacke'],hoodie:['Hoodie','Sweatshirt']};
-const COLW={white:['white','Weiß'],black:['black','Schwarz'],navy:['dark wash','Dunkelblau'],blue:['light wash','Hellblau'],grey:['grey','Grau'],green:['green','Grün'],beige:['sand','Beige']};
-const COLHEX={white:'#f4f3ef',black:'#1c1c1e',navy:'#2c3b5e',blue:'#7f9cc4',grey:'#8d8d92',green:'#4f6a45',beige:'#c8b79a'};
-const SYN={weiss:'white',balts:'white',balta:'white',schwarz:'black',melns:'black',melna:'black',grau:'grey',gray:'grey',peleks:'grey',peleka:'grey',dunkelblau:'navy',zils:'blue',zila:'blue',denim:'jeans',olive:'green',zals:'green',zala:'green',sneakers:'shoes',sneaker:'shoes',trainers:'shoes',kedas:'shoes',dzinsi:'jeans',jaka:'jacket',jacket:'jacket',puffer:'jacket',hoodie:'hoodie',hudijs:'hoodie',sand:'beige'};
-// [id,family,brand,name,cat,color,[main,second,accent],code,RRP]
-const RAW=[
- ['af1w','af1','Nike','Air Force 1 \'07','shoes','white',['#f7f6f2','#ecebe6','#d8d6cf'],'CW2288-111',119.99],
- ['af1b','af1','Nike','Air Force 1 \'07','shoes','black',['#1f1f21','#2b2b2e','#111'],'CW2288-001',119.99],
- ['dunk','dunk','Nike','Dunk Low Retro','shoes','white',['#f5f4f0','#1d1d1f','#1d1d1f'],'DD1391-100',119.99],
- ['am90','am90','Nike','Air Max 90','shoes','black',['#202022','#5b5b60','#e8e6e0'],'CN8490-002',149.99],
- ['sambaw','samba','adidas','Samba OG','shoes','white',['#f6f4ee','#1a1a1a','#b78a56'],'B75806',120],
- ['sambab','samba','adidas','Samba OG','shoes','black',['#1d1d1f','#f2f0ea','#b78a56'],'B75807',120],
- ['gaz','gaz','adidas','Gazelle','shoes','green',['#3d6a4a','#f2efe6','#c79a5b'],'IG2091',110],
- ['nb530','nb530','New Balance','530','shoes','white',['#f3f2ee','#b9bdc4','#1f3a6b'],'MR530SG',119.99],
- ['nb9060','nb9060','New Balance','9060','shoes','grey',['#a9a8a3','#d9d7d1','#6d6c69'],'U9060GRY',159.99],
- ['l501','l501','Levi\'s','501 Original','jeans','navy',['#2c3b5e','#24304d','#c99a3c'],'00501-0101',109.99],
- ['l501l','l501','Levi\'s','501 Original','jeans','blue',['#7f9cc4','#6d89b0','#c99a3c'],'00501-0114',109.99],
- ['l511','l511','Levi\'s','511 Slim','jeans','navy',['#2f3f64','#263352','#c99a3c'],'04511-1163',99.99],
- ['ck90','ck90','Calvin Klein','90s Straight','jeans','black',['#222326','#18181a','#9a9a9a'],'J30J324551',119.99],
- ['nup','nup','The North Face','1996 Retro Nuptse','jacket','black',['#1b1b1d','#2a2a2d','#e9e6df'],'NF0A3C8D-LE4',339.99],
- ['nupg','nup','The North Face','1996 Retro Nuptse','jacket','green',['#4f6a45','#43593a','#e9e6df'],'NF0A3C8D-37U',339.99],
- ['colp','colp','Columbia','Puffect II','jacket','beige',['#c8b79a','#b9a787','#3a3a3a'],'2025821',149.99],
- ['hood','hood','Carhartt WIP','Chase Hoodie','hoodie','grey',['#8d8d92','#7d7d82','#c9a64a'],'I026384',109.99],
- ['hoodb','hood','Carhartt WIP','Chase Hoodie','hoodie','black',['#202022','#18181a','#c9a64a'],'I026384-89',109.99],
- ['thh','thh','Tommy Hilfiger','Logo Hoodie','hoodie','navy',['#22304f','#1b2742','#c0262d'],'MW0MW11599',119.99],
-];
-function rng(seed){let a=0;for(const c of seed)a=(a*31+c.charCodeAt(0))|0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const P=RAW.map(([id,fam,brand,name,cat,color,hex,code,rrp])=>{const offers=[];
- Object.entries(SHOPS).forEach(([shop,S],i)=>{const r=rng(id+shop);
-  if(S.b&&!S.b.includes(brand)||S.c&&!S.c.includes(cat))return;
-  if(i>1&&r()<(S.t==='store'?.25:.35))return; // not every shop carries every item
-  const price=Math.round(rrp*(S.f[0]+r()*(S.f[1]-S.f[0])))-.01;const old=price<rrp*.95?rrp:0;
-  const share=S.t==='store'?.4+r()*.3:.5+r()*.4;const stock={};SIZES[cat].forEach(s=>stock[s]=r()<share);
-  const k=Object.values(stock).filter(Boolean).length,n=SIZES[cat].length;
-  const tier=i===0?'A':S.t==='store'||shop==='yoox'?(r()<.7?'B':'C'):(r()<.65?'A':r()<.7?'B':'C');
-  const why=i===0?'Reference listing for this item':tier==='A'?`Same EAN barcodes as Zalando · ${Math.max(k,2)} of ${n} sizes`:tier==='B'?`Same article number ${code}`:`Photo match ${91+Math.floor(r()*7)}% · colour ΔE ${(1+r()*4).toFixed(1)} · name overlap 100%`;
-  offers.push({shop,price,old,tier,stock,why})});
- return{id,fam,brand,name,cat,color,hex,code,rrp,offers}});
+const SYN={weiss:'white',balts:'white',balta:'white',schwarz:'black',melns:'black',melna:'black',grau:'grey',gray:'grey',peleks:'grey',zils:'blue',zila:'blue',denim:'jeans',zals:'green',sneakers:'shoes',sneaker:'shoes',trainers:'shoes',kedas:'shoes',dzinsi:'jeans',jaka:'jacket',puffer:'jacket',hudijs:'hoodie',hoody:'hoodie'};
+const BASE=c=>{c=c.toLowerCase();for(const k of ['white','black','navy','grey','green','blue','cream','indigo'])if(c.startsWith(k)||c.includes(k))return k==='indigo'?'blue':k==='cream'?'white':k;return c.split(/[ /]/)[0]};
+const SW={white:'#f4f3ef',black:'#1c1c1e',navy:'#24305a',grey:'#8d8d92',green:'#4f6a45',blue:'#5e7fae'};
+const TIER={A:'Barcode match',B:'Article no. match',C:'Photo match',N:'Name + colour match'};
+const eur=n=>'€'+Number(n).toFixed(2).replace('.',',');
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined});
+const heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
+
+// ---------- storage + consent
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let C=LS.get('kaapa-consent');
+const D={fav:[],alerts:[],skip:{}};
+const persist=()=>{if(C&&C.pref)LS.set('kaapa-data',D)};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+
+// ---------- data
+let P=[],SHOPS={},SHOPLIST=[],HIST={},META={updated:''},DEMO=false,DRAFT=false;
 const byId=id=>P.find(p=>p.id===id);
+const shopOf=o=>SHOPS[o.shop]||{name:o.shop,delivery:{},affiliate:{},promo:{}};
+function promoOf(shop){const pr=shop.promo||{};if(!pr.code)return null;if(pr.expires&&pr.expires<today)return null;return pr}
+function promoApplies(pr,price){return pr&&pr.percent>0&&(!pr.minSpend||price>=pr.minSpend)}
+function door(o){const s=shopOf(o),pr=promoOf(s);let v=o.price,saved=0;if(promoApplies(pr,o.price)){saved=Math.round(o.price*pr.percent)/100;v-=saved}
+ const dl=s.delivery||{};let ship=0,shipTxt='';if(dl.freeOver!=null&&v<dl.freeOver){if(dl.fee!=null){ship=dl.fee;shipTxt='+ '+eur(dl.fee)+' delivery'}else shipTxt='delivery fee under '+eur(dl.freeOver)}else if(dl.freeOver!=null)shipTxt='free delivery';
+ return{total:Math.round((v+ship)*100)/100,saved,ship,shipTxt,pr}}
+function realDisc(o){return o.ref&&o.price<o.ref?Math.round((1-o.price/o.ref)*100):0}
+function affLink(o){const s=shopOf(o),l=(s.affiliate||{}).link;return l?l.replace('{url}',encodeURIComponent(o.url)):o.url}
+function fresh(o){if(o.how==='search')return['old','Seen in search results · check today\'s price'];if(!o.checked)return['old','Date unknown'];const d=pd(o.checked),age=Math.round((pd(today)-d)/864e5);return[age>7?'old':'',`Checked ${age<=0?'today':age===1?'yesterday':fmtD(d)}`]}
 
 // ---------- drawings (brand-neutral packshots)
 function draw(p,w,cls){const [a,b,c]=p.hex,sh='rgba(0,0,0,.13)',hl='rgba(255,255,255,.35)';let g='';
@@ -455,126 +481,110 @@ function draw(p,w,cls){const [a,b,c]=p.hex,sh='rgba(0,0,0,.13)',hl='rgba(255,255
  <path d="M146 196 L254 196 L270 252 L130 252Z" fill="${sh}" opacity=".6"/><path d="M108 262 L292 262" stroke="${sh}" stroke-width="6"/>`}
  return `<svg ${cls?`class="${cls}"`:''} viewBox="0 0 400 300" ${w?`width="${w}" height="${w*.75}"`:''} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(p.brand+' '+p.name+', '+p.color)}"><rect width="400" height="300" fill="${BG}"/>${g}</svg>`}
 
-// ---------- shop naming and sizing (the mess the engine normalises)
-const US={'40':'7','40.5':'7.5','41':'8','42':'8.5','42.5':'9','43':'9.5','44':'10','45':'11'};
-const UK={'40':'6','40.5':'6.5','41':'7','42':'7.5','42.5':'8','43':'8.5','44':'9','45':'10'};
-function rawTitle(p,shop){const cw=COLW[p.color]||[p.color,p.color],k=CATW[p.cat];
- return ({zalando:`${p.brand} ${p.name.toUpperCase()} - ${k[0]} - ${cw[0]}`,aboutyou:`${p.brand.toUpperCase()} ${k[1]} '${p.name}' in ${cw[1]}`,ayoutlet:`${p.brand.toUpperCase()} ${k[1]} '${p.name}'`,answear:`${p.brand} - ${k[0].toLowerCase()} ${p.name}`,
-  yoox:`${p.brand.toUpperCase()} ${k[0]} · ${cw[0]}`,sportland:`${p.brand} ${p.name} ${p.code}`,mysport:`${p.brand} ${p.name} ${cw[0]}`,aio:`${p.brand} ${p.code} ${p.name}`,sportsdirect:`${p.brand} ${p.name} Mens ${k[1]}s`,
-  nikeout:`${p.name} · ${p.code}`,adiout:`${p.name} ${p.code}`,bangbang:`${p.brand} ${p.name} "${cw[0]}"`})[shop]||`${p.brand} ${p.name}`}
-function rawSize(cat,shop,s){if(cat==='shoes')return({zalando:s.replace('.5',' ½'),aboutyou:'EU '+s.replace('.',','),ayoutlet:'EU '+s.replace('.',','),sportsdirect:'UK '+UK[s],nikeout:'US '+US[s],bangbang:'US '+US[s],aio:'EU '+s})[shop]||s;
- if(cat==='jeans'){const [w,l]=s.replace(/[WL]/g,'').split(' ');return({zalando:`W${w}/L${l}`,aboutyou:`${w}/${l}`,ayoutlet:`${w}/${l}`,yoox:`${w}`,aio:`${w}/${l}`})[shop]||s}
- if(shop==='yoox')return({XS:'44',S:'46',M:'48',L:'50',XL:'52',XXL:'54'})[s]||s;return s}
-const TIER={A:'Barcode match',B:'Article no. match',C:'Photo match'};
-const eur=n=>'€'+n.toFixed(2).replace('.',',');
-const heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
-
-// ---------- price history (sample): 90 daily lowest prices
-const histCache={};
-function history(p){if(histCache[p.id])return histCache[p.id];const r=rng(p.id+'h');const top=Math.max(...p.offers.map(o=>o.old||o.price));const now=Math.min(...p.offers.map(o=>o.price));
- const s=[];let sale=0,depth=0;for(let i=0;i<90;i++){if(!sale&&r()<.07){sale=4+Math.floor(r()*9);depth=.1+r()*.25}const v=sale?top*(1-depth):top*(.97+r()*.03);if(sale)sale--;s.push(Math.round(v*100)/100)}
- for(let i=80;i<90;i++)s[i]=Math.round((s[i]+(now-s[i])*((i-79)/10))*100)/100;s[89]=now;return histCache[p.id]=s}
-const daysAgo=k=>{const d=new Date();d.setDate(d.getDate()-k);return d};
-const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-
-// ---------- storage + consent
-const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let C=LS.get('kaapa-consent');
-const D={fav:[],alerts:[],sizes:{}};
-if(C&&C.pref){const s=LS.get('kaapa-data');if(s){D.fav=(s.fav||[]).filter(byId);D.alerts=(s.alerts||[]).filter(a=>byId(a.id));D.sizes=s.sizes||{}}}
-const persist=()=>{if(C&&C.pref)LS.set('kaapa-data',D)};
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
-
 // ---------- filter state
-const ALLSHOPS=Object.keys(SHOPS);
-const F={q:'',cat:'',size:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(ALLSHOPS),sale:false,sort:'pop'};
-let photo=null,cur=null,dsize=null;
-const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[’'`®™]/g,'');
+const F={q:'',cat:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),sale:false,sort:'pop'};
+let photo=null,cur=null;
+const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[’'`´®™]/g,'');
 function qscore(p){const t=norm(F.q).split(/[^a-z0-9\-]+/).filter(Boolean).map(w=>SYN[w]||w);if(!t.length)return 1;
- const hay=norm(`${p.brand} ${p.name} ${p.color} ${p.code} ${p.cat} ${CATN[p.cat]} ${CATW[p.cat].join(' ')} ${(COLW[p.color]||[]).join(' ')}`);return t.filter(w=>hay.includes(w)).length/t.length}
-const offersFor=p=>p.offers.filter(o=>F.shops.has(o.shop)&&(!F.size||p.cat!==F.cat||o.stock[F.size]));
-const disc=o=>o.old?Math.round((1-o.price/o.old)*100):0;
+ const hay=norm(`${p.brand} ${p.name} ${p.color} ${p.code} ${p.cat} ${CATN[p.cat]} ${p.offers.map(o=>o.title).join(' ')}`);return t.filter(w=>hay.includes(w)).length/t.length}
+const offersFor=p=>p.offers.filter(o=>!F.shops.size||F.shops.has(o.shop));
+function rowOf(p){const offs=offersFor(p);if(!offs.length)return null;const best=offs.reduce((a,b)=>door(a).total<=door(b).total?a:b);return{p,offs,best,bd:door(best).total,score:qscore(p),d:Math.max(0,...offs.map(realDisc)),m:photo?photo.match[p.id]:null}}
 function results(){
- let r=P.map(p=>{const offs=offersFor(p);const best=offs.length?offs.reduce((a,b)=>a.price<=b.price?a:b):null;return{p,offs,best,score:qscore(p),d:Math.max(0,...offs.map(disc)),m:photo?photo.match[p.id]:null}})
-  .filter(x=>x.best&&x.score>=.5&&(!F.cat||x.p.cat===F.cat)&&x.best.price<=F.max&&(!F.brands.size||F.brands.has(x.p.brand))&&(!F.colors.size||F.colors.has(x.p.color))&&(!F.sale||x.d>0));
- const s={pop:(a,b)=>b.score-a.score||b.offs.length-a.offs.length,low:(a,b)=>a.best.price-b.best.price,disc:(a,b)=>b.d-a.d||a.best.price-b.best.price,match:(a,b)=>(a.m?a.m.de:99)-(b.m?b.m.de:99)}[F.sort]||(()=>0);
+ const r=P.map(rowOf).filter(x=>x&&x.score>=.5&&(!F.cat||x.p.cat===F.cat)&&x.best.price<=F.max&&(!F.brands.size||F.brands.has(x.p.brand))&&(!F.colors.size||F.colors.has(BASE(x.p.color)))&&(!F.sale||x.d>0));
+ const s={pop:(a,b)=>b.score-a.score||b.offs.length-a.offs.length||b.d-a.d,door:(a,b)=>a.bd-b.bd,disc:(a,b)=>b.d-a.d||a.bd-b.bd,match:(a,b)=>(a.m?a.m.de:99)-(b.m?b.m.de:99)}[F.sort]||(()=>0);
  return r.sort(s)}
 
-const shopMode=()=>F.shops.size===ALLSHOPS.length?'all':ALLSHOPS.every(k=>F.shops.has(k)===(SHOPS[k].t!=='store'))?'web':ALLSHOPS.every(k=>F.shops.has(k)===(SHOPS[k].t!=='web'))?'store':'';
 // ---------- render: filters
-function count(list,k){const m={};list.forEach(p=>m[p[k]]=(m[p[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function count(list,fn){const m={};list.forEach(p=>{const k=fn(p);m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function renderFilters(){
  const fe=document.activeElement,key=fe&&fe.dataset&&fe.dataset.act?`[data-act="${fe.dataset.act}"][data-v="${fe.dataset.v}"]`:null;
  const base=P.filter(p=>!F.cat||p.cat===F.cat);
+ const shopCounts=SHOPLIST.map(s=>[s,P.filter(p=>p.offers.some(o=>o.shop===s.id)).length]).filter(x=>x[1]);
  $('#fin').innerHTML=`
  <div class="fg"><h3>Category</h3><div class="chips">${[['','All'],...Object.entries(CATN)].map(([k,n])=>`<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${F.cat===k}">${n}</button>`).join('')}</div></div>
- <div class="fg"><h3>Size${F.cat?` <span class="hint">· in stock</span>`:''}</h3>${F.cat?`<div class="sizes">${SIZES[F.cat].map(s=>`<button data-act="size" data-v="${s}" aria-pressed="${F.size===s}">${s}</button>`).join('')}</div>`:'<p class="hint">Choose a category to filter by size.</p>'}</div>
- <div class="fg"><h3><label for="fmax">Price up to <span id="fmaxv">${F.max>=400?'any':'€'+F.max}</span></label></h3><input type="range" id="fmax" min="50" max="400" step="10" value="${F.max}"><div class="rl"><span>€50</span><span>€400+</span></div></div>
- <div class="fg"><h3>Brand</h3>${count(base,'brand').map(([b,n])=>`<label class="ck"><input type="checkbox" data-act="brand" data-v="${esc(b)}" ${F.brands.has(b)?'checked':''}>${esc(b)}<span>${n}</span></label>`).join('')}</div>
- <div class="fg"><h3>Colour</h3><div class="sws">${count(base,'color').map(([c])=>`<button data-act="color" data-v="${c}" aria-pressed="${F.colors.has(c)}"><span style="background:${COLHEX[c]}"></span>${c}</button>`).join('')}</div></div>
- <div class="fg"><h3>Shops</h3><div class="chips" style="margin-bottom:8px">${[['all','All'],['web','Delivery'],['store','Riga stores']].map(([k,n])=>`<button class="chip" data-act="shopset" data-v="${k}" aria-pressed="${shopMode()===k}">${n}</button>`).join('')}</div>
-  ${[['Delivered to Latvia',k=>SHOPS[k].t!=='store'],['Stores in Riga',k=>SHOPS[k].t!=='web']].map(([h,fn])=>`<p class="hint" style="margin:10px 0 2px">${h}</p>`+ALLSHOPS.filter(fn).map(k=>`<label class="ck"><input type="checkbox" data-act="shop" data-v="${k}" ${F.shops.has(k)?'checked':''}>${SHOPS[k].n}<span>${P.filter(p=>p.offers.some(o=>o.shop===k)).length}</span></label>`).join('')).join('')}</div>
- <div class="fg"><label class="ck"><input type="checkbox" data-act="sale" data-v="1" ${F.sale?'checked':''}>On sale only</label></div>`;
+ <div class="fg"><h3><label for="fmax">Price up to <span id="fmaxv">${F.max>=400?'any':'€'+F.max}</span></label></h3><input type="range" id="fmax" min="40" max="400" step="10" value="${F.max}"><div class="rl"><span>€40</span><span>€400+</span></div></div>
+ <div class="fg"><h3>Brand</h3>${count(base,p=>p.brand).map(([b,n])=>`<label class="ck"><input type="checkbox" data-act="brand" data-v="${esc(b)}" ${F.brands.has(b)?'checked':''}>${esc(b)}<span>${n}</span></label>`).join('')}</div>
+ <div class="fg"><h3>Colour</h3><div class="sws">${count(base,p=>BASE(p.color)).map(([c])=>`<button data-act="color" data-v="${esc(c)}" aria-pressed="${F.colors.has(c)}"><span style="background:${SW[c]||'#ccc'}"></span>${esc(c)}</button>`).join('')}</div></div>
+ <div class="fg"><h3>Shops with prices</h3>${shopCounts.map(([s,n])=>`<label class="ck"><input type="checkbox" data-act="shop" data-v="${esc(s.id)}" ${F.shops.has(s.id)?'checked':''}>${esc(s.name)}<span>${n}</span></label>`).join('')}<p class="hint" style="margin-top:6px">More shops appear as their feeds connect.</p></div>
+ <div class="fg"><label class="ck"><input type="checkbox" data-act="sale" data-v="1" ${F.sale?'checked':''}>Real discounts only</label></div>`;
  if(key){const el=$('#fin').querySelector(key);if(el)el.focus()}
 }
 // ---------- render: results
 function renderGrid(){
- const r=results();
- const n=r.length;$('#rtitle').textContent=photo?'Closest to your photo':F.q?`${n} result${n===1?'':'s'} for "${F.q}"`:F.cat?`${CATN[F.cat]} · ${n}`:`All products · ${n}`;
+ const r=results(),n=r.length;
+ $('#rtitle').textContent=photo?'Closest to your photo':F.q?`${n} result${n===1?'':'s'} for "${F.q}"`:F.cat?`${CATN[F.cat]} · ${n}`:`All products · ${n}`;
  $('#fshow').textContent=`Show ${n} result${n===1?'':'s'}`;
- const act=Object.values(F).length&&[];
- if(F.q)act.push(['q','',`"${F.q}"`]);if(F.cat)act.push(['cat','',CATN[F.cat]]);if(F.size)act.push(['size','',`Size ${F.size}`]);if(F.max<400)act.push(['max','',`Up to €${F.max}`]);
- F.brands.forEach(b=>act.push(['brand',b,b]));F.colors.forEach(c=>act.push(['color',c,c]));if(F.shops.size<ALLSHOPS.length)act.push(['shops','',`${F.shops.size} of ${ALLSHOPS.length} shops`]);if(F.sale)act.push(['sale','','On sale']);
+ const act=[];
+ if(F.q)act.push(['q','',`"${F.q}"`]);if(F.cat)act.push(['cat','',CATN[F.cat]]);if(F.max<400)act.push(['max','',`Up to €${F.max}`]);
+ F.brands.forEach(b=>act.push(['brand',b,b]));F.colors.forEach(c=>act.push(['color',c,c]));F.shops.forEach(s=>act.push(['shop',s,SHOPS[s]?SHOPS[s].name:s]));if(F.sale)act.push(['sale','','Real discounts']);
  $('#active').innerHTML=act.map(([k,v,l])=>`<button data-act="rm" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)}</button>`).join('')+(act.length>1?'<button class="clr" data-act="clear">Clear all</button>':'');
  $('#sort').value=F.sort;$('#sort').querySelector('[value=match]').hidden=!photo;
  if(!n){$('#grid').innerHTML=`<div class="empty"><b>Nothing matches these filters</b>Remove a filter above, or try "Samba", "Nuptse" or "501".</div>`;return}
- $('#grid').innerHTML=r.map(({p,offs,best,d,m})=>`<article class="card">${d?`<span class="badge">−${d}%</span>`:''}
-  <button class="open" data-act="open" data-id="${p.id}">${draw(p,0,'pic')}<span class="cb"><small>${esc(p.brand)}</small><b>${esc(p.name)}</b><span class="cl">${p.color} · ${offs.length} shop${offs.length>1?'s':''}</span>
-  ${m?`<span class="m">${m.score}% colour match</span>`:''}<span class="pr"><strong>${eur(best.price)}</strong>${best.old?`<s>${eur(best.old)}</s>`:''}<span class="hint">at ${SHOPS[best.shop].n}</span></span></span></button>
-  <button class="heart" data-act="fav" data-id="${p.id}" aria-pressed="${D.fav.includes(p.id)}" aria-label="Save ${esc(p.brand+' '+p.name)}">${heartSvg}</button></article>`).join('');
+ $('#grid').innerHTML=r.map(({p,offs,best,bd,d,m})=>`<article class="card">${d?`<span class="badge">−${d}%</span>`:''}
+  <button class="open" data-act="open" data-id="${esc(p.id)}">${draw(p,0,'pic')}<span class="cb"><small>${esc(p.brand)}</small><b>${esc(p.name)}</b><span class="cl">${esc(p.color)} · ${offs.length} shop${offs.length>1?'s':''}</span>
+  ${m?`<span class="m">${m.score}% colour match</span>`:''}<span class="pr"><strong>${eur(bd)}</strong>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<span class="hint">at ${esc(shopOf(best).name)}</span></span></span></button>
+  <button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${D.fav.includes(p.id)}" aria-label="Save ${esc(p.brand+' '+p.name)}">${heartSvg}</button></article>`).join('');
 }
+function renderDeals(){const r=P.map(rowOf).filter(x=>x&&x.d>0).sort((a,b)=>b.d-a.d).slice(0,10);
+ $('#drow').innerHTML=r.map(({p,best,bd,d})=>`<button class="dcard" data-act="open" data-id="${esc(p.id)}">${draw(p)}<span><small>${esc(p.brand)} · ${esc(p.color)}</small><b>${esc(p.name)}</b><em>${eur(bd)}</em><small>−${d}% vs ${best.refType==='avg30'?'30-day average':'previous price'} at ${esc(shopOf(best).name)}</small></span></button>`).join('')}
 function counts(){$('#nsaved').textContent=D.fav.length||'';const hit=D.alerts.filter(a=>alertNow(a)<=a.target).length;$('#nalerts').textContent=D.alerts.length?(hit?`${hit}!`:D.alerts.length):''}
 function all(){renderFilters();renderGrid();renderPhoto();counts()}
 
 // ---------- product dialog
-function openProduct(id,keepSize){const p=byId(id);if(!p)return;cur=id;
- if(!keepSize)dsize=D.sizes[p.cat]||(F.cat===p.cat&&F.size)||SIZES[p.cat][Math.min(3,SIZES[p.cat].length-1)];
- renderProduct();const d=$('#pd');if(!d.open)d.showModal();if(location.hash!=='#p-'+id)location.hash='p-'+id}
+function openProduct(id){const p=byId(id);if(!p)return;cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();if(location.hash!=='#p-'+id)location.hash='p-'+id}
+function histBlock(p){const h=(HIST[p.id]||[]).filter(x=>x&&x[1]);if(h.length<2)return`<p>Price history starts building from ${h.length?fmtD(pd(h[0][0])):'today'}: kaapa records the lowest price every day.</p>`;
+ const vals=h.map(x=>x[1]),lo=Math.min(...vals),hi=Math.max(...vals),now=vals[vals.length-1],n=h.length-1;
+ const pts=h.map((x,i)=>`${(i/n*300).toFixed(1)},${(8+(hi-x[1])/(hi-lo||1)*84).toFixed(1)}`).join(' ');const ly=(8+(hi-lo)/(hi-lo||1)*84).toFixed(1);
+ const loI=vals.lastIndexOf(lo);
+ return`<p>${now<=lo?'<b style="color:var(--ok)">Lowest price kaapa has seen.</b>':`Now ${eur(now)}. Lowest ${eur(lo)} on ${fmtD(pd(h[loI][0]))}.`}</p>
+ <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-label="Price history line"><line x1="0" x2="300" y1="${ly}" y2="${ly}" stroke="var(--ok)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="var(--car)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+ <div class="hx"><span>${fmtD(pd(h[0][0]))}</span><span>${fmtD(pd(h[n][0]))}</span></div>`}
 function renderProduct(){const p=byId(cur);if(!p)return;
- const fam=P.filter(x=>x.fam===p.fam);const offs=p.offers.map(o=>({...o,in:o.stock[dsize]})).sort((a,b)=>(b.in-a.in)||(a.price-b.price));
- const best=offs.find(o=>o.in);const max=Math.max(...offs.map(o=>o.price));const anyStock=s=>p.offers.some(o=>o.stock[s]);
- const h=history(p),lo=Math.min(...h),loI=h.lastIndexOf(lo),now=h[89],hi=Math.max(...h);
- const pts=h.map((v,i)=>`${(i/89*300).toFixed(1)},${(8+(hi-v)/(hi-lo||1)*84).toFixed(1)}`).join(' ');
- const ly=(8+(hi-lo)/(hi-lo||1)*84).toFixed(1);
- const fav=D.fav.includes(p.id);const al=D.alerts.find(a=>a.id===p.id);
- $('#pdin').innerHTML=`<div class="dtop"><div class="fig">${draw(p)}<span class="tag">${p.offers.length} shops · same item</span><button class="heart" data-act="fav" data-id="${p.id}" aria-pressed="${fav}" aria-label="Save">${heartSvg}</button></div>
- <div class="info"><div class="br">${esc(p.brand)} · ${CATN[p.cat]}</div><h2>${esc(p.name)}</h2><div class="code">Article number <b>${esc(p.code)}</b> · colour <b>${p.color}</b></div>
- ${best?`<div class="best"><span class="p">${eur(best.price)}</span><span>at ${SHOPS[best.shop].n} in size ${dsize}</span>${best.old?`<s>${eur(best.old)}</s>`:''}</div>`:`<div class="best"><span>Size ${dsize} is sold out everywhere. Pick another size or set an alert.</span></div>`}
- ${fam.length>1?`<div class="lab">Colour</div><div class="cols">${fam.map(f=>`<button data-act="pcolor" data-id="${f.id}" aria-pressed="${f.id===p.id}" aria-label="${f.color}" title="${f.color}"><span style="background:${f.hex[0]}"></span></button>`).join('')}</div>`:''}
- <div class="lab">Size ${p.cat==='shoes'?'(EU)':''} ${D.sizes[p.cat]===dsize&&C&&C.pref?'<em>· your saved size</em>':''}</div><div class="sizes">${SIZES[p.cat].map(s=>`<button data-act="psize" data-v="${s}" aria-pressed="${s===dsize}" class="${anyStock(s)?'':'no'}">${s}</button>`).join('')}</div>
+ const fam=P.filter(x=>x.fam===p.fam);
+ const offs=p.offers.map(o=>({...o,dd:door(o)})).sort((a,b)=>a.dd.total-b.dd.total);
+ const best=offs[0];const max=Math.max(...offs.map(o=>o.price));
+ const fav=D.fav.includes(p.id);const al=D.alerts.find(a=>a.id===p.id);const nowP=best.dd.total;
+ $('#pdin').innerHTML=`${DEMO||DRAFT?`<div class="demo">${DRAFT?'Preview of promo codes from the owner page. Only you see this.':'Example promo codes for this preview. They are not real codes.'}</div>`:''}
+ <div class="dtop"><div class="fig">${draw(p)}<span class="tag">${p.offers.length} shop${p.offers.length>1?'s':''}</span><button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="Save">${heartSvg}</button></div>
+ <div class="info"><div class="br">${esc(p.brand)} · ${CATN[p.cat]}</div><h2>${esc(p.name)}</h2><div class="code">${p.code?`Article number <b>${esc(p.code)}</b> · `:''}colour <b>${esc(p.color)}</b></div>
+ <div class="best"><span class="p">${eur(nowP)}</span><span>to your door at ${esc(shopOf(best).name)}</span>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<small>${esc([best.dd.saved?`includes code ${best.dd.pr.code} (−${eur(best.dd.saved)})`:'',best.dd.shipTxt].filter(Boolean).join(' · '))||'Shop price'}</small></div>
+ ${fam.length>1?`<div class="lab">Colour</div><div class="cols">${fam.map(f=>`<button data-act="open" data-id="${esc(f.id)}" aria-pressed="${f.id===p.id}" aria-label="${esc(f.color)}" title="${esc(f.color)}"><span style="background:${f.hex[0]}"></span></button>`).join('')}</div>`:''}
+ <div class="lab">Size</div><p class="hint">Sizes and stock change by the hour, so pick your size at the shop. Sizes appear here once a shop's feed is connected.</p>
+ <div class="acts"><button data-act="share">Copy link to this item</button></div>
  </div></div>
- <div class="offers"><h3>Prices for size ${dsize}</h3><p class="sub">Cheapest in stock first. Under each shop: how it names the item and the size, and why we know it is the same one.</p>
- ${offs.map(o=>`<div class="off ${o.in?'':'out'} ${o===best?'win':''}"><div><div class="sn">${SHOPS[o.shop].n} <span class="st ${SHOPS[o.shop].t}">${SHOPS[o.shop].t==='store'?'Riga store':SHOPS[o.shop].t==='both'?'Online + store':'Delivers to LV'}</span></div>${SHOPS[o.shop].w?`<div class="raw">${esc(SHOPS[o.shop].w)}</div>`:''}<div class="raw">"${esc(rawTitle(p,o.shop))}" · size "${esc(rawSize(p.cat,o.shop,dsize))}"</div></div>
-  <div class="bw"><div class="bar"><i style="width:${(o.price/max*100).toFixed(1)}%"></i><span>${eur(o.price)}${o.old?`<em>was ${eur(o.old)}</em>`:''}</span></div>
-  <div class="ev ${o.tier==='C'?'c':''}"><b>${TIER[o.tier]}</b><span>${esc(o.why)}</span></div></div>
-  ${SHOPS[o.shop].u?`<a href="${SHOPS[o.shop].u}" target="_blank" rel="noopener sponsored">${o.in?(SHOPS[o.shop].t==='store'?'Store info':'Go to shop'):'Sold out'}</a>`:`<span class="instore">${o.in?'In store':'Sold out'}</span>`}</div>`).join('')}</div>
- <div class="more"><div class="hist"><h3>Lowest price, last 90 days</h3>
-  <p>${now<=lo*1.01?'<b>Good time to buy: this is the lowest price in 90 days.</b>':`Now ${eur(now)}. It was ${eur(lo)} on ${fmtD(daysAgo(89-loI))}.`}</p>
-  <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-label="Price history line"><line x1="0" x2="300" y1="${ly}" y2="${ly}" stroke="var(--ok)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="var(--car)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
-  <div class="hx">${[89,60,30,0].map(k=>`<span>${k?fmtD(daysAgo(k)):'Today'}</span>`).join('')}</div></div>
- <form class="alert" id="aform"><h3>${al?'Price alert set':'Price alert'}</h3><label for="atgt">Tell me when size ${dsize} drops below</label>
-  <div class="arow"><div><input id="atgt" type="number" inputmode="decimal" min="1" step="1" value="${al?al.target:Math.floor(now*.9)}"></div><button type="submit">${al?'Update':'Set alert'}</button></div>
-  <p>${al?`Watching since ${fmtD(new Date(al.ts))}. `:''}Alerts appear under Alerts at the top of the page. Email alerts start when kaapa.lv launches.</p></form></div>`;
+ <div class="offers"><h3>Prices, cheapest to your door first</h3><p class="sub">Under each shop: what the shop calls it, when the price was checked, and why we know it is the same item.</p>
+ ${offs.map(o=>{const s=shopOf(o),[fc,ft]=fresh(o),pr=o.dd.pr,disc=realDisc(o);return`<div class="off ${o===best?'win':''}"><div><div class="sn">${esc(s.name)}</div><div class="raw">"${esc(o.title)}"</div><span class="fresh ${fc}">${esc(ft)}</span></div>
+  <div class="bw"><div class="bar"><i style="width:${(o.price/max*100).toFixed(1)}%"></i><span>${eur(o.price)}${o.ref&&o.ref>o.price?`<em>${o.refType==='avg30'?'avg.':'was'} ${eur(o.ref)}</em>`:''}</span></div>
+  <div class="ev ${o.match==='N'?'n':''}"><b>${TIER[o.match]||'Match'}</b><span>${esc(o.why)}</span>${disc?`<b class="promo">Real −${disc}%</b>`:''}</div>
+  <div class="door">To your door: <b>${eur(o.dd.total)}</b>${pr?` · with code <b>${esc(pr.code)}</b>`:''}${o.dd.shipTxt?' · '+esc(o.dd.shipTxt):''}</div></div>
+  <a class="go ${pr?'code':''}" href="${esc(affLink(o))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(o.shop)}">${pr?'Get code & go':'Go to shop'}</a></div>`}).join('')}</div>
+ <div class="more"><div class="hist"><h3>Price history</h3>${histBlock(p)}</div>
+ <form class="alert" id="aform"><h3>${al?'Price alert set':'Price alert'}</h3><label for="atgt">Tell me when the price to my door drops below</label>
+  <div class="arow"><div><input id="atgt" type="number" inputmode="decimal" min="1" step="1" value="${al?al.target:Math.floor(nowP*.9)}"></div><button type="submit">${al?'Update':'Set alert'}</button></div>
+  <p>${al?`Watching since ${fmtD(new Date(al.ts))}. `:''}You'll see it under Alerts when prices update. Or follow every price drop with the <a href="feed.xml">RSS feed</a>.</p></form></div>`;
 }
+
+// ---------- promo pop-up
+function openPromo(pid,shopId){const p=byId(pid),o=p.offers.find(x=>x.shop===shopId);if(!o)return;const s=shopOf(o),pr=promoOf(s),dd=door(o);
+ const link=affLink(o);
+ $('#pmin').innerHTML=`<div class="pmtop"><small>Your kaapa code for</small><h2 id="pmt">${esc(s.name)}</h2><button class="x" data-act="pmclose" aria-label="Close">×</button></div>
+ <div class="pmbody">${DEMO||DRAFT?`<div class="demo">${DRAFT?'Preview of your unsaved promo code.':'Example code for this preview, not a real code.'}</div>`:''}
+ <div class="ticket"><small>Promo code</small><code id="pmcode">${esc(pr.code)}</code><p>${esc(pr.text||(pr.percent?`−${pr.percent}% at checkout`:'Use at checkout'))}</p></div>
+ <div class="pmcalc"><span>${esc(p.brand+' '+p.name)}</span><b>${eur(o.price)}</b>${dd.saved?`<span>Code ${esc(pr.code)}</span><b>−${eur(dd.saved)}</b>`:pr.minSpend&&o.price<pr.minSpend?`<span>Code needs an order of ${eur(pr.minSpend)}+</span><b>–</b>`:''}${dd.ship?`<span>Delivery</span><b>+${eur(dd.ship)}</b>`:dd.shipTxt?`<span>${esc(dd.shipTxt)}</span><b></b>`:''}<span class="tot">To your door</span><b class="tot">${eur(dd.total)}</b></div>
+ <a class="pmbtn" id="pmgo" href="${esc(link)}" target="_blank" rel="noopener sponsored" data-act="copygo" data-code="${esc(pr.code)}">Copy code & go to ${esc(s.name)}</a>
+ <div class="pmskip"><a href="${esc(link)}" target="_blank" rel="noopener sponsored" data-act="pmclose">Continue without the code</a></div>
+ <p class="pmterms">${esc([pr.expires?`Valid until ${fmtD(pd(pr.expires))}.`:'',pr.terms||''].filter(Boolean).join(' '))} Paste the code at checkout. kaapa may earn a commission from this link.</p></div>`;
+ $('#pm').showModal()}
+async function copyCode(code){try{await navigator.clipboard.writeText(code);return true}catch(e){try{const r=document.createRange(),el=$('#pmcode');r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);return document.execCommand('copy')}catch(e2){return false}}}
 
 // ---------- drawer: saved + alerts
 let tab='saved';
-const alertNow=a=>{const p=byId(a.id);const o=p.offers.filter(o=>o.stock[a.size]);return o.length?Math.min(...o.map(o=>o.price)):Infinity};
+const alertNow=a=>{const p=byId(a.id);return p?Math.min(...p.offers.map(o=>door(o).total)):Infinity};
 function renderDrawer(){
  const note=!(C&&C.pref)?`<div class="warn">Preference cookies are off, so this list is forgotten when you leave. <button data-act="ck-open">Cookie settings</button></div>`:'';
  let body;
- if(tab==='saved')body=D.fav.length?D.fav.map(id=>{const p=byId(id);const pr=Math.min(...p.offers.map(o=>o.price));return`<div class="row"><button class="go" data-act="open" data-id="${id}">${draw(p)}</button><button class="go" data-act="open" data-id="${id}"><b>${esc(p.brand+' '+p.name)}</b><small>${p.color} · from ${eur(pr)}</small></button><button class="rm" data-act="fav" data-id="${id}">Remove</button></div>`}).join(''):'<p class="hint">Tap the heart on any product to save it here.</p>';
- else body=D.alerts.length?D.alerts.map((a,i)=>{const p=byId(a.id);const n=alertNow(a);const ok=n<=a.target;return`<div class="row"><button class="go" data-act="open" data-id="${a.id}">${draw(p)}</button><button class="go" data-act="open" data-id="${a.id}"><b>${esc(p.brand+' '+p.name)}</b><small>Size ${a.size} · below ${eur(a.target)} · now ${n===Infinity?'sold out':eur(n)}</small><span class="pill ${ok?'ok':'wait'}">${ok?'Price reached':'Watching'}</span></button><button class="rm" data-act="delalert" data-v="${i}">Delete</button></div>`}).join(''):'<p class="hint">Open a product and set a price alert to watch it here.</p>';
+ if(tab==='saved')body=D.fav.length?D.fav.map(id=>{const p=byId(id);if(!p)return'';const pr=alertNow({id});return`<div class="row"><button class="gorow" data-act="open" data-id="${esc(id)}">${draw(p)}</button><button class="gorow" data-act="open" data-id="${esc(id)}"><b>${esc(p.brand+' '+p.name)}</b><small>${esc(p.color)} · from ${eur(pr)}</small></button><button class="rm" data-act="fav" data-id="${esc(id)}">Remove</button></div>`}).join(''):'<p class="hint">Tap the heart on any product to save it here.</p>';
+ else body=D.alerts.length?D.alerts.map((a,i)=>{const p=byId(a.id);if(!p)return'';const n=alertNow(a);const ok=n<=a.target;return`<div class="row"><button class="gorow" data-act="open" data-id="${esc(a.id)}">${draw(p)}</button><button class="gorow" data-act="open" data-id="${esc(a.id)}"><b>${esc(p.brand+' '+p.name)}</b><small>Below ${eur(a.target)} · now ${eur(n)}</small><span class="pill ${ok?'ok':'wait'}">${ok?'Price reached':'Watching'}</span></button><button class="rm" data-act="delalert" data-v="${i}">Delete</button></div>`}).join(''):'<p class="hint">Open a product and set a price alert to watch it here.</p>';
  $('#drin').innerHTML=`<div class="drh"><h2>Your kaapa</h2><button data-act="drclose" aria-label="Close">×</button></div>
  <div class="tabs" role="tablist"><button role="tab" data-act="tab" data-v="saved" aria-selected="${tab==='saved'}">Saved (${D.fav.length})</button><button role="tab" data-act="tab" data-v="alerts" aria-selected="${tab==='alerts'}">Alerts (${D.alerts.length})</button></div>${note}<div>${body}</div>`;
 }
@@ -582,16 +592,16 @@ function renderDrawer(){
 // ---------- cookie consent
 function renderConsent(open){const el=$('#consent');const c=C||{pref:false,ana:false,mkt:false};
  el.innerHTML=`<h2 id="ckt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-4-4 1 1 0 0 0-1-1Z"/><circle cx="8.5" cy="10" r="1.3" fill="#fff"/><circle cx="12" cy="15.5" r="1.3" fill="#fff"/><circle cx="16" cy="13" r="1" fill="#fff"/></svg>Cookies on kaapa.lv</h2>
- <p>We need a few cookies to run the site. With your permission we also remember your sizes, saved items and price alerts, count visits anonymously, and tell partner shops that you came from kaapa, which earns us a commission. You can change this any time under Cookie settings in the footer.</p>
+ <p>We need a few cookies to run the site. With your permission we also remember your saved items and price alerts, count visits anonymously, and tell partner shops that you came from kaapa, which earns us a commission. You can change this any time under Cookie settings in the footer.</p>
  ${open?`<div class="cks">
   <label><b>Necessary</b><small>Keep the site working and remember this choice.</small><input type="checkbox" checked disabled aria-label="Necessary, always on"></label>
-  <label><b>Preferences</b><small>Remember your sizes, saved items and price alerts on this device.</small><input type="checkbox" id="ck-pref" ${c.pref?'checked':''}></label>
-  <label><b>Analytics</b><small>Anonymous visit counts so we know which features help. Not active in this preview.</small><input type="checkbox" id="ck-ana" ${c.ana?'checked':''}></label>
-  <label><b>Partner shops</b><small>Affiliate networks (e.g. Awin) set a cookie when you click to a shop, so the sale is credited to kaapa. Prices stay the same.</small><input type="checkbox" id="ck-mkt" ${c.mkt?'checked':''}></label></div>`:''}
+  <label><b>Preferences</b><small>Remember your saved items and price alerts on this device.</small><input type="checkbox" id="ck-pref" ${c.pref?'checked':''}></label>
+  <label><b>Analytics</b><small>Anonymous visit counts so we know which features help. Not active yet.</small><input type="checkbox" id="ck-ana" ${c.ana?'checked':''}></label>
+  <label><b>Partner shops</b><small>Affiliate networks set a cookie when you click to a shop, so the sale is credited to kaapa. Prices stay the same.</small><input type="checkbox" id="ck-mkt" ${c.mkt?'checked':''}></label></div>`:''}
  <div class="ckb"><button data-act="ck-reject">Reject all</button><button class="ghost" data-act="${open?'ck-save':'ck-more'}">${open?'Save choices':'Settings'}</button><button data-act="ck-accept">Accept all</button></div>`;
  el.hidden=false}
 function setConsent(pref,ana,mkt){C={v:1,pref,ana,mkt,ts:Date.now()};LS.set('kaapa-consent',C);if(pref)persist();else LS.del('kaapa-data');$('#consent').hidden=true;
- toast(pref?'Saved. kaapa will remember your sizes and lists.':'Saved. Only necessary cookies are used.');renderDrawer();if($('#pd').open)renderProduct()}
+ toast(pref?'Saved. kaapa will remember your lists.':'Saved. Only necessary cookies are used.');renderDrawer();if($('#pd').open)renderProduct()}
 
 // ---------- photo search (in-browser colour analysis; the engine adds the SigLIP model check)
 function toLab([r,g,b]){[r,g,b]=[r,g,b].map(v=>{v/=255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92});
@@ -611,22 +621,20 @@ async function refsReady(){if(refs)return refs;const R={};for(const p of P){cons
 async function photoSearch(src,label){photo={src,label,busy:true,match:{}};renderPhoto();$('#browse').scrollIntoView({behavior:'smooth'});
  try{const a=analyse(await loadImg(src));const R=await refsReady();const match={};
   P.forEach(p=>{const de=Math.hypot(...a.lab.map((v,i)=>v-R[p.id].lab[i]));match[p.id]={de,score:Math.max(0,Math.round(100-de*2.2))}});
-  const near=Object.entries(COLHEX).map(([k,h])=>[k,Math.hypot(...toLab(h.match(/\w\w/g).map(x=>parseInt(x,16))).map((v,i)=>v-a.lab[i]))]).sort((x,y)=>x[1]-y[1])[0][0];
+  const near=Object.entries(SW).map(([k,h])=>[k,Math.hypot(...toLab(h.match(/\w\w/g).map(x=>parseInt(x,16))).map((v,i)=>v-a.lab[i]))]).sort((x,y)=>x[1]-y[1])[0][0];
   const top=Object.entries(match).sort((x,y)=>x[1].de-y[1].de)[0];
   photo={src,label,a,near,match,same:Object.values(match).filter(m=>m.de<12).length,top:byId(top[0]),tde:top[1].de};F.sort='match';F.q='';$('#q').value='';all()}
  catch(e){photo={src,label,err:true,match:{}};renderPhoto()}}
 function renderPhoto(){const el=$('#photo'),f=photo;
- if(!f){el.innerHTML=`<div class="photo"><div></div><div><b>Search with a photo</b><p>Drop a picture on the search bar or press Photo. Or try a shop photo:</p><div class="chips" style="margin-top:8px">${['af1w','l501','nup','hood'].map(id=>`<button class="chip" data-act="sample" data-id="${id}">${esc(byId(id).name)}</button>`).join('')}</div></div></div>`;el.firstChild.firstChild.remove?.();el.querySelector('.photo').style.gridTemplateColumns='minmax(0,1fr)';return}
+ if(!f){el.innerHTML=`<div class="photo idle"><div><b>Search with a photo</b><p>Drop a picture on the search bar or press Photo. Or try a shop photo:</p><div class="chips" style="margin-top:8px">${['af1w','l501cym','nupn','chaseb'].filter(byId).map(id=>`<button class="chip" data-act="sample" data-id="${id}">${esc(byId(id).name)}</button>`).join('')}</div></div></div>`;return}
  if(f.busy){el.innerHTML=`<div class="photo"><img src="${f.src}" alt="Your photo"><b>Analysing photo…</b></div>`;return}
  if(f.err){el.innerHTML=`<div class="photo"><div></div><div><b>That image could not be read.</b><p>Try a JPEG or PNG.</p></div><button class="x" data-act="pclear">Close</button></div>`;return}
  el.innerHTML=`<div class="photo"><img src="${f.src}" alt="Your photo"><div><b>${esc(f.label||'Your photo')}</b> · ${f.same>1?`${f.same} items have this colour, so pick the right model`:`best guess ${esc(f.top.brand+' '+f.top.name)}`}
- <ol><li>Garment cut from background: ${Math.round(f.a.share*100)}% of the image</li><li>Main colour <span class="sw" style="background:rgb(${f.a.rgb})"></span> reads as <b>${f.near}</b>; closest shop photo ΔE ${f.tde.toFixed(1)}</li><li>Choose your size on the product. A photo cannot show it.</li></ol>
- <p>This preview matches by colour in your browser. The full engine also compares the model with an image AI (SigLIP) and keypoint matching.</p></div><button class="x" data-act="pclear">Clear photo</button></div>`}
+ <ol><li>Garment cut from background: ${Math.round(f.a.share*100)}% of the image</li><li>Main colour <span class="sw" style="background:rgb(${f.a.rgb})"></span> reads as <b>${f.near}</b>; closest shop photo ΔE ${f.tde.toFixed(1)}</li></ol>
+ <p>This preview matches by colour in your browser. The full engine also compares the model with an image AI.</p></div><button class="x" data-act="pclear">Clear photo</button></div>`}
 
 // ---------- events
-{const p=byId('af1w');const o=[...p.offers].sort((a,b)=>a.price-b.price);$('#hart').innerHTML=draw(p)+`<div class="tags">${o.slice(0,4).map((x,i)=>`<div class="${i?'':'w'}"><span>${SHOPS[x.shop].n}</span><b>${eur(x.price)}</b></div>`).join('')}${o.length>4?`<div class="mo">+${o.length-4} more shops compared</div>`:''}</div>`}
-$('#sgrid').innerHTML=Object.entries(SHOPS).map(([k,S])=>`<div><b>${S.n}</b><span class="st ${S.t}">${S.t==='store'?'Riga store':S.t==='both'?'Online + store':'Delivers to LV'}</span><p>${esc(S.d)}</p>${S.w?`<small>${esc(S.w)}</small>`:''}</div>`).join('');
-$('#quick').innerHTML=['Air Force 1 white','Samba black','Levi\'s 501','Nuptse','Hoodie navy'].map(q=>`<button type="button" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('');
+$('#quick').innerHTML=['Air Force 1 white','Samba','Levi\'s 501','Nuptse','Carhartt hoodie'].map(q=>`<button type="button" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('');
 const go=()=>$('#browse').scrollIntoView({behavior:'smooth'});
 function setQuery(q){F.q=q;photo=null;if(F.sort==='match')F.sort='pop';all();go()}
 $('#sform').addEventListener('submit',e=>{e.preventDefault();setQuery($('#q').value.trim())});
@@ -640,30 +648,29 @@ $('#sort').addEventListener('change',e=>{F.sort=e.target.value;renderGrid()});
 $('#fin').addEventListener('input',e=>{if(e.target.id==='fmax'){F.max=+e.target.value;$('#fmaxv').textContent=F.max>=400?'any':'€'+F.max;renderGrid()}});
 $('#fin').addEventListener('change',e=>{const t=e.target,a=t.dataset.act,v=t.dataset.v;if(!a)return;
  if(a==='brand'){t.checked?F.brands.add(v):F.brands.delete(v)}
- if(a==='shop'){t.checked?F.shops.add(v):F.shops.delete(v);if(!F.shops.size){F.shops.add(v);t.checked=true;toast('Keep at least one shop')}}
- if(a==='sale')F.sale=t.checked;if(a==='shop')renderFilters();renderGrid()});
-$('#aform')||0;
+ if(a==='shop'){t.checked?F.shops.add(v):F.shops.delete(v)}
+ if(a==='sale')F.sale=t.checked;renderGrid()});
 document.addEventListener('submit',e=>{if(e.target.id!=='aform')return;e.preventDefault();const v=parseFloat($('#atgt').value);if(!(v>0)){toast('Enter a price');return}
- const i=D.alerts.findIndex(a=>a.id===cur);const a={id:cur,size:dsize,target:Math.round(v*100)/100,ts:i>=0?D.alerts[i].ts:Date.now()};if(i>=0)D.alerts[i]=a;else D.alerts.push(a);
+ const i=D.alerts.findIndex(a=>a.id===cur);const a={id:cur,target:Math.round(v*100)/100,ts:i>=0?D.alerts[i].ts:Date.now()};if(i>=0)D.alerts[i]=a;else D.alerts.push(a);
  persist();counts();renderProduct();toast(alertNow(a)<=a.target?'Alert set, and that price is available now':'Price alert set')});
 const toggleFav=id=>{const i=D.fav.indexOf(id);if(i>=0)D.fav.splice(i,1);else D.fav.push(id);persist();counts();toast(i>=0?'Removed from saved':'Saved');
  document.querySelectorAll(`.heart[data-id="${id}"]`).forEach(h=>h.setAttribute('aria-pressed',i<0));if($('#dr').open)renderDrawer()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
- if(e.target===$('#pd')){$('#pd').close();return}if(e.target===$('#dr')){$('#dr').close();return}
+ if(e.target===$('#pd')){$('#pd').close();return}if(e.target===$('#dr')){$('#dr').close();return}if(e.target===$('#pm')){$('#pm').close();return}
  if(!b)return;const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
  switch(a){
   case 'open':if($('#dr').open)$('#dr').close();openProduct(id);break;
   case 'close':$('#pd').close();break;
   case 'fav':toggleFav(id);break;
-  case 'pcolor':openProduct(id,true);break;
-  case 'psize':dsize=v;D.sizes[byId(cur).cat]=v;persist();renderProduct();break;
-  case 'cat':F.cat=v;F.size='';F.brands.clear();F.colors.clear();if(v&&D.sizes[v]&&C&&C.pref)F.size='';all();break;
-  case 'size':F.size=F.size===v?'':v;if(F.size){D.sizes[F.cat]=v;persist()}all();break;
-  case 'shopset':F.shops.clear();ALLSHOPS.forEach(k=>{if(v==='all'||(v==='web'?SHOPS[k].t!=='store':SHOPS[k].t!=='web'))F.shops.add(k)});all();break;
+  case 'go':{const s=SHOPS[b.dataset.shop];if(s&&promoOf(s)){e.preventDefault();openPromo(id,b.dataset.shop)}break}
+  case 'copygo':copyCode(b.dataset.code).then(ok=>toast(ok?`Code ${b.dataset.code} copied. Paste it at checkout.`:'Copy the code above before checkout.'));setTimeout(()=>$('#pm').close(),300);break;
+  case 'pmclose':if(b.tagName!=='A')e.preventDefault();$('#pm').close();break;
+  case 'share':{const url=location.href.split('#')[0]+'#p-'+cur;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied')).catch(()=>toast(url));break}
+  case 'cat':F.cat=v;F.brands.clear();F.colors.clear();all();break;
   case 'color':F.colors.has(v)?F.colors.delete(v):F.colors.add(v);all();break;
-  case 'rm':{const k=b.dataset.k;if(k==='q'){F.q='';$('#q').value=''}else if(k==='cat'){F.cat='';F.size=''}else if(k==='size')F.size='';else if(k==='max')F.max=400;else if(k==='brand')F.brands.delete(v);else if(k==='color')F.colors.delete(v);else if(k==='shops')ALLSHOPS.forEach(s=>F.shops.add(s));else if(k==='sale')F.sale=false;all();break}
-  case 'clear':Object.assign(F,{q:'',cat:'',size:'',max:400,sale:false});F.brands.clear();F.colors.clear();ALLSHOPS.forEach(s=>F.shops.add(s));$('#q').value='';all();break;
-  case 'nav':if($('#pd').open)$('#pd').close();photo=null;Object.assign(F,{q:'',size:''});$('#q').value='';F.brands.clear();F.colors.clear();if(v==='sale'){F.cat='';F.sale=true;F.sort='disc'}else{F.cat=v;F.sale=false;if(F.sort==='match')F.sort='pop'}all();go();break;
+  case 'rm':{const k=b.dataset.k;if(k==='q'){F.q='';$('#q').value=''}else if(k==='cat')F.cat='';else if(k==='max')F.max=400;else if(k==='brand')F.brands.delete(v);else if(k==='color')F.colors.delete(v);else if(k==='shop')F.shops.delete(v);else if(k==='sale')F.sale=false;all();break}
+  case 'clear':Object.assign(F,{q:'',cat:'',max:400,sale:false});F.brands.clear();F.colors.clear();F.shops.clear();$('#q').value='';all();break;
+  case 'nav':if($('#pd').open)$('#pd').close();photo=null;F.q='';$('#q').value='';F.brands.clear();F.colors.clear();if(v==='sale'){F.cat='';F.sale=true;F.sort='disc'}else{F.cat=v;F.sale=false;if(F.sort==='match')F.sort='pop'}all();go();break;
   case 'quick':$('#q').value=v;setQuery(v);break;
   case 'fopen':$('#filters').classList.add('open');break;
   case 'fclose':$('#filters').classList.remove('open');break;
@@ -678,14 +685,36 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'ck-accept':setConsent(true,true,true);break;
   case 'ck-reject':setConsent(false,false,false);break;
   case 'ck-save':setConsent($('#ck-pref').checked,$('#ck-ana').checked,$('#ck-mkt').checked);break;
-  case 'ck-forget':D.fav=[];D.alerts=[];D.sizes={};LS.del('kaapa-data');counts();all();toast('Your saved items, alerts and sizes were deleted');break;
+  case 'ck-forget':D.fav=[];D.alerts=[];LS.del('kaapa-data');counts();all();toast('Your saved items and alerts were deleted');break;
  }});
 $('#pd').addEventListener('close',()=>{cur=null;if(location.hash.startsWith('#p-')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
 function route(){const h=location.hash;if(h.startsWith('#p-')&&byId(h.slice(3))){if(cur!==h.slice(3))openProduct(h.slice(3))}else if($('#pd').open)$('#pd').close()}
-addEventListener('hashchange',route);
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#filters').classList.remove('open')});
-all();route();
-if(!C)renderConsent(false);
+addEventListener('hashchange',()=>{if(location.hash==='#promo-demo'){applyDemo();all();return}route()});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#filters').classList.remove('open');if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
+
+function applyDemo(){if(DEMO)return;DEMO=true;const ex={zalando:{code:'EXAMPLE10',text:'−10% on full-price items',percent:10,minSpend:50,expires:'',terms:'Example only.'},ballzy:{code:'EXAMPLE15',text:'−15% on your first order',percent:15,minSpend:null,expires:'',terms:'Example only.'}};
+ Object.entries(ex).forEach(([k,v])=>{if(SHOPS[k]&&!promoOf(SHOPS[k]))SHOPS[k].promo=v});toast('Showing example promo codes')}
+
+// ---------- boot
+async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
+(async()=>{
+ try{const [pj,sj,hj]=await Promise.all([getJSON('data/products.json'),getJSON('data/shops.json'),getJSON('data/history.json').catch(()=>({}))]);
+  P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;HIST=hj||{};SHOPLIST=sj.shops;SHOPLIST.forEach(s=>SHOPS[s.id]=s);
+ }catch(e){$('#stamp').textContent='Prices could not load. Please refresh the page.';$('#grid').innerHTML='<div class="empty"><b>Prices could not load</b>Please refresh the page.</div>';return}
+ const draft=LS.get('kaapa-promo-draft');if(draft&&draft.shops){DRAFT=true;draft.shops.forEach(d=>{if(SHOPS[d.id])SHOPS[d.id]=Object.assign({},SHOPS[d.id],{promo:d.promo,affiliate:d.affiliate,delivery:d.delivery})})}
+ if(location.hash==='#promo-demo')applyDemo();
+ if(C&&C.pref){const s=LS.get('kaapa-data');if(s){D.fav=(s.fav||[]).filter(byId);D.alerts=(s.alerts||[]).filter(a=>byId(a.id))}}
+ const nShops=new Set(P.flatMap(p=>p.offers.map(o=>o.shop))).size,nOff=P.reduce((n,p)=>n+p.offers.length,0);
+ const upd=META.updated?fmtD(pd(META.updated)):'';
+ $('#stamp').textContent=`${P.length} products · ${nOff} live offers from ${nShops} shops · prices checked ${upd}`;
+ $('#fstamp').textContent=`Prices checked ${upd}. They can change at any time; the shop's price at checkout counts.`;
+ $('#gnote').textContent=`Prices from the shops' Latvian websites, checked ${upd}. Offers marked "seen in search results" may be older.`;
+ const hp=byId('af1w')||P[0];if(hp){const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);$('#hart').dataset.id=hp.id;$('#hart').innerHTML=draw(hp)+`<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)} · ${esc(hp.color)}</div>${o.slice(0,4).map((y,i)=>`<div class="${i?'':'w'}"><span>${esc(shopOf(y.x).name)}</span><b>${eur(y.t)}</b></div>`).join('')}</div>`}
+ $('#sgrid').innerHTML=SHOPLIST.map(s=>{const live=P.some(p=>p.offers.some(o=>o.shop===s.id));return`<div><b>${esc(s.name)}</b><span class="st ${live?'live':s.type==='store'?'store':''}">${live?'Live prices':s.type==='store'?'Riga store':'Feed pending'}</span><p>${esc(s.note)}</p>${s.where?`<small>${esc(s.where)}</small>`:''}</div>`}).join('');
+ renderDeals();all();route();
+ if(!C)renderConsent(false);
+ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/kaapa\.lv$|github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
+})();
 }
 </script>
 </body>

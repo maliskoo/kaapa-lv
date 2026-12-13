@@ -1,0 +1,4 @@
+{
+ "_help": "Public product feeds. format: salidzini | kurpirkt | google | awin. Many Latvian shops already publish a salidzini.lv or kurpirkt.lv XML feed: ask them for its address and add it here. Private affiliate feed URLs (with API keys) go into the repository secret FEEDS_JSON instead, in the same format as the list below.",
+ "feeds": []
+}
