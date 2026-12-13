@@ -41,7 +41,7 @@ from html import unescape
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
 from pipeline import match, variant_conflict  # noqa: E402
-from catalog import make_product, url_has_brand  # noqa: E402
+from catalog import make_product, url_has_brand, model_name, canon_brand, category  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
@@ -552,6 +552,14 @@ def run(shops, max_pages):
     for p in products:  # offers nobody could confirm for a month are removed; empty automatic products too
         p["offers"] = [o for o in p["offers"] if (o.get("checked") or TODAY) >= cutoff]
     pj["products"] = products = [p for p in products if p["offers"] or not p.get("auto")]
+    for p in products:  # automatic products: keep names and categories in step with the latest cleaning rules
+        if p.get("auto") and p["offers"]:
+            t = p["offers"][0].get("title", "")
+            nm = model_name(t, canon_brand(p["brand"], t) or "")
+            if nm:
+                p["name"] = nm
+            p["cat"] = category(t, p["offers"][0]["url"])
+    products[:] = [p for p in products if not p.get("auto") or (p["name"] and p["cat"] in ("shoes", "jeans", "jacket", "hoodie", "apparel"))]
     for p in products:  # the product photo must come from one of its current offers (not from a removed wrong match)
         imgs = [o["image"] for o in p["offers"] if o.get("image")]
         if imgs and p.get("image") not in imgs:

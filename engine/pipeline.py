@@ -243,7 +243,7 @@ def check_links(products):
 SHOPNAMES = {}
 
 
-CAT_LV = {"shoes": "Apavi", "jeans": "Džinsi", "jacket": "Jakas", "hoodie": "Džemperi"}
+CAT_LV = {"shoes": "Apavi", "jeans": "Džinsi", "jacket": "Jakas", "hoodie": "Džemperi", "apparel": "Citi"}
 COLOUR_LV = {"white": "balta", "black": "melna", "grey": "pelēka", "navy": "tumši zila", "blue": "zila", "green": "zaļa", "beige": "bēša",
              "red": "sarkana", "brown": "brūna", "pink": "rozā", "yellow": "dzeltena", "orange": "oranža", "purple": "violeta", "multi": "daudzkrāsaina"}
 

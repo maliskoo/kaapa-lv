@@ -425,7 +425,7 @@ dialog.dr{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BG='#e2dfd9';
-const CATN={shoes:'Sneakers',jeans:'Jeans',jacket:'Jackets',hoodie:'Hoodies'};
+const CATN={shoes:'Sneakers',jeans:'Jeans',jacket:'Jackets',hoodie:'Hoodies',apparel:'Other'};
 const SYN={weiss:'white',balts:'white',balta:'white',schwarz:'black',melns:'black',melna:'black',grau:'grey',gray:'grey',peleks:'grey',zils:'blue',zila:'blue',denim:'jeans',zals:'green',sneakers:'shoes',sneaker:'shoes',trainers:'shoes',kedas:'shoes',dzinsi:'jeans',jaka:'jacket',puffer:'jacket',hudijs:'hoodie',hoody:'hoodie'};
 const BASE=c=>{c=c.toLowerCase();for(const k of ['white','black','navy','grey','green','blue','cream','indigo'])if(c.startsWith(k)||c.includes(k))return k==='indigo'?'blue':k==='cream'?'white':k;return c.split(/[ /]/)[0]};
 const SW={white:'#f4f3ef',black:'#1c1c1e',navy:'#24305a',grey:'#8d8d92',green:'#4f6a45',blue:'#5e7fae'};

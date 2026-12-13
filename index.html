@@ -425,7 +425,7 @@ dialog.dr{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BG='#e2dfd9';
-const CATN={shoes:'Apavi',jeans:'Džinsi',jacket:'Jakas',hoodie:'Džemperi'};
+const CATN={shoes:'Apavi',jeans:'Džinsi',jacket:'Jakas',hoodie:'Džemperi',apparel:'Citi'};
 const CLV={white:'balta',black:'melna',grey:'pelēka',navy:'tumši zila',blue:'zila',green:'zaļa',beige:'bēša',red:'sarkana',brown:'brūna',pink:'rozā',yellow:'dzeltena',orange:'oranža',purple:'violeta',multi:'daudzkrāsaina',cream:'krēmkrāsa',indigo:'indigo',rinse:'tumši zila',stone:'gaiša'};
 const col=c=>String(c||'').split('/').map(x=>CLV[x.trim().toLowerCase()]||x).join(' / ');
 const SYN={weiss:'white',balts:'white',balta:'white',schwarz:'black',melns:'black',melna:'black',grau:'grey',gray:'grey',peleks:'grey',zils:'blue',zila:'blue',denim:'jeans',zals:'green',sneakers:'shoes',sneaker:'shoes',trainers:'shoes',kedas:'shoes',dzinsi:'jeans',jaka:'jacket',puffer:'jacket',hudijs:'hoodie',hoody:'hoodie',apavi:'shoes',dzemperis:'hoodie',dzemperi:'hoodie',jakas:'jacket',kurpes:'shoes',bals:'white',balti:'white',melni:'black',sarkans:'red',sarkana:'red',bezs:'beige',besa:'beige',bruns:'brown',zala:'green',zali:'green',peleki:'grey',peleka:'grey',roza:'pink'};

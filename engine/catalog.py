@@ -28,7 +28,7 @@ BRANDS = {
     "jack & jones": "Jack & Jones", "jack jones": "Jack & Jones", "under armour": "Under Armour", "guess": "GUESS",
 }
 CANON = {"carhartt": "carhartt wip", "levi's": "levis", "dr martens": "dr. martens", "jack jones": "jack & jones", "boss": "hugo boss"}
-SUPPORTED = ("shoes", "jeans", "jacket", "hoodie")
+SUPPORTED = ("shoes", "jeans", "jacket", "hoodie", "apparel")
 
 
 def canon_brand(raw: str, name: str = "") -> str | None:
@@ -55,38 +55,58 @@ def url_has_brand(url: str) -> bool:
 
 SHOP_WORDS = [
     # Latvian shop wording
-    "brivā laika apavi", "brīvā laika apavi", "sporta apavi", "skriešanas apavi", "augstie sporta apavi", "zemie sporta apavi",
-    "zemie brīvā laika apavi", "augstie brīvā laika apavi", "apavi", "kedas", "zābaki", "džinsi", "džemperis", "jaka", "virsjaka",
-    "ziemas jaka", "starpsezonu jaka", "parka", "mētelis", "jaka ar kapuci", "sporta džemperis", "džemperis ar kapuci", "zemie", "augstie",
-    "vīriešu", "sieviešu", "bērnu", "unisex",
+    "brīvā laika apavi", "sporta apavi", "skriešanas apavi", "augstie sporta apavi", "zemie sporta apavi", "zemie brīvā laika apavi",
+    "augstie brīvā laika apavi", "zāles apavi", "pārgājienu apavi", "futbola apavi", "basketbola apavi", "treniņa apavi", "apavi", "kedas",
+    "džinsi", "džemperis ar kapuci", "sporta džemperis", "džemperis", "jaka ar kapuci", "ziemas jaka", "starpsezonu jaka", "āra jaka",
+    "virsjaka", "jaka", "parka", "mētelis", "zemie", "augstie", "vīriešu", "sieviešu", "bērnu", "unisex", "zāles", "treniņa", "futbola",
+    "skriešanas", "pārgājienu", "basketbola", "piegulošs", "pakapēniski sašaurināts piegriezums", "taisns piegriezums", "brīvs piegriezums",
+    "big & tall", "sportland", "bikses", "cimdi", "sandales", "džemperi", "jakas", "zābaki", "treniņtērpi", "treniņtērps", "šorti",
+    "zeķes", "cepure", "soma", "mugursoma", "krekls", "t-krekls", "veste", "legingi",
     # English shop wording
+    "men's", "women's", "kid's", "kids'", "mens", "womens", "kids", "men", "women", "boys", "girls", "junior",
+    "trail running", "running", "hiking", "training", "walking", "football", "low-top", "high-top", "lace up",
     "sneakers", "sneaker", "trainers", "shoes", "shoe", "hoodie", "hooded sweatshirt", "sweatshirt", "jacket", "jeans",
-    "mens", "men's", "womens", "women's", "kids", "originals", "sportswear", "performance", "lifestyle",
+    "originals", "sportswear", "performance", "lifestyle",
 ]
-KEEP_UPPER = {"og", "gtx", "lx", "se", "sp", "nn", "xt", "wip", "ii", "iii", "iv", "gs", "td", "ps", "lv8", "prm", "x"}
+KEEP_UPPER = {"og", "gtx", "lx", "se", "sp", "nn", "xt", "wip", "ii", "iii", "iv", "gs", "ps", "td", "lv8", "prm", "x", "cs", "tr", "gt", "ess", "rs", "xc", "sg", "fg", "ag", "tf", "ic"}
+NOT_CLOTHES = re.compile(r"\b(socks?|sox|zeķ\w*|zek\w*|tracksuit|treniņtērp\w*|trenintērp\w*|set|pants?|bikses|shorts?|šort\w*|sort\w*|leggings?|tights|cap|cepure|beanie|bag|soma|backpack|mugursoma|gloves?|cimdi\w*|ball|bumba|insoles?|zolīt\w*|laces|šņores|sandal\w*|slides?|čības|flip.?flops?|t-shirt|tee|krekls|top|bra|krūšturis|swim\w*|peld\w*)\b", re.I)
+WINTER = re.compile(r"\b(sniega|ziemas)\b", re.I)
 
 
-def model_name(name: str, brand: str) -> str:
-    """Shop title -> clean model name. "ADIDAS ORIGINALS Brīvā laika apavi 'SAMBA OG'" -> "Samba OG"."""
-    s = re.sub(r"\s+", " ", re.sub(r"[®™©]", "", name or "")).strip()
-    m = re.search(r"['‘’\"“”]([^'‘’\"“”]{2,60})['‘’\"“”]", s)
-    if m:  # About You puts the model in quotes
-        s = m.group(1)
-    s = re.split(r"\s+[-–|]\s+", s)[0]  # Zalando: "MODEL UNISEX - Sporta apavi - black"
-    words_out = [N.norm_text(w) for w in SHOP_WORDS]
-    aliases = [N.norm_text(a) for a, c in N.BRAND_ALIASES.items() if c == brand] + [N.norm_text(k) for k, c in BRANDS.items() if CANON.get(k, k) == brand]
-    for w in sorted(set(aliases + words_out), key=len, reverse=True):
-        rx = re.compile(rf"(?<![\w]){re.escape(w)}(?![\w])", re.I)
+def _strip_words(s: str, words) -> str:
+    for w in sorted(set(words), key=len, reverse=True):
+        rx = re.compile(rf"(?<![\w']){re.escape(w)}(?![\w])", re.I)
         while True:  # match without accents, cut in the original (same length for Latvian letters)
             plain = N.strip_accents(s)
             mm = rx.search(plain) if len(plain) == len(s) else rx.search(s)
             if not mm:
                 break
             s = s[:mm.start()] + " " + s[mm.end():]
-    s = re.sub(r"\s+", " ", s).strip(" -·,|/")
-    if not s:
+    return s
+
+
+def model_name(name: str, brand: str) -> str:
+    """Shop title -> clean model name. "ADIDAS ORIGINALS Brīvā laika apavi 'SAMBA OG'" -> "Samba OG"."""
+    s = re.sub(r"[´’`‘]", "'", name or "")
+    s = re.sub(r"\s+", " ", re.sub(r"[®™©]", "", s)).strip()
+    outside = s
+    quoted = re.findall(r"(?:^|\s)['\"“]([^'\"”]{2,60})['\"”](?=\s|$|\))", s)
+    if quoted:  # About You puts the model in quotes: take the last quoted part
+        s = quoted[-1]
+        if WINTER.search(outside) and "winter" not in s.lower():
+            s += " Winter"
+    s = re.split(r"\s+[-–|]\s+|,\s", s)[0]  # Zalando "MODEL - Sporta apavi - black", MySport "Model Men's Shoes, black"
+    s = re.sub(r"\((big & tall|kids?)\)", " ", s, flags=re.I)
+    words_out = [N.norm_text(w) for w in SHOP_WORDS] + [w.lower() for w in SHOP_WORDS]
+    aliases = [N.norm_text(a) for a, c in N.BRAND_ALIASES.items() if c == brand] + [N.norm_text(k) for k, c in BRANDS.items() if CANON.get(k, k) == brand]
+    aliases += [a.replace("'", "") for a in aliases if "'" in a]
+    s = _strip_words(s, aliases)
+    s = re.sub(r"^\s*w'\s*", "W' ", s, flags=re.I)  # Carhartt WIP women's line "W' Saledo"
+    s = _strip_words(s, words_out)
+    s = re.sub(r"\s+", " ", s).strip(" -·,|/()'")
+    if not s or N.norm_text(s) in {"w", "w'", "m", "s", "vest", "x"}:
         return ""
-    shout = s.upper() == s
+    shout = sum(1 for w in s.split() if w.isupper() and len(w) > 2) >= max(1, len(s.split()) // 2)
     out = []
     for w in s.split(" "):
         lw = w.lower()
@@ -95,7 +115,7 @@ def model_name(name: str, brand: str) -> str:
         elif any(ch.isdigit() for ch in w):
             out.append(lw if len(w) <= 6 else w)
         elif shout or w.islower():
-            out.append(w[:1].upper() + w[1:].lower())
+            out.append("-".join(x[:1].upper() + x[1:].lower() for x in w.split("-")))
         else:
             out.append(w)
     return " ".join(out)
@@ -123,12 +143,19 @@ def article_code(brand: str, *texts: str) -> str:
     return a
 
 
+def category(name: str, url: str = "") -> str:
+    """shoes | jeans | jacket | hoodie, or apparel for everything else (socks, trousers, t-shirts, bags...)."""
+    if NOT_CLOTHES.search(N.strip_accents(name or "") + " " + (name or "")):
+        return "apparel"
+    return N.guess_category(f"{name} {url}")
+
+
 def make_product(r: dict, url: str, existing_ids: set) -> tuple[dict | None, str]:
     """Product from a parsed page, or (None, reason)."""
     brand = canon_brand(r.get("brand", ""), r.get("name", ""))
     if not brand:
         return None, "brand not followed"
-    cat = N.guess_category(f"{r.get('name', '')} {url}")
+    cat = category(r.get("name", ""), url)
     if cat not in SUPPORTED:
         return None, f"category {cat}"
     color, color2 = N.norm_color(r.get("color") or "")
