@@ -53,7 +53,7 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 @media(max-width:900px){header .wrap{flex-wrap:wrap;gap:0 12px}.cats{order:3;flex-basis:100%;overflow-x:auto;padding-bottom:6px}.me span{display:none}}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#top" aria-label="kaapa.lv home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8.4" r="2.5"/><path d="M16 10.9v1.9L6.6 21.3a1.3 1.3 0 0 0 .9 2.3h17a1.3 1.3 0 0 0 .9-2.3L16 12.8"/></g></svg>kaapa<small>.lv</small></a>
+  <a class="logo" href="#top" aria-label="kaapa.lv home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8.4" r="2.5"/><path d="M16 10.9v1.9L6.6 21.3a1.3 1.3 0 0 0 .9 2.3h17a1.3 1.3 0 0 0 .9-2.3L16 12.8"/></g></svg>kaapa</a>
   <nav class="cats" aria-label="Categories"><button data-act="nav" data-v="shoes">Sneakers</button><button data-act="nav" data-v="jeans">Jeans</button><button data-act="nav" data-v="jacket">Jackets</button><button data-act="nav" data-v="hoodie">Hoodies</button><button data-act="nav" data-v="sale" class="sale">Real discounts</button></nav>
   <div class="me">
     <button data-act="drawer" data-v="saved" aria-label="Saved items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>Saved</span><i id="nsaved"></i></button>
@@ -159,6 +159,9 @@ input[type=range]{width:100%;accent-color:var(--car);height:32px}
 .card .open{all:unset;cursor:pointer;display:flex;flex-direction:column;flex:1}
 .card .open:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:14px}
 .card svg.pic{display:block;width:100%;height:auto}
+.ph{position:relative;display:block;line-height:0}.ph>svg{display:block;width:100%;height:auto}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .25s}
+.ph img.on{opacity:1}
 .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
 .cb small{color:var(--mute);font-weight:600;font-size:13px}
 .cb b{font-weight:600;line-height:1.25}
@@ -266,8 +269,8 @@ footer li button:hover,footer li a:hover{text-decoration:underline}
   <div class="fcols">
     <div><div class="fl"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><g fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8.4" r="2.5"/><path d="M16 10.9v1.9L6.6 21.3a1.3 1.3 0 0 0 .9 2.3h17a1.3 1.3 0 0 0 .9-2.3L16 12.8"/></g></svg>kaapa</div><p>Compares clothing prices across shops that deliver to Latvia or have a store in Riga, and finds the exact same item.</p></div>
     <div><h3>Browse</h3><ul><li><button data-act="nav" data-v="shoes">Sneakers</button></li><li><button data-act="nav" data-v="jeans">Jeans</button></li><li><button data-act="nav" data-v="jacket">Jackets</button></li><li><button data-act="nav" data-v="hoodie">Hoodies</button></li><li><button data-act="nav" data-v="sale">Real discounts</button></li></ul></div>
-    <div><h3>Help</h3><ul><li><a href="#how">How matching works</a></li><li><a href="#shops">Shops we compare</a></li><li><button data-act="drawer" data-v="alerts">Price alerts</button></li><li><a href="feed.xml">Price drops (RSS)</a></li></ul></div>
-    <div><h3>Your data</h3><ul><li><button data-act="ck-open">Cookie settings</button></li><li><button data-act="ck-forget">Delete my saved data</button></li></ul><p>Shop links can earn kaapa a commission. It never changes the order of prices.</p></div>
+    <div><h3>Help</h3><ul><li><a href="#how">How matching works</a></li><li><a href="#shops">Shops we compare</a></li><li><button data-act="drawer" data-v="alerts">Price alerts</button></li><li><a href="feed.xml">Price drops (RSS)</a></li><li><a href="bot.html">How we read prices</a></li></ul></div>
+    <div><h3>Your data</h3><ul><li><button data-act="ck-open">Cookie settings</button></li><li><button data-act="ck-forget">Delete my saved data</button></li><li><a href="privacy.html">Privacy policy</a></li></ul><p>Shop links can earn kaapa a commission. It never changes the order of prices.</p></div>
   </div>
   <div class="fbase"><span>kaapa.lv</span><span id="fstamp"></span></div>
 </div></footer>
@@ -447,9 +450,13 @@ function door(o){const s=shopOf(o),pr=promoOf(s);let v=o.price,saved=0;if(promoA
  return{total:Math.round((v+ship)*100)/100,saved,ship,shipTxt,pr}}
 function realDisc(o){return o.ref&&o.price<o.ref?Math.round((1-o.price/o.ref)*100):0}
 function affLink(o){const s=shopOf(o),l=(s.affiliate||{}).link;return l?l.replace('{url}',encodeURIComponent(o.url)):o.url}
-function fresh(o){if(o.how==='search')return['old','Seen in search results · check today\'s price'];if(!o.checked)return['old','Date unknown'];const d=pd(o.checked),age=Math.round((pd(today)-d)/864e5);return[age>7?'old':'',`Checked ${age<=0?'today':age===1?'yesterday':fmtD(d)}`]}
+function fresh(o){if(o.inStock===false)return['old','Sold out at the last check'];if(o.how==='search')return['old','Seen in search results · check today\'s price'];if(!o.checked)return['old','Date unknown'];const d=pd(o.checked),age=Math.round((pd(today)-d)/864e5);return[age>7?'old':'',`Checked ${age<=0?'today':age===1?'yesterday':fmtD(d)}`]}
 
 // ---------- drawings (brand-neutral packshots)
+function photoOf(p){return p.image||(p.offers.find(o=>o.image)||{}).image||''}
+function pic(p,cls){const src=photoOf(p);return src?`<span class="ph ${cls||''}">${draw(p,0,'pic')}<img src="${esc(src)}" alt="${esc(p.brand+' '+p.name+', '+p.color)}" loading="lazy" referrerpolicy="no-referrer"></span>`:draw(p,0,cls)}
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.parentNode.classList.contains('ph'))e.target.classList.add('on')},true);
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.parentNode&&e.target.parentNode.classList.contains('ph'))e.target.remove()},true);
 function draw(p,w,cls){const [a,b,c]=p.hex,sh='rgba(0,0,0,.13)',hl='rgba(255,255,255,.35)';let g='';
  if(p.cat==='shoes'){g=`<ellipse cx="205" cy="256" rx="170" ry="12" fill="${sh}"/>
  <path d="M36 220 Q34 252 62 254 L352 254 Q374 252 372 226 L368 212 Z" fill="${b===a?'#fff':'#f1efe9'}"/><path d="M36 238 L372 238" stroke="${sh}" stroke-width="2"/>
@@ -521,17 +528,19 @@ function renderGrid(){
  $('#sort').value=F.sort;$('#sort').querySelector('[value=match]').hidden=!photo;
  if(!n){$('#grid').innerHTML=`<div class="empty"><b>Nothing matches these filters</b>Remove a filter above, or try "Samba", "Nuptse" or "501".</div>`;return}
  $('#grid').innerHTML=r.map(({p,offs,best,bd,d,m})=>`<article class="card">${d?`<span class="badge">−${d}%</span>`:''}
-  <button class="open" data-act="open" data-id="${esc(p.id)}">${draw(p,0,'pic')}<span class="cb"><small>${esc(p.brand)}</small><b>${esc(p.name)}</b><span class="cl">${esc(p.color)} · ${offs.length} shop${offs.length>1?'s':''}</span>
+  <button class="open" data-act="open" data-id="${esc(p.id)}">${pic(p,'pic')}<span class="cb"><small>${esc(p.brand)}</small><b>${esc(p.name)}</b><span class="cl">${esc(p.color)} · ${offs.length} shop${offs.length>1?'s':''}</span>
   ${m?`<span class="m">${m.score}% colour match</span>`:''}<span class="pr"><strong>${eur(bd)}</strong>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<span class="hint">at ${esc(shopOf(best).name)}</span></span></span></button>
   <button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${D.fav.includes(p.id)}" aria-label="Save ${esc(p.brand+' '+p.name)}">${heartSvg}</button></article>`).join('');
 }
 function renderDeals(){const r=P.map(rowOf).filter(x=>x&&x.d>0).sort((a,b)=>b.d-a.d).slice(0,10);
- $('#drow').innerHTML=r.map(({p,best,bd,d})=>`<button class="dcard" data-act="open" data-id="${esc(p.id)}">${draw(p)}<span><small>${esc(p.brand)} · ${esc(p.color)}</small><b>${esc(p.name)}</b><em>${eur(bd)}</em><small>−${d}% vs ${best.refType==='avg30'?'30-day average':'previous price'} at ${esc(shopOf(best).name)}</small></span></button>`).join('')}
+ $('#drow').innerHTML=r.map(({p,best,bd,d})=>`<button class="dcard" data-act="open" data-id="${esc(p.id)}">${pic(p)}<span><small>${esc(p.brand)} · ${esc(p.color)}</small><b>${esc(p.name)}</b><em>${eur(bd)}</em><small>−${d}% vs ${best.refType==='avg30'?'30-day average':'previous price'} at ${esc(shopOf(best).name)}</small></span></button>`).join('')}
 function counts(){$('#nsaved').textContent=D.fav.length||'';const hit=D.alerts.filter(a=>alertNow(a)<=a.target).length;$('#nalerts').textContent=D.alerts.length?(hit?`${hit}!`:D.alerts.length):''}
 function all(){renderFilters();renderGrid();renderPhoto();counts()}
 
 // ---------- product dialog
 function openProduct(id){const p=byId(id);if(!p)return;cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();if(location.hash!=='#p-'+id)location.hash='p-'+id}
+function sizeLine(p){const m={};p.offers.forEach(o=>Object.entries(o.sizes||{}).forEach(([s,ok])=>{if(ok)(m[s]=m[s]||[]).push(shopOf(o).name)}));const ks=Object.keys(m).sort((a,b)=>parseFloat(a.replace(/[^0-9.]/g,''))-parseFloat(b.replace(/[^0-9.]/g,''))||a.localeCompare(b));
+ return ks.length?`<p class="hint">In stock at the last check: ${ks.map(k=>`<b style="color:var(--ink)">${esc(k)}</b>`).join(', ')}. Confirm your size at the shop.</p>`:`<p class="hint">Sizes and stock change by the hour, so pick your size at the shop.</p>`}
 function histBlock(p){const h=(HIST[p.id]||[]).filter(x=>x&&x[1]);if(h.length<2)return`<p>Price history starts building from ${h.length?fmtD(pd(h[0][0])):'today'}: kaapa records the lowest price every day.</p>`;
  const vals=h.map(x=>x[1]),lo=Math.min(...vals),hi=Math.max(...vals),now=vals[vals.length-1],n=h.length-1;
  const pts=h.map((x,i)=>`${(i/n*300).toFixed(1)},${(8+(hi-x[1])/(hi-lo||1)*84).toFixed(1)}`).join(' ');const ly=(8+(hi-lo)/(hi-lo||1)*84).toFixed(1);
@@ -545,11 +554,11 @@ function renderProduct(){const p=byId(cur);if(!p)return;
  const best=offs[0];const max=Math.max(...offs.map(o=>o.price));
  const fav=D.fav.includes(p.id);const al=D.alerts.find(a=>a.id===p.id);const nowP=best.dd.total;
  $('#pdin').innerHTML=`${DEMO||DRAFT?`<div class="demo">${DRAFT?'Preview of promo codes from the owner page. Only you see this.':'Example promo codes for this preview. They are not real codes.'}</div>`:''}
- <div class="dtop"><div class="fig">${draw(p)}<span class="tag">${p.offers.length} shop${p.offers.length>1?'s':''}</span><button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="Save">${heartSvg}</button></div>
+ <div class="dtop"><div class="fig">${pic(p)}<span class="tag">${p.offers.length} shop${p.offers.length>1?'s':''}</span><button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="Save">${heartSvg}</button></div>
  <div class="info"><div class="br">${esc(p.brand)} · ${CATN[p.cat]}</div><h2>${esc(p.name)}</h2><div class="code">${p.code?`Article number <b>${esc(p.code)}</b> · `:''}colour <b>${esc(p.color)}</b></div>
  <div class="best"><span class="p">${eur(nowP)}</span><span>to your door at ${esc(shopOf(best).name)}</span>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<small>${esc([best.dd.saved?`includes code ${best.dd.pr.code} (−${eur(best.dd.saved)})`:'',best.dd.shipTxt].filter(Boolean).join(' · '))||'Shop price'}</small></div>
  ${fam.length>1?`<div class="lab">Colour</div><div class="cols">${fam.map(f=>`<button data-act="open" data-id="${esc(f.id)}" aria-pressed="${f.id===p.id}" aria-label="${esc(f.color)}" title="${esc(f.color)}"><span style="background:${f.hex[0]}"></span></button>`).join('')}</div>`:''}
- <div class="lab">Size</div><p class="hint">Sizes and stock change by the hour, so pick your size at the shop. Sizes appear here once a shop's feed is connected.</p>
+ <div class="lab">Size</div>${sizeLine(p)}
  <div class="acts"><button data-act="share">Copy link to this item</button></div>
  </div></div>
  <div class="offers"><h3>Prices, cheapest to your door first</h3><p class="sub">Under each shop: what the shop calls it, when the price was checked, and why we know it is the same item.</p>
@@ -592,7 +601,7 @@ function renderDrawer(){
 // ---------- cookie consent
 function renderConsent(open){const el=$('#consent');const c=C||{pref:false,ana:false,mkt:false};
  el.innerHTML=`<h2 id="ckt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-4-4 1 1 0 0 0-1-1Z"/><circle cx="8.5" cy="10" r="1.3" fill="#fff"/><circle cx="12" cy="15.5" r="1.3" fill="#fff"/><circle cx="16" cy="13" r="1" fill="#fff"/></svg>Cookies on kaapa.lv</h2>
- <p>We need a few cookies to run the site. With your permission we also remember your saved items and price alerts, count visits anonymously, and tell partner shops that you came from kaapa, which earns us a commission. You can change this any time under Cookie settings in the footer.</p>
+ <p>We need a few cookies to run the site. With your permission we also remember your saved items and price alerts, count visits anonymously, and tell partner shops that you came from kaapa, which earns us a commission. You can change this any time under Cookie settings in the footer. <a href="privacy.html">Privacy policy</a></p>
  ${open?`<div class="cks">
   <label><b>Necessary</b><small>Keep the site working and remember this choice.</small><input type="checkbox" checked disabled aria-label="Necessary, always on"></label>
   <label><b>Preferences</b><small>Remember your saved items and price alerts on this device.</small><input type="checkbox" id="ck-pref" ${c.pref?'checked':''}></label>
@@ -708,8 +717,8 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
  const upd=META.updated?fmtD(pd(META.updated)):'';
  $('#stamp').textContent=`${P.length} products · ${nOff} live offers from ${nShops} shops · prices checked ${upd}`;
  $('#fstamp').textContent=`Prices checked ${upd}. They can change at any time; the shop's price at checkout counts.`;
- $('#gnote').textContent=`Prices from the shops' Latvian websites, checked ${upd}. Offers marked "seen in search results" may be older.`;
- const hp=byId('af1w')||P[0];if(hp){const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);$('#hart').dataset.id=hp.id;$('#hart').innerHTML=draw(hp)+`<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)} · ${esc(hp.color)}</div>${o.slice(0,4).map((y,i)=>`<div class="${i?'':'w'}"><span>${esc(shopOf(y.x).name)}</span><b>${eur(y.t)}</b></div>`).join('')}</div>`}
+ $('#gnote').textContent=`Prices are read every morning from the shops' Latvian websites (last update ${upd}). Offers marked "seen in search results" may be older.`;
+ const hp=byId('af1w')||P[0];if(hp){const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);$('#hart').dataset.id=hp.id;$('#hart').innerHTML=pic(hp)+`<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)} · ${esc(hp.color)}</div>${o.slice(0,4).map((y,i)=>`<div class="${i?'':'w'}"><span>${esc(shopOf(y.x).name)}</span><b>${eur(y.t)}</b></div>`).join('')}</div>`}
  $('#sgrid').innerHTML=SHOPLIST.map(s=>{const live=P.some(p=>p.offers.some(o=>o.shop===s.id));return`<div><b>${esc(s.name)}</b><span class="st ${live?'live':s.type==='store'?'store':''}">${live?'Live prices':s.type==='store'?'Riga store':'Feed pending'}</span><p>${esc(s.note)}</p>${s.where?`<small>${esc(s.where)}</small>`:''}</div>`}).join('');
  renderDeals();all();route();
  if(!C)renderConsent(false);

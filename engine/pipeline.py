@@ -114,7 +114,9 @@ def match(row, products):
         code = (p.get("code") or "").upper()
         if code and len(code) >= 5 and (code in blob or code.replace("-", "_") in blob or code.replace("-", "") in blob.replace("-", "")):
             return p, "B", f"Article number {p['code']} in the shop's product data"
-    rc, _ = N.norm_color(row["color"] or row["name"])
+    rc, rc2 = N.norm_color(row["color"] or row["name"])
+    if row["color"] and not rc2:
+        rc2 = N.norm_color(row["name"])[1] if N.norm_color(row["name"])[0] == rc else None
     rt = tokens(row["name"])
     for p in products:
         if brand and N.norm_brand(p["brand"]) != brand:
@@ -125,8 +127,8 @@ def match(row, products):
             continue
         if not pt or len(pt & rt) / len(pt) < 1:
             continue
-        pc, _ = N.norm_color(p["color"])
-        if pc and rc and pc == rc:
+        pc, pc2 = N.norm_color(p["color"])
+        if pc and rc and pc == rc and pc2 == rc2:  # both colours must agree: white != white/black
             return p, "N", "Model name and colour match"
     return None, None, None
 
@@ -196,18 +198,53 @@ def check_links(products):
 
 
 # ----------------------------------------------------------------------------- outputs
+SHOPNAMES = {}
+
+
 def write_pages(products, updated):
+    """One real page per product: readable content + schema.org Product/AggregateOffer for search engines."""
     os.makedirs(os.path.join(ROOT, "p"), exist_ok=True)
+    try:
+        for s_ in json.load(open(os.path.join(DATA, "shops.json"), encoding="utf-8"))["shops"]:
+            SHOPNAMES[s_["id"]] = s_["name"]
+    except Exception:
+        pass
     live = [p for p in products if p["offers"]]
+    keep = {f'{p["id"]}.html' for p in live}
+    for f in os.listdir(os.path.join(ROOT, "p")):
+        if f.endswith(".html") and f not in keep:
+            os.remove(os.path.join(ROOT, "p", f))
     for p in live:
-        lo = min(o["price"] for o in p["offers"])
-        title = f'{p["brand"]} {p["name"]} ({p["color"]}) from €{lo:.2f}'
-        desc = f'Compare {len(p["offers"])} shop price{"s" if len(p["offers"]) > 1 else ""} for {p["brand"]} {p["name"]} in {p["color"]} on kaapa.lv.'
+        offs = sorted(p["offers"], key=lambda o: o["price"])
+        lo, hi = offs[0]["price"], offs[-1]["price"]
+        img = p.get("image") or next((o.get("image") for o in offs if o.get("image")), "")
+        title = f'{p["brand"]} {p["name"]} {p["color"]}: compare prices from €{lo:.2f}'
+        desc = f'{p["brand"]} {p["name"]} in {p["color"]} at {len(offs)} shop{"s" if len(offs) > 1 else ""} in Latvia, from €{lo:.2f}. Prices checked {updated}.'
+        ld = {"@context": "https://schema.org", "@type": "Product", "name": f'{p["brand"]} {p["name"]}', "brand": {"@type": "Brand", "name": p["brand"]},
+              "color": p["color"], "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": f"{lo:.2f}", "highPrice": f"{hi:.2f}",
+                                              "offerCount": len(offs), "offers": [{"@type": "Offer", "price": f'{o["price"]:.2f}', "priceCurrency": "EUR", "url": o["url"],
+                                                                                    "seller": {"@type": "Organization", "name": SHOPNAMES.get(o["shop"], o["shop"])}} for o in offs]}}
+        if p.get("code"):
+            ld["mpn"] = p["code"]
+        if img:
+            ld["image"] = img
+        if p.get("eans"):
+            ld["gtin13"] = p["eans"][0]
+        rows = "".join(f'<tr><td>{escape(SHOPNAMES.get(o["shop"], o["shop"]))}</td><td><b>€{o["price"]:.2f}</b></td><td>{escape(o.get("checked") or "")}</td>'
+                       f'<td><a href="{escape(o["url"])}" rel="nofollow sponsored noopener" target="_blank">Go to shop</a></td></tr>' for o in offs)
         html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · kaapa.lv</title><meta name="description" content="{escape(desc)}">
+<title>{escape(title)} · kaapa</title><meta name="description" content="{escape(desc)}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{SITE}/p/{p['id']}.html">
-<link rel="canonical" href="{SITE}/p/{p['id']}.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta http-equiv="refresh" content="0; url=../#p-{p['id']}"></head><body><p><a href="../#p-{p['id']}">{escape(title)}</a></p></body></html>"""
+{f'<meta property="og:image" content="{escape(img)}">' if img else ''}<link rel="canonical" href="{SITE}/p/{p['id']}.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#16110f;background:#fff}}header{{background:#9e1b32;color:#fff;padding:14px 20px}}header a{{color:#fff;font-weight:800;text-decoration:none;font-size:22px}}
+main{{max-width:860px;margin:0 auto;padding:20px}}h1{{font-size:28px;line-height:1.15;margin:8px 0}}img{{max-width:100%;max-height:340px;display:block;margin:10px 0;object-fit:contain}}
+table{{width:100%;border-collapse:collapse;margin:16px 0}}td{{padding:10px 6px;border-top:1px solid #e8e2df}}td a{{color:#9e1b32;font-weight:700}}.cta{{display:inline-block;background:#9e1b32;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}}p{{color:#6b625f}}</style></head>
+<body><header><a href="../">kaapa</a></header><main><p>{escape(p["brand"])} · {escape(p["cat"])}</p><h1>{escape(p["brand"] + " " + p["name"])} ({escape(p["color"])})</h1>
+{f'<img src="{escape(img)}" alt="{escape(p["brand"] + " " + p["name"])}" referrerpolicy="no-referrer">' if img else ''}
+<p><b style="color:#9e1b32;font-size:22px">from €{lo:.2f}</b> at {len(offs)} shop{"s" if len(offs) > 1 else ""}{f" · article number {escape(p['code'])}" if p.get("code") else ""}</p>
+<table>{rows}</table><a class="cta" href="../#p-{p['id']}">Compare with promo codes and delivery on kaapa</a>
+<p>Prices are read from the shops' Latvian websites and can change at any time; the price at the shop's checkout counts.</p></main></body></html>"""
         with open(os.path.join(ROOT, "p", f'{p["id"]}.html'), "w", encoding="utf-8") as f:
             f.write(html)
     urls = [f"{SITE}/"] + [f'{SITE}/p/{p["id"]}.html' for p in live]
@@ -267,6 +304,7 @@ def main(argv=None):
     if refreshed:
         pj["updated"] = TODAY
         pj["source"] = "feeds"
+    if refreshed or any(o.get("checked") == TODAY for p in products for o in p["offers"]):
         for p in products:
             fresh = [o["price"] for o in p["offers"] if o.get("checked") == TODAY]
             if fresh:

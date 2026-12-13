@@ -1,0 +1,68 @@
+"""Reader parsing tests with page structures like the shops use (JSON-LD product data, og: tags)."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from reader import parse_page, wanted  # noqa: E402
+from pipeline import match  # noqa: E402
+
+ZALANDO_LIKE = """<html><head><meta property="og:image" content="https://img01.ztat.net/article/x.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"AIR FORCE 1 07 - Sporta apavi - white",
+"brand":{"@type":"Brand","name":"Nike Sportswear"},"color":"white","image":["https://img01.ztat.net/article/a.jpg"],
+"offers":[{"@type":"Offer","price":"107.95","priceCurrency":"EUR","availability":"http://schema.org/OutOfStock"},
+{"@type":"Offer","price":"107.95","priceCurrency":"EUR","availability":"http://schema.org/InStock"}]}</script></head></html>"""
+
+ABOUTYOU_LIKE = """<script type="application/ld+json">{"@type":"ProductGroup","name":"Nike Sportswear Zemie brīvā laika apavi 'Air Force 1 '07'",
+"brand":{"name":"Nike Sportswear"},"color":"balts","image":"https://cdn.aboutstatic.com/file/x.jpg",
+"hasVariant":[{"name":"Nike Sportswear Zemie brīvā laika apavi 'Air Force 1 '07' (balts, 42,5)","offers":{"price":99.9,"priceCurrency":"EUR","availability":"https://schema.org/InStock"}},
+{"name":"Nike Sportswear Zemie brīvā laika apavi 'Air Force 1 '07' (balts, 43)","offers":{"price":99.9,"priceCurrency":"EUR","availability":"https://schema.org/OutOfStock"}}]}</script>"""
+
+OG_ONLY = """<meta property="og:title" content="NEW BALANCE 530 · White"><meta property="og:image" content="https://ballzy.eu/media/x.jpg">
+<meta property="product:price:amount" content="99.00"><meta property="product:price:currency" content="EUR">"""
+
+PRODUCTS = [
+    dict(id="af1w", fam="af1", brand="Nike", name="Air Force 1 '07", cat="shoes", color="white", code="CW2288-111", offers=[]),
+    dict(id="af1wb", fam="af1", brand="Nike", name="Air Force 1 '07", cat="shoes", color="white/black", code="", offers=[]),
+]
+
+
+def test_jsonld_offer_list_takes_in_stock_price_and_image():
+    r = parse_page(ZALANDO_LIKE, "u")
+    assert r["price"] == 107.95 and r["in_stock"] and r["image"].endswith("a.jpg") and r["brand"] == "Nike Sportswear"
+
+
+def test_variants_give_sizes():
+    r = parse_page(ABOUTYOU_LIKE, "u", "shoes")
+    assert r["price"] == 99.9 and r["sizes"] == {"42.5": True, "43": False}
+
+
+def test_og_fallback():
+    r = parse_page(OG_ONLY, "u")
+    assert r["price"] == 99.0 and r["image"].endswith("x.jpg")
+
+
+def test_non_euro_or_empty_is_rejected():
+    assert parse_page(OG_ONLY.replace("EUR", "GBP"), "u") is None
+    assert parse_page("<html></html>", "u") is None
+
+
+def test_url_keywords():
+    assert wanted("https://ballzy.eu/en/product/air-force-1-07-cw2288-111-8-5-cnf", ["af1", "samba"]) == ["af1"]
+    assert wanted("https://www.mysport.lv/new-balance-530-white.html", ["nb530"]) == ["nb530"]
+    assert wanted("https://www.mysport.lv/asics-530-run.html", ["nb530"]) == []
+
+
+def row(name, color="", url="https://x.lv/p", mpn=""):
+    return dict(name=name, url=url, price=100, old=None, image="", brand="Nike", ean="", mpn=mpn, color=color, category="", stock="")
+
+
+def test_white_does_not_match_white_black():
+    p, tier, _ = match(row("AIR FORCE 1 07 - Sporta apavi - white/black"), PRODUCTS)
+    assert p["id"] == "af1wb" and tier == "N"
+    p, _, _ = match(row("AIR FORCE 1 07 - Sporta apavi - white", color="white"), PRODUCTS)
+    assert p["id"] == "af1w"
+
+
+def test_article_number_wins():
+    p, tier, _ = match(row("AIR FORCE 1 ´07", url="https://ballzy.eu/en/product/air-force-1-07-cw2288-111-8-5-cnf"), PRODUCTS)
+    assert p["id"] == "af1w" and tier == "B"

@@ -31,6 +31,16 @@ Shops with a code show a pop-up with the code and a "Copy code & go to shop" but
 then includes the discount. Expired codes switch off by themselves. To preview the pop-up without codes,
 open `kaapa.lv/#promo-demo`.
 
+## Daily price reader (no shop involvement needed)
+`engine/reader.py` runs every morning on GitHub Actions. It refreshes every offer on kaapa and discovers the same
+products at other shops through their sitemaps (Zalando: its search pages, because it publishes no sitemap).
+It reads the page's own product data: price, stock, sizes and the photo address.
+
+It obeys each shop's robots.txt, waits at least 3 s between requests, reads at most 120 pages per shop per day,
+stops on 403/429, and explains itself at kaapa.lv/bot.html (shops can opt out there). Shops it reads: Ballzy, About You,
+AiO.lv, MySport, Sportland (rendered in a headless browser) and Zalando. Sports Direct's robots.txt disallows
+product pages, so it is not read. Results per shop are saved in `data/products.json` → `reader`.
+
 ## Prices: how they stay fresh, for free
 This is how salidzini.lv and kurpirkt.lv do it: **shops send a product feed**, and the comparison site reads it every day.
 kaapa reads the same formats, so shops can reuse the feed they already have:

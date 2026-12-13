@@ -1,0 +1,467 @@
+"""
+kaapa price reader: reads public product pages of Latvian shops once a day, politely.
+
+Rules it always follows
+  * robots.txt of every shop is checked before each request; disallowed pages are never read
+  * at least 3 seconds between requests to the same shop (more if the shop's crawl-delay asks)
+  * identifies itself as "kaapa.lv price reader" with a link to https://kaapa.lv/bot.html
+  * stops reading a shop for the day after it answers 403/429 twice (= the shop does not want it)
+  * reads only what a visitor sees: name, price, availability, sizes, product photo address
+
+How it finds products
+  * refreshes every offer already on kaapa (known product page addresses)
+  * discovers new offers for kaapa's catalogue from the shops' own sitemaps (or, for Zalando,
+    which publishes none, its allowed search pages), filtered by model keywords
+  * remembers pages that did not match, so they are not re-read for 30 days
+
+Each run reads at most MAX_PAGES pages per shop; coverage grows day by day.
+Run: python engine/reader.py [--shops ballzy,aio] [--max 120]
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import os
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+import urllib.robotparser
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
+from html import unescape
+
+sys.path.insert(0, os.path.dirname(__file__))
+from matcher import normalize as N  # noqa: E402
+from pipeline import match  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+DATA = os.path.join(ROOT, "data")
+TODAY = date.today().isoformat()
+UA = "Mozilla/5.0 (compatible; kaapa.lv price reader/1.0; +https://kaapa.lv/bot.html)"
+ROBOTS_UA = "kaapa"
+MAX_PAGES = 120
+MIN_DELAY = 3.0
+
+SHOPS = {
+    "ballzy":   dict(base="https://ballzy.eu", sitemaps=["https://ballzy.eu/en/pub/media/sitemap/en_sitemap.xml"],
+                     product=r"^https://ballzy\.eu/en/(product/)?[a-z0-9-]+-cnf(\.html)?$", render="static"),
+    "aboutyou": dict(base="https://www.aboutyou.lv", sitemaps=["https://www.aboutyou.lv/sitemap/lv/sitemap-index.xml"],
+                     product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="static"),
+    "aio":      dict(base="https://aio.lv", sitemaps=["https://aio.lv/export/sitemap.xml"],
+                     product=r"^https://aio\.lv/(lv/|en/|ru/)?product--[^?#]+$", render="static"),
+    "mysport":  dict(base="https://www.mysport.lv", sitemaps=["https://www.mysport.lv/media/sitemap_lv.xml"],
+                     product=r"^https://www\.mysport\.lv/[^?#]+\.html$", render="static"),
+    "sportland": dict(base="https://sportland.lv", sitemaps=["https://sportland.lv/media/sitemap_LV.xml"],
+                      product=r"^https://sportland\.lv/product/[^?#]+$", render="browser"),
+    "zalando":  dict(base="https://www.zalando.lv", sitemaps=[],
+                     search=["https://www.zalando.lv/apavi/?q={q}", "https://www.zalando.lv/apgerbs/?q={q}"],
+                     product=r"^https://www\.zalando\.lv/[a-z0-9-]+-[a-z0-9]{9}-[a-z0-9]{3}\.html$", render="static"),
+}
+
+# Model keywords per product family. A URL is a candidate when it contains all words of one alternative.
+KEYS = {
+    "af1": [["air-force-1"]], "dunk": [["dunk-low"]], "am90": [["air-max-90"]], "samba": [["samba"]],
+    "gaz": [["gazelle"]], "gazcq": [["gazelle"]], "campus": [["campus-00s"], ["campus-00"]],
+    "nb530": [["new-balance", "530"], ["mr530"]], "nb550": [["new-balance", "550"], ["bb550"]], "nb9060": [["9060"]],
+    "chuck70h": [["chuck", "70"]], "chuck70l": [["chuck", "70"]], "oldskool": [["old-skool"]], "gel1130": [["gel-1130"], ["gel1130"]],
+    "l501": [["levi", "501"]], "l511": [["levi", "511"]], "ck90": [["90s", "straight"]], "nup": [["nuptse"]], "saik": [["saikuru"]],
+    "colp": [["puffect"]], "colp4": [["puffect"]], "club": [["nike", "club", "hood"], ["club-fleece"]], "chase": [["chase"]],
+    "caras": [["american-script"]], "tref": [["trefoil", "hood"]], "trefl": [["trefoil", "loose"]],
+}
+SEARCH_Q = {"af1": "nike air force 1 07", "dunk": "nike dunk low retro", "am90": "nike air max 90", "samba": "adidas samba og",
+            "gaz": "adidas gazelle", "campus": "adidas campus 00s", "nb530": "new balance 530", "nb550": "new balance 550",
+            "nb9060": "new balance 9060", "chuck70h": "converse chuck 70", "oldskool": "vans old skool", "gel1130": "asics gel-1130",
+            "l501": "levis 501 original", "l511": "levis 511 slim", "ck90": "calvin klein jeans 90s straight", "nup": "1996 retro nuptse",
+            "colp": "columbia puffect", "club": "nike club hoodie", "chase": "carhartt chase hoodie", "tref": "adidas trefoil hoodie"}
+
+
+# ----------------------------------------------------------------------------- polite HTTP
+class Polite:
+    def __init__(self, shop, cfg):
+        self.shop, self.cfg = shop, cfg
+        self.rp = urllib.robotparser.RobotFileParser(cfg["base"] + "/robots.txt")
+        self.delay, self.last, self.blocks, self.count = MIN_DELAY, 0.0, 0, 0
+        self.ok = True
+        try:
+            self.rp.read()
+            cd = self.rp.crawl_delay(ROBOTS_UA)
+            if cd:
+                self.delay = max(self.delay, float(cd))
+        except Exception as e:  # robots.txt unreachable -> do not read this shop today
+            log(shop, f"robots.txt unreachable ({e}); skipping shop")
+            self.ok = False
+
+    def allowed(self, url):
+        return self.ok and self.rp.can_fetch(ROBOTS_UA, url)
+
+    def get(self, url, binary=False):
+        if not self.allowed(url) or self.blocks >= 2:
+            return None
+        wait = self.last + self.delay - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        self.last = time.time()
+        self.count += 1
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "lv,en;q=0.8", "Accept-Encoding": "gzip"})
+        try:
+            with urllib.request.urlopen(req, timeout=45) as r:
+                raw = r.read()
+                if r.headers.get("Content-Encoding") == "gzip" or url.endswith(".gz"):
+                    try:
+                        raw = gzip.decompress(raw)
+                    except OSError:
+                        pass
+                return raw if binary else raw.decode(r.headers.get_content_charset() or "utf-8", errors="replace")
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429):
+                self.blocks += 1
+                log(self.shop, f"{e.code} on {url[:90]}" + (" - stopping for today" if self.blocks >= 2 else ""))
+            elif e.code not in (404, 410):
+                log(self.shop, f"HTTP {e.code} on {url[:90]}")
+            return {"gone": True} if e.code in (404, 410) else None
+        except Exception as e:
+            log(self.shop, f"error {type(e).__name__} on {url[:90]}")
+            return None
+
+
+_lock = threading.Lock()
+
+
+def log(shop, msg):
+    with _lock:
+        print(f"[{shop}] {msg}", flush=True)
+
+
+# ----------------------------------------------------------------------------- browser rendering (JS shops)
+class Browser:
+    """Shared headless Chromium for shops whose pages need JavaScript. Optional: needs `pip install playwright`."""
+    def __init__(self):
+        self.pw = self.browser = None
+        self.lock = threading.Lock()
+
+    def html(self, polite, url):
+        if not polite.allowed(url) or polite.blocks >= 2:
+            return None
+        with self.lock:
+            if self.browser is None:
+                try:
+                    from playwright.sync_api import sync_playwright
+                    self.pw = sync_playwright().start()
+                    self.browser = self.pw.chromium.launch()
+                except Exception as e:
+                    log(polite.shop, f"browser not available ({e})")
+                    return None
+            wait = polite.last + polite.delay - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            polite.last = time.time()
+            polite.count += 1
+            page = self.browser.new_page(user_agent=UA, locale="lv-LV")
+            try:
+                resp = page.goto(url, wait_until="networkidle", timeout=45000)
+                if resp and resp.status in (403, 429):
+                    polite.blocks += 1
+                    return None
+                if resp and resp.status in (404, 410):
+                    return {"gone": True}
+                page.wait_for_timeout(1500)
+                return page.content()
+            except Exception as e:
+                log(polite.shop, f"render error {type(e).__name__} on {url[:90]}")
+                return None
+            finally:
+                page.close()
+
+    def close(self):
+        try:
+            if self.browser:
+                self.browser.close()
+            if self.pw:
+                self.pw.stop()
+        except Exception:
+            pass
+
+
+# ----------------------------------------------------------------------------- page parsing
+LD_RE = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.S | re.I)
+META_RE = re.compile(r'<meta\s+[^>]*(?:property|name|itemprop)=["\']([^"\']+)["\'][^>]*content=["\']([^"\']*)["\']', re.I)
+META_RE2 = re.compile(r'<meta\s+[^>]*content=["\']([^"\']*)["\'][^>]*(?:property|name|itemprop)=["\']([^"\']+)["\']', re.I)
+
+
+def _walk(x):
+    if isinstance(x, list):
+        for i in x:
+            yield from _walk(i)
+    elif isinstance(x, dict):
+        yield x
+        for k in ("@graph", "mainEntity", "itemListElement", "item"):
+            if k in x:
+                yield from _walk(x[k])
+
+
+def _types(d):
+    t = d.get("@type", "")
+    return t if isinstance(t, list) else [t]
+
+
+def _num(v):
+    try:
+        return float(str(v).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
+def _img(v):
+    if isinstance(v, list):
+        v = v[0] if v else ""
+    if isinstance(v, dict):
+        v = v.get("url") or v.get("contentUrl") or ""
+    return v if isinstance(v, str) and v.startswith("http") else ""
+
+
+def _offers(o):
+    if isinstance(o, dict) and o.get("@type") == "AggregateOffer":
+        inner = o.get("offers")
+        return _offers(inner) if inner else [o]
+    return o if isinstance(o, list) else ([o] if isinstance(o, dict) else [])
+
+
+def parse_page(html, url, cat="shoes"):
+    """Returns {name, brand, price, currency, image, gtin, mpn, color, sizes, in_stock} or None."""
+    if not isinstance(html, str):
+        return None
+    meta = {k.lower(): unescape(v) for k, v in META_RE.findall(html)}
+    meta.update({k.lower(): unescape(v) for v, k in META_RE2.findall(html)})
+    prod = None
+    for block in LD_RE.findall(html):
+        try:
+            data = json.loads(block.strip())
+        except Exception:
+            continue
+        for d in _walk(data):
+            if any(t in ("Product", "ProductGroup", "IndividualProduct") for t in _types(d)):
+                prod = d
+                break
+        if prod:
+            break
+    r = dict(name="", brand="", price=None, currency="EUR", image="", gtin="", mpn="", color="", sizes={}, in_stock=None)
+    if prod:
+        r["name"] = unescape(str(prod.get("name") or ""))
+        b = prod.get("brand")
+        r["brand"] = (b.get("name") if isinstance(b, dict) else b) or ""
+        r["image"] = _img(prod.get("image"))
+        r["gtin"] = str(prod.get("gtin13") or prod.get("gtin") or prod.get("gtin12") or "")
+        r["mpn"] = str(prod.get("mpn") or prod.get("sku") or "")
+        r["color"] = str(prod.get("color") or "")
+        prices, stock = [], []
+        for o in _offers(prod.get("offers")):
+            p = _num(o.get("price") or o.get("lowPrice"))
+            if p:
+                prices.append(p)
+                r["currency"] = o.get("priceCurrency") or r["currency"]
+                stock.append("InStock" in str(o.get("availability", "InStock")))
+        for v in prod.get("hasVariant") or []:
+            if not isinstance(v, dict):
+                continue
+            vo = _offers(v.get("offers"))
+            vp = next((_num(o.get("price")) for o in vo if _num(o.get("price"))), None)
+            avail = any("InStock" in str(o.get("availability", "InStock")) for o in vo) if vo else None
+            size = v.get("size")
+            if not size:  # "Name (colour, 42,5)" -> "42,5": last ", "-separated part inside the final brackets
+                m = re.search(r"\(([^()]*)\)\s*$", str(v.get("name", "")))
+                size = m.group(1).split(", ")[-1] if m else None
+            if size:
+                s = N.norm_size(str(size), cat)
+                if s:
+                    r["sizes"][s] = bool(avail) or r["sizes"].get(s, False)
+            if vp:
+                prices.append(vp)
+                stock.append(bool(avail))
+            if not r["image"]:
+                r["image"] = _img(v.get("image"))
+        if prices:
+            instock = [p for p, s in zip(prices, stock) if s]
+            r["price"] = min(instock or prices)
+            r["in_stock"] = bool(instock)
+    if not r["name"]:
+        r["name"] = meta.get("og:title", "")
+    if not r["image"]:
+        r["image"] = meta.get("og:image", "") if meta.get("og:image", "").startswith("http") else ""
+    if r["price"] is None:
+        r["price"] = _num(meta.get("product:price:amount") or meta.get("og:price:amount") or meta.get("price"))
+        r["currency"] = meta.get("product:price:currency") or meta.get("pricecurrency") or r["currency"]
+    if not r["brand"]:
+        r["brand"] = meta.get("product:brand", "")
+    if not r["name"] or not r["price"] or str(r["currency"]).upper() != "EUR":
+        return None
+    r["price"] = round(r["price"], 2)
+    return r
+
+
+# ----------------------------------------------------------------------------- discovery
+def url_key(url):
+    return N.norm_text(url).replace("_", "-")
+
+
+def wanted(url, families):
+    u = url_key(url)
+    return [f for f in families if any(all(w in u for w in alt) for alt in KEYS.get(f, []))]
+
+
+def sitemap_urls(polite, url, depth=0, budget=[0]):
+    """Yields page URLs from a sitemap or sitemap index (recursive, size-capped)."""
+    if depth > 3 or budget[0] > 120_000_000:
+        return
+    raw = polite.get(url, binary=True)
+    if not isinstance(raw, (bytes, bytearray)):
+        return
+    budget[0] += len(raw)
+    text = raw.decode("utf-8", errors="replace")
+    locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)
+    if "<sitemapindex" in text:
+        prio = sorted(locs, key=lambda l: (0 if re.search(r"product|item|p-|pdp", l, re.I) else 1))
+        for child in prio[:60]:
+            yield from sitemap_urls(polite, unescape(child), depth + 1, budget)
+    else:
+        for l in locs:
+            yield unescape(l)
+
+
+def discover(shop, cfg, polite, families, seen):
+    found = {}
+    pat = re.compile(cfg["product"])
+    if cfg.get("sitemaps"):
+        for sm in cfg["sitemaps"]:
+            for u in sitemap_urls(polite, sm, budget=[0]):
+                if pat.match(u) and u not in seen:
+                    fams = wanted(u, families)
+                    if fams:
+                        found[u] = fams
+    for tpl in cfg.get("search", []):
+        for fam, q in SEARCH_Q.items():
+            if fam not in families:
+                continue
+            html = polite.get(tpl.format(q=urllib.request.quote(q)))
+            if not isinstance(html, str):
+                continue
+            for u in set(re.findall(r'https://www\.zalando\.lv/[a-z0-9-]+-[a-z0-9]{9}-[a-z0-9]{3}\.html', html)) | {
+                    cfg["base"] + p for p in re.findall(r'href="(/[a-z0-9-]+-[a-z0-9]{9}-[a-z0-9]{3}\.html)"', html)}:
+                if u not in seen and pat.match(u):
+                    fams = wanted(u, families) or [fam]
+                    found[u] = fams
+    return found
+
+
+# ----------------------------------------------------------------------------- main
+def run(shops, max_pages):
+    pj = json.load(open(os.path.join(DATA, "products.json"), encoding="utf-8"))
+    products = pj["products"]
+    state_path = os.path.join(DATA, "reader-state.json")
+    state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
+    families = sorted({p["fam"] for p in products})
+    browser = Browser()
+    stats = {}
+
+    def work(shop):
+        cfg = SHOPS[shop]
+        polite = Polite(shop, cfg)
+        st = state.setdefault(shop, {"nomatch": {}})
+        cutoff = (date.today() - timedelta(days=30)).isoformat()
+        st["nomatch"] = {u: d for u, d in st["nomatch"].items() if d >= cutoff}
+        s = dict(refreshed=0, new=0, gone=0, failed=0, discovered=0, blocked=False, robots_ok=polite.ok)
+        if not polite.ok:
+            stats[shop] = s
+            return []
+        known = [(p, o) for p in products for o in p["offers"] if o["shop"] == shop]
+        known_urls = {o["url"] for _, o in known}
+        results = []
+        fetch = (lambda u: browser.html(polite, u)) if cfg["render"] == "browser" else polite.get
+
+        for p, o in known:  # 1. refresh existing offers
+            if polite.count >= max_pages or polite.blocks >= 2:
+                break
+            html = fetch(o["url"])
+            if isinstance(html, dict) and html.get("gone"):
+                results.append(("gone", p, o, None))
+                s["gone"] += 1
+                continue
+            r = parse_page(html, o["url"], p["cat"])
+            if r:
+                results.append(("refresh", p, o, r))
+                s["refreshed"] += 1
+            else:
+                s["failed"] += 1
+
+        if polite.count < max_pages and polite.blocks < 2:  # 2. discover new offers
+            cand = discover(shop, cfg, polite, families, known_urls | set(st["nomatch"]))
+            s["discovered"] = len(cand)
+            for u, fams in cand.items():
+                if polite.count >= max_pages or polite.blocks >= 2:
+                    break
+                fam_products = [p for p in products if p["fam"] in fams]
+                cat = fam_products[0]["cat"] if fam_products else "shoes"
+                r = parse_page(fetch(u), u, cat)
+                if not r:
+                    st["nomatch"][u] = TODAY
+                    continue
+                row = dict(name=r["name"], url=u, price=r["price"], old=None, image=r["image"], brand=r["brand"],
+                           ean=r["gtin"], mpn=r["mpn"], color=r["color"], category="", stock="")
+                p, tier, why = match(row, fam_products or products)
+                if p is None:
+                    st["nomatch"][u] = TODAY
+                    continue
+                results.append(("new", p, dict(shop=shop, title=r["name"], url=u, match=tier, why=why), r))
+                s["new"] += 1
+        s["blocked"] = polite.blocks >= 2
+        s["pages"] = polite.count
+        stats[shop] = s
+        log(shop, f"done: {s}")
+        return results
+
+    with ThreadPoolExecutor(max_workers=len(shops)) as ex:
+        all_results = [r for res in ex.map(work, shops) for r in res]
+    browser.close()
+
+    for kind, p, o, r in all_results:  # apply on the main thread
+        if kind == "gone":
+            p["offers"] = [x for x in p["offers"] if x is not o]
+            continue
+        if kind == "new":
+            if any(x["shop"] == o["shop"] for x in p["offers"]):
+                continue  # one offer per shop per product: keep the existing one
+            p["offers"].append(o)
+        if o.get("price") and r["price"] != o["price"] and o.get("ref") and r["price"] >= o["ref"]:
+            o["ref"] = None
+        o.update(price=r["price"], checked=TODAY, how="reader", title=r["name"] or o.get("title", ""))
+        if r["in_stock"] is not None:
+            o["inStock"] = r["in_stock"]
+        if r["sizes"]:
+            o["sizes"] = r["sizes"]
+        if r["image"]:
+            o["image"] = r["image"]
+            if not p.get("image"):
+                p["image"] = r["image"]
+        if r["gtin"]:
+            p.setdefault("eans", [])
+            if r["gtin"] not in p["eans"]:
+                p["eans"].append(r["gtin"])
+
+    pj["updated"] = TODAY
+    pj["reader"] = {"date": TODAY, "shops": stats}
+    with open(os.path.join(DATA, "products.json"), "w", encoding="utf-8") as f:
+        json.dump(pj, f, ensure_ascii=False, indent=1)
+    with open(state_path, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, separators=(",", ":"))
+    print(json.dumps(stats, indent=1))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--shops", default=",".join(SHOPS))
+    ap.add_argument("--max", type=int, default=MAX_PAGES)
+    a = ap.parse_args()
+    run([s for s in a.shops.split(",") if s in SHOPS], a.max)

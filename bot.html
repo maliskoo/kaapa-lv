@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kaapa price reader</title><meta name="claude:search" content="How the kaapa.lv price reader works: it reads public product pages of Latvian shops once a day, follows robots.txt, waits between requests and lets shops opt out."><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#131012);--ink:light-dark(#16110f,#f4efed);--mute:light-dark(#6b625f,#a99f9b);--line:light-dark(#e8e2df,#2c2527);--car:light-dark(#9e1b32,#b8263f);--card:light-dark(#f6f3f1,#1d181a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif}
+header{background:var(--car);padding:16px max(5vw,16px)}header a{color:#fff;font:800 24px/1 Unbounded,sans-serif;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:28px max(5vw,16px) 64px}h1{font:800 clamp(28px,4vw,40px)/1.1 Unbounded,sans-serif;margin:0 0 8px}h2{font-size:20px;margin:28px 0 6px}
+p,li{color:var(--ink)}.mute{color:var(--mute)}.blank{background:var(--card);border:1px dashed var(--car);border-radius:6px;padding:0 6px}a{color:var(--car)}code{background:var(--card);padding:1px 6px;border-radius:6px}</style></head>
+<body><header><a href="./">kaapa</a></header><main>
+<h1>How kaapa reads prices</h1><p class="mute">For shop owners and technical staff</p>
+<p>kaapa compares clothing prices across shops in Latvia. Once a day, the <b>kaapa.lv price reader</b> visits public product pages, the way a shopper would, to keep prices current.</p>
+<h2>What it reads</h2><ul><li>Product name, price, availability and sizes, from the page's own product data (schema.org) or its meta tags</li><li>The address of the main product photo, which is shown with a link back to your product page</li></ul>
+<h2>How it behaves</h2><ul><li>It obeys your <code>robots.txt</code>; disallowed pages are never requested</li><li>It waits at least 3 seconds between requests to your site, longer if your crawl-delay asks</li><li>It reads at most 120 pages per shop per day, and only pages that match products on kaapa</li><li>It stops for the day if your site answers 403 or 429</li><li>It identifies itself as <code>kaapa.lv price reader/1.0 (+https://kaapa.lv/bot.html)</code></li></ul>
+<h2>Prefer a feed?</h2><p>A product feed is faster and more accurate for both of us. kaapa reads the same XML you may already send to salidzini.lv, kurpirkt.lv or Google Shopping. <a href="https://github.com/maliskoo/kaapa-lv/issues/new?title=Add%20my%20shop%20feed">Send us its address</a>.</p>
+<h2>Opt out</h2><p>Add this to your robots.txt and the reader will stop visiting:</p><p><code>User-agent: kaapa<br>Disallow: /</code></p>
+<p>Or <a href="https://github.com/maliskoo/kaapa-lv/issues/new?title=Please%20stop%20reading%20my%20shop">ask us to stop</a>, and your shop will be removed.</p></main></body></html>
