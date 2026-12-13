@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+engine/catalog.pkl
+engine/tests/images/
+engine/tests/feeds/
+.DS_Store
