@@ -18,29 +18,56 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Nike Sportswear AIR FORCE 1 07 - Sporta apavi - white",
+     "title": "AIR FORCE 1 07 - Sporta apavi - white",
      "price": 107.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/nike-sportswear-air-force-1-07-sporta-apavi-white-ni112n022-a11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "38.5": false,
+      "39": false,
+      "40": false,
+      "40.5": false,
+      "41": false,
+      "42": false,
+      "42.5": false,
+      "43": false,
+      "44": false,
+      "44.5": false,
+      "45": false,
+      "45.5": false,
+      "46": false,
+      "47": false,
+      "47.5": true,
+      "48.5": true,
+      "49.5": true,
+      "50.5": false,
+      "51.5": false,
+      "52.5": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/ee262a4679a847f9bc32bf3433bb8cad/d43ed158aec14def8d94397b24152911.jpg?imwidth=200&filter=packshot"
     },
     {
      "shop": "ballzy",
-     "title": "AIR FORCE 1 ´07 · White",
-     "price": 119.0,
+     "title": "AIR FORCE 1 ´07",
+     "price": 107.2,
      "ref": 134.0,
      "refType": "was",
      "url": "https://ballzy.eu/en/product/air-force-1-07-cw2288-111-8-5-cnf",
-     "checked": null,
-     "how": "search",
+     "checked": "2026-12-13",
+     "how": "reader",
      "match": "B",
-     "why": "Article number CW2288-111 in the shop's product code"
+     "why": "Article number CW2288-111 in the shop's product code",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/i/nike-air-force-1-07-valge-cmp1.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/i/nike-air-force-1-07-valge-cmp1.jpg"
   },
   {
    "id": "af1b",
@@ -58,17 +85,69 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Nike Sportswear AIR FORCE 1 07 - Sporta apavi - black",
+     "title": "AIR FORCE 1 07 - Sporta apavi - black",
      "price": 107.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/nike-sportswear-air-force-1-07-sporta-apavi-black-ni112n022-q11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35.5": false,
+      "36.5": false,
+      "37.5": false,
+      "38": false,
+      "38.5": true,
+      "39": false,
+      "40": false,
+      "40.5": true,
+      "41": false,
+      "42": false,
+      "42.5": false,
+      "43": false,
+      "44": false,
+      "44.5": false,
+      "45": false,
+      "45.5": false,
+      "46": false,
+      "47": false,
+      "47.5": false,
+      "48.5": true,
+      "49.5": true,
+      "50.5": false,
+      "51.5": false,
+      "52.5": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/131ee8b629e44e5d9efa59978986dfc9/92d6826c676f4eadb1873bae290cada6.jpg?imwidth=200"
+    },
+    {
+     "shop": "ballzy",
+     "title": "AIR FORCE 1 MID ´07",
+     "url": "https://ballzy.eu/en/product/air-force-1-mid-07-cw2289-001-8-cnf",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 119.2,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/i/nike-air-force-1-mid-07-must-sxkf.jpg"
+    },
+    {
+     "shop": "sportland",
+     "title": "NIKE AIR FORCE 1 ",
+     "url": "https://sportland.lv/product/nike_air_force_1_07_cw2288_001",
+     "match": "B",
+     "why": "Article number CW2288-001 in the shop's product data",
+     "price": 134.99,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/C/W/CW2288_001_f4d9.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/i/nike-air-force-1-mid-07-must-sxkf.jpg"
   },
   {
    "id": "af1wb",
@@ -86,17 +165,37 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Nike Sportswear AIR FORCE 1 07 - Sporta apavi - white/black",
+     "title": "AIR FORCE 1 07 - Sporta apavi - white/black",
      "price": 89.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/nike-sportswear-air-force-1-sporta-apavi-whiteblack-ni111a0xd-a15.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35.5": true,
+      "36": true,
+      "36.5": true,
+      "37.5": true,
+      "38": true,
+      "38.5": true,
+      "39": true,
+      "40": true,
+      "40.5": true,
+      "41": true,
+      "42": true,
+      "42.5": true,
+      "43": true,
+      "44": false,
+      "44.5": true
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/3e0146f35cfd4df1a2618cba8a58ceaa/a7281513c85740dfa227ba197605d20f.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/3e0146f35cfd4df1a2618cba8a58ceaa/a7281513c85740dfa227ba197605d20f.jpg?imwidth=200"
   },
   {
    "id": "dunk",
@@ -111,20 +210,7 @@
     "#1d1d1f"
    ],
    "code": "DD1391-100",
-   "offers": [
-    {
-     "shop": "ballzy",
-     "title": "NIKE DUNK LOW RETRO",
-     "price": 129.0,
-     "ref": null,
-     "refType": null,
-     "url": "https://ballzy.eu/en/nike-dunk-low-retro-dd1391-100-9-cnf",
-     "checked": null,
-     "how": "search",
-     "match": "B",
-     "why": "Article number DD1391-100 in the shop's product code"
-    }
-   ]
+   "offers": []
   },
   {
    "id": "am90b",
@@ -142,17 +228,49 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Nike Sportswear AIR MAX 90 - Sporta apavi - black",
+     "title": "AIR MAX 90 - Sporta apavi - black",
      "price": 119.95,
      "ref": 149.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/nike-sportswear-air-max-90-sporta-apavi-black-ni111a12e-a11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35.5": false,
+      "36": true,
+      "36.5": true,
+      "37.5": false,
+      "38": false,
+      "38.5": true,
+      "39": true,
+      "40": true,
+      "40.5": true,
+      "41": false,
+      "42": false,
+      "42.5": false,
+      "43": false,
+      "44": false,
+      "44.5": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/f7f0eddb2e974f61b367e21e982a5522/83d2a699ac094515be5fc14e96be7984.jpg?imwidth=200&filter=packshot"
+    },
+    {
+     "shop": "ballzy",
+     "title": "AIR MAX 90",
+     "url": "https://ballzy.eu/en/product/air-max-90-iu0523-010-10-cnf",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 143.2,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/i/nike-air-max-90-must-pklw.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/i/nike-air-max-90-must-pklw.jpg"
   },
   {
    "id": "sambaw",
@@ -170,29 +288,75 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "adidas Originals SAMBA OG UNISEX - Treniņu apavi - footwear white/core black/clear granit",
+     "title": "SAMBA OG UNISEX - Sporta apavi - footwear white/core black/clear granit",
      "price": 89.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/adidas-originals-samba-sporta-apavi-footwear-whitecore-blackgranit-ad115o03m-a11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colourway (white/core black/clear granite = B75806) match"
+     "why": "Model name and colourway (white/core black/clear granite = B75806) match",
+     "inStock": true,
+     "sizes": {
+      "35.5": false,
+      "36": true,
+      "36.7": true,
+      "37.3": true,
+      "38": false,
+      "38.7": false,
+      "39.3": false,
+      "40": false,
+      "40.7": false,
+      "41.3": false,
+      "42": false,
+      "42.7": false,
+      "43.3": false,
+      "44": false,
+      "44.7": false,
+      "45.3": false,
+      "46": false,
+      "46.7": false,
+      "47.3": false,
+      "48": false,
+      "48.7": false,
+      "49.3": false,
+      "50": false,
+      "50.7": false,
+      "51.3": false,
+      "52.7": false,
+      "53.3": false,
+      "54.7": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/7bde0b8757a047d39505a10fe45629f0/259eb71cf0ec4ae4b0839793297b0073.jpg?imwidth=200&filter=packshot"
     },
     {
      "shop": "ballzy",
-     "title": "SAMBA OG · White",
-     "price": 88.0,
+     "title": "SAMBA OG",
+     "price": 103.2,
      "ref": 129.0,
      "refType": "was",
      "url": "https://ballzy.eu/en/product/samba-og-b75806-8-cnf",
-     "checked": null,
-     "how": "search",
+     "checked": "2026-12-13",
+     "how": "reader",
      "match": "B",
-     "why": "Article number B75806 in the shop's product code"
+     "why": "Article number B75806 in the shop's product code",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-samba-og-valge-3plk.jpg"
+    },
+    {
+     "shop": "sportland",
+     "title": "ADIDAS ORIGINALS SAMBA OG SHOES brīvā laika apavi",
+     "url": "https://sportland.lv/product/adidas_originals_mens_samba_og_shoes_b75806",
+     "match": "B",
+     "why": "Article number B75806 in the shop's product data",
+     "price": 96.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/B/7/B75806_83db.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-samba-og-valge-3plk.jpg"
   },
   {
    "id": "sambab",
@@ -210,17 +374,62 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "adidas Originals SAMBA OG UNISEX - Sporta apavi - core black/footwear white/gum",
+     "title": "SAMBA OG UNISEX - Sporta apavi - core black/footwear white",
      "price": 101.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/adidas-originals-samba-sporta-apavi-cblackftwwhtgum5-ad115o03m-q11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35.5": true,
+      "36": true,
+      "36.7": true,
+      "37.3": false,
+      "38": false,
+      "38.7": false,
+      "39.3": false,
+      "40": false,
+      "40.7": false,
+      "41.3": false,
+      "42": false,
+      "42.7": false,
+      "43.3": false,
+      "44": false,
+      "44.7": false,
+      "45.3": false,
+      "46": false,
+      "46.7": false,
+      "47.3": false,
+      "48": false,
+      "48.7": false,
+      "49.3": false,
+      "50": false,
+      "50.7": false,
+      "51.3": false,
+      "52.7": false,
+      "53.3": false,
+      "54.7": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/8d0250e466da422283e5698faa9292fc/4e11697901f641469f967b8ed71e6b95.jpg?imwidth=200&filter=packshot"
+    },
+    {
+     "shop": "ballzy",
+     "title": "SAMBA OG",
+     "url": "https://ballzy.eu/en/product/samba-og-b75807-8-cnf",
+     "match": "B",
+     "why": "Article number B75807 in the shop's product data",
+     "price": 94.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-samba-og-must-xptx.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-samba-og-must-xptx.jpg"
   },
   {
    "id": "sambacr",
@@ -238,17 +447,44 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "adidas Originals SAMBA OG W - Sporta apavi - cream white/core black/sand strata",
+     "title": "SAMBA OG W - Sporta apavi - cream white/core black/sand strata",
      "price": 83.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/adidas-originals-samba-sporta-apavi-cream-whitecore-black-sand-strata-ad111a2ib-a11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35.5": false,
+      "36": true,
+      "36.7": true,
+      "37.3": true,
+      "38": true,
+      "38.7": false,
+      "39.3": false,
+      "40": false,
+      "40.7": false,
+      "41.3": false,
+      "42": false,
+      "42.7": false,
+      "43.3": false,
+      "44": false,
+      "44.7": false,
+      "45.3": false,
+      "46": false,
+      "46.7": false,
+      "47.3": false,
+      "48": false,
+      "48.7": false,
+      "49.3": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/b390e3e3654c47c9b7e2b3925b6479c6/a21d1d0ca7fe429c8dde422890b6dc50.jpg?imwidth=200&filter=packshot"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/b390e3e3654c47c9b7e2b3925b6479c6/a21d1d0ca7fe429c8dde422890b6dc50.jpg?imwidth=200&filter=packshot"
   },
   {
    "id": "gazb",
@@ -266,17 +502,44 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "adidas Originals GAZELLE UNISEX - Sporta apavi - black",
-     "price": 87.95,
+     "title": "GAZELLE UNISEX - Sporta apavi - black",
+     "price": 93.95,
      "ref": 109.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/adidas-originals-gazelle-sporta-apavi-black-ad112b0h9-q11.html",
-     "checked": "2026-10-15",
-     "how": "stored",
+     "checked": "2026-12-13",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35.5": true,
+      "36": true,
+      "36.7": true,
+      "37.3": false,
+      "38": false,
+      "38.7": false,
+      "39.3": false,
+      "40": false,
+      "40.7": false,
+      "41.3": false,
+      "42": false,
+      "42.7": true,
+      "43.3": false,
+      "44": false,
+      "44.7": false,
+      "45.3": false,
+      "46": false,
+      "46.7": false,
+      "47.3": false,
+      "48": false,
+      "48.7": false,
+      "49.3": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/aaea3ce41aa94d4d8a63429686f79169/402339cfb82e4321beaed9bd48ed63d0.jpg?imwidth=200&filter=packshot"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/aaea3ce41aa94d4d8a63429686f79169/402339cfb82e4321beaed9bd48ed63d0.jpg?imwidth=200&filter=packshot"
   },
   {
    "id": "gazn",
@@ -294,17 +557,44 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "adidas Originals GAZELLE UNISEX - Sporta apavi - collegiate navy/white/gold metallic",
-     "price": 87.95,
+     "title": "GAZELLE UNISEX - Sporta apavi - colleiate navy/white/gold-coloured metallic",
+     "price": 76.95,
      "ref": 109.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/adidas-originals-gazelle-sporta-apavi-conavywhitegoldmt-ad112b0h9-k11.html",
-     "checked": "2026-10-15",
-     "how": "stored",
+     "checked": "2026-12-13",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35.5": true,
+      "36": true,
+      "36.7": true,
+      "37.3": true,
+      "38": true,
+      "38.7": true,
+      "39.3": true,
+      "40": true,
+      "40.7": true,
+      "41.3": false,
+      "42": false,
+      "42.7": false,
+      "43.3": false,
+      "44": false,
+      "44.7": false,
+      "45.3": false,
+      "46": false,
+      "46.7": false,
+      "47.3": false,
+      "48": false,
+      "48.7": false,
+      "49.3": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/aac290bc83164432a720a7887899c2ee/2368102c2b5f4b0b94c20d560276351c.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/aac290bc83164432a720a7887899c2ee/2368102c2b5f4b0b94c20d560276351c.jpg?imwidth=200"
   },
   {
    "id": "gazcq",
@@ -322,17 +612,20 @@
    "offers": [
     {
      "shop": "ballzy",
-     "title": "GAZELLE · Black",
+     "title": "GAZELLE",
      "price": 74.0,
      "ref": 109.0,
      "refType": "was",
      "url": "https://ballzy.eu/en/product/gazelle-cq2809-9-cnf",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "B",
-     "why": "Article number CQ2809 in the shop's product code"
+     "why": "Article number CQ2809 in the shop's product code",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-gazelle-must-jglh.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-gazelle-must-jglh.jpg"
   },
   {
    "id": "campb",
@@ -350,17 +643,62 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "adidas Originals CAMPUS 00S UNISEX - Sporta apavi - core black/footwear white/off white",
+     "title": "CAMPUS 00S UNISEX - Sporta apavi - core black/footwear white/off-white",
      "price": 89.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/adidas-originals-campus-00s-unisex-sporta-apavi-core-blackfootwear-whiteoff-white-ad115o1j7-q11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35.5": true,
+      "36": true,
+      "36.7": true,
+      "37.3": true,
+      "38": true,
+      "38.7": true,
+      "39.3": false,
+      "40": false,
+      "40.7": false,
+      "41.3": true,
+      "42": true,
+      "42.7": true,
+      "43.3": true,
+      "44": true,
+      "44.7": true,
+      "45.3": true,
+      "46": true,
+      "46.7": false,
+      "47.3": false,
+      "48": false,
+      "48.7": false,
+      "49.3": false,
+      "50": false,
+      "50.7": false,
+      "51.3": false,
+      "52.7": false,
+      "53.3": false,
+      "54.7": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/ff455cd72f354cd49205f7ada3f9e168/c5ca7d9e80e646acb4052d6136b9ee03.jpg?imwidth=200&filter=packshot"
+    },
+    {
+     "shop": "ballzy",
+     "title": "CAMPUS 00s W",
+     "url": "https://ballzy.eu/en/product/campus-00s-w-ih2659-4-cnf",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 54.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-campus-00s-w-must-szos.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/a/d/adidas-campus-00s-w-must-szos.jpg"
   },
   {
    "id": "campg",
@@ -378,17 +716,50 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "adidas Originals CAMPUS 00S UNISEX - Sporta apavi - grey three/footwear white/off white",
+     "title": "CAMPUS 00S UNISEX - Sporta apavi - grey three/footwear white/off white",
      "price": 89.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/adidas-originals-campus-unisex-sporta-apavi-grey-threefootwear-whiteoff-white-ad115o1j7-c11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35.5": false,
+      "36": false,
+      "36.7": true,
+      "37.3": true,
+      "38": true,
+      "38.7": true,
+      "39.3": true,
+      "40": true,
+      "40.7": true,
+      "41.3": true,
+      "42": true,
+      "42.7": true,
+      "43.3": true,
+      "44": true,
+      "44.7": false,
+      "45.3": true,
+      "46": false,
+      "46.7": false,
+      "47.3": false,
+      "48": true,
+      "48.7": true,
+      "49.3": false,
+      "50": false,
+      "50.7": false,
+      "51.3": false,
+      "52.7": false,
+      "53.3": false,
+      "54.7": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/002f5491d73744dfb26b729fb9954fbf/d16661a747104b109f37cfc5499cdcc8.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/002f5491d73744dfb26b729fb9954fbf/d16661a747104b109f37cfc5499cdcc8.jpg?imwidth=200"
   },
   {
    "id": "nb530",
@@ -406,29 +777,65 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "New Balance MR530 - Sporta apavi - white silver",
-     "price": 119.95,
+     "title": "MR530 UNISEX - Sporta apavi - white silver",
+     "price": 101.95,
      "ref": null,
      "refType": null,
      "url": "https://www.zalando.lv/new-balance-530-sporta-apavi-whitesilver-118-ne211a0d8-a11.html",
-     "checked": "2026-10-15",
-     "how": "stored",
+     "checked": "2026-12-13",
+     "how": "reader",
      "match": "N",
-     "why": "Model MR530 and colour white/silver (= MR530SG) match"
+     "why": "Model MR530 and colour white/silver (= MR530SG) match",
+     "inStock": true,
+     "sizes": {
+      "36": true,
+      "37": true,
+      "37.5": true,
+      "38": true,
+      "38.5": true,
+      "39.5": true,
+      "40": true,
+      "40.5": false,
+      "41.5": false,
+      "42": true,
+      "42.5": true,
+      "43": true,
+      "44": true,
+      "44.5": true,
+      "45": true,
+      "46.5": true,
+      "47.5": true,
+      "49": true
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/cbcc598b6c3f4f208bf516b39a52f4d2/14a7d9d0e3e4424aaf36918d69158f80.jpg?imwidth=200&filter=packshot"
     },
     {
      "shop": "ballzy",
-     "title": "NEW BALANCE 530 · White",
-     "price": 99.0,
+     "title": "NEW BALANCE 530",
+     "price": 99.2,
      "ref": 124.0,
      "refType": "was",
      "url": "https://ballzy.eu/en/product/new-balance-530-mr530sg-8-cnf",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "B",
-     "why": "Article number MR530SG in the shop's product code"
+     "why": "Article number MR530SG in the shop's product code",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/e/new-balance-new-balance-530-valge-vzqo.jpg"
+    },
+    {
+     "shop": "sportland",
+     "title": "NEW BALANCE 530 SNEAKERS brīvā laika apavi | Sportland",
+     "url": "https://sportland.lv/product/new_balance_530_sneakers_mr530sg_wbl",
+     "match": "B",
+     "why": "Article number MR530SG in the shop's product data",
+     "price": 125.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/M/R/MR530SG_WBL_9bce.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/e/new-balance-new-balance-530-valge-vzqo.jpg"
   },
   {
    "id": "nb550",
@@ -446,17 +853,42 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "New Balance 550 UNISEX - Sporta apavi - white/black/off white",
+     "title": "550 - Sporta apavi - weiß/schwarz/off white",
      "price": 97.95,
      "ref": 139.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/new-balance-550-unisex-sporta-apavi-weissschwarzoff-white-ne215o05h-a37.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "36": false,
+      "37": false,
+      "37.5": true,
+      "38": false,
+      "38.5": false,
+      "39.5": false,
+      "40": false,
+      "40.5": false,
+      "41.5": false,
+      "42": false,
+      "42.5": false,
+      "43": false,
+      "44": false,
+      "44.5": false,
+      "45": false,
+      "45.5": false,
+      "46.5": false,
+      "47.5": false,
+      "49": false,
+      "50": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/cd31345bcf824cbdb316559b3ff5f2f3/a2807724dc774d6989df1e03a9aa0a73.jpg?imwidth=200&filter=packshot"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/cd31345bcf824cbdb316559b3ff5f2f3/a2807724dc774d6989df1e03a9aa0a73.jpg?imwidth=200&filter=packshot"
   },
   {
    "id": "nb550w",
@@ -474,17 +906,44 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "New Balance 550 UNISEX - Sporta apavi - white",
+     "title": "550 - Sporta apavi - white",
      "price": 139.95,
      "ref": null,
      "refType": null,
      "url": "https://www.zalando.lv/new-balance-550-unisex-sporta-apavi-white-ne215o05h-a11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "36": true,
+      "37": false,
+      "37.5": true,
+      "38": false,
+      "38.5": false,
+      "39.5": false,
+      "40": false,
+      "40.5": false,
+      "41.5": false,
+      "42": false,
+      "42.5": false,
+      "43": false,
+      "44": false,
+      "44.5": false,
+      "45": false,
+      "45.5": false,
+      "46.5": false,
+      "47.5": false,
+      "49": false,
+      "50": false,
+      "51": false,
+      "52": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/11ef421829df4ec1b3e78b60b73dc751/1f8d0ececf3b4813b52ae06caf1f21a8.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/11ef421829df4ec1b3e78b60b73dc751/1f8d0ececf3b4813b52ae06caf1f21a8.jpg?imwidth=200"
   },
   {
    "id": "nb9060b",
@@ -502,17 +961,54 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "New Balance U9060 UNISEX - Sporta apavi - black",
+     "title": "U9060 UNISEX - Sporta apavi - black",
      "price": 151.95,
      "ref": 189.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/new-balance-9060-unisex-sporta-apavi-black-ne215o0bb-q11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "36": true,
+      "37": true,
+      "37.5": true,
+      "38": true,
+      "38.5": true,
+      "39.5": true,
+      "40": true,
+      "40.5": true,
+      "41.5": true,
+      "42": true,
+      "42.5": false,
+      "43": true,
+      "44": false,
+      "44.5": true,
+      "45": false,
+      "45.5": false,
+      "46.5": true,
+      "47.5": true,
+      "49": false,
+      "50": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/9dcd678ed03c4ea387caf05cf51f25e1/f210582704804277b085d842463a3de8.jpg?imwidth=200&filter=packshot"
+    },
+    {
+     "shop": "ballzy",
+     "title": "NEW BALANCE 9060",
+     "url": "https://ballzy.eu/en/product/new-balance-9060-u9060bpm-4-cnf",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 159.2,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/e/new-balance-new-balance-9060-must-ckbj.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/n/e/new-balance-new-balance-9060-must-ckbj.jpg"
   },
   {
    "id": "nb9060g",
@@ -530,17 +1026,42 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "New Balance U9060 UNISEX - Sporta apavi - grey",
+     "title": "U9060 UNISEX - Sporta apavi - grey",
      "price": 142.95,
      "ref": 189.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/new-balance-9060-unisex-sporta-apavi-grey-ne215o0bb-c11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "36": false,
+      "37": true,
+      "37.5": true,
+      "38": true,
+      "38.5": true,
+      "39.5": true,
+      "40": true,
+      "40.5": true,
+      "41.5": false,
+      "42": false,
+      "42.5": false,
+      "43": false,
+      "44": false,
+      "44.5": false,
+      "45": false,
+      "45.5": false,
+      "46.5": false,
+      "47.5": false,
+      "49": false,
+      "50": true
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/7682e152a05a4fde9d72d0a94fa39b98/2f362f8470764ea2b1b7547cc8b33365.jpg?imwidth=200&filter=packshot"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/7682e152a05a4fde9d72d0a94fa39b98/2f362f8470764ea2b1b7547cc8b33365.jpg?imwidth=200&filter=packshot"
   },
   {
    "id": "chuck70h",
@@ -558,17 +1079,57 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Converse CHUCK 70 UNISEX - Augstie sporta apavi - black",
+     "title": "CHUCK 70 UNISEX - Augstie sporta apavi - black",
      "price": 75.95,
      "ref": 94.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/converse-chuck-taylor-all-star-70-hi-augsti-sporta-apavi-black-co415n01g-q11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35": true,
+      "36": true,
+      "36.5": true,
+      "37": true,
+      "37.5": true,
+      "38": true,
+      "39": true,
+      "39.5": true,
+      "40": true,
+      "41": true,
+      "41.5": true,
+      "42": true,
+      "42.5": true,
+      "43": true,
+      "44": true,
+      "44.5": true,
+      "45": true,
+      "46": true,
+      "46.5": true,
+      "48": true,
+      "49": true,
+      "50": true,
+      "51.5": true
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/5a73bd4ad4c5455bb039918d631bd30d/3fe460b7dde54f3794e2023ffb954e69.jpg?imwidth=200&filter=packshot"
+    },
+    {
+     "shop": "ballzy",
+     "title": "CHUCK 70 RUGGED HI",
+     "url": "https://ballzy.eu/en/product/chuck-70-rugged-hi-a14672c-001-10-cnf",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 103.2,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/c/o/converse-chuck-70-rugged-hi-must-386o.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/c/o/converse-chuck-70-rugged-hi-must-386o.jpg"
   },
   {
    "id": "chuck70l",
@@ -586,17 +1147,45 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Converse CHUCK 70 UNISEX - Sporta apavi - black",
+     "title": "CHUCK 70 UNISEX - Sporta apavi - black",
      "price": 71.95,
      "ref": 89.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/converse-chuck-taylor-all-star-70-sporta-apavi-black-co415o02w-q11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "35": false,
+      "36": false,
+      "36.5": false,
+      "37": false,
+      "37.5": false,
+      "38": false,
+      "39": false,
+      "39.5": false,
+      "40": false,
+      "41": false,
+      "41.5": false,
+      "42": false,
+      "42.5": false,
+      "43": false,
+      "44": false,
+      "44.5": false,
+      "45": false,
+      "46": false,
+      "46.5": false,
+      "48": false,
+      "49": false,
+      "50": false,
+      "51.5": true
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/73b6938de0d94c50affcbe5d03df29b6/70e185f093334ad3be357f2daeaafc5f.jpg?imwidth=200&filter=packshot"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/73b6938de0d94c50affcbe5d03df29b6/70e185f093334ad3be357f2daeaafc5f.jpg?imwidth=200&filter=packshot"
   },
   {
    "id": "oldskool",
@@ -614,17 +1203,57 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Vans OLD SKOOL UNISEX - Sporta apavi - black",
+     "title": "OLD SKOOL UNISEX - Sporta apavi - black",
      "price": 63.95,
      "ref": 84.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/vans-old-skool-sporta-apavi-black-va215b000-q11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "34.5": true,
+      "35": true,
+      "36": true,
+      "36.5": true,
+      "37": true,
+      "38": true,
+      "38.5": true,
+      "39": true,
+      "40": true,
+      "40.5": true,
+      "41": true,
+      "42": false,
+      "42.5": false,
+      "43": false,
+      "44": false,
+      "44.5": false,
+      "45": false,
+      "46": false,
+      "47": false,
+      "48": true,
+      "49": false,
+      "50": false,
+      "51": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/0de57059c601382b8f68e3fb284c41f6/f1e8bd04d2fa45919c944625ef8111a5.jpg?imwidth=200"
+    },
+    {
+     "shop": "ballzy",
+     "title": "UA OLD SKOOL",
+     "url": "https://ballzy.eu/en/product/ua-old-skool-vn000d3hbka1-130-cnf",
+     "match": "N",
+     "why": "Model name and colour match",
+     "price": 54.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/v/a/vans-ua-old-skool-must-x1er.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/v/a/vans-ua-old-skool-must-x1er.jpg"
   },
   {
    "id": "oldskooln",
@@ -642,17 +1271,45 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Vans OLD SKOOL UNISEX - Sporta apavi - navy",
+     "title": "OLD SKOOL UNISEX - Sporta apavi - navy",
      "price": 63.95,
      "ref": 84.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/vans-old-skool-sporta-apavi-navy-va215b000-k11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "34.5": true,
+      "35": true,
+      "36": true,
+      "36.5": true,
+      "37": true,
+      "38": true,
+      "38.5": true,
+      "39": true,
+      "40": true,
+      "40.5": true,
+      "41": true,
+      "42": true,
+      "42.5": false,
+      "43": false,
+      "44": false,
+      "44.5": false,
+      "45": false,
+      "46": false,
+      "47": false,
+      "48": false,
+      "49": false,
+      "50": false,
+      "51": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/04d88815932237d190a94481654a4eb7/9861c97e43df4b22a2e464d60fbe563b.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/04d88815932237d190a94481654a4eb7/9861c97e43df4b22a2e464d60fbe563b.jpg?imwidth=200"
   },
   {
    "id": "gel1130w",
@@ -670,17 +1327,42 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "ASICS SportStyle GEL-1130 UNISEX - Sporta apavi - white/pure silver",
+     "title": "GEL-1130 UNISEX - Treniņu apavi - white/pure silver",
      "price": 99.95,
      "ref": null,
      "refType": null,
      "url": "https://www.zalando.lv/asics-sportstyle-gel-1130-unisex-sporta-apavi-whitepure-silver-a0h15o098-a11.html",
-     "checked": "2026-10-15",
-     "how": "stored",
+     "checked": "2026-12-13",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "36": true,
+      "37": false,
+      "37.5": false,
+      "38": false,
+      "39": true,
+      "39.5": false,
+      "40": true,
+      "40.5": true,
+      "41.5": true,
+      "42": true,
+      "42.5": true,
+      "43.5": true,
+      "44": true,
+      "44.5": true,
+      "45": true,
+      "46": true,
+      "46.5": true,
+      "47": true,
+      "48": true,
+      "49": true
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/60f4e81eebfe48369ef80fe180b08f87/5a7f032dc8a645caa6ae81f791271e29.jpg?imwidth=200&filter=packshot"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/60f4e81eebfe48369ef80fe180b08f87/5a7f032dc8a645caa6ae81f791271e29.jpg?imwidth=200&filter=packshot"
   },
   {
    "id": "gel1130b",
@@ -698,17 +1380,42 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "ASICS SportStyle GEL-1130 UNISEX - Sporta apavi - black/pure silver",
+     "title": "GEL-1130 UNISEX - Treniņu apavi - black/pure silver",
      "price": 74.95,
      "ref": 99.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/asics-sportstyle-gel-1130-unisex-sporta-apavi-blackpure-silver-a0h15o07o-q11.html",
-     "checked": "2026-10-15",
-     "how": "stored",
+     "checked": "2026-12-13",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "36": true,
+      "37": true,
+      "37.5": true,
+      "38": true,
+      "39": true,
+      "39.5": true,
+      "40": false,
+      "40.5": false,
+      "41.5": false,
+      "42": false,
+      "42.5": false,
+      "43.5": true,
+      "44": false,
+      "44.5": true,
+      "45": true,
+      "46": false,
+      "46.5": false,
+      "47": false,
+      "48": false,
+      "49": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/2e195e30dea341a1a9548a59611a2e9d/87cb52329e544d87a3e7f0d7b94092ec.jpg?imwidth=200&filter=packshot"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/2e195e30dea341a1a9548a59611a2e9d/87cb52329e544d87a3e7f0d7b94092ec.jpg?imwidth=200&filter=packshot"
   },
   {
    "id": "l501cym",
@@ -726,17 +1433,50 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Levi's® 501® ORIGINAL - Džinsi ar taisnām starām - change your mind",
+     "title": "501® ORIGINAL JEANS - Džinsi ar taisnām starām - change your mind",
      "price": 95.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/levis-501-levisoriginal-dzinsi-ar-taisnam-staram-change-your-mind-le221000v-k42.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "W28 L32": false,
+      "W29 L32": false,
+      "W30 L30": true,
+      "W30 L32": false,
+      "W30 L34": false,
+      "W31 L30": false,
+      "W31 L32": false,
+      "W31 L34": false,
+      "W32 L30": false,
+      "W32 L32": false,
+      "W32 L34": false,
+      "W33 L30": false,
+      "W33 L32": false,
+      "W33 L34": false,
+      "W33 L36": false,
+      "W34 L30": false,
+      "W34 L32": false,
+      "W34 L34": false,
+      "W34 L36": false,
+      "W36 L30": false,
+      "W36 L32": false,
+      "W36 L34": false,
+      "W36 L36": false,
+      "W38 L30": false,
+      "W38 L32": false,
+      "W38 L34": false,
+      "W40 L32": false,
+      "W40 L34": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/56f6d8a73f644136bd13922cdf1f8067/51f0cefaafbf40bf8ee407e6f9c7f8b1.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/56f6d8a73f644136bd13922cdf1f8067/51f0cefaafbf40bf8ee407e6f9c7f8b1.jpg?imwidth=200"
   },
   {
    "id": "l501bs",
@@ -754,17 +1494,42 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Levi's® 501® ORIGINAL JEANS - Džinsi ar taisnām starām - brightside",
+     "title": "501® ORIGINAL JEANS - Džinsi ar taisnām starām - brightside",
      "price": 89.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/levis-501-levisoriginal-dzinsi-ar-taisnam-staram-brightside-le221000v-k45.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "W28 L32": false,
+      "W29 L32": true,
+      "W30 L30": false,
+      "W30 L32": false,
+      "W31 L30": false,
+      "W31 L32": false,
+      "W32 L30": false,
+      "W32 L32": false,
+      "W32 L34": true,
+      "W33 L30": false,
+      "W33 L32": false,
+      "W33 L34": true,
+      "W34 L30": false,
+      "W34 L32": false,
+      "W34 L34": false,
+      "W36 L30": false,
+      "W36 L32": false,
+      "W36 L34": false,
+      "W38 L32": false,
+      "W40 L32": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/254cd18955bf49bdb94f6be6a4d3ab53/96cdfe9612fb432a837d9a53b28a26bf.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/254cd18955bf49bdb94f6be6a4d3ab53/96cdfe9612fb432a837d9a53b28a26bf.jpg?imwidth=200"
   },
   {
    "id": "l501fw",
@@ -782,17 +1547,42 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Levi's® 501® ORIGINAL - Džinsi ar taisnām starām - the fairway",
+     "title": "501® ORIGINAL JEANS - Džinsi ar taisnām starām - the fairway",
      "price": 76.95,
      "ref": 109.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/levis-501-levisoriginal-dzinsi-ar-taisnam-staram-the-fairway-le221000v-k39.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "W28 L32": true,
+      "W29 L32": false,
+      "W30 L30": false,
+      "W30 L32": true,
+      "W31 L30": false,
+      "W31 L32": false,
+      "W32 L30": false,
+      "W32 L32": false,
+      "W32 L34": false,
+      "W33 L30": false,
+      "W33 L32": false,
+      "W33 L34": false,
+      "W34 L30": false,
+      "W34 L32": false,
+      "W34 L34": false,
+      "W36 L30": false,
+      "W36 L32": false,
+      "W36 L34": false,
+      "W38 L32": false,
+      "W40 L32": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/f2bb4fde288e4d6c8b18578b6d9761a3/745c6bf61be74ac79f4ceedf8ba62cfd.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/f2bb4fde288e4d6c8b18578b6d9761a3/745c6bf61be74ac79f4ceedf8ba62cfd.jpg?imwidth=200"
   },
   {
    "id": "l501rs",
@@ -810,17 +1600,50 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Levi's® 501® ORIGINAL - Džinsi ar taisnām starām - rockford steel",
+     "title": "501® ORIGINAL JEANS - Džinsi ar taisnām starām - rockford steel",
      "price": 109.95,
      "ref": null,
      "refType": null,
      "url": "https://www.zalando.lv/levis-501-original-dzinsi-ar-taisnam-staram-rockford-steel-le221000v-q13.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "W28 L32": true,
+      "W29 L32": false,
+      "W30 L30": true,
+      "W30 L32": true,
+      "W30 L34": false,
+      "W31 L30": false,
+      "W31 L32": false,
+      "W31 L34": true,
+      "W32 L30": true,
+      "W32 L32": true,
+      "W32 L34": false,
+      "W33 L30": false,
+      "W33 L32": true,
+      "W33 L34": true,
+      "W33 L36": true,
+      "W34 L30": false,
+      "W34 L32": false,
+      "W34 L34": false,
+      "W34 L36": true,
+      "W36 L30": false,
+      "W36 L32": true,
+      "W36 L34": true,
+      "W36 L36": false,
+      "W38 L30": true,
+      "W38 L32": false,
+      "W38 L34": true,
+      "W40 L32": true,
+      "W40 L34": true
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/2464a874493d4fee84a8ba382f4ece1c/6947de79310e46718c44b4c1c8c59e42.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/2464a874493d4fee84a8ba382f4ece1c/6947de79310e46718c44b4c1c8c59e42.jpg?imwidth=200"
   },
   {
    "id": "l511wv",
@@ -838,17 +1661,51 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Levi's® 511 SLIM - Pieguloša piegriezuma džinsi - world view",
+     "title": "511 SLIM - Pieguloša piegriezuma džinsi - world view",
      "price": 76.95,
      "ref": 109.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/levis-511-slim-piegulosa-piegriezuma-dzinsi-dark-blue-denim-le222g096-k15.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "W28 L30": false,
+      "W28 L32": true,
+      "W29 L30": false,
+      "W29 L32": true,
+      "W30 L30": false,
+      "W30 L32": true,
+      "W30 L34": true,
+      "W31 L30": false,
+      "W31 L32": false,
+      "W31 L34": true,
+      "W32 L30": false,
+      "W32 L32": false,
+      "W32 L34": true,
+      "W32 L36": false,
+      "W33 L30": false,
+      "W33 L32": false,
+      "W33 L34": false,
+      "W33 L36": false,
+      "W34 L30": false,
+      "W34 L32": true,
+      "W34 L34": false,
+      "W34 L36": false,
+      "W36 L30": false,
+      "W36 L32": false,
+      "W36 L34": false,
+      "W36 L36": false,
+      "W38 L32": false,
+      "W38 L34": false,
+      "W40 L32": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/1deb623d1d5f448e94eacfa586f3c271/4a843bbacf7b4eb89c72d035a6a41e69.jpg?imwidth=200&filter=packshot"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/1deb623d1d5f448e94eacfa586f3c271/4a843bbacf7b4eb89c72d035a6a41e69.jpg?imwidth=200&filter=packshot"
   },
   {
    "id": "l511sa",
@@ -866,17 +1723,52 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Levi's® 511 SLIM - Pieguloša piegriezuma džinsi - a step ahead",
+     "title": "511® SLIM - Džinsi ar taisnām starām - a step ahead",
      "price": 95.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/levis-511-slim-piegulosa-piegriezuma-dzinsi-a-step-ahead-le222g086-k37.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "W28 L30": false,
+      "W28 L32": true,
+      "W29 L30": true,
+      "W29 L32": true,
+      "W29 L34": false,
+      "W30 L30": false,
+      "W30 L32": true,
+      "W30 L34": false,
+      "W31 L30": false,
+      "W31 L32": true,
+      "W31 L34": true,
+      "W32 L30": false,
+      "W32 L32": false,
+      "W32 L34": true,
+      "W32 L36": false,
+      "W33 L30": true,
+      "W33 L32": false,
+      "W33 L34": true,
+      "W33 L36": false,
+      "W34 L30": false,
+      "W34 L32": true,
+      "W34 L34": false,
+      "W34 L36": false,
+      "W36 L30": true,
+      "W36 L32": false,
+      "W36 L34": false,
+      "W36 L36": false,
+      "W38 L32": false,
+      "W38 L34": false,
+      "W40 L32": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/e17c41dec2304074ae5da7ae9fe9743c/4a3b217de77d42b3ab4ca89d63ed1ec5.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/e17c41dec2304074ae5da7ae9fe9743c/4a3b217de77d42b3ab4ca89d63ed1ec5.jpg?imwidth=200"
   },
   {
    "id": "ck90ij",
@@ -894,17 +1786,58 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Calvin Klein Jeans 90S STRAIGHT - Džinsi ar taisnām starām - indigo julius",
+     "title": "90S STRAIGHT JEANS - Džinsi ar taisnām starām - indigo julius",
      "price": 79.95,
      "ref": 99.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/calvin-klein-jeans-90s-straight-dzinsi-ar-taisnam-staram-indigo-julius-c1821n0zs-k11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "W23 L30": false,
+      "W23 L32": false,
+      "W23 L34": false,
+      "W24 L30": false,
+      "W24 L32": false,
+      "W24 L34": false,
+      "W25 L30": false,
+      "W25 L32": false,
+      "W25 L34": false,
+      "W26 L30": false,
+      "W26 L32": false,
+      "W26 L34": false,
+      "W27 L30": false,
+      "W27 L32": false,
+      "W27 L34": false,
+      "W28 L30": false,
+      "W28 L32": false,
+      "W28 L34": false,
+      "W29 L30": false,
+      "W29 L32": false,
+      "W29 L34": true,
+      "W30 L30": false,
+      "W30 L32": false,
+      "W30 L34": false,
+      "W31 L30": false,
+      "W31 L32": false,
+      "W31 L34": false,
+      "W32 L30": false,
+      "W32 L32": false,
+      "W32 L34": false,
+      "W33 L30": false,
+      "W33 L32": true,
+      "W33 L34": false,
+      "W34 L30": false,
+      "W34 L32": false,
+      "W34 L34": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/8d479e6a478a46d2a2528d97bae07ba6/fb922392d4a14d4695235176274764a2.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/8d479e6a478a46d2a2528d97bae07ba6/fb922392d4a14d4695235176274764a2.jpg?imwidth=200"
   },
   {
    "id": "ck90so",
@@ -922,17 +1855,48 @@
    "offers": [
     {
      "shop": "zalando",
-     "title": "Calvin Klein Jeans 90S STRAIGHT - Džinsi ar taisnām starām - stone ocean",
+     "title": "90S STRAIGHT JEANS - Džinsi ar taisnām starām - stone ocean",
      "price": 89.95,
      "ref": 119.95,
      "refType": "avg30",
      "url": "https://www.zalando.lv/calvin-klein-jeans-90s-straight-stone-ocean-dzinsi-ar-taisnam-staram-stone-ocean-c1822g17h-k11.html",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "N",
-     "why": "Model name and colour match"
+     "why": "Model name and colour match",
+     "inStock": true,
+     "sizes": {
+      "W28 L30": false,
+      "W28 L32": false,
+      "W29 L30": false,
+      "W29 L32": false,
+      "W30 L30": false,
+      "W30 L32": false,
+      "W30 L34": true,
+      "W31 L30": false,
+      "W31 L32": false,
+      "W31 L34": false,
+      "W32 L30": false,
+      "W32 L32": false,
+      "W32 L34": false,
+      "W33 L30": false,
+      "W33 L32": false,
+      "W33 L34": false,
+      "W34 L30": false,
+      "W34 L32": false,
+      "W34 L34": true,
+      "W36 L30": false,
+      "W36 L32": false,
+      "W36 L34": false,
+      "W38 L30": false,
+      "W38 L32": false,
+      "W38 L34": false,
+      "W40 L32": false
+     },
+     "image": "https://img01.ztat.net/article/spp-media-p1/f6745fdf3cd0497b9696325c8af20a6b/15b2c6a632054c0e93cc31f55a4ef546.jpg?imwidth=200"
     }
-   ]
+   ],
+   "image": "https://img01.ztat.net/article/spp-media-p1/f6745fdf3cd0497b9696325c8af20a6b/15b2c6a632054c0e93cc31f55a4ef546.jpg?imwidth=200"
   },
   {
    "id": "nupn",
@@ -978,17 +1942,31 @@
    "offers": [
     {
      "shop": "ballzy",
-     "title": "M 1996 RETRO NUPTSE JACKET · Black",
-     "price": 279.0,
+     "title": "M 1996 RETRO NUPTSE JACKET",
+     "price": 279.2,
      "ref": 349.0,
      "refType": "was",
      "url": "https://ballzy.eu/en/product/m-1996-retro-nuptse-jacket-nf0a3c8d-goe-s-cnf",
      "checked": "2026-12-13",
-     "how": "live",
+     "how": "reader",
      "match": "B",
-     "why": "Article number NF0A3C8D in the shop's product code"
+     "why": "Article number NF0A3C8D in the shop's product code",
+     "inStock": true,
+     "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/t/n/tnf-m-1996-retro-nuptse-jacket-must-nv8h.jpg"
+    },
+    {
+     "shop": "sportland",
+     "title": "THE NORTH FACE 1996 RETRO NUPTSE JACKET jakas un parkas",
+     "url": "https://sportland.lv/product/the_north_face_mens_1996_retro_nuptse_jacket_nf0a3c8d_4g3",
+     "match": "B",
+     "why": "Article number NF0A3C8D in the shop's product data",
+     "price": 350.0,
+     "checked": "2026-12-13",
+     "how": "reader",
+     "image": "https://sportland.lv/media/catalog/product/cache/45024253fa57b970781bac1b87d3f7a5/N/F/NF0A3C8D_4G3_6c9a.jpg"
     }
-   ]
+   ],
+   "image": "https://backend.ballzy.eu/media/catalog/product/cache/1f82a4a518c32fa549b5e76a8b4522e3/t/n/tnf-m-1996-retro-nuptse-jacket-must-nv8h.jpg"
   },
   {
    "id": "saik",
@@ -1330,15 +2308,14 @@
  "reader": {
   "date": "2026-12-13",
   "shops": {
-   "ballzy": {
+   "aio": {
     "refreshed": 0,
     "new": 0,
     "gone": 0,
-    "failed": 6,
+    "failed": 0,
     "discovered": 0,
     "blocked": false,
-    "robots_ok": true,
-    "pages": 0
+    "robots_ok": false
    },
    "aboutyou": {
     "refreshed": 0,
@@ -1348,47 +2325,52 @@
     "discovered": 0,
     "blocked": false,
     "robots_ok": true,
-    "pages": 0
+    "pages": 17
    },
    "mysport": {
     "refreshed": 0,
     "new": 0,
     "gone": 0,
     "failed": 0,
-    "discovered": 0,
+    "discovered": 18,
     "blocked": false,
     "robots_ok": true,
-    "pages": 0
+    "unreadable": 1,
+    "nomatch": 17,
+    "pages": 24
+   },
+   "ballzy": {
+    "refreshed": 5,
+    "new": 32,
+    "gone": 1,
+    "failed": 0,
+    "discovered": 90,
+    "blocked": false,
+    "robots_ok": true,
+    "nomatch": 58,
+    "pages": 97
    },
    "sportland": {
     "refreshed": 0,
-    "new": 0,
+    "new": 6,
     "gone": 0,
     "failed": 0,
-    "discovered": 0,
+    "discovered": 567,
     "blocked": false,
     "robots_ok": true,
-    "pages": 0
-   },
-   "aio": {
-    "refreshed": 0,
-    "new": 0,
-    "gone": 0,
-    "failed": 0,
-    "discovered": 0,
-    "blocked": false,
-    "robots_ok": true,
-    "pages": 0
+    "nomatch": 111,
+    "unreadable": 2,
+    "pages": 120
    },
    "zalando": {
-    "refreshed": 0,
+    "refreshed": 30,
     "new": 0,
     "gone": 0,
-    "failed": 43,
+    "failed": 8,
     "discovered": 0,
-    "blocked": false,
+    "blocked": true,
     "robots_ok": true,
-    "pages": 0
+    "pages": 38
    }
   }
  }
