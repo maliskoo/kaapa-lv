@@ -64,3 +64,12 @@ The workflow runs at 05:17 every day. You can also start it by hand under **Acti
 python3 -m http.server 8000          # then open http://localhost:8000
 python3 engine/pipeline.py --feed sportland=salidzini=/path/to/feed.xml
 ```
+
+## Languages
+`index.html` is the Latvian page (main). `en.html` is generated from it: after editing `index.html`, run
+`python engine/make_en.py`. The LV/EN switch in the header remembers the visitor's choice.
+
+## Automatic catalogue
+Every product page the reader can describe exactly (followed brand, sneakers/jeans/jackets/hoodies, colour,
+price, photo) becomes a kaapa product (`engine/catalog.py`). Other shops' pages for the same model join it by
+barcode, article number, or name + colour. About 60% of each day's pages re-check known prices; the rest find new products.

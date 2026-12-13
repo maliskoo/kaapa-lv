@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#9e1b32">
 <link rel="canonical" href="https://kaapa.lv/">
+<link rel="alternate" hreflang="lv" href="https://kaapa.lv/"><link rel="alternate" hreflang="en" href="https://kaapa.lv/en.html"><link rel="alternate" hreflang="x-default" href="https://kaapa.lv/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +33,8 @@ button{cursor:pointer}
 .hint{margin:0;font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>.moreb{grid-column:1/-1;display:flex;justify-content:center;padding:10px 0}.moreb button{border:1.5px solid var(--car);color:var(--car);background:none;border-radius:999px;padding:12px 26px;font-weight:700;min-height:44px}.moreb button:hover{background:var(--car);color:#fff}</style>
+<style>.lang{display:flex;align-items:center;gap:2px;background:var(--card);border-radius:10px;padding:4px;min-height:44px}.lang b,.lang a{padding:7px 9px;border-radius:7px;font-weight:700;font-size:14px;line-height:1;text-decoration:none;color:var(--mute)}.lang a:hover{color:var(--car)}.lang b{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.moreb{grid-column:1/-1;display:flex;justify-content:center;padding:10px 0}.moreb button{border:1.5px solid var(--car);color:var(--car);background:none;border-radius:999px;padding:12px 26px;font-weight:700;min-height:44px}.moreb button:hover{background:var(--car);color:#fff}</style>
 </head>
 <body>
 
@@ -57,6 +59,7 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
   <a class="logo" href="#top" aria-label="kaapa sākums"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="8.4" r="2.5"/><path d="M16 10.9v1.9L6.6 21.3a1.3 1.3 0 0 0 .9 2.3h17a1.3 1.3 0 0 0 .9-2.3L16 12.8"/></g></svg>kaapa</a>
   <nav class="cats" aria-label="Kategorijas"><button data-act="nav" data-v="shoes">Apavi</button><button data-act="nav" data-v="jeans">Džinsi</button><button data-act="nav" data-v="jacket">Jakas</button><button data-act="nav" data-v="hoodie">Džemperi</button><button data-act="nav" data-v="sale" class="sale">Īstas atlaides</button></nav>
   <div class="me">
+    <div class="lang" role="group" aria-label="Valoda / Language"><b aria-current="true">LV</b><a href="en.html" data-lang="en" lang="en">EN</a></div>
     <button data-act="drawer" data-v="saved" aria-label="Saglabātās preces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span>Saglabātie</span><i id="nsaved"></i></button>
     <button data-act="drawer" data-v="alerts" aria-label="Cenu brīdinājumi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Brīdinājumi</span><i id="nalerts"></i></button>
   </div>
@@ -85,7 +88,7 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 .tags div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:#16110f;border-radius:10px;padding:8px 12px;font-size:15px}
 .tags div b{font-weight:700;white-space:nowrap}
 .tags div.w{background:#16110f;color:#fff}
-.tags div.w b::after{content:" cheapest";font-weight:500;font-size:13px;opacity:.75}
+.tags div.w b::after{content:" lētākais";font-weight:500;font-size:13px;opacity:.75}
 .tags .nm{font-weight:600;background:none;padding:2px 2px 0}
 </style>
 <section class="hero band" id="top"><div class="wrap hgrid"><div>
@@ -441,6 +444,9 @@ const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return 
 let C=LS.get('kaapa-consent');
 const D={fav:[],alerts:[],skip:{}};
 const persist=()=>{if(C&&C.pref)LS.set('kaapa-data',D)};
+const LANG='lv';
+try{const pref=LS.get('kaapa-lang');if(LANG==='lv'&&pref==='en'&&!/[?&]lv\b/.test(location.search))location.replace('en.html'+location.hash)}catch(e){}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-lang]');if(!a)return;LS.set('kaapa-lang',a.dataset.lang);a.href=a.getAttribute('href')+location.hash},true);
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
 // ---------- data

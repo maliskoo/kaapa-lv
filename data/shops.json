@@ -24,7 +24,8 @@
     "expires": "",
     "terms": ""
    },
-   "where": null
+   "where": null,
+   "note_en": "Marketplace. Prices read from zalando.lv."
   },
   {
    "id": "aboutyou",
@@ -49,7 +50,8 @@
     "expires": "",
     "terms": ""
    },
-   "where": null
+   "where": null,
+   "note_en": "Marketplace. Prices read from aboutyou.lv."
   },
   {
    "id": "ayoutlet",
@@ -74,7 +76,8 @@
     "expires": "",
     "terms": ""
    },
-   "where": null
+   "where": null,
+   "note_en": "Free membership, weekly deals. Prices arrive with the partner feed."
   },
   {
    "id": "ballzy",
@@ -99,7 +102,9 @@
     "minSpend": null,
     "expires": "",
     "terms": ""
-   }
+   },
+   "note_en": "Baltic sneaker chain. Prices read from ballzy.eu.",
+   "where_en": "Online, plus Ballzy stores in Riga"
   },
   {
    "id": "answear",
@@ -124,7 +129,8 @@
     "expires": "",
     "terms": ""
    },
-   "where": null
+   "where": null,
+   "note_en": "Premium marketplace. Prices arrive with the affiliate feed."
   },
   {
    "id": "yoox",
@@ -149,7 +155,8 @@
     "expires": "",
     "terms": ""
    },
-   "where": null
+   "where": null,
+   "note_en": "Designer outlet. Prices arrive with the affiliate feed."
   },
   {
    "id": "sportland",
@@ -174,7 +181,9 @@
     "minSpend": null,
     "expires": "",
     "terms": ""
-   }
+   },
+   "note_en": "Baltic sports chain. Prices read from sportland.lv.",
+   "where_en": "Online and stores across Latvia"
   },
   {
    "id": "mysport",
@@ -199,7 +208,9 @@
     "minSpend": null,
     "expires": "",
     "terms": ""
-   }
+   },
+   "note_en": "Latvian sports retailer. Prices read from mysport.lv.",
+   "where_en": "Online and stores in Riga"
   },
   {
    "id": "aio",
@@ -224,7 +235,8 @@
     "expires": "",
     "terms": ""
    },
-   "where": null
+   "where": null,
+   "note_en": "Latvian marketplace. Prices arrive with the partner feed."
   },
   {
    "id": "sportsdirect",
@@ -249,7 +261,9 @@
     "minSpend": null,
     "expires": "",
     "terms": ""
-   }
+   },
+   "note_en": "Stores in Riga. Prices arrive with the partner feed.",
+   "where_en": "Store: Domina, Ieriķu iela 3, Riga"
   },
   {
    "id": "nikeout",
@@ -274,7 +288,9 @@
     "minSpend": null,
     "expires": "",
     "terms": ""
-   }
+   },
+   "note_en": "Partnered outlet stores. In-store prices need a partner feed.",
+   "where_en": "Origo, Stacijas laukums 2 · Olimpia, Āzenes iela 5"
   },
   {
    "id": "adiout",
@@ -299,7 +315,9 @@
     "minSpend": null,
     "expires": "",
     "terms": ""
-   }
+   },
+   "note_en": "Outlet store. In-store prices need a partner feed.",
+   "where_en": "Olimpia, Āzenes iela 5, Riga"
   },
   {
    "id": "bangbang",
@@ -324,7 +342,9 @@
     "minSpend": null,
     "expires": "",
     "terms": ""
-   }
+   },
+   "note_en": "Sneaker and streetwear store. In-store prices need a partner feed.",
+   "where_en": "Kalēju 18/20, Old Riga"
   }
  ]
 }
