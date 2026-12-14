@@ -44,13 +44,13 @@ def canon_brand(raw: str, name: str = "") -> str | None:
     return None
 
 
+_BRAND_URL_RX = re.compile(r"(?:^|[/_-])(?:" + "|".join(sorted({re.escape(re.sub(r"[^a-z0-9]+", "-", N.norm_text(k)).strip("-"))
+                                                           for k in BRANDS if len(re.sub(r"[^a-z0-9]+", "-", N.norm_text(k)).strip("-")) >= 3}, key=len, reverse=True)) + r")(?:$|[/_-])")
+
+
 def url_has_brand(url: str) -> bool:
-    u = N.norm_text(url).replace("_", "-")
-    for k in BRANDS:
-        slug = re.sub(r"[^a-z0-9]+", "-", N.norm_text(k)).strip("-")
-        if len(slug) >= 3 and re.search(rf"(^|[/-]){re.escape(slug)}($|[/-])", u):
-            return True
-    return False
+    """One precompiled pattern for all brands: sitemaps have hundreds of thousands of addresses."""
+    return bool(_BRAND_URL_RX.search(url.lower()))
 
 
 SHOP_WORDS = [

@@ -34,7 +34,7 @@ import time
 import urllib.error
 import urllib.request
 import urllib.robotparser
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from datetime import date, timedelta
 from html import unescape
 
@@ -173,7 +173,8 @@ class Browser:
                 try:
                     from playwright.sync_api import sync_playwright
                     self.pw = sync_playwright().start()
-                    self.browser = self.pw.chromium.launch()
+                    self.browser = self.pw.chromium.launch(args=["--disable-dev-shm-usage", "--disable-gpu", "--no-zygote"])
+                    self.pages = 0
                 except Exception as e:
                     log(polite.shop, f"browser not available ({e})")
                     return None
@@ -182,7 +183,16 @@ class Browser:
                 time.sleep(wait)
             polite.last = time.time()
             polite.count += 1
+            self.pages = getattr(self, "pages", 0) + 1
+            if self.pages % 120 == 0:  # a fresh browser now and then keeps memory flat on long runs
+                try:
+                    self.browser.close()
+                    self.browser = self.pw.chromium.launch(args=["--disable-dev-shm-usage", "--disable-gpu", "--no-zygote"])
+                except Exception as e:
+                    log(polite.shop, f"browser restart failed ({e})")
+                    return None
             page = self.browser.new_page(user_agent=UA, locale="lv-LV")
+            page.set_default_timeout(20000)
             try:
                 resp = page.goto(url, wait_until="domcontentloaded", timeout=20000)
                 if resp and resp.status in (403, 429):
@@ -374,6 +384,8 @@ def discover(shop, cfg, polite, families, seen):
         for sm in cfg["sitemaps"]:
             extra = {}
             for u in sitemap_urls(polite, sm, budget=[0]):
+                if polite.out_of_time() or len(extra) > 20000:
+                    break
                 if pat.match(u) and u not in seen:
                     fams = wanted(u, families)
                     if fams:
@@ -490,8 +502,19 @@ def run(shops, max_pages):
         log(shop, f"done: {s}")
         return results
 
-    with ThreadPoolExecutor(max_workers=len(shops)) as ex:
-        all_results = [r for res in ex.map(work, shops) for r in res]
+    ex = ThreadPoolExecutor(max_workers=len(shops))
+    futs = {ex.submit(work, sh): sh for sh in shops}
+    done, late = wait(futs, timeout=SHOP_BUDGET + 8 * 60)  # a hung page must not take the whole day's work down
+    all_results = []
+    for f in done:
+        try:
+            all_results += f.result()
+        except Exception as e:
+            print(f"[{futs[f]}] failed: {type(e).__name__}: {e}")
+    for f in late:
+        print(f"[{futs[f]}] did not finish in time; its pages are skipped today")
+        stats.setdefault(futs[f], {})["late"] = True
+    ex.shutdown(wait=False, cancel_futures=True)
 
     ids = {p["id"] for p in products}
     for i, (kind, p, o, r, row) in enumerate(all_results):  # new products: join one another across shops, or start a product
@@ -579,3 +602,5 @@ if __name__ == "__main__":
     ap.add_argument("--max", type=int, default=MAX_PAGES)
     a = ap.parse_args()
     run([s for s in a.shops.split(",") if s in SHOPS], a.max)
+    sys.stdout.flush()
+    os._exit(0)  # do not wait for a browser thread that is still stuck
