@@ -568,6 +568,10 @@ function collapseFilters(){document.querySelectorAll('#fin>.fg').forEach((g,i)=>
  sm.insertAdjacentHTML('beforeend','<svg class="fgc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
  const b=document.createElement('div');b.className='fgb';while(g.firstChild)b.appendChild(g.firstChild);d.append(sm,b);g.replaceWith(d)})}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('#fin details.fg'))FOPEN[d.dataset.g]=d.open},true);
+function fgBadges(){document.querySelectorAll('#fin>details.fg').forEach(d=>{const b=d.querySelector('.fgb');
+ const n=[...b.querySelectorAll('input[type=checkbox]:checked')].length+[...b.querySelectorAll('[aria-pressed=true]')].filter(x=>x.dataset.v!=='').length+(b.querySelector('#fmax')&&F.max<400?1:0);
+ let e=d.querySelector('summary .fgn');if(n){if(!e){d.querySelector('summary .fgc').insertAdjacentHTML('beforebegin','<span class="fgn"></span>');e=d.querySelector('summary .fgn')}e.textContent=n}else if(e)e.remove()})}
+['change','click','input'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('#fin'))setTimeout(fgBadges,0)}));
 const MULTIL='In 2+ shops',EMPTYQ='“%q” is not in our catalogue yet',EMPTYF='Nothing matches these filters',EMPTYT='The catalogue grows every day. Try one of these:',EMPTYC='Clear filters';
 const nShopsOf=offs=>new Set(offs.map(o=>o.shop)).size;
 let photo=null,cur=null;
