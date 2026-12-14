@@ -37,17 +37,12 @@ jobs:
           else
             python engine/pipeline.py
           fi
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
       - name: Photo fingerprints for photo search
         continue-on-error: true   # photo search keeps the last good file if this step fails
         timeout-minutes: 30
         env:
           EMBED_MINUTES: "22"
-        run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund @huggingface/transformers@3.8.1
-          node engine/embed.mjs
+        run: python engine/embed_browser.py   # same browser engine and steps as the site, so fingerprints match
       - name: Save changes
         run: |
           git config user.name "kaapa-bot"
