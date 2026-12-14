@@ -579,8 +579,7 @@ def run(shops, max_pages):
         if p.get("auto") and p["offers"]:
             t = p["offers"][0].get("title", "")
             nm = model_name(t, canon_brand(p["brand"], t) or "")
-            if nm:
-                p["name"] = nm
+            p["name"] = nm  # empty when the shop title holds no model name ("ADIDAS WOMEN"): removed below
             p["cat"] = category(t, p["offers"][0]["url"])
     products[:] = [p for p in products if not p.get("auto") or (p["name"] and p["cat"] in ("shoes", "jeans", "jacket", "hoodie", "apparel"))]
     for p in products:  # the product photo must come from one of its current offers (not from a removed wrong match)

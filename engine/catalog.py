@@ -61,7 +61,7 @@ SHOP_WORDS = [
     "virsjaka", "jaka", "parka", "mētelis", "zemie", "augstie", "vīriešu", "sieviešu", "bērnu", "unisex", "zāles", "treniņa", "futbola",
     "skriešanas", "pārgājienu", "basketbola", "piegulošs", "pakapēniski sašaurināts piegriezums", "taisns piegriezums", "brīvs piegriezums",
     "big & tall", "sportland", "bikses", "cimdi", "sandales", "džemperi", "jakas", "zābaki", "treniņtērpi", "treniņtērps", "šorti",
-    "zeķes", "cepure", "soma", "mugursoma", "krekls", "t-krekls", "veste", "legingi",
+    "zeķes", "cepure", "soma", "mugursoma", "krekls", "t-krekls", "veste", "legingi", "sportisks", "sportiska", "sportiski", "sportiskas", "zemie sporta", "laika",
     # English shop wording
     "men's", "women's", "kid's", "kids'", "mens", "womens", "kids", "men", "women", "boys", "girls", "junior",
     "trail running", "running", "hiking", "training", "walking", "football", "low-top", "high-top", "lace up",
