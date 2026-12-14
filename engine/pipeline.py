@@ -30,7 +30,7 @@ import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date
+from datetime import date, timedelta
 from html import escape
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -275,6 +275,7 @@ def write_site(products, updated):
             os.remove(os.path.join(ROOT, "p", f))
     write_pages(live, updated)
     write_stats(live, updated)
+    write_lists(live, updated)
     write_checks(live, updated)
     urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/cenu-kritumi.html"] + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
@@ -421,6 +422,77 @@ def write_pages(live, updated):
 
 
 BUILT = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds")  # one stamp per run: open pages reload when it changes
+
+
+SHARDS = 64
+SLIM_OFFER = ("shop", "price", "ref", "refType", "sizes", "inStock")
+SLIM_PRODUCT = ("id", "fam", "brand", "name", "cat", "color", "hex", "code", "image")
+
+
+def shard_of(pid):
+    return sum(ord(c) for c in pid) % SHARDS  # the browser computes the same number
+
+
+def write_lists(live, updated):
+    """What the browser downloads.
+    data/list.json   cards, filters and search only (no shop links, dates or match notes), each product with "v",
+                     the run in which it last changed
+    data/d/NN.json   full products in 64 parts: opening a product loads only its own part
+    data/delta.json  products changed or removed in the last 3 days, so a browser that kept the list only downloads these"""
+    def toks(t):
+        t = "".join(c for c in __import__("unicodedata").normalize("NFKD", (t or "").lower()) if not __import__("unicodedata").combining(c))
+        return [w for w in re.split(r"[^a-z0-9\-]+", t) if len(w) > 1]
+
+    def slim(p):
+        q = {k: p[k] for k in SLIM_PRODUCT if p.get(k) not in (None, "", [])}
+        q["offers"] = [{k: o[k] for k in SLIM_OFFER if o.get(k) not in (None, "", {}, [])} for o in p["offers"]]
+        base, extra = set(toks(f'{p.get("brand", "")} {p.get("name", "")} {p.get("code", "")}')), []
+        for o in p["offers"]:  # words from the shops' own titles, for search ("sneakers", "kedas", article numbers)
+            for w in toks(o.get("title", "")):
+                if w not in base and w not in extra:
+                    extra.append(w)
+        if extra:
+            q["t"] = " ".join(extra)
+        return q
+    lp = os.path.join(DATA, "list.json")
+    old = {}
+    try:
+        old = {p["id"]: p for p in json.load(open(lp, encoding="utf-8"))["products"]}
+    except Exception:
+        pass
+    prods = []
+    for p in live:
+        q = slim(p)
+        o = old.get(p["id"])
+        same = o is not None and json.dumps({k: v for k, v in o.items() if k != "v"}, sort_keys=True, ensure_ascii=False) == json.dumps(q, sort_keys=True, ensure_ascii=False)
+        q["v"] = o["v"] if same and o.get("v") else BUILT
+        prods.append(q)
+    with open(lp, "w", encoding="utf-8") as f:
+        json.dump({"updated": updated, "built": BUILT, "products": prods}, f, ensure_ascii=False, separators=(",", ":"))
+    # changes of the last 3 days
+    since = (__import__("datetime").datetime.fromisoformat(BUILT) - timedelta(days=3)).isoformat(timespec="seconds")
+    dp = os.path.join(DATA, "delta.json")
+    removed = {}
+    try:
+        removed = {i: w for i, w in json.load(open(dp, encoding="utf-8")).get("removed", {}).items() if w >= since}
+    except Exception:
+        pass
+    ids = {q["id"] for q in prods}
+    for i in old:
+        if i not in ids:
+            removed[i] = BUILT
+    for i in ids:
+        removed.pop(i, None)
+    with open(dp, "w", encoding="utf-8") as f:
+        json.dump({"since": since, "built": BUILT, "changed": [q for q in prods if q["v"] >= since], "removed": removed},
+                  f, ensure_ascii=False, separators=(",", ":"))
+    parts = [{} for _ in range(SHARDS)]
+    for p in live:
+        parts[shard_of(p["id"])][p["id"]] = p
+    os.makedirs(os.path.join(DATA, "d"), exist_ok=True)
+    for i, part in enumerate(parts):
+        with open(os.path.join(DATA, "d", f"{i:02d}.json"), "w", encoding="utf-8") as f:
+            json.dump(part, f, ensure_ascii=False, separators=(",", ":"))
 
 
 def write_stats(live, updated):

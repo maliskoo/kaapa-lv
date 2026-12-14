@@ -585,7 +585,7 @@ const nShopsOf=offs=>new Set(offs.map(o=>o.shop)).size;
 let photo=null,cur=null;
 const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[’'`´®™]/g,'');
 function qscore(p){const t=norm(F.q).split(/[^a-z0-9\-]+/).filter(Boolean).map(w=>SYN[w]||w);if(!t.length)return 1;
- const hay=norm(`${p.brand} ${p.name} ${p.color} ${col(p.color)} ${p.code} ${p.cat} ${CATN[p.cat]} ${p.offers.map(o=>o.title).join(' ')}`);return t.filter(w=>hay.includes(w)).length/t.length}
+ const hay=norm(`${p.brand} ${p.name} ${p.color} ${col(p.color)} ${p.code} ${p.cat} ${CATN[p.cat]} ${p.t||''} ${p.offers.map(o=>o.title||'').join(' ')}`);return t.filter(w=>hay.includes(w)).length/t.length}
 const offersFor=p=>p.offers.filter(o=>!F.shops.size||F.shops.has(o.shop));
 function rowOf(p){const offs=offersFor(p);if(!offs.length)return null;const best=offs.reduce((a,b)=>door(a).total<=door(b).total?a:b);return{p,offs,best,bd:door(best).total,score:qscore(p),d:Math.max(0,...offs.map(realDisc)),m:photo?photo.match[p.id]:null}}
 function results(){
@@ -649,7 +649,7 @@ function counts(){$('#nsaved').textContent=D.fav.length||'';const hit=D.alerts.f
 function all(){SHOWN=48;renderFilters();renderGrid();renderPhoto();counts()}
 
 // ---------- product dialog
-function openProduct(id){const p=byId(id);if(!p)return;remember('v',id);cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();d.scrollTop=0;$('#pdin').scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0;$('#pdin').scrollTop=0});if(location.hash!=='#p-'+id)location.hash='p-'+id}
+function openProduct(id){const p=byId(id);if(!p)return;if(LISTMODE&&!p._full){fullOf(p).catch(()=>{p._full=true}).then(()=>openProduct(id));return}remember('v',id);cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();d.scrollTop=0;$('#pdin').scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0;$('#pdin').scrollTop=0});if(location.hash!=='#p-'+id)location.hash='p-'+id}
 function sizeLine(p){const m={};p.offers.forEach(o=>Object.entries(o.sizes||{}).forEach(([s,ok])=>{if(ok)(m[s]=m[s]||[]).push(shopOf(o).name)}));const ks=Object.keys(m).sort((a,b)=>parseFloat(a.replace(/[^0-9.]/g,''))-parseFloat(b.replace(/[^0-9.]/g,''))||a.localeCompare(b));
  return ks.length?`<p class="hint">Pēdējās pārbaudes laikā pieejamie izmēri: ${ks.map(k=>`<b style="color:var(--ink)">${esc(k)}</b>`).join(', ')}. Pirms pirkuma pārbaudi izmēru veikalā.</p>`:`<p class="hint">Izmēri un krājumi mainās katru stundu, tāpēc izmēru izvēlies veikalā.</p>`}
 function histBlock(p){const h=(HIST[p.id]||[]).filter(x=>x&&x[1]);if(h.length<2)return`<p>Cenu vēsture tiek veidota kopš ${h.length?fmtD(pd(h[0][0])):'šodienas'}: kaapa katru dienu pieraksta zemāko cenu.</p>`;
@@ -862,8 +862,23 @@ function applyDemo(){if(DEMO)return;DEMO=true;const ex={zalando:{code:'PIEMERS10
    else{if(i>0){i--;q.placeholder=pre+SUGG[(w+5)%SUGG.length].slice(0,i);await sleep(26)}else{del=false;w=(w+1)%SUGG.length;await sleep(300)}}}})()}}
 // ---------- boot
 async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
+// Catalogue: a slim list (cards, filters, search) kept by the browser; later visits download only what changed
+// (data/delta.json); full details of one product load when it is opened (data/d/NN.json, 64 parts).
+let LISTMODE=false;const PARTS={};
+async function loadList(){let cache=null;try{cache=await caches.open('kaapa-list-v1')}catch(e){}
+ try{let L=null;const st=await getJSON('data/stats.json').catch(()=>null);
+  if(cache&&st&&st.built){const hit=await cache.match('list').catch(()=>null);if(hit){const C0=await hit.json().catch(()=>null);
+   if(C0&&C0.built===st.built)L=C0;
+   else if(C0&&C0.built){const dl=await getJSON('data/delta.json').catch(()=>null);
+    if(dl&&dl.built===st.built&&C0.built>=dl.since){const m=new Map(C0.products.map(p=>[p.id,p]));dl.changed.forEach(p=>m.set(p.id,p));Object.keys(dl.removed||{}).forEach(i=>m.delete(i));
+     L={updated:st.updated,built:dl.built,products:[...m.values()]}}}}}
+  if(!L)L=await getJSON('data/list.json');
+  if(cache)cache.put('list',new Response(JSON.stringify(L))).catch(()=>{});LISTMODE=true;return L}
+ catch(e){LISTMODE=false;return getJSON('data/products.json')}}
+async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].reduce((a,c)=>a+c.charCodeAt(0),0)%64).padStart(2,'0');
+ const part=PARTS[k]||(PARTS[k]=getJSON('data/d/'+k+'.json').catch(e=>{delete PARTS[k];throw e}));const f=(await part)[p.id];if(f){p.offers=f.offers;p.eans=f.eans}p._full=true}
 (async()=>{
- try{const [pj,sj,hj]=await Promise.all([getJSON('data/products.json'),getJSON('data/shops.json'),getJSON('data/history.json').catch(()=>({}))]);
+ try{const [pj,sj,hj]=await Promise.all([loadList(),getJSON('data/shops.json'),getJSON('data/history.json').catch(()=>({}))]);
   P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;HIST=hj||{};SHOPLIST=sj.shops;SHOPLIST.forEach(s=>SHOPS[s.id]=s);
  }catch(e){$('#stamp').textContent='Cenas neizdevās ielādēt. Lūdzu, pārlādē lapu.';$('#grid').innerHTML='<div class="empty"><b>Cenas neizdevās ielādēt</b>Lūdzu, pārlādē lapu.</div>';return}
  const draft=LS.get('kaapa-promo-draft');if(draft&&draft.shops){DRAFT=true;draft.shops.forEach(d=>{if(SHOPS[d.id])SHOPS[d.id]=Object.assign({},SHOPS[d.id],{promo:d.promo,affiliate:d.affiliate,delivery:d.delivery})})}
@@ -879,8 +894,8 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
  return[P.length,nShops]};setStamp();
  // live numbers: a small check every 5 minutes and when the tab is opened again; new prices load without a page reload
  let liveBusy=false;const liveCheck=async()=>{if(liveBusy||document.hidden||!META.built)return;liveBusy=true;try{const st=await getJSON('data/stats.json');
-  if(st.built&&st.built!==META.built){const[pj,hj]=await Promise.all([getJSON('data/products.json'),getJSON('data/history.json').catch(()=>HIST)]);
-   P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;HIST=hj||{};const[n,ns]=setStamp();all();if($('#pd').open&&byId(cur))renderProduct();
+  if(st.built&&st.built!==META.built){const[pj,hj]=await Promise.all([loadList(),getJSON('data/history.json').catch(()=>HIST)]);
+   P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;HIST=hj||{};const[n,ns]=setStamp();all();if($('#pd').open&&byId(cur))openProduct(cur);
    toast(LIVEMSG.replace('%n',n.toLocaleString('lv-LV')).replace('%s',ns))}}catch(e){}finally{liveBusy=false}};
  setInterval(liveCheck,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveCheck()});
  const heroHTML=hp=>{const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);return`<div class="swap">${pic(hp)}<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)}, ${esc(col(hp.color))}</div>${o.slice(0,4).map((y,i)=>`<div class="${!i&&!ROLL?'w':''}" data-best="${i?0:1}"><span>${esc(shopOf(y.x).name)}</span><b data-v="${y.t}">${eur(y.t)}</b></div>`).join('')}</div></div>`};
