@@ -1,4 +1,5 @@
 /* kaapa: shared look for About, Privacy, How we read prices, 404 */
+html,body{overflow-x:clip}
 :root{--car:#9e1b32;--ink:#16110f;--mute:#6b625f;--card:#f6f3f1;--line:#e8e2df}
 body{background:#fff;color:var(--ink)}
 .ph{position:relative;overflow:hidden;isolation:isolate;background:var(--car);color:#fff;padding:18px max(5vw,16px) clamp(48px,9vw,96px);min-height:min(62vh,560px);display:flex;flex-direction:column}
