@@ -543,7 +543,7 @@ function draw(p,w,cls){const [a,b,c]=p.hex,sh='rgba(0,0,0,.13)',hl='rgba(255,255
 // ---------- filter state
 let SHOWN=48,BALL=false;
 const F={q:'',cat:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),sale:false,multi:false,sort:'pop'};
-const MULTIL='In 2+ shops';
+const MULTIL='In 2+ shops',EMPTYQ='“%q” is not in our catalogue yet',EMPTYF='Nothing matches these filters',EMPTYT='The catalogue grows every day. Try one of these:',EMPTYC='Clear filters';
 const nShopsOf=offs=>new Set(offs.map(o=>o.shop)).size;
 let photo=null,cur=null;
 const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[’'`´®™]/g,'');
@@ -553,7 +553,7 @@ const offersFor=p=>p.offers.filter(o=>!F.shops.size||F.shops.has(o.shop));
 function rowOf(p){const offs=offersFor(p);if(!offs.length)return null;const best=offs.reduce((a,b)=>door(a).total<=door(b).total?a:b);return{p,offs,best,bd:door(best).total,score:qscore(p),d:Math.max(0,...offs.map(realDisc)),m:photo?photo.match[p.id]:null}}
 function results(){
  const r=P.map(rowOf).filter(x=>x&&x.score>=.5&&(!F.cat||x.p.cat===F.cat)&&x.best.price<=F.max&&(!F.brands.size||F.brands.has(x.p.brand))&&(!F.colors.size||F.colors.has(BASE(x.p.color)))&&(!F.sale||x.d>0)&&(!F.multi||nShopsOf(x.offs)>1));
- const s={pop:(a,b)=>b.score-a.score||b.offs.length-a.offs.length||b.d-a.d,door:(a,b)=>a.bd-b.bd,disc:(a,b)=>b.d-a.d||a.bd-b.bd,match:(a,b)=>(a.m?a.m.de:99)-(b.m?b.m.de:99)}[F.sort]||(()=>0);
+ const s={pop:(a,b)=>b.score-a.score||nShopsOf(b.offs)-nShopsOf(a.offs)||b.d-a.d,door:(a,b)=>a.bd-b.bd,disc:(a,b)=>b.d-a.d||a.bd-b.bd,match:(a,b)=>(a.m?a.m.de:99)-(b.m?b.m.de:99)}[F.sort]||(()=>0);
  return r.sort(s)}
 
 // ---------- render: filters
@@ -582,10 +582,10 @@ function renderGrid(){
  F.brands.forEach(b=>act.push(['brand',b,b]));F.colors.forEach(c=>act.push(['color',c,c]));F.shops.forEach(s=>act.push(['shop',s,SHOPS[s]?SHOPS[s].name:s]));if(F.sale)act.push(['sale','','Real discounts']);if(F.multi)act.push(['multi','',MULTIL]);
  $('#active').innerHTML=act.map(([k,v,l])=>`<button data-act="rm" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)}</button>`).join('')+(act.length>1?'<button class="clr" data-act="clear">Clear all</button>':'');
  $('#sort').value=F.sort;$('#sort').querySelector('[value=match]').hidden=!photo;
- if(!n){$('#grid').innerHTML=`<div class="empty"><b>Nothing matches these filters</b>Remove a filter above, or try "Samba", "Nuptse" or "501".</div>`;return}
+ if(!n){$('#grid').innerHTML=`<div class="empty"><b>${F.q?EMPTYQ.replace('%q',esc(F.q)):EMPTYF}</b><span>${EMPTYT}</span><div class="chips">${SUGG.slice(0,6).map(q=>`<button class="chip" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('')}${act.length?`<button class="chip clr2" data-act="clear">${EMPTYC}</button>`:''}</div></div>`;return}
  const more=n>SHOWN;
  $('#grid').innerHTML=r.slice(0,SHOWN).map(({p,offs,best,bd,d,m})=>`<article class="card">${d?`<span class="badge">−${d}%</span>`:''}
-  <button class="open" data-act="open" data-id="${esc(p.id)}">${pic(p,'pic')}<span class="cb"><small>${esc(p.brand)}</small><b>${esc(p.name)}</b><span class="cl">${esc(p.color)}, ${offs.length} shop${offs.length>1?'s':''}</span>
+  <button class="open" data-act="open" data-id="${esc(p.id)}">${pic(p,'pic')}<span class="cb"><small>${esc(p.brand)}</small><b>${esc(p.name)}</b><span class="cl">${esc(p.color)}, ${nShopsOf(offs)} shop${nShopsOf(offs)>1?'s':''}</span>
   ${m?`<span class="m">${m.score}% colour match</span>`:''}<span class="pr"><strong>${eur(bd)}</strong>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<span class="hint">at ${esc(shopOf(best).name)}</span></span>${(()=>{const sp=Math.max(...offs.map(o=>door(o).total))-bd;return nShopsOf(offs)>1&&sp>=1?`<span class="sv">Up to ${eur(sp)} more elsewhere</span>`:''})()}</span></button>
   <button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${D.fav.includes(p.id)}" aria-label="Save ${esc(p.brand+' '+p.name)}">${heartSvg}</button></article>`).join('')+(more?`<div class="moreb"><button data-act="more">Show more (${(n-SHOWN).toLocaleString('en-GB')})</button></div>`:'');
 }
@@ -842,6 +842,7 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 </script>
 <style>
 /* polish, Dec 2026 */
+.empty{grid-column:1/-1;display:grid;gap:10px;justify-items:start;background:var(--card);border-radius:18px;padding:22px}.empty b{font:800 20px/1.2 Unbounded,sans-serif}.empty span{color:var(--mute)}.empty .chip.clr2{background:var(--ink);color:var(--bg)}
 .savep{display:inline-block;margin:10px 0 4px;background:light-dark(#e6f4ec,#173527);color:var(--ok);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
 .stick{display:none}
 @media(max-width:700px){.stick{display:flex;position:sticky;bottom:0;z-index:3;align-items:center;justify-content:space-between;gap:12px;margin:18px calc(-1*clamp(16px,3vw,28px)) calc(-1*clamp(16px,3vw,28px));padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08)}

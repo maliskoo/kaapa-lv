@@ -273,6 +273,8 @@ def write_pages(products, updated):
         if f.endswith(".html") and f not in keep:
             os.remove(os.path.join(ROOT, "p", f))
     write_pages(live, updated)
+    write_stats(live, updated)
+    write_checks(live, updated)
     urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html"] + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
@@ -409,6 +411,43 @@ def write_pages(live, updated):
 <p class="note">Cenas un preču sasaisti kaapa veic automātiski, tāpēc retos gadījumos iespējamas neatbilstības.</p>"""
         with open(os.path.join(ROOT, "b", f"{brand_slug(b)}.html"), "w", encoding="utf-8") as f:
             f.write(page_shell(title, desc, f"{SITE}/b/{brand_slug(b)}.html", body))
+
+
+def write_stats(live, updated):
+    """Small numbers file for the About and price-reader pages (they must not download every product)."""
+    shops_of = lambda p: {o["shop"] for o in p["offers"]}
+    per_shop = {}
+    for p in live:
+        for sh in shops_of(p):
+            per_shop[sh] = per_shop.get(sh, 0) + 1
+    multi = [p for p in live if len(shops_of(p)) > 1]
+    def spread(p):
+        pr = [o["price"] for o in p["offers"]]
+        return max(pr) - min(pr)
+    ex = sorted((p for p in multi if p.get("image") and spread(p) < 0.6 * min(o["price"] for o in p["offers"])), key=lambda p: (-len(shops_of(p)), -spread(p)))[:6]
+    pics = [{"img": p["image"], "name": f'{p["brand"]} {p["name"]}', "id": p["id"]} for p in sorted((p for p in live if p.get("image")), key=lambda p: (-len(shops_of(p)), p["id"]))[:40]]
+    out = {"updated": updated, "products": len(live), "offers": sum(len(p["offers"]) for p in live), "shops": len(per_shop), "comparable": len(multi),
+           "perShop": sorted(([SHOPNAMES.get(k, k), v] for k, v in per_shop.items()), key=lambda x: -x[1]),
+           "examples": [{"id": p["id"], "name": f'{p["brand"]} {p["name"]}', "color": colour_lv(p["color"]), "img": p.get("image", ""),
+                         "offers": sorted(({"shop": SHOPNAMES.get(sh, sh), "price": min(o["price"] for o in p["offers"] if o["shop"] == sh)} for sh in shops_of(p)), key=lambda x: x["price"])} for p in ex],
+           "photos": pics}
+    with open(os.path.join(ROOT, "data", "stats.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def write_checks(live, updated):
+    """Daily list of matches that look wrong, so they can be fixed before visitors notice (data/checks.json)."""
+    out = []
+    for p in live:
+        pr = sorted(o["price"] for o in p["offers"])
+        shops = {o["shop"] for o in p["offers"]}
+        if len(shops) > 1 and pr[-1] > pr[0] * 1.8:
+            out.append({"id": p["id"], "why": f"price gap {pr[0]:.2f} to {pr[-1]:.2f}", "name": f'{p["brand"]} {p["name"]}'})
+        if len(p["name"]) < 3 or re.search(r"[()]", p["name"]):
+            out.append({"id": p["id"], "why": "odd model name", "name": f'{p["brand"]} {p["name"]}'})
+    with open(os.path.join(ROOT, "data", "checks.json"), "w", encoding="utf-8") as f:
+        json.dump({"updated": updated, "count": len(out), "items": out[:500]}, f, ensure_ascii=False, indent=0)
+    print(f"checks: {len(out)} matches to look at (data/checks.json)")
 
 
 INDEXNOW_KEY = "70052c3222db2b27d3d232525b830493"  # the same key is published at https://kaapa.lv/70052c3222db2b27d3d232525b830493.txt
