@@ -138,6 +138,7 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 <style>
 .deals h2{font-size:clamp(22px,2.6vw,30px)}
 .deals .hint{margin:6px 0 16px}
+.fyh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.fyclr{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;min-height:44px;padding:0 4px}.fyclr:hover{color:var(--car)}
 .drow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .dcard{scroll-snap-align:start;border:0;text-align:left;background:var(--card);border-radius:14px;padding:0;overflow:hidden;display:flex;flex-direction:column}
 .dcard svg{display:block;width:100%;height:auto}
@@ -150,6 +151,11 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
   <h2>Real discounts right now</h2>
   <p class="hint">The price is below the shop's own 30-day average or previous price, not a made-up "was" price.</p>
   <div class="drow" id="drow"></div>
+</div></section>
+<section class="band deals" id="foryou" hidden style="padding-bottom:0"><div class="wrap">
+  <div class="fyh"><h2 id="fyt"></h2><button class="fyclr" id="fyclr" data-act="fyclear"></button></div>
+  <p class="hint" id="fyhint"></p>
+  <div class="drow" id="fyrow"></div>
 </div></section>
 
 <style>
@@ -471,7 +477,7 @@ const heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 // ---------- storage + consent
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let C=LS.get('kaapa-consent');
-const D={fav:[],alerts:[],skip:{}};
+const D={fav:[],alerts:[],skip:{},hist:{q:[],v:[]}};
 const persist=()=>{if(C&&C.pref)LS.set('kaapa-data',D)};
 const LANG='en';
 try{const pref=LS.get('kaapa-lang');if(LANG==='lv'&&pref==='en'&&!/[?&]lv\b/.test(location.search))location.replace('en.html'+location.hash)}catch(e){}
@@ -575,11 +581,27 @@ function renderGrid(){
 }
 function renderDeals(){const r=P.map(rowOf).filter(x=>x&&x.d>0).sort((a,b)=>b.d-a.d).slice(0,10);
  $('#drow').innerHTML=r.map(({p,best,bd,d})=>`<button class="dcard" data-act="open" data-id="${esc(p.id)}">${pic(p)}<span><small>${esc(p.brand)} · ${esc(p.color)}</small><b>${esc(p.name)}</b><em>${eur(bd)}</em><small>−${d}% vs ${best.refType==='avg30'?'30-day average':'previous price'} at ${esc(shopOf(best).name)}</small></span></button>`).join('')}
+function remember(k,v){const a=D.hist[k];const i=a.indexOf(v);if(i>=0)a.splice(i,1);a.push(v);if(a.length>(k==='q'?20:40))a.shift();persist();clearTimeout(remember.t);remember.t=setTimeout(renderForYou,400)}
+function renderForYou(){const sec=$('#foryou');if(!sec)return;const H=D.hist;if(!P.length||(!H.q.length&&!H.v.length)){sec.hidden=true;return}
+ const nb=x=>norm(x||''),W={b:{},c:{},k:{},f:{}},add=(m,k,v)=>m[k]=(m[k]||0)+v;
+ H.v.forEach((id,i)=>{const p=byId(id);if(!p)return;const w=1+i/H.v.length;add(W.b,nb(p.brand),3*w);add(W.c,p.cat,2*w);add(W.k,BASE(p.color),w);add(W.f,p.fam,2*w)});
+ const toks=[...new Set(H.q.flatMap(q=>norm(q).split(/[^a-z0-9\-]+/).filter(t=>t.length>1).map(t=>SYN[t]||t)))];
+ const seen=new Set(H.v.slice(-12));const per={};
+ const rows=P.filter(p=>!seen.has(p.id)).map(p=>{const hay=norm(`${p.brand} ${p.name} ${p.color} ${col(p.color)} ${p.cat} ${CATN[p.cat]}`);
+   let sc=(W.b[nb(p.brand)]||0)+(W.c[p.cat]||0)+(W.k[BASE(p.color)]||0)+(W.f[p.fam]||0)+toks.filter(t=>hay.includes(t)).length*2.5;
+   if(sc<3)return null;const r=rowOf(p);if(!r)return null;sc+=Math.min(3,r.offs.length-1)*.6+r.d*.03+(photoOf(p)?.5:0);return{...r,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc)
+  .filter(r=>{const k=nb(r.p.brand),f='f:'+r.p.fam;if(per[f])return false;per[f]=1;per[k]=(per[k]||0)+1;return per[k]<=3}).slice(0,10);
+ if(rows.length<3){sec.hidden=true;return}
+ const lv=LANG==='lv';$('#fyt').textContent=lv?'Tev varētu patikt':'You might like';
+ $('#fyhint').textContent=(lv?'Pēc tavām meklēšanām un skatītajām precēm. Šie dati glabājas tikai tavā pārlūkā.':'Based on your searches and the items you opened. This stays in your browser only.')+(C&&C.pref?'':(lv?' Lai tos atcerētos arī nākamreiz, atļauj izvēļu sīkdatnes.':' Allow preference cookies to keep it for next time.'));
+ $('#fyclr').textContent=lv?'Notīrīt vēsturi':'Clear history';
+ $('#fyrow').innerHTML=rows.map(({p,offs,best,bd})=>`<button class="dcard" data-act="open" data-id="${esc(p.id)}">${pic(p)}<span><small>${esc(p.brand)} · ${esc(col(p.color))}</small><b>${esc(p.name)}</b><em>${eur(bd)}</em><small>${esc(shopOf(best).name)}${offs.length>1?(lv?` · ${offs.length} veikali`:` · ${offs.length} shops`):''}</small></span></button>`).join('');
+ sec.hidden=false}
 function counts(){$('#nsaved').textContent=D.fav.length||'';const hit=D.alerts.filter(a=>alertNow(a)<=a.target).length;$('#nalerts').textContent=D.alerts.length?(hit?`${hit}!`:D.alerts.length):''}
 function all(){SHOWN=48;renderFilters();renderGrid();renderPhoto();counts()}
 
 // ---------- product dialog
-function openProduct(id){const p=byId(id);if(!p)return;cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();if(location.hash!=='#p-'+id)location.hash='p-'+id}
+function openProduct(id){const p=byId(id);if(!p)return;remember('v',id);cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();if(location.hash!=='#p-'+id)location.hash='p-'+id}
 function sizeLine(p){const m={};p.offers.forEach(o=>Object.entries(o.sizes||{}).forEach(([s,ok])=>{if(ok)(m[s]=m[s]||[]).push(shopOf(o).name)}));const ks=Object.keys(m).sort((a,b)=>parseFloat(a.replace(/[^0-9.]/g,''))-parseFloat(b.replace(/[^0-9.]/g,''))||a.localeCompare(b));
  return ks.length?`<p class="hint">In stock at the last check: ${ks.map(k=>`<b style="color:var(--ink)">${esc(k)}</b>`).join(', ')}. Confirm your size at the shop.</p>`:`<p class="hint">Sizes and stock change by the hour, so pick your size at the shop.</p>`}
 function histBlock(p){const h=(HIST[p.id]||[]).filter(x=>x&&x[1]);if(h.length<2)return`<p>Price history starts building from ${h.length?fmtD(pd(h[0][0])):'today'}: kaapa records the lowest price every day.</p>`;
@@ -684,9 +706,15 @@ function renderPhoto(){const el=$('#photo'),f=photo;
  <p>This preview matches by colour in your browser. The full engine also compares the model with an image AI.</p></div><button class="x" data-act="pclear">Clear photo</button></div>`}
 
 // ---------- events
-$('#quick').innerHTML=['Air Force 1 white','Samba','Levi\'s 501','Nuptse','Carhartt hoodie'].map(q=>`<button type="button" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('');
+const POOL=LANG==='lv'?['Nike Air Force 1 balti','adidas Samba','Levi\'s 501','The North Face Nuptse','New Balance 530','New Balance 9060','Carhartt džemperis','adidas Campus 00s','Vans Old Skool','ASICS Gel-Kayano','Salomon XT-6','Converse Chuck 70','Timberland zābaki','Nike Dunk Low','adidas Gazelle','Columbia jaka','Nike Air Max 90','HOKA Clifton','Puma Speedcat','Helly Hansen jaka','Nike Tech Fleece','adidas Spezial','ASICS Gel-1130','Calvin Klein džinsi','Salomon Speedcross','Nike Pegasus','adidas Superstar','Dickies bikses','UGG','Jordan 1']
+ :['Nike Air Force 1 white','adidas Samba','Levi\'s 501','The North Face Nuptse','New Balance 530','New Balance 9060','Carhartt hoodie','adidas Campus 00s','Vans Old Skool','ASICS Gel-Kayano','Salomon XT-6','Converse Chuck 70','Timberland boots','Nike Dunk Low','adidas Gazelle','Columbia jacket','Nike Air Max 90','HOKA Clifton','Puma Speedcat','Helly Hansen jacket','Nike Tech Fleece','adidas Spezial','ASICS Gel-1130','Calvin Klein jeans','Salomon Speedcross','Nike Pegasus','adidas Superstar','Dickies trousers','UGG','Jordan 1'];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let SUGG=shuffle(POOL);
+function hits(term){const keep=F.q;F.q=term;const n=P.filter(p=>qscore(p)>=.75).length;F.q=keep;return n}
+function renderQuick(){$('#quick').innerHTML=SUGG.slice(0,5).map(q=>`<button type="button" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('')}
+renderQuick();
 const go=()=>$('#browse').scrollIntoView({behavior:'smooth'});
-function setQuery(q){F.q=q;photo=null;if(F.sort==='match')F.sort='pop';all();go()}
+function setQuery(q){if(q)remember('q',q);F.q=q;photo=null;if(F.sort==='match')F.sort='pop';all();go()}
 $('#sform').addEventListener('submit',e=>{e.preventDefault();setQuery($('#q').value.trim())});
 $('#phbtn').addEventListener('click',()=>$('#file').click());
 const useFile=f=>{if(!f||!f.type.startsWith('image/'))return;const rd=new FileReader();rd.onload=()=>photoSearch(rd.result,f.name);rd.readAsDataURL(f)};
@@ -723,6 +751,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'nav':if($('#pd').open)$('#pd').close();photo=null;F.q='';$('#q').value='';F.brands.clear();F.colors.clear();if(v==='sale'){F.cat='';F.sale=true;F.sort='disc'}else{F.cat=v;F.sale=false;if(F.sort==='match')F.sort='pop'}all();go();break;
   case 'more':SHOWN+=48;renderGrid();break;
   case 'brands':BALL=!BALL;renderFilters();break;
+  case 'fyclear':D.hist={q:[],v:[]};persist();renderForYou();break;
   case 'quick':$('#q').value=v;setQuery(v);break;
   case 'fopen':$('#filters').classList.add('open');break;
   case 'fclose':$('#filters').classList.remove('open');break;
@@ -737,7 +766,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'ck-accept':setConsent(true,true,true);break;
   case 'ck-reject':setConsent(false,false,false);break;
   case 'ck-save':setConsent($('#ck-pref').checked,$('#ck-ana').checked,$('#ck-mkt').checked);break;
-  case 'ck-forget':D.fav=[];D.alerts=[];LS.del('kaapa-data');counts();all();toast('Your saved items and alerts were deleted');break;
+  case 'ck-forget':D.fav=[];D.alerts=[];D.hist={q:[],v:[]};renderForYou();LS.del('kaapa-data');counts();all();toast('Your saved items and alerts were deleted');break;
  }});
 $('#pd').addEventListener('close',()=>{cur=null;if(location.hash.startsWith('#p-')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
 function route(){const h=location.hash;if(h.startsWith('#p-')&&byId(h.slice(3))){if(cur!==h.slice(3))openProduct(h.slice(3))}else if($('#pd').open)$('#pd').close()}
@@ -756,13 +785,13 @@ function applyDemo(){if(DEMO)return;DEMO=true;const ex={zalando:{code:'EXAMPLE10
    else{if(i<words[w].length){i++;el.textContent=words[w].slice(0,i);await sleep(55+Math.random()*45)}else{del=true;await sleep(2400)}}}})()}}
 // ---------- search box suggestions typed into the placeholder
 {const q=document.getElementById('q'),base=q.placeholder,pre=LANG==='lv'?'piem. ':'e.g. ';
- const ex=LANG==='lv'?['Nike Air Force 1 balti','adidas Samba melni','Levi\'s 501','The North Face Nuptse','New Balance 530','Carhartt džemperis']:['Nike Air Force 1 white','adidas Samba black','Levi\'s 501','The North Face Nuptse','New Balance 530','Carhartt hoodie'];
+ const ex={get length(){return SUGG.length}};
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let w=0,i=0,del=false;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const idle=()=>document.activeElement!==q&&!q.value&&!document.hidden;
   q.addEventListener('focus',()=>{q.placeholder=base});
   (async()=>{await sleep(1800);for(;;){if(!idle()){await sleep(600);continue}
-   if(!del){if(i<ex[w].length){i++;q.placeholder=pre+ex[w].slice(0,i);await sleep(60+Math.random()*50)}else{del=true;await sleep(1900)}}
-   else{if(i>0){i--;q.placeholder=pre+ex[w].slice(0,i);await sleep(26)}else{del=false;w=(w+1)%ex.length;await sleep(300)}}}})()}}
+   if(!del){if(i<SUGG[(w+5)%SUGG.length].length){i++;q.placeholder=pre+SUGG[(w+5)%SUGG.length].slice(0,i);await sleep(60+Math.random()*50)}else{del=true;await sleep(1900)}}
+   else{if(i>0){i--;q.placeholder=pre+SUGG[(w+5)%SUGG.length].slice(0,i);await sleep(26)}else{del=false;w=(w+1)%SUGG.length;await sleep(300)}}}})()}}
 // ---------- boot
 async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
 (async()=>{
@@ -771,7 +800,7 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
  }catch(e){$('#stamp').textContent='Prices could not load. Please refresh the page.';$('#grid').innerHTML='<div class="empty"><b>Prices could not load</b>Please refresh the page.</div>';return}
  const draft=LS.get('kaapa-promo-draft');if(draft&&draft.shops){DRAFT=true;draft.shops.forEach(d=>{if(SHOPS[d.id])SHOPS[d.id]=Object.assign({},SHOPS[d.id],{promo:d.promo,affiliate:d.affiliate,delivery:d.delivery})})}
  if(location.hash==='#promo-demo')applyDemo();
- if(C&&C.pref){const s=LS.get('kaapa-data');if(s){D.fav=(s.fav||[]).filter(byId);D.alerts=(s.alerts||[]).filter(a=>byId(a.id))}}
+ if(C&&C.pref){const s=LS.get('kaapa-data');if(s){D.fav=(s.fav||[]).filter(byId);D.alerts=(s.alerts||[]).filter(a=>byId(a.id));if(s.hist)D.hist={q:(s.hist.q||[]).slice(-20),v:(s.hist.v||[]).filter(byId).slice(-40)}}}
  const nShops=new Set(P.flatMap(p=>p.offers.map(o=>o.shop))).size,nOff=P.reduce((n,p)=>n+p.offers.length,0);
  const upd=META.updated?fmtD(pd(META.updated)):'';
  $('#stamp').textContent=`${P.length} products · ${nOff} live offers from ${nShops} shops · prices checked ${upd}`;
@@ -791,7 +820,8 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
   const set=`<div class="set">${items.join('')}</div>`;$('#ticker').innerHTML=set+set;$('#ticker').style.setProperty('--dur',Math.max(40,items.length*2.4)+'s')}
  {const el=$('#stamp'),txt=el.textContent,m=txt.match(/^[\d\s\u00a0.,]*\d/);if(m&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const N=P.length,t0=performance.now(),rest=txt.slice(m[0].length);const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString(LANG==='lv'?'lv-LV':'en-GB')+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
  $('#sgrid').innerHTML=SHOPLIST.map(s=>{const live=P.some(p=>p.offers.some(o=>o.shop===s.id));return`<div><b>${esc(s.name)}</b><span class="st ${live?'live':s.type==='store'?'store':''}">${live?'Live prices':s.type==='store'?'Riga store':'Feed pending'}</span><p>${esc(s.note_en||s.note)}</p>${s.where?`<small>${esc(s.where_en||s.where)}</small>`:''}</div>`}).join('');
- renderDeals();all();route();
+ SUGG=shuffle(POOL.filter(t=>hits(t)>0));if(SUGG.length<5)SUGG=shuffle(POOL);renderQuick();
+ renderDeals();all();renderForYou();route();
  if(!C)renderConsent(false);
  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/kaapa\.lv$|github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 })();

@@ -153,7 +153,6 @@ PAIRS=[
 ("<ol><li>Garment cut from background: ${Math.round(f.a.share*100)}% of the image</li><li>Main colour <span class=\"sw\" style=\"background:rgb(${f.a.rgb})\"></span> reads as <b>${f.near}</b>; closest shop photo ΔE ${f.tde.toFixed(1)}</li></ol>",
  "<ol><li>Apģērbs atdalīts no fona: aizņem ${Math.round(f.a.share*100)}% attēla</li><li>Galvenā krāsa <span class=\"sw\" style=\"background:rgb(${f.a.rgb})\"></span> ir <b>${col(f.near)}</b>; tuvākā prece ΔE ${f.tde.toFixed(1)}</li></ol>"),
 ("<p>This preview matches by colour in your browser. The full engine also compares the model with an image AI.</p></div><button class=\"x\" data-act=\"pclear\">Clear photo</button>","<p>Pārlūkā tiek salīdzināta tikai krāsa. Pilnā versija modeli salīdzina arī ar attēlu atpazīšanas mākslīgo intelektu.</p></div><button class=\"x\" data-act=\"pclear\">Notīrīt foto</button>"),
-("['Air Force 1 white','Samba','Levi\\'s 501','Nuptse','Carhartt hoodie']","['Air Force 1 balti','Samba','Levi\\'s 501','Nuptse','Carhartt džemperis']"),
 ("$('#fmaxv').textContent=F.max>=400?'any':'€'+F.max;","$('#fmaxv').textContent=F.max>=400?'jebkura':'€'+F.max;"),
 ("toast('Enter a price');","toast('Ievadi cenu');"),
 ("toast(alertNow(a)<=a.target?'Alert set, and that price is available now':'Price alert set')","toast(alertNow(a)<=a.target?'Brīdinājums ieslēgts, un šāda cena ir pieejama jau tagad':'Cenu brīdinājums ieslēgts')"),
