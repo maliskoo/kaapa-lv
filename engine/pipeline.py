@@ -290,16 +290,16 @@ def write_pages(products, updated):
         rows = "".join(f'<tr><td>{escape(SHOPNAMES.get(o["shop"], o["shop"]))}</td><td><b>{eur(o["price"])}</b></td><td>{escape(o.get("checked") or "")}</td>'
                        f'<td><a href="{escape(o["url"])}" rel="nofollow sponsored noopener" target="_blank">Uz veikalu</a></td></tr>' for o in offs)
         html = f"""<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · kaapa</title><meta name="description" content="{escape(desc)}">
+<title>{escape(title)} | kaapa</title><meta name="description" content="{escape(desc)}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{SITE}/p/{p['id']}.html">
 {f'<meta property="og:image" content="{escape(img)}">' if img else ''}<link rel="canonical" href="{SITE}/p/{p['id']}.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#16110f;background:#fff}}header{{background:#9e1b32;color:#fff;padding:14px 20px}}header a{{display:inline-block;line-height:0}}header img{{height:26px;width:auto}}
 main{{max-width:860px;margin:0 auto;padding:20px}}h1{{font-size:28px;line-height:1.15;margin:8px 0}}img{{max-width:100%;max-height:340px;display:block;margin:10px 0;object-fit:contain}}
 table{{width:100%;border-collapse:collapse;margin:16px 0}}td{{padding:10px 6px;border-top:1px solid #e8e2df}}td a{{color:#9e1b32;font-weight:700}}.cta{{display:inline-block;background:#9e1b32;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}}p{{color:#6b625f}}</style></head>
-<body><header><a href="../"><img src="../logo-white.svg" alt="kaapa" width="111" height="28"></a></header><main><p>{escape(p["brand"])} · {CAT_LV.get(p["cat"], p["cat"])}</p><h1>{escape(p["brand"] + " " + p["name"])} ({escape(cl)})</h1>
+<body><header><a href="../"><img src="../logo-white.svg" alt="kaapa" width="111" height="28"></a></header><main><p>{escape(p["brand"])}, {CAT_LV.get(p["cat"], p["cat"])}</p><h1>{escape(p["brand"] + " " + p["name"])} ({escape(cl)})</h1>
 {f'<img src="{escape(img)}" alt="{escape(p["brand"] + " " + p["name"])}" referrerpolicy="no-referrer">' if img else ''}
-<p><b style="color:#9e1b32;font-size:22px">no {eur(lo)}</b> {nshops}{f" · artikula nr. {escape(p['code'])}" if p.get("code") else ""}</p>
+<p><b style="color:#9e1b32;font-size:22px">no {eur(lo)}</b> {nshops}{f", artikula nr. {escape(p['code'])}" if p.get("code") else ""}</p>
 <table>{rows}</table><a class="cta" href="../#p-{p['id']}">Salīdzināt ar atlaižu kodiem un piegādi kaapa</a>
 <p>Cenas nolasām no veikalu Latvijas mājaslapām, un tās var mainīties jebkurā brīdī. Noteicošā ir cena veikalā norēķinu brīdī.</p></main></body></html>"""
         with open(os.path.join(ROOT, "p", f'{p["id"]}.html'), "w", encoding="utf-8") as f:
@@ -317,7 +317,7 @@ table{{width:100%;border-collapse:collapse;margin:16px 0}}td{{padding:10px 6px;b
     deals.sort(key=lambda x: -x[0])
     items = "".join(f"""<item><title>{escape(f'-{round(d*100)}% {p["brand"]} {p["name"]} ({colour_lv(p["color"])}) {eur(o["price"])}')}</title>
 <link>{SITE}/p/{p['id']}.html</link><guid isPermaLink="false">{p['id']}-{o['shop']}-{o['price']}</guid>
-<description>{escape(f'{eur(o["price"])} iepriekš {eur(o["ref"])} · {SHOPNAMES.get(o["shop"], o["shop"])}')}</description></item>\n""" for d, p, o in deals[:40])
+<description>{escape(f'{eur(o["price"])} iepriekš {eur(o["ref"])}, {SHOPNAMES.get(o["shop"], o["shop"])}')}</description></item>\n""" for d, p, o in deals[:40])
     with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
         f.write(f"""<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>kaapa.lv īstas atlaides</title><link>{SITE}/</link>
 <description>Apģērbu un apavu cenas zem veikala paša atsauces cenas, atjauno katru dienu.</description><lastBuildDate>{updated}</lastBuildDate>\n{items}</channel></rss>\n""")
