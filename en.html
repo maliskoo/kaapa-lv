@@ -89,6 +89,8 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 .tags div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:#16110f;border-radius:10px;padding:8px 12px;font-size:15px}
 .tags div b{font-weight:700;white-space:nowrap}
 .tags div.w{background:#16110f;color:#fff}
+.tags div[data-best]{transition:background .45s ease,color .45s ease}
+.tags div b{font-variant-numeric:tabular-nums}
 .tags div.w b::after{content:" cheapest";font-weight:500;font-size:13px;opacity:.75}
 .tags .nm{font-weight:600;background:none;padding:2px 2px 0}
 </style>
@@ -752,6 +754,15 @@ function applyDemo(){if(DEMO)return;DEMO=true;const ex={zalando:{code:'EXAMPLE10
   (async()=>{await sleep(2600);for(;;){if(document.hidden){await sleep(500);continue}
    if(del){if(i>0){i--;el.textContent=words[w].slice(0,i);await sleep(28)}else{del=false;w=(w+1)%words.length;await sleep(350)}}
    else{if(i<words[w].length){i++;el.textContent=words[w].slice(0,i);await sleep(55+Math.random()*45)}else{del=true;await sleep(2400)}}}})()}}
+// ---------- search box suggestions typed into the placeholder
+{const q=document.getElementById('q'),base=q.placeholder,pre=LANG==='lv'?'piem. ':'e.g. ';
+ const ex=LANG==='lv'?['Nike Air Force 1 balti','adidas Samba melni','Levi\'s 501','The North Face Nuptse','New Balance 530','Carhartt džemperis']:['Nike Air Force 1 white','adidas Samba black','Levi\'s 501','The North Face Nuptse','New Balance 530','Carhartt hoodie'];
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let w=0,i=0,del=false;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const idle=()=>document.activeElement!==q&&!q.value&&!document.hidden;
+  q.addEventListener('focus',()=>{q.placeholder=base});
+  (async()=>{await sleep(1800);for(;;){if(!idle()){await sleep(600);continue}
+   if(!del){if(i<ex[w].length){i++;q.placeholder=pre+ex[w].slice(0,i);await sleep(60+Math.random()*50)}else{del=true;await sleep(1900)}}
+   else{if(i>0){i--;q.placeholder=pre+ex[w].slice(0,i);await sleep(26)}else{del=false;w=(w+1)%ex.length;await sleep(300)}}}})()}}
 // ---------- boot
 async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
 (async()=>{
@@ -766,10 +777,14 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
  $('#stamp').textContent=`${P.length} products · ${nOff} live offers from ${nShops} shops · prices checked ${upd}`;
  $('#fstamp').textContent=`Prices checked ${upd}. They can change at any time; the shop's price at checkout counts.`;
  $('#gnote').textContent=`Prices are read every morning from the shops' Latvian websites (last update ${upd}). Offers marked "seen in search results" may be older.`;
- const heroHTML=hp=>{const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);return`<div class="swap">${pic(hp)}<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)} · ${esc(hp.color)}</div>${o.slice(0,4).map((y,i)=>`<div class="${i?'':'w'}"><span>${esc(shopOf(y.x).name)}</span><b>${eur(y.t)}</b></div>`).join('')}</div></div>`};
+ const heroHTML=hp=>{const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);return`<div class="swap">${pic(hp)}<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)} · ${esc(hp.color)}</div>${o.slice(0,4).map((y,i)=>`<div class="${!i&&!ROLL?'w':''}" data-best="${i?0:1}"><span>${esc(shopOf(y.x).name)}</span><b data-v="${y.t}">${eur(y.t)}</b></div>`).join('')}</div></div>`};
+ const ROLL=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const roll=()=>{if(!ROLL)return;const rows=[...document.querySelectorAll('#hart .tags div[data-best]')],t0=performance.now();
+  rows.forEach((r,k)=>{const b=r.querySelector('b'),v=+b.dataset.v,from=v*(1.22+k*.06);const dur=900+k*140;
+   const step=t=>{const q=Math.min(1,(t-t0-k*90)/dur);if(q<0){b.textContent=eur(from);requestAnimationFrame(step);return}const e=1-Math.pow(1-q,4);b.textContent=eur(from+(v-from)*e);if(q<1)requestAnimationFrame(step);else if(r.dataset.best==='1')r.classList.add('w')};requestAnimationFrame(step)})};
  const heroes=[byId('af1w'),...P.filter(p=>p.id!=='af1w'&&new Set(p.offers.map(o=>o.shop)).size>=2&&photoOf(p)).sort((a,b)=>b.offers.length-a.offers.length).slice(0,7)].filter(Boolean);
  if(!heroes.length&&P[0])heroes.push(P[0]);
- if(heroes.length){let hi=0;const show=()=>{const hp=heroes[hi];$('#hart').dataset.id=hp.id;$('#hart').setAttribute('aria-label',hp.brand+' '+hp.name);$('#hart').innerHTML=heroHTML(hp)};show();
+ if(heroes.length){let hi=0;const show=()=>{const hp=heroes[hi];$('#hart').dataset.id=hp.id;$('#hart').setAttribute('aria-label',hp.brand+' '+hp.name);$('#hart').innerHTML=heroHTML(hp);roll()};show();
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!calm&&heroes.length>1)setInterval(()=>{if(document.hidden||$('#hart').matches(':hover'))return;const sw=$('#hart .swap');if(sw)sw.classList.add('out');setTimeout(()=>{hi=(hi+1)%heroes.length;show()},450)},5200)}
  {const shopNames=SHOPLIST.map(x=>x.name),brands=count(P,p=>p.brand).slice(0,18).map(x=>x[0]);const items=[];const n=Math.max(shopNames.length,brands.length);for(let i=0;i<n;i++){if(shopNames[i])items.push(`<span class="it s">${esc(shopNames[i])}</span>`);if(brands[i])items.push(`<span class="it">${esc(brands[i])}</span>`)}
