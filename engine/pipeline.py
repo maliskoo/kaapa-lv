@@ -338,13 +338,14 @@ def page_shell(title, desc, canon, body, ld=None, img=""):
 
 def write_pages(live, updated):
     """One page per product (Google sees shops, prices and other colours) and one page per brand."""
+    live = [p for p in live if any(o.get("price") for o in p.get("offers") or [])]  # products whose offers were all removed get no page
     fams, by_brand = {}, {}
     for p in live:
         fams.setdefault((p["fam"], p["cat"]), []).append(p)
         by_brand.setdefault(p["brand"], []).append(p)
     os.makedirs(os.path.join(ROOT, "b"), exist_ok=True)
     def lowest(p):
-        return min(o["price"] for o in p["offers"])
+        return min((o["price"] for o in p["offers"] if o.get("price")), default=0)
     def shops_of(p):
         return len({o["shop"] for o in p["offers"]})
     def lvd(d):
