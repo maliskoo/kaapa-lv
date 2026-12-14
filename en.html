@@ -171,7 +171,7 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 #filters{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow-y:auto;padding-right:6px}
 .fhead{display:none}
 .fg{padding:14px 0;border-bottom:1px solid var(--line)}
-.fg:first-child{padding-top:0}
+.fg:first-child{padding-top:0}details.fg>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px;-webkit-tap-highlight-color:transparent}details.fg>summary::-webkit-details-marker{display:none}details.fg>summary h3{margin:0;flex:1}details.fg .fgn{min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--car);color:#fff;font:700 12px/22px "Inter Tight",sans-serif;text-align:center}details.fg .fgc{width:18px;height:18px;color:var(--mute);transition:transform .2s;flex:none}details.fg[open] .fgc{transform:rotate(180deg)}details.fg .fgb{padding-top:10px}details.fg:not([open]){padding-bottom:12px}
 .fg h3{font:700 15px/1.3 "Inter Tight",sans-serif;margin-bottom:10px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:38px;display:inline-flex;align-items:center;gap:6px;font-size:15px}
@@ -557,6 +557,17 @@ const offHas=(o,z)=>Object.entries(o.sizes||{}).some(([k,v])=>v===true&&szMap(k)
 const szState=offs=>{if(!F.sizes.size)return'';const withData=offs.filter(o=>o.sizes&&Object.keys(o.sizes).length);if(!withData.length)return'unk';return withData.some(o=>[...F.sizes].some(z=>offHas(o,z)))?'ok':'no'};
 const gcEvent=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(e){}};
 const LIVEMSG='Prices updated: %n items from %s shops';
+// filter groups fold open and shut: short, most used groups start open, long lists start closed; a group with a choice in it opens
+const FOPEN={};
+function collapseFilters(){document.querySelectorAll('#fin>.fg').forEach((g,i)=>{const h=g.querySelector(':scope>h3');if(!h)return;
+ const key=h.textContent.split(':')[0].trim();
+ const n=[...g.querySelectorAll('input[type=checkbox]:checked')].length+[...g.querySelectorAll('[aria-pressed=true]')].filter(b=>b.dataset.v!=='').length+(g.querySelector('#fmax')&&F.max<400?1:0);
+ const short=!!g.querySelector('[data-act=multi],[data-act=cat],#fmax');
+ const d=document.createElement('details');d.className='fg';d.dataset.g=key;d.open=key in FOPEN?FOPEN[key]:(short||n>0);
+ const sm=document.createElement('summary');sm.appendChild(h);if(n)sm.insertAdjacentHTML('beforeend',`<span class="fgn">${n}</span>`);
+ sm.insertAdjacentHTML('beforeend','<svg class="fgc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+ const b=document.createElement('div');b.className='fgb';while(g.firstChild)b.appendChild(g.firstChild);d.append(sm,b);g.replaceWith(d)})}
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('#fin details.fg'))FOPEN[d.dataset.g]=d.open},true);
 const MULTIL='In 2+ shops',EMPTYQ='“%q” is not in our catalogue yet',EMPTYF='Nothing matches these filters',EMPTYT='The catalogue grows every day. Try one of these:',EMPTYC='Clear filters';
 const nShopsOf=offs=>new Set(offs.map(o=>o.shop)).size;
 let photo=null,cur=null;
@@ -584,7 +595,7 @@ function renderFilters(){
  <div class="fg"><h3>Brand</h3>${(bl=>bl.filter((x,i)=>BALL||i<12||F.brands.has(x[0])))(count(base,p=>p.brand)).map(([b,n])=>`<label class="ck"><input type="checkbox" data-act="brand" data-v="${esc(b)}" ${F.brands.has(b)?'checked':''}>${esc(b)}<span>${n}</span></label>`).join('')}${count(base,p=>p.brand).length>12?`<button class="chip" data-act="brands" style="margin-top:6px">${BALL?'Fewer brands':'All brands ('+count(base,p=>p.brand).length+')'}</button>`:''}</div>
  <div class="fg"><h3>Colour</h3><div class="sws">${count(base,p=>BASE(p.color)).map(([c])=>`<button data-act="color" data-v="${esc(c)}" aria-pressed="${F.colors.has(c)}"><span style="background:${SW[c]||'#ccc'}"></span>${esc(c)}</button>`).join('')}</div></div>
  <div class="fg"><h3>Shops with prices</h3>${shopCounts.map(([s,n])=>`<label class="ck"><input type="checkbox" data-act="shop" data-v="${esc(s.id)}" ${F.shops.has(s.id)?'checked':''}>${esc(s.name)}<span>${n}</span></label>`).join('')}<p class="hint" style="margin-top:6px">More shops appear as their feeds connect.</p></div>
- <div class="fg"><label class="ck"><input type="checkbox" data-act="sale" data-v="1" ${F.sale?'checked':''}>Real discounts only</label></div>`;
+ <div class="fg"><label class="ck"><input type="checkbox" data-act="sale" data-v="1" ${F.sale?'checked':''}>Real discounts only</label></div>`;collapseFilters();
  if(key){const el=$('#fin').querySelector(key);if(el)el.focus()}
 }
 // ---------- render: results
