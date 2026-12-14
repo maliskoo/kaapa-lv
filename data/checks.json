@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-14",
-"count": 18,
+"count": 20,
 "items": [
 {
 "id": "gazb",
@@ -18,9 +18,9 @@
 "name": "Nike Air Zoom Pegasus 40 dv3854 001 Melns"
 },
 {
-"id": "adidas-adilette-black",
-"why": "price gap 19.49 to 39.90",
-"name": "adidas Adilette"
+"id": "adidas-runfalcon-5-black",
+"why": "price gap 30.00 to 59.90",
+"name": "adidas Runfalcon 5"
 },
 {
 "id": "adidas-supernova-rise-2-black",
@@ -38,14 +38,14 @@
 "name": "Nike v5 Rnr With Reflective Accents"
 },
 {
+"id": "adidas-court-3-0-black",
+"why": "price gap 34.90 to 90.99",
+"name": "adidas Court 3.0"
+},
+{
 "id": "nike-unlimited-repel-hooded-versatile-un-parkas-black",
 "why": "price gap 45.60 to 87.99",
 "name": "Nike Unlimited Repel Hooded Versatile Un Parkas"
-},
-{
-"id": "adidas-runfalcon-5-pink",
-"why": "price gap 30.00 to 59.99",
-"name": "adidas Runfalcon 5"
 },
 {
 "id": "nike-studio-fleece-medium-weight-mid-rise-open-hem-pants-app-4",
@@ -83,6 +83,11 @@
 "name": "GUESS 3d"
 },
 {
+"id": "adidas-we-bas-wv-sho-apparel-green",
+"why": "price gap 15.00 to 28.00",
+"name": "adidas Workout Essentials Base Woven Short"
+},
+{
 "id": "puma-up-apparel-black",
 "why": "odd model name",
 "name": "PUMA Up"
@@ -91,6 +96,11 @@
 "id": "nike-pro-older-shorts-apparel-black-white",
 "why": "odd model name",
 "name": "Nike Pro Older ( ) Shorts"
+},
+{
+"id": "nike-lightweight-no-show-3-pair-socks-apparel-black",
+"why": "odd model name",
+"name": "Nike Lightweight No-Show (3 Pair) Socks"
 }
 ]
 }
