@@ -301,8 +301,8 @@ footer li button:hover,footer li a:hover{text-decoration:underline}
 .fbase{margin-top:32px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.8}
 </style>
 <section class="shops band" id="shops"><div class="wrap">
-  <h2 id="shopsh">22 shops, online and in Riga</h2>
-  <p class="hint" style="margin:-6px 0 18px;max-width:70ch">Shops marked "live prices" are read from their Latvian websites. The others join as their affiliate or partner feeds are connected. BestSecret is not listed, because its prices are only visible after logging in.</p>
+  <h2 id="shopsh">Shops with live prices</h2>
+  <p class="hint" style="margin:-6px 0 18px;max-width:70ch">We check every shop's prices on its Latvian website each morning. New shops appear here as soon as we have current prices from them.</p>
   <div class="sgrid" id="sgrid"></div>
   <div class="forshops"><div><b>Run a shop?</b><p>List your products on kaapa for free. Send the same XML feed you already use for salidzini.lv, kurpirkt.lv or Google Shopping, and your prices update every morning.</p></div><a href="mailto:oskarsmalisko@gmail.com?subject=Add%20my%20shop%20to%20kaapa.lv&amp;body=Shop%20name%3A%0AFeed%20address%3A%0AFeed%20format%20(salidzini%20%2F%20kurpirkt%20%2F%20google)%3A">Add my shop</a></div>
 </div></section>
@@ -816,11 +816,12 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
  if(heroes.length){let hi=0;const show=()=>{const hp=heroes[hi];$('#hart').dataset.id=hp.id;$('#hart').setAttribute('aria-label',hp.brand+' '+hp.name);$('#hart').innerHTML=heroHTML(hp);roll()};show();
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!calm&&heroes.length>1)setInterval(()=>{if(document.hidden||$('#hart').matches(':hover'))return;const sw=$('#hart .swap');if(sw)sw.classList.add('out');setTimeout(()=>{hi=(hi+1)%heroes.length;show()},450)},5200)}
- {const shopNames=SHOPLIST.map(x=>x.name),brands=count(P,p=>p.brand).slice(0,18).map(x=>x[0]);const items=[];const n=Math.max(shopNames.length,brands.length);for(let i=0;i<n;i++){if(shopNames[i])items.push(`<span class="it s">${esc(shopNames[i])}</span>`);if(brands[i])items.push(`<span class="it">${esc(brands[i])}</span>`)}
+ {const shopNames=SHOPLIST.filter(s=>P.some(p=>p.offers.some(o=>o.shop===s.id))).map(x=>x.name),brands=count(P,p=>p.brand).slice(0,18).map(x=>x[0]);const items=[];const n=Math.max(shopNames.length,brands.length);for(let i=0;i<n;i++){if(shopNames[i])items.push(`<span class="it s">${esc(shopNames[i])}</span>`);if(brands[i])items.push(`<span class="it">${esc(brands[i])}</span>`)}
   const set=`<div class="set">${items.join('')}</div>`;$('#ticker').innerHTML=set+set;$('#ticker').style.setProperty('--dur',Math.max(40,items.length*2.4)+'s')}
  {const el=$('#stamp'),txt=el.textContent,m=txt.match(/^[\d\s\u00a0.,]*\d/);if(m&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const N=P.length,t0=performance.now(),rest=txt.slice(m[0].length);const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString(LANG==='lv'?'lv-LV':'en-GB')+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
- {const n=SHOPLIST.length;$('#shopsh').textContent=LANG==='lv'?`${n} ${n%10===1&&n%100!==11?'veikals':'veikali'}, internetā un Rīgā`:`${n} shops, online and in Riga`}
- $('#sgrid').innerHTML=SHOPLIST.map(s=>{const live=P.some(p=>p.offers.some(o=>o.shop===s.id));return`<div><b>${esc(s.name)}</b><span class="st ${live?'live':s.type==='store'?'store':''}">${live?'Live prices':s.type==='store'?'Riga store':'Feed pending'}</span><p>${esc(s.note_en||s.note)}</p>${s.where?`<small>${esc(s.where_en||s.where)}</small>`:''}</div>`}).join('');
+ const LIVE=SHOPLIST.filter(s=>P.some(p=>p.offers.some(o=>o.shop===s.id))),nOf=id=>P.filter(p=>p.offers.some(o=>o.shop===id)).length;
+ {const n=LIVE.length;$('#shopsh').textContent=LANG==='lv'?`${n} ${n%10===1&&n%100!==11?'veikals':'veikali'} ar aktuālām cenām`:`${n} shop${n===1?'':'s'} with live prices`}
+ $('#sgrid').innerHTML=LIVE.sort((a,b)=>nOf(b.id)-nOf(a.id)).map(s=>{const k=nOf(s.id);return`<div><b>${esc(s.name)}</b><span class="st live">${LANG==='lv'?`${k.toLocaleString('en-GB')} ${k%10===1&&k%100!==11?'prece':'preces'}`:`${k.toLocaleString('en-GB')} product${k===1?'':'s'}`}</span><p>${esc(s.note_en||s.note)}</p>${s.where?`<small>${esc(s.where_en||s.where)}</small>`:''}</div>`}).join('');
  SUGG=shuffle(POOL.filter(t=>hits(t)>0));if(SUGG.length<5)SUGG=shuffle(POOL);renderQuick();
  renderDeals();all();renderForYou();route();
  if(!C)renderConsent(false);
