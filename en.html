@@ -104,8 +104,10 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 @keyframes tick{to{transform:translateX(-50%)}}
 /* hero: soft moving light, floating card, rows that slide in */
 .hero{position:relative;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:-40% -20%;z-index:-1;pointer-events:none;background:radial-gradient(42% 38% at 30% 40%,rgba(255,255,255,.13),transparent 70%),radial-gradient(36% 32% at 75% 65%,rgba(0,0,0,.16),transparent 70%);animation:glow 18s ease-in-out infinite alternate}
-@keyframes glow{to{transform:translate3d(6%,4%,0) rotate(4deg)}}
+.hero h1{max-width:none;min-height:calc(2 * 1.08em)}
+.hero h1 .tw{display:block;color:#ffd9de;white-space:nowrap}
+.hero h1 .caret{display:inline-block;width:.07em;height:.9em;margin-left:.06em;vertical-align:-.08em;background:currentColor;border-radius:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .hart{animation:float 7s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .hart .swap{transition:opacity .45s ease}
@@ -119,7 +121,7 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
  body .cb .pr{padding-top:6px;gap:4px}body .cb .pr strong{font-size:16px}body .cb .pr .hint,body .cb .pr s{font-size:12px}body .card .heart{width:36px;height:36px;right:6px;top:6px}body .card .heart svg{width:18px;height:18px}body .badge{font-size:12px;padding:2px 7px;left:7px;top:7px}.ticker .it{font-size:11px;gap:14px;padding-left:14px}.ticker .it.s{font-size:12px}}
 </style>
 <section class="hero band" id="top"><div class="wrap hgrid"><div>
-  <h1>Same clothes, every shop, cheapest first</h1>
+  <h1 aria-label="Same clothes at every shop, for the lowest price"><span aria-hidden="true">Same clothes</span><span class="tw" aria-hidden="true"><span id="tw">at every shop</span><i class="caret"></i></span></h1>
   <p>Type a name or drop a photo. We find the exact model in your colour at each shop, show the price to your door, and tell you why we are sure it is the same item.</p>
   <form class="sbar" id="sform" role="search">
     <input id="q" type="search" placeholder="e.g. Air Force 1 white, Levi's 501, Nuptse" aria-label="Search clothes" autocomplete="off">
@@ -743,6 +745,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('#filters').classList.remov
 function applyDemo(){if(DEMO)return;DEMO=true;const ex={zalando:{code:'EXAMPLE10',text:'−10% on full-price items',percent:10,minSpend:50,expires:'',terms:'Example only.'},ballzy:{code:'EXAMPLE15',text:'−15% on your first order',percent:15,minSpend:null,expires:'',terms:'Example only.'}};
  Object.entries(ex).forEach(([k,v])=>{if(SHOPS[k]&&!promoOf(SHOPS[k]))SHOPS[k].promo=v});toast('Showing example promo codes')}
 
+// ---------- headline typing
+{const words=LANG==='lv'?['visos veikalos','par mazāko cenu','ar atlaižu kodiem','lētāk nekā jebkur','vienā meklējumā']:['at every shop','for the lowest price','with promo codes','cheaper than anywhere','in one search'];
+ const el=document.getElementById('tw');
+ if(el&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let w=0,i=words[0].length,del=true;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  (async()=>{await sleep(2600);for(;;){if(document.hidden){await sleep(500);continue}
+   if(del){if(i>0){i--;el.textContent=words[w].slice(0,i);await sleep(28)}else{del=false;w=(w+1)%words.length;await sleep(350)}}
+   else{if(i<words[w].length){i++;el.textContent=words[w].slice(0,i);await sleep(55+Math.random()*45)}else{del=true;await sleep(2400)}}}})()}}
 // ---------- boot
 async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
 (async()=>{
