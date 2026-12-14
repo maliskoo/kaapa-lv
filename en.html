@@ -320,7 +320,7 @@ footer li button:hover,footer li a:hover{text-decoration:underline}
     <div><h3>Help</h3><ul><li><a href="#how">How matching works</a></li><li><a href="#shops">Shops we compare</a></li><li><button data-act="drawer" data-v="alerts">Price alerts</button></li><li><a href="feed.xml">Price drops (RSS)</a></li><li><a href="bot.html">How we read prices</a></li></ul></div>
     <div><h3>Your data</h3><ul><li><button data-act="ck-open">Cookie settings</button></li><li><button data-act="ck-forget">Delete my saved data</button></li><li><a href="privacy.html">Privacy policy</a></li></ul><p>Shop links can earn kaapa a commission. It never changes the order of prices.</p><p>Prices and product matches are found automatically, so mismatches can happen. Check the details on the shop's page before you buy.</p></div>
   </div>
-  <div class="fbase"><span>kaapa.lv</span><span id="fstamp"></span></div>
+  <div class="fbr"><a href="b/adidas.html">adidas</a><a href="b/nike.html">Nike</a><a href="b/new-balance.html">New Balance</a><a href="b/asics.html">ASICS</a><a href="b/carhartt-wip.html">Carhartt WIP</a><a href="b/salomon.html">Salomon</a><a href="b/jordan.html">Jordan</a><a href="b/vans.html">Vans</a></div><div class="fbase"><span>kaapa.lv</span><span id="fstamp"></span></div>
 </div></footer>
 
 <style>
@@ -630,7 +630,7 @@ function renderProduct(){const p=byId(cur);if(!p)return;
  <div class="dtop"><div class="fig">${pic(p)}<span class="tag">${p.offers.length} shop${p.offers.length>1?'s':''}</span><button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="Save">${heartSvg}</button></div>
  <div class="info"><div class="br">${esc(p.brand)}, ${CATN[p.cat]}</div><h2>${esc(p.name)}</h2><div class="code">${p.code?`Article number <b>${esc(p.code)}</b>, `:''}colour <b>${esc(p.color)}</b></div>
  <div class="best"><span class="p">${eur(nowP)}</span><span>to your door at ${esc(shopOf(best).name)}</span>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<small>${esc([best.dd.saved?`includes code ${best.dd.pr.code} (−${eur(best.dd.saved)})`:'',best.dd.shipTxt].filter(Boolean).join(', '))||'Shop price'}</small></div>
- ${fam.length>1?`<div class="lab">Colour</div><div class="cols">${fam.map(f=>`<button data-act="open" data-id="${esc(f.id)}" aria-pressed="${f.id===p.id}" aria-label="${esc(f.color)}" title="${esc(f.color)}"><span style="background:${f.hex[0]}"></span></button>`).join('')}</div>`:''}
+ ${(()=>{const hiD=Math.max(...offs.map(o=>o.dd.total));return nShopsOf(offs)>1&&hiD-nowP>=1?`<div class="savep">Save ${eur(hiD-nowP)} compared with the priciest shop</div>`:''})()}${fam.length>1?`<div class="lab">Colour</div><div class="cols">${fam.map(f=>`<button data-act="open" data-id="${esc(f.id)}" aria-pressed="${f.id===p.id}" aria-label="${esc(f.color)}" title="${esc(f.color)}"><span style="background:${f.hex[0]}"></span></button>`).join('')}</div>`:''}
  <div class="lab">Size</div>${sizeLine(p)}
  <div class="acts"><button data-act="share">Copy link to this item</button></div>
  </div></div>
@@ -643,7 +643,7 @@ function renderProduct(){const p=byId(cur);if(!p)return;
  <div class="more"><div class="hist"><h3>Price history</h3>${histBlock(p)}</div>
  <form class="alert" id="aform"><h3>${al?'Price alert set':'Price alert'}</h3><label for="atgt">Tell me when the price to my door drops below</label>
   <div class="arow"><div><input id="atgt" type="number" inputmode="decimal" min="1" step="1" value="${al?al.target:Math.floor(nowP*.9)}"></div><button type="submit">${al?'Update':'Set alert'}</button></div>
-  <p>${al?`Watching since ${fmtD(new Date(al.ts))}. `:''}You'll see it under Alerts when prices update. Or follow every price drop with the <a href="feed.xml">RSS feed</a>.</p></form></div>`;
+  <p>${al?`Watching since ${fmtD(new Date(al.ts))}. `:''}You'll see it under Alerts when prices update. Or follow every price drop with the <a href="feed.xml">RSS feed</a>.</p></form></div><div class="stick"><div><small>Cheapest to your door</small><b>${eur(nowP)}</b><span>${esc(shopOf(best).name)}</span></div><a class="go" href="${esc(affLink(best))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(best.shop)}">Go to shop</a></div>`;
 }
 
 // ---------- promo pop-up
@@ -842,6 +842,16 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 </script>
 <style>
 /* polish, Dec 2026 */
+.savep{display:inline-block;margin:10px 0 4px;background:light-dark(#e6f4ec,#173527);color:var(--ok);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+.stick{display:none}
+@media(max-width:700px){.stick{display:flex;position:sticky;bottom:0;z-index:3;align-items:center;justify-content:space-between;gap:12px;margin:18px calc(-1*clamp(16px,3vw,28px)) calc(-1*clamp(16px,3vw,28px));padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+ .stick small{display:block;font-size:12px;color:var(--mute)}.stick b{font:800 20px/1.1 Unbounded,sans-serif;color:var(--car);margin-right:6px}.stick span{font-size:14px;font-weight:600}
+ .stick .go{background:var(--car);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:13px 18px;white-space:nowrap}}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.fbr{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;font-size:14px}.fbr a{color:#fff;opacity:.8;text-decoration:none}.fbr a:hover{opacity:1;text-decoration:underline}
 .autonote{margin:6px 0 14px;font-size:13px;color:var(--mute);background:var(--card);border-radius:10px;padding:10px 12px}.autonote a{color:var(--car);font-weight:600}
 .cb .sv{display:block;margin-top:5px;font-size:12px;font-weight:600;color:var(--ok)}
 .chip.pk{display:inline-flex;align-items:center;gap:6px;background:var(--car);color:#fff;border-color:var(--car);font-weight:600}.chip.pk svg{width:16px;height:16px}
@@ -898,5 +908,10 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 }
 </style>
 <script>(()=>{document.querySelectorAll(".drow").forEach(row=>{const w=document.createElement("div");w.className="rowwrap";row.parentNode.insertBefore(w,row);w.appendChild(row);const mk=(c,t,d)=>{const b=document.createElement("button");b.className="rowbtn "+c;b.type="button";b.textContent=t;b.setAttribute("aria-label",c==="l"?"Back":"Next");b.onclick=()=>row.scrollBy({left:d*row.clientWidth*.8,behavior:"smooth"});w.appendChild(b);return b};const l=mk("l","‹",-1),r=mk("r","›",1);const up=()=>{l.disabled=row.scrollLeft<8;r.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-8};row.addEventListener("scroll",up,{passive:true});new MutationObserver(up).observe(row,{childList:true});addEventListener("resize",up);setTimeout(up,600)})})()</script>
+<script>(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const tag=el=>{if(el.classList.contains('rv'))return;el.classList.add('rv');io.observe(el)};
+document.querySelectorAll('section.band:not(.hero)>.wrap>*,#how .tier,#shops .wrap>*,footer .fcols>div').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';tag(el)});
+const grid=document.getElementById('grid');if(grid){const t=()=>grid.querySelectorAll('article:not(.rv)').forEach((el,i)=>{el.style.transitionDelay=(i%4)*50+'ms';tag(el)});t();new MutationObserver(t).observe(grid,{childList:true})}})()</script>
 </body>
 </html>

@@ -256,7 +256,7 @@ def colour_lv(c):
 
 
 def eur(v):
-    return f"€{v:.2f}".replace(".", ",")
+    return f"{v:.2f}".replace(".", ",") + "\u00a0€"
 
 
 def write_pages(products, updated):
@@ -272,46 +272,13 @@ def write_pages(products, updated):
     for f in os.listdir(os.path.join(ROOT, "p")):
         if f.endswith(".html") and f not in keep:
             os.remove(os.path.join(ROOT, "p", f))
-    for p in live:
-        offs = sorted(p["offers"], key=lambda o: o["price"])
-        lo, hi = offs[0]["price"], offs[-1]["price"]
-        img = p.get("image") or next((o.get("image") for o in offs if o.get("image")), "")
-        cl = colour_lv(p["color"])
-        nshops = f'{len(offs)} {"veikalā" if len(offs) % 10 == 1 and len(offs) % 100 != 11 else "veikalos"}'
-        title = f'{p["brand"]} {p["name"]} ({cl}): cenas no {eur(lo)}'
-        desc = f'{p["brand"]} {p["name"]}, krāsa {cl}, {nshops} Latvijā, no {eur(lo)}. Cenas pārbaudītas {updated}.'
-        ld = {"@context": "https://schema.org", "@type": "Product", "name": f'{p["brand"]} {p["name"]}', "brand": {"@type": "Brand", "name": p["brand"]},
-              "color": p["color"], "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": f"{lo:.2f}", "highPrice": f"{hi:.2f}",
-                                              "offerCount": len(offs), "offers": [{"@type": "Offer", "price": f'{o["price"]:.2f}', "priceCurrency": "EUR", "url": o["url"],
-                                                                                    "seller": {"@type": "Organization", "name": SHOPNAMES.get(o["shop"], o["shop"])}} for o in offs]}}
-        if p.get("code"):
-            ld["mpn"] = p["code"]
-        if img:
-            ld["image"] = img
-        if p.get("eans"):
-            ld["gtin13"] = p["eans"][0]
-        rows = "".join(f'<tr><td>{escape(SHOPNAMES.get(o["shop"], o["shop"]))}</td><td><b>{eur(o["price"])}</b></td><td>{escape(o.get("checked") or "")}</td>'
-                       f'<td><a href="{escape(o["url"])}" rel="nofollow sponsored noopener" target="_blank">Uz veikalu</a></td></tr>' for o in offs)
-        html = f"""<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} | kaapa</title><meta name="description" content="{escape(desc)}">
-<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{SITE}/p/{p['id']}.html">
-{f'<meta property="og:image" content="{escape(img)}">' if img else ''}<link rel="canonical" href="{SITE}/p/{p['id']}.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#16110f;background:#fff}}header{{background:#9e1b32;color:#fff;padding:14px 20px}}header a{{display:inline-block;line-height:0}}header img{{height:26px;width:auto}}
-main{{max-width:860px;margin:0 auto;padding:20px}}h1{{font-size:28px;line-height:1.15;margin:8px 0}}img{{max-width:100%;max-height:340px;display:block;margin:10px 0;object-fit:contain}}
-table{{width:100%;border-collapse:collapse;margin:16px 0}}td{{padding:10px 6px;border-top:1px solid #e8e2df}}td a{{color:#9e1b32;font-weight:700}}.cta{{display:inline-block;background:#9e1b32;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}}p{{color:#6b625f}}</style></head>
-<body><header><a href="../"><img src="../logo-white.svg" alt="kaapa" width="111" height="28"></a></header><main><p>{escape(p["brand"])}, {CAT_LV.get(p["cat"], p["cat"])}</p><h1>{escape(p["brand"] + " " + p["name"])} ({escape(cl)})</h1>
-{f'<img src="{escape(img)}" alt="{escape(p["brand"] + " " + p["name"])}" referrerpolicy="no-referrer">' if img else ''}
-<p><b style="color:#9e1b32;font-size:22px">no {eur(lo)}</b> {nshops}{f", artikula nr. {escape(p['code'])}" if p.get("code") else ""}</p>
-<table>{rows}</table><a class="cta" href="../#p-{p['id']}">Salīdzināt ar atlaižu kodiem un piegādi kaapa</a>
-<p>Cenas nolasām no veikalu Latvijas mājaslapām, un tās var mainīties jebkurā brīdī. Noteicošā ir cena veikalā norēķinu brīdī.</p></main></body></html>"""
-        with open(os.path.join(ROOT, "p", f'{p["id"]}.html'), "w", encoding="utf-8") as f:
-            f.write(html)
-    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html"] + [f'{SITE}/p/{p["id"]}.html' for p in live]
+    write_pages(live, updated)
+    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html"] + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         f.writelines(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n" for u in urls)
         f.write("</urlset>\n")
+    ping_indexnow(urls)
     deals = []
     for p in live:
         for o in p["offers"]:
@@ -324,6 +291,142 @@ table{{width:100%;border-collapse:collapse;margin:16px 0}}td{{padding:10px 6px;b
     with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
         f.write(f"""<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>kaapa.lv īstas atlaides</title><link>{SITE}/</link>
 <description>Apģērbu un apavu cenas zem veikala paša atsauces cenas, atjauno katru dienu.</description><lastBuildDate>{updated}</lastBuildDate>\n{items}</channel></rss>\n""")
+
+
+PAGE_CSS = """*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Inter Tight",system-ui,sans-serif;color:#16110f;background:#fff}
+a{color:inherit}header{background:#9e1b32;color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:26px;width:auto;display:block}header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;opacity:.9;margin-left:14px}
+main{max-width:960px;margin:0 auto;padding:22px max(5vw,16px) 40px}.crumb{font-size:13px;color:#7a706c}.crumb a{text-decoration:none}
+h1,h2{font-family:Unbounded,"Inter Tight",sans-serif;letter-spacing:-.02em;line-height:1.12;margin:8px 0}h1{font-size:clamp(24px,4.4vw,36px)}h2{font-size:20px;margin-top:34px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-top:12px}@media(max-width:720px){.top{grid-template-columns:1fr}}
+.fig{background:#f4f1ee;border-radius:18px;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center}.fig img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.price{background:#9e1b32;color:#fff;border-radius:16px;padding:16px 18px;margin:14px 0}.price b{font:800 32px/1 Unbounded,sans-serif}.price span{display:block;margin-top:6px;opacity:.85;font-size:14px}
+.save{display:inline-block;background:#e6f4ec;color:#17663a;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
+.offs{display:grid;gap:8px;margin-top:10px}.off{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:#f4f1ee;border-radius:12px;padding:12px 14px}
+.off.win{background:#16110f;color:#fff}.off .s{font-weight:700}.off small{display:block;opacity:.65;font-size:12px}.off b{font-size:18px;white-space:nowrap}
+.off a{background:#9e1b32;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 14px;white-space:nowrap}.off.win a{background:#fff;color:#16110f}
+.cols,.rel{display:flex;flex-wrap:wrap;gap:8px}.cols a,.rel a{border:1px solid #e8e2df;border-radius:999px;padding:7px 13px;text-decoration:none;font-size:14px}.rel a b{color:#9e1b32}
+.note{font-size:13px;color:#7a706c;background:#f4f1ee;border-radius:10px;padding:10px 12px;margin-top:22px}.cta{display:inline-block;margin-top:18px;background:#16110f;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:13px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44vw),1fr));gap:10px;margin-top:12px}.grid a{display:block;text-decoration:none;background:#f4f1ee;border-radius:14px;padding:12px}
+.grid a b{display:block}.grid a span{font-size:13px;color:#7a706c}.grid a em{font-style:normal;color:#9e1b32;font-weight:800;display:block;margin-top:4px}
+footer{background:#16110f;color:#cfc8c4;padding:24px max(5vw,16px);font-size:13px}footer a{color:#fff;margin-right:14px}"""
+FONTS = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">'
+
+
+def brand_slug(b):
+    return re.sub(r"[^a-z0-9]+", "-", N.norm_text(b or "")).strip("-") or "zimols"
+
+
+def page_shell(title, desc, canon, body, ld=None, img=""):
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    return f"""<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canon}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{escape(img or SITE + '/og.png')}">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">{FONTS}{lds}<style>{PAGE_CSS}</style></head>
+<body><header><a href="../" aria-label="kaapa sākums"><img src="../logo-white.svg" alt="kaapa" width="111" height="28"></a><nav><a href="../#browse">Visas preces</a><a href="../#deals">Īstas atlaides</a></nav></header>
+<main>{body}</main><footer><a href="../">kaapa.lv</a><a href="../about.html">Par kaapa</a><a href="../privacy.html">Privātums</a><a href="https://www.instagram.com/kaapa_latvia/">Instagram</a>
+<p>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī. Par pirkumiem caur saitēm kaapa var saņemt komisiju; tā neietekmē secību.</p></footer></body></html>"""
+
+
+def write_pages(live, updated):
+    """One page per product (Google sees shops, prices and other colours) and one page per brand."""
+    fams, by_brand = {}, {}
+    for p in live:
+        fams.setdefault((p["fam"], p["cat"]), []).append(p)
+        by_brand.setdefault(p["brand"], []).append(p)
+    os.makedirs(os.path.join(ROOT, "b"), exist_ok=True)
+    def lowest(p):
+        return min(o["price"] for o in p["offers"])
+    def shops_of(p):
+        return len({o["shop"] for o in p["offers"]})
+    def lvd(d):
+        return ".".join(reversed(str(d or updated).split("-"))) + "."
+    def nshops_lv(n):
+        return f'{n} {"veikalā" if n % 10 == 1 and n % 100 != 11 else "veikalos"}'
+    for p in live:
+        best = {}
+        for o in p["offers"]:
+            if o["shop"] not in best or o["price"] < best[o["shop"]]["price"]:
+                best[o["shop"]] = o
+        offs = sorted(best.values(), key=lambda o: o["price"])
+        lo, hi = offs[0]["price"], offs[-1]["price"]
+        img = p.get("image") or next((o.get("image") for o in offs if o.get("image")), "")
+        cl = colour_lv(p["color"])
+        full = f'{p["brand"]} {p["name"]}'
+        ns = nshops_lv(len(offs))
+        title = f'{full} ({cl}) cena: no {eur(lo)}, {ns} | kaapa'
+        desc = f'{full}, krāsa {cl}: salīdzini cenas {ns} Latvijā, lētākā {eur(lo)}. Cenas pārbaudītas {updated}.'
+        canon = f'{SITE}/p/{p["id"]}.html'
+        ld = {"@context": "https://schema.org", "@type": "Product", "name": full, "brand": {"@type": "Brand", "name": p["brand"]}, "color": cl,
+              "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": f"{lo:.2f}", "highPrice": f"{hi:.2f}", "offerCount": len(offs),
+                         "offers": [{"@type": "Offer", "price": f'{o["price"]:.2f}', "priceCurrency": "EUR", "url": o["url"], "availability": "https://schema.org/InStock",
+                                     "seller": {"@type": "Organization", "name": SHOPNAMES.get(o["shop"], o["shop"])}} for o in offs]}}
+        if p.get("code"):
+            ld["mpn"] = p["code"]
+        if img:
+            ld["image"] = img
+        if p.get("eans"):
+            ld["gtin13"] = p["eans"][0]
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "kaapa", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": p["brand"], "item": f'{SITE}/b/{brand_slug(p["brand"])}.html'},
+            {"@type": "ListItem", "position": 3, "name": full, "item": canon}]}
+        rows = "".join(f'<div class="off{" win" if i == 0 else ""}"><div><span class="s">{escape(SHOPNAMES.get(o["shop"], o["shop"]))}</span>'
+                       f'<small>pārbaudīts {lvd(o.get("checked"))}</small></div><b>{eur(o["price"])}</b>'
+                       f'<a href="{escape(o["url"])}" rel="nofollow sponsored noopener" target="_blank">Uz veikalu</a></div>' for i, o in enumerate(offs))
+        save = f'<span class="save">Starpība starp veikaliem: {eur(hi - lo)}</span>' if len(offs) > 1 and hi - lo >= 1 else ""
+        others = [x for x in fams.get((p["fam"], p["cat"]), []) if x["id"] != p["id"]]
+        cols = "".join(f'<a href="{x["id"]}.html">{escape(colour_lv(x["color"]))}, no {eur(lowest(x))}</a>' for x in others[:12])
+        rel = sorted((x for x in by_brand.get(p["brand"], []) if x["cat"] == p["cat"] and x["id"] != p["id"] and (x["fam"], x["cat"]) != (p["fam"], p["cat"])),
+                     key=lambda x: (-shops_of(x), lowest(x)))[:24]
+        seen_f, uniq = set(), []
+        for x in rel:
+            if x["fam"] not in seen_f:
+                seen_f.add(x["fam"]); uniq.append(x)
+        rel = uniq[:8]
+        rels = "".join(f'<a href="{x["id"]}.html">{escape(x["name"])} <b>{eur(lowest(x))}</b></a>' for x in rel)
+        body = f"""<div class="crumb"><a href="../">kaapa</a> / <a href="../b/{brand_slug(p["brand"])}.html">{escape(p["brand"])}</a> / {escape(CAT_LV.get(p["cat"], p["cat"]))}</div>
+<div class="top"><div class="fig">{f'<img src="{escape(img)}" alt="{escape(full)}, {escape(cl)}" referrerpolicy="no-referrer">' if img else ''}</div><div>
+<h1>{escape(full)}</h1><div class="crumb">Krāsa: <b>{escape(cl)}</b>{f", artikula nr. <b>{escape(p['code'])}</b>" if p.get("code") else ""}</div>
+<div class="price"><b>{eur(lo)}</b><span>lētākā cena, {ns} Latvijā</span></div>{save}
+<div class="offs">{rows}</div>
+<a class="cta" href="../#p-{p['id']}">Salīdzināt ar piegādi un atlaižu kodiem</a></div></div>
+{f'<h2>Citas krāsas</h2><div class="cols">{cols}</div>' if cols else ''}{f'<h2>Vēl {escape(p["brand"])} {escape(CAT_LV.get(p["cat"], "").lower())}</h2><div class="rel">{rels}</div>' if rels else ''}
+<p class="note">Cenas un preču sasaisti kaapa veic automātiski, tāpēc retos gadījumos iespējamas neatbilstības. Pirms pirkuma pārbaudi preci veikala lapā. Cenas pārbaudītas {lvd(updated)}</p>"""
+        with open(os.path.join(ROOT, "p", f'{p["id"]}.html'), "w", encoding="utf-8") as f:
+            f.write(page_shell(title, desc, canon, body, [ld, crumbs], img))
+    for f in os.listdir(os.path.join(ROOT, "b")):
+        if f.endswith(".html"):
+            os.remove(os.path.join(ROOT, "b", f))
+    for b, items in by_brand.items():
+        items = sorted(items, key=lambda x: (-shops_of(x), lowest(x)))
+        multi = sum(1 for x in items if shops_of(x) > 1)
+        title = f'{b} cenas Latvijā: {len(items)} preces | kaapa'
+        desc = f'Salīdzini {b} apavu un apģērbu cenas Latvijas interneta veikalos: {len(items)} preces{f", {multi} pieejamas vairākos veikalos" if multi else ""}. Cenas atjauno katru dienu.'
+        cards = "".join(f'<a href="../p/{x["id"]}.html"><b>{escape(x["name"])}</b><span>{escape(colour_lv(x["color"]))}, {nshops_lv(shops_of(x))}</span><em>no {eur(lowest(x))}</em></a>' for x in items[:400])
+        body = f"""<div class="crumb"><a href="../">kaapa</a> / {escape(b)}</div><h1>{escape(b)} cenas Latvijā</h1>
+<p>{len(items)} {escape(b)} preces{f", {multi} no tām salīdzināmas vairākos veikalos" if multi else ""}. Cenas pārbaudītas {lvd(updated)}</p><div class="grid">{cards}</div>
+<p class="note">Cenas un preču sasaisti kaapa veic automātiski, tāpēc retos gadījumos iespējamas neatbilstības.</p>"""
+        with open(os.path.join(ROOT, "b", f"{brand_slug(b)}.html"), "w", encoding="utf-8") as f:
+            f.write(page_shell(title, desc, f"{SITE}/b/{brand_slug(b)}.html", body))
+
+
+INDEXNOW_KEY = "70052c3222db2b27d3d232525b830493"  # the same key is published at https://kaapa.lv/70052c3222db2b27d3d232525b830493.txt
+
+
+def ping_indexnow(urls):
+    """Tell Bing, Yandex, Seznam and other IndexNow engines that pages changed. Only from the daily GitHub run."""
+    if not os.environ.get("GITHUB_ACTIONS") or not urls:
+        return
+    body = json.dumps({"host": "kaapa.lv", "key": INDEXNOW_KEY, "keyLocation": f"{SITE}/{INDEXNOW_KEY}.txt",
+                       "urlList": list(urls)[:10000]}).encode()
+    try:
+        req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, method="POST",
+                                     headers={"Content-Type": "application/json; charset=utf-8"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            print(f"IndexNow: {len(urls)} addresses sent, answer {r.status}")
+    except Exception as e:  # never fail the run because of a search engine
+        print(f"IndexNow: not sent ({e})")
 
 
 def main(argv=None):
