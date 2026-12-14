@@ -184,3 +184,11 @@ def test_kinds_names_and_families():
     assert model_name("Jordan Tatum 4 (GS", "jordan").endswith("Tatum 4 GS")
     assert family("adidas", "Firebird", "jacket") != family("adidas", "Firebird", "jeans")
     assert N.same_kind("hoodie", "jacket") and not N.same_kind("shoes", "jacket") and not N.same_kind("jeans", "jacket")
+
+
+def test_sizes_from_magento_pages():
+    import reader
+    t = r'''"variants\":[{\"attributes\":[{\"code\":\"size\",\"label\":\"36\"}],\"product\":{\"stock_status\":\"OUT_OF_STOCK\"}},{\"attributes\":[{\"code\":\"size\",\"label\":\"36.5\"}],\"product\":{\"stock_status\":\"IN_STOCK\"}}]'''
+    assert list(reader.page_sizes(t)) == [("36", False), ("36.5", True)]
+    t2 = '"code":"size","label":"Size","options":[{"id":"55","label":"42","products":["11"]},{"id":"56","label":"43","products":[]}]'
+    assert list(reader.page_sizes(t2)) == [("42", True), ("43", False)]

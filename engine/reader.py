@@ -277,6 +277,32 @@ def _offers(o):
     return o if isinstance(o, list) else ([o] if isinstance(o, dict) else [])
 
 
+_MAGENTO_VARIANT = re.compile(r'\\?"code\\?"\s*:\s*\\?"(?:size|eu_size|shoe_size|izmers|suurus)\\?"\s*,\s*\\?"label\\?"\s*:\s*\\?"([^"\\]{1,12})\\?"', re.I)
+_STOCK = re.compile(r'\\?"stock_status\\?"\s*:\s*\\?"(IN_STOCK|OUT_OF_STOCK)', re.I)
+_MAGENTO_OPTIONS = re.compile(r'"code"\s*:\s*"(?:size|eu_size|shoe_size)"[^\[]{0,200}"options"\s*:\s*\[', re.I)
+
+
+def page_sizes(html):
+    """Sizes from shop pages that keep them outside schema.org: Magento GraphQL variants (Ballzy, MySport)
+    and classic Magento swatch options. Yields (size label, in stock)."""
+    if not isinstance(html, str):
+        return
+    seen = set()
+    for m in _MAGENTO_VARIANT.finditer(html):
+        label = m.group(1).strip()
+        st = _STOCK.search(html, m.end(), m.end() + 900)
+        if not st:  # a size attribute's own name ("Size"), not a variant
+            continue
+        if label not in seen:
+            seen.add(label)
+            yield label, bool(st and st.group(1).upper() == "IN_STOCK")
+    if seen:
+        return
+    for m in _MAGENTO_OPTIONS.finditer(html):
+        for o in re.finditer(r'"label"\s*:\s*"([^"]{1,12})"\s*,\s*"products"\s*:\s*\[([^\]]*)\]', html[m.start():m.start() + 4000]):
+            yield o.group(1), bool(o.group(2).strip())
+
+
 def parse_page(html, url, cat="shoes"):
     """Returns {name, brand, price, currency, image, gtin, mpn, color, sizes, in_stock} or None."""
     if not isinstance(html, str):
@@ -352,6 +378,11 @@ def parse_page(html, url, cat="shoes"):
         m = re.search(r"(?:Krāsa|Krasa|Colou?r|Цвет)\s*:\s*([A-Za-zĀ-žа-я]+(?:\s*/\s*[A-Za-zĀ-žа-я]+){0,2})", text)
         if m:
             r["color"] = m.group(1).strip()
+    if not r["sizes"]:
+        for size, avail in page_sizes(html):
+            ns = N.norm_size(size, cat)
+            if ns:
+                r["sizes"][ns] = avail or r["sizes"].get(ns, False)
     if not r["name"] or not r["price"] or str(r["currency"]).upper() != "EUR":
         return None
     r["price"] = round(r["price"], 2)

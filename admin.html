@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="lv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>kaapa owner page</title>
+<title>kaapa | īpašnieka panelis</title>
 <meta name="claude:search" content="Owner page for kaapa.lv. The site owner edits each shop's affiliate link, promo code, discount and delivery terms, previews the promo pop-up, and saves the changes straight to the GitHub repository.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,25 +36,55 @@ details>div{padding:0 14px 14px}
 code{background:var(--card);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid #1f47e6;outline-offset:2px}
 </style>
+<style>
+.gate{position:fixed;inset:0;z-index:50;background:var(--car);display:grid;place-items:center;padding:20px;overflow:auto}
+.gate[hidden]{display:none}.gbox{width:min(440px,100%);background:var(--bg);color:var(--ink);border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.glogo{display:block;height:30px;width:auto;background:var(--car);border-radius:8px;padding:6px 10px;box-sizing:content-box;margin-bottom:14px}
+.gbox h1{font:800 26px/1.1 Unbounded,sans-serif;margin:0 0 6px}.gbox small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.gbox .pri{width:100%;margin-top:16px}.rem{display:flex!important;align-items:center;gap:8px;font-weight:500!important;margin-top:14px!important}.rem input{width:20px;min-height:20px;accent-color:var(--car)}
+.lnk{background:none;border:0;color:var(--car);text-decoration:underline;margin-top:10px;padding:0;cursor:pointer;font:inherit;font-size:14px}
+.who2{margin-left:auto;display:flex;align-items:center;gap:10px}.who2 button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+</style>
 </head>
 <body>
-<header><b>kaapa</b><span>Owner page: promo codes, affiliate links, delivery</span></header>
+<header><b>kaapa</b><span>Īpašnieka panelis</span><div class="who2" id="who2" hidden><span id="whoName"></span><button type="button" id="logout">Iziet</button></div></header>
+<div class="gate" id="gate"><form class="gbox" id="gform" autocomplete="on">
+ <img src="logo-white.svg" alt="kaapa" width="123" height="31" class="glogo">
+ <h1 id="gtitle">Pieslēgties</h1><p id="gsub"></p>
+ <div id="gsetup" hidden>
+  <label for="gname">Tavs vārds</label><input id="gname" autocomplete="name" placeholder="Oskars Mališko">
+  <label for="gmail">E-pasts</label><input id="gmail" type="email" autocomplete="email" placeholder="oskarsmalisko@gmail.com">
+  <label for="grepo">GitHub repozitorijs</label><input id="grepo" value="maliskoo/kaapa-lv" autocomplete="off">
+  <label for="gtok">GitHub piekļuves atslēga (token)</label><input id="gtok" type="password" autocomplete="off" placeholder="github_pat_…">
+  <small>Izveido to github.com → Settings → Developer settings → Fine-grained tokens, tikai šim repozitorijam, ar „Contents: Read and write”.</small>
+ </div>
+ <input type="text" id="guser" autocomplete="username" value="kaapa-admin" hidden>
+ <label for="gpass" id="gpl">Parole</label><input id="gpass" type="password" autocomplete="current-password" required minlength="8">
+ <div id="gp2w" hidden><label for="gpass2">Parole vēlreiz</label><input id="gpass2" type="password" autocomplete="new-password" minlength="8"></div>
+ <label class="rem"><input type="checkbox" id="grem" checked> Atcerēties mani šajā ierīcē 30 dienas</label>
+ <button class="pri" type="submit" id="gbtn">Pieslēgties</button>
+ <div class="msg" id="gmsg" role="status"></div>
+ <button type="button" class="lnk" id="greset" hidden>Aizmirsi paroli? Iestatīt no jauna</button>
+</form></div>
 <main>
 <section>
- <h2>1. Connect to your GitHub repository</h2>
- <p>Saving writes <code>data/shops.json</code> in your repo. GitHub Pages then updates kaapa.lv in about a minute. Create a fine-grained token at github.com → Settings → Developer settings → Fine-grained tokens, with access to this one repository and "Contents: Read and write". The token stays in this browser only.</p>
+ <h2>Profils</h2>
+ <p>Dati glabājas tikai šajā pārlūkā. GitHub atslēga ir šifrēta ar tavu paroli (AES-GCM), un bez paroles to nevar nolasīt.</p>
  <div class="g">
-  <div><label for="repo">Repository</label><input id="repo" value="maliskoo/kaapa-lv" autocomplete="off"></div>
-  <div><label for="tok">Access token</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+  <div><label for="pname">Vārds</label><input id="pname" autocomplete="name"></div>
+  <div><label for="pmail">E-pasts</label><input id="pmail" type="email" autocomplete="email"></div>
+  <div><label for="repo">Repozitorijs</label><input id="repo" value="maliskoo/kaapa-lv" autocomplete="off"></div>
+  <div><label for="npass">Jauna parole (pēc izvēles)</label><input id="npass" type="password" autocomplete="new-password" minlength="8" placeholder="atstāj tukšu, ja nemaini"></div>
  </div>
- <div class="row"><button class="pri" id="load">Load shops</button><button class="ghost" id="forget">Forget token</button></div>
+ <input id="tok" type="hidden">
+ <div class="row"><button class="pri" id="psave" type="button">Saglabāt profilu</button><button class="pri" id="load" type="button">Ielādēt veikalus</button></div>
  <div class="msg" id="m1" role="status"></div>
 </section>
 <section>
- <h2>2. Shops</h2>
- <p>Promo code empty = no pop-up, the button goes straight to the shop. Affiliate link: paste your tracking link and put <code>{url}</code> where the product address goes, for example an Awin deep link <code>https://www.awin1.com/cread.php?awinmid=…&amp;awinaffid=…&amp;ued={url}</code>.</p>
- <div id="shops"><p>Load shops first.</p></div>
- <div class="row"><button class="ghost" id="preview">Preview on the site</button><button class="ghost" id="clearprev">Stop preview</button><button class="pri" id="save">Save to kaapa.lv</button></div>
+ <h2>Veikali</h2>
+ <p>Tukšs atlaides kods nozīmē, ka logs neparādās un poga ved tieši uz veikalu. Partneru saite: ielīmē savu izsekošanas saiti un ieliec <code>{url}</code> vietā, kur jābūt preces adresei, piemēram, Awin saite <code>https://www.awin1.com/cread.php?awinmid=…&amp;awinaffid=…&amp;ued={url}</code>.</p>
+ <div id="shops"><p>Vispirms ielādē veikalus.</p></div>
+ <div class="row"><button class="ghost" id="preview">Priekšskatīt vietnē</button><button class="ghost" id="clearprev">Beigt priekšskatījumu</button><button class="pri" id="save">Saglabāt kaapa.lv</button></div>
  <div class="msg" id="m2" role="status"></div>
 </section>
 </main>
@@ -64,36 +94,72 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let doc=null,sha=null;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-$('#tok').value=store.get('kaapa-admin-token')||'';$('#repo').value=store.get('kaapa-admin-repo')||$('#repo').value;
+
 const api=(path,opt={})=>fetch(`https://api.github.com/repos/${$('#repo').value.trim()}/contents/${path}`,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${$('#tok').value.trim()}`,...(opt.headers||{})}});
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const b64e=s=>{const b=new TextEncoder().encode(s);let x='';b.forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
-function render(){$('#shops').innerHTML=doc.shops.map((s,i)=>{const pr=s.promo||{},af=s.affiliate||{},dl=s.delivery||{};return`<details ${i<2?'open':''}><summary>${esc(s.name)} <i class="${pr.code?'on':''}">${pr.code?'Code '+esc(pr.code):'No code'}</i><i class="${af.link?'on':''}">${af.link?'Affiliate link':'Direct link'}</i></summary><div>
- <div class="g"><div><label for="c${i}">Promo code</label><input id="c${i}" data-i="${i}" data-f="promo.code" value="${esc(pr.code)}"></div>
- <div><label for="t${i}">Offer text</label><input id="t${i}" data-i="${i}" data-f="promo.text" value="${esc(pr.text)}" placeholder="−10% on full-price items"></div>
- <div><label for="p${i}">Discount %</label><input id="p${i}" data-i="${i}" data-f="promo.percent" type="number" min="0" max="90" value="${pr.percent??''}"></div>
- <div><label for="n${i}">Minimum order €</label><input id="n${i}" data-i="${i}" data-f="promo.minSpend" type="number" min="0" value="${pr.minSpend??''}"></div>
- <div><label for="e${i}">Valid until</label><input id="e${i}" data-i="${i}" data-f="promo.expires" type="date" value="${esc(pr.expires)}"></div>
- <div><label for="r${i}">Terms</label><input id="r${i}" data-i="${i}" data-f="promo.terms" value="${esc(pr.terms)}" placeholder="Not valid on sale items"></div></div>
- <label for="a${i}">Affiliate link (use {url})</label><input id="a${i}" data-i="${i}" data-f="affiliate.link" value="${esc(af.link)}">
- <div class="g"><div><label for="w${i}">Network</label><input id="w${i}" data-i="${i}" data-f="affiliate.network" value="${esc(af.network)}" placeholder="Awin, Tradedoubler…"></div>
- <div><label for="f${i}">Free delivery over €</label><input id="f${i}" data-i="${i}" data-f="delivery.freeOver" type="number" min="0" step="0.01" value="${dl.freeOver??''}"></div>
- <div><label for="d${i}">Delivery fee €</label><input id="d${i}" data-i="${i}" data-f="delivery.fee" type="number" min="0" step="0.01" value="${dl.fee??''}"></div></div></div></details>`}).join('')}
+function render(){$('#shops').innerHTML=doc.shops.map((s,i)=>{const pr=s.promo||{},af=s.affiliate||{},dl=s.delivery||{};return`<details ${i<2?'open':''}><summary>${esc(s.name)} <i class="${pr.code?'on':''}">${pr.code?'Kods '+esc(pr.code):'Bez koda'}</i><i class="${af.link?'on':''}">${af.link?'Partneru saite':'Tieša saite'}</i></summary><div>
+ <div class="g"><div><label for="c${i}">Atlaides kods</label><input id="c${i}" data-i="${i}" data-f="promo.code" value="${esc(pr.code)}"></div>
+ <div><label for="t${i}">Piedāvājuma teksts</label><input id="t${i}" data-i="${i}" data-f="promo.text" value="${esc(pr.text)}" placeholder="−10% precēm bez atlaides"></div>
+ <div><label for="p${i}">Atlaide %</label><input id="p${i}" data-i="${i}" data-f="promo.percent" type="number" min="0" max="90" value="${pr.percent??''}"></div>
+ <div><label for="n${i}">Minimālais pasūtījums €</label><input id="n${i}" data-i="${i}" data-f="promo.minSpend" type="number" min="0" value="${pr.minSpend??''}"></div>
+ <div><label for="e${i}">Derīgs līdz</label><input id="e${i}" data-i="${i}" data-f="promo.expires" type="date" value="${esc(pr.expires)}"></div>
+ <div><label for="r${i}">Noteikumi</label><input id="r${i}" data-i="${i}" data-f="promo.terms" value="${esc(pr.terms)}" placeholder="Neattiecas uz akcijas precēm"></div></div>
+ <label for="a${i}">Partneru saite (izmanto {url})</label><input id="a${i}" data-i="${i}" data-f="affiliate.link" value="${esc(af.link)}">
+ <div class="g"><div><label for="w${i}">Tīkls</label><input id="w${i}" data-i="${i}" data-f="affiliate.network" value="${esc(af.network)}" placeholder="Awin, Tradedoubler…"></div>
+ <div><label for="f${i}">Bezmaksas piegāde no €</label><input id="f${i}" data-i="${i}" data-f="delivery.freeOver" type="number" min="0" step="0.01" value="${dl.freeOver??''}"></div>
+ <div><label for="d${i}">Piegādes maksa €</label><input id="d${i}" data-i="${i}" data-f="delivery.fee" type="number" min="0" step="0.01" value="${dl.fee??''}"></div></div></div></details>`}).join('')}
 $('#shops').addEventListener('input',e=>{const t=e.target;if(!t.dataset.f)return;const s=doc.shops[+t.dataset.i];const [o,k]=t.dataset.f.split('.');s[o]=s[o]||{};
  s[o][k]=t.type==='number'?(t.value===''?null:Number(t.value)):t.value.trim()});
-$('#load').onclick=async()=>{$('#m1').textContent='Loading…';store.set('kaapa-admin-repo',$('#repo').value.trim());if($('#tok').value)store.set('kaapa-admin-token',$('#tok').value.trim());
- try{const r=await api('data/shops.json');if(!r.ok)throw new Error(r.status===401?'The token was refused.':r.status===404?'Repository or file not found, or the token has no access to it.':'GitHub answered '+r.status);
-  const j=await r.json();sha=j.sha;doc=JSON.parse(b64d(j.content));render();$('#m1').textContent=`Loaded ${doc.shops.length} shops.`}
+$('#load').onclick=async()=>{$('#m1').textContent='Ielādē…';
+ try{const r=await api('data/shops.json');if(!r.ok)throw new Error(r.status===401?'GitHub atslēga netika pieņemta.':r.status===404?'Repozitorijs vai fails nav atrasts, vai atslēgai nav piekļuves.':'GitHub answered '+r.status);
+  const j=await r.json();sha=j.sha;doc=JSON.parse(b64d(j.content));render();$('#m1').textContent=`Ielādēti ${doc.shops.length} veikali.`}
  catch(e){$('#m1').textContent=e.message}};
-$('#forget').onclick=()=>{store.del('kaapa-admin-token');$('#tok').value='';$('#m1').textContent='Token removed from this browser.'};
+
 $('#preview').onclick=()=>{if(!doc)return;try{localStorage.setItem('kaapa-promo-draft',JSON.stringify({shops:doc.shops}))}catch(e){}open('./#p-af1w','_blank')};
-$('#clearprev').onclick=()=>{store.del('kaapa-promo-draft');$('#m2').textContent='Preview stopped.'};
-$('#save').onclick=async()=>{if(!doc)return;$('#m2').textContent='Saving…';
- for(const s of doc.shops){const pr=s.promo||{};if(pr.code&&!/^[A-Za-z0-9_-]{2,32}$/.test(pr.code)){$('#m2').textContent=`${s.name}: codes may only use letters, digits, - and _.`;return}if(s.affiliate&&s.affiliate.link&&!/^https:\/\//.test(s.affiliate.link)){$('#m2').textContent=`${s.name}: the affiliate link must start with https://`;return}}
+$('#clearprev').onclick=()=>{store.del('kaapa-promo-draft');$('#m2').textContent='Priekšskatījums beigts.'};
+$('#save').onclick=async()=>{if(!doc)return;$('#m2').textContent='Saglabā…';
+ for(const s of doc.shops){const pr=s.promo||{};if(pr.code&&!/^[A-Za-z0-9_-]{2,32}$/.test(pr.code)){$('#m2').textContent=`${s.name}: kodā drīkst būt tikai burti, cipari, - un _.`;return}if(s.affiliate&&s.affiliate.link&&!/^https:\/\//.test(s.affiliate.link)){$('#m2').textContent=`${s.name}: partneru saitei jāsākas ar https://`;return}}
  try{const r=await api('data/shops.json',{method:'PUT',body:JSON.stringify({message:'Update promo codes and affiliate links',content:b64e(JSON.stringify(doc,null,1)+'\n'),sha})});
-  if(!r.ok)throw new Error(r.status===409?'Someone changed the file meanwhile. Load shops again.':'GitHub answered '+r.status);
-  const j=await r.json();sha=j.content.sha;store.del('kaapa-promo-draft');$('#m2').textContent='Saved. kaapa.lv updates in about a minute.'}
+  if(!r.ok)throw new Error(r.status===409?'Fails pa to laiku mainīts. Ielādē veikalus vēlreiz.':'GitHub answered '+r.status);
+  const j=await r.json();sha=j.content.sha;store.del('kaapa-promo-draft');$('#m2').textContent='Saglabāts. kaapa.lv atjaunosies apmēram minūtes laikā.'}
  catch(e){$('#m2').textContent=e.message}};
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);const LS=localStorage;
+const V='kaapa-admin-vault',P='kaapa-admin-profile',S='kaapa-admin-session';
+const enc=new TextEncoder(),dec=new TextDecoder();const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function key(pass,salt){const k=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function lock(obj,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(pass,salt),enc.encode(JSON.stringify(obj)));return JSON.stringify({s:b64(salt),i:b64(iv),c:b64(ct)})}
+async function unlock(v,pass){const x=JSON.parse(v);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(x.i)},await key(pass,unb(x.s)),unb(x.c));return JSON.parse(dec.decode(pt))}
+const prof=()=>{try{return JSON.parse(LS.getItem(P))||{}}catch(e){return{}}};
+const msg=t=>$('#gmsg').textContent=t;
+let setup=!LS.getItem(V);
+function gateUI(){$('#gsetup').hidden=!setup;$('#gp2w').hidden=!setup;$('#greset').hidden=setup;$('#gpass').autocomplete=setup?'new-password':'current-password';
+ $('#gtitle').textContent=setup?'Iestatīt piekļuvi':`Sveiki${prof().name?', '+prof().name.split(' ')[0]:''}!`;$('#gsub').textContent=setup?'Vienreiz ievadi GitHub atslēgu un izvēlies paroli. Turpmāk pietiks ar paroli.':'Ievadi paroli, lai atvērtu paneli.';
+ $('#gbtn').textContent=setup?'Saglabāt un ieiet':'Pieslēgties';const old=LS.getItem('kaapa-admin-token');if(setup&&old)$('#gtok').value=old;const p=prof();if(setup){$('#gname').value=p.name||'';$('#gmail').value=p.email||''}}
+function enter(sec,remember){$('#tok').value=sec.token;$('#repo').value=sec.repo||'maliskoo/kaapa-lv';const p=prof();$('#pname').value=p.name||'';$('#pmail').value=p.email||'';
+ $('#whoName').textContent=p.name||p.email||'';$('#who2').hidden=false;$('#gate').hidden=true;
+ const sess=JSON.stringify({...sec,exp:Date.now()+30*864e5});if(remember)LS.setItem(S,sess);else sessionStorage.setItem(S,sess);$('#load').click()}
+async function check(sec){const r=await fetch(`https://api.github.com/repos/${sec.repo}/contents/data/shops.json`,{headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${sec.token}`}});if(!r.ok)throw new Error(r.status===401?'GitHub atslēga netika pieņemta.':r.status===404?'Repozitorijs nav atrasts vai atslēgai nav piekļuves.':'GitHub atbilde '+r.status);}
+$('#gform').addEventListener('submit',async e=>{e.preventDefault();const pass=$('#gpass').value;msg('…');
+ try{if(setup){if(pass.length<8)throw new Error('Parolei vajag vismaz 8 zīmes.');if(pass!==$('#gpass2').value)throw new Error('Paroles nesakrīt.');
+   const sec={token:$('#gtok').value.trim(),repo:$('#grepo').value.trim()};if(!sec.token)throw new Error('Ievadi GitHub atslēgu.');await check(sec);
+   LS.setItem(V,await lock(sec,pass));LS.setItem(P,JSON.stringify({name:$('#gname').value.trim(),email:$('#gmail').value.trim()}));LS.removeItem('kaapa-admin-token');setup=false;enter(sec,$('#grem').checked)}
+  else{let sec;try{sec=await unlock(LS.getItem(V),pass)}catch(x){throw new Error('Nepareiza parole.')}enter(sec,$('#grem').checked)}
+  if(window.PasswordCredential&&navigator.credentials){try{navigator.credentials.store(new PasswordCredential({id:'kaapa-admin',password:pass,name:prof().name||'kaapa'})).catch(()=>{})}catch(x){}}
+  msg('')}catch(x){msg(x.message)}});
+$('#greset').onclick=()=>{if(!confirm('Dzēst saglabāto piekļuvi šajā pārlūkā? Būs jāievada GitHub atslēga no jauna.'))return;LS.removeItem(V);LS.removeItem(S);sessionStorage.removeItem(S);setup=true;gateUI()};
+$('#logout').onclick=()=>{LS.removeItem(S);sessionStorage.removeItem(S);$('#tok').value='';location.reload()};
+$('#psave').onclick=async()=>{LS.setItem(P,JSON.stringify({name:$('#pname').value.trim(),email:$('#pmail').value.trim()}));$('#whoName').textContent=$('#pname').value.trim();
+ const sec={token:$('#tok').value,repo:$('#repo').value.trim()};const np=$('#npass').value;
+ if(np){if(np.length<8){$('#m1').textContent='Parolei vajag vismaz 8 zīmes.';return}LS.setItem(V,await lock(sec,np));$('#npass').value=''}
+ else{const cur=JSON.parse(LS.getItem(S)||sessionStorage.getItem(S)||'{}');if(cur.token){const keep=JSON.stringify({...sec,exp:cur.exp});LS.getItem(S)?LS.setItem(S,keep):sessionStorage.setItem(S,keep)}}
+ $('#m1').textContent=np?'Profils un jaunā parole saglabāti.':'Profils saglabāts.'};
+const raw=LS.getItem(S)||sessionStorage.getItem(S);let ses=null;try{ses=JSON.parse(raw)}catch(e){}
+if(ses&&ses.token&&ses.exp>Date.now()&&LS.getItem(V)){enter(ses,!!LS.getItem(S))}else{LS.removeItem(S);gateUI();setTimeout(()=>$(setup?'#gname':'#gpass').focus(),50)}
 }
 </script>
 </body>

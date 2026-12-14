@@ -247,7 +247,8 @@ SHOPNAMES = {}
 
 
 CAT_LV = {"shoes": "Apavi", "jeans": "Džinsi", "jacket": "Jakas", "hoodie": "Džemperi", "apparel": "Citi"}
-COLOUR_LV = {"white": "balta", "black": "melna", "grey": "pelēka", "navy": "tumši zila", "blue": "zila", "green": "zaļa", "beige": "bēša",
+COLOUR_LV = {"dark blue": "tumši zila", "light blue": "gaiši zila", "cream": "krēmkrāsa", "off white": "pienbalta", "off-white": "pienbalta",
+             "dark grey": "tumši pelēka", "light grey": "gaiši pelēka", "olive": "olīvzaļa", "khaki": "haki", "burgundy": "bordo", "white": "balta", "black": "melna", "grey": "pelēka", "navy": "tumši zila", "blue": "zila", "green": "zaļa", "beige": "bēša",
              "red": "sarkana", "brown": "brūna", "pink": "rozā", "yellow": "dzeltena", "orange": "oranža", "purple": "violeta", "multi": "daudzkrāsaina"}
 
 
@@ -275,7 +276,7 @@ def write_pages(products, updated):
     write_pages(live, updated)
     write_stats(live, updated)
     write_checks(live, updated)
-    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html"] + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
+    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/cenu-kritumi.html"] + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         f.writelines(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n" for u in urls)
@@ -287,12 +288,17 @@ def write_pages(products, updated):
             if o.get("ref") and o["price"] < o["ref"]:
                 deals.append((1 - o["price"] / o["ref"], p, o))
     deals.sort(key=lambda x: -x[0])
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    rfc = lambda d: format_datetime(datetime.strptime(str(d or updated)[:10], "%Y-%m-%d").replace(hour=6, tzinfo=timezone.utc))
     items = "".join(f"""<item><title>{escape(f'-{round(d*100)}% {p["brand"]} {p["name"]} ({colour_lv(p["color"])}) {eur(o["price"])}')}</title>
-<link>{SITE}/p/{p['id']}.html</link><guid isPermaLink="false">{p['id']}-{o['shop']}-{o['price']}</guid>
-<description>{escape(f'{eur(o["price"])} iepriekš {eur(o["ref"])}, {SHOPNAMES.get(o["shop"], o["shop"])}')}</description></item>\n""" for d, p, o in deals[:40])
+<link>{SITE}/p/{p['id']}.html</link><guid isPermaLink="false">{p['id']}-{o['shop']}-{o['price']}</guid><pubDate>{rfc(o.get("checked"))}</pubDate>
+<description>{escape(f'{eur(o["price"])}, iepriekš {eur(o["ref"])}, {SHOPNAMES.get(o["shop"], o["shop"])}')}</description>{f'<enclosure url="{escape(p["image"])}" type="image/jpeg" length="0"/>' if p.get("image") else ''}</item>\n""" for d, p, o in deals[:40])
     with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
-        f.write(f"""<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>kaapa.lv īstas atlaides</title><link>{SITE}/</link>
-<description>Apģērbu un apavu cenas zem veikala paša atsauces cenas, atjauno katru dienu.</description><lastBuildDate>{updated}</lastBuildDate>\n{items}</channel></rss>\n""")
+        f.write(f"""<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>kaapa.lv: īstas atlaides</title><link>{SITE}/</link>
+<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/><language>lv</language>
+<description>Apģērbu un apavu cenas, kas ir zem veikala paša 30 dienu vidējās vai iepriekšējās cenas. Atjauno katru dienu.</description><lastBuildDate>{rfc(updated)}</lastBuildDate>\n{items}</channel></rss>\n""")
+    write_drops_page(deals[:60], updated)
 
 
 PAGE_CSS = """*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Inter Tight",system-ui,sans-serif;color:#16110f;background:#fff}
@@ -448,6 +454,37 @@ def write_checks(live, updated):
     with open(os.path.join(ROOT, "data", "checks.json"), "w", encoding="utf-8") as f:
         json.dump({"updated": updated, "count": len(out), "items": out[:500]}, f, ensure_ascii=False, indent=0)
     print(f"checks: {len(out)} matches to look at (data/checks.json)")
+
+
+def write_drops_page(deals, updated):
+    """cenu-kritumi.html: the RSS feed's content as a real page (browsers no longer style RSS files)."""
+    hwm = ""
+    try:
+        with open(os.path.join(ROOT, "pages-hero-mark.svg"), encoding="utf-8") as f:
+            hwm = f.read()
+    except OSError:
+        pass
+    lvd = ".".join(reversed(updated.split("-"))) + "."
+    cards = "".join(f'''<a class="it" href="p/{escape(p["id"])}.html">{f'<img src="{escape(p["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">' if p.get("image") else '<img src="favicon.svg" alt="">'}
+<div><b>{escape(p["brand"] + " " + p["name"])}</b><small>{escape(colour_lv(p["color"]))}, {escape(SHOPNAMES.get(o["shop"], o["shop"]))}: {eur(o["price"])}, iepriekš {eur(o["ref"])}</small></div><span class="p">−{round(d * 100)}%</span></a>''' for d, p, o in deals)
+    html = f'''<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cenu kritumi šodien: īstas atlaides | kaapa</title><meta name="description" content="Apģērbu un apavu īstas atlaides Latvijas veikalos: cenas zem veikala paša 30 dienu vidējās cenas. Atjaunots {lvd}">
+<link rel="canonical" href="{SITE}/cenu-kritumi.html"><link rel="alternate" type="application/rss+xml" title="kaapa.lv cenu kritumi" href="{SITE}/feed.xml"><meta property="og:image" content="{SITE}/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="pages.css?v=5">
+<style>body{{margin:0;font:16px/1.6 "Inter Tight",system-ui,sans-serif}}.how{{background:var(--card);border-radius:22px;padding:22px;margin:0 0 22px}}.how b{{font:800 18px/1.2 Unbounded,sans-serif;display:block;margin-bottom:6px}}
+.how .r{{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}}.how code{{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;user-select:all}}.how button{{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}}
+.list{{display:grid;gap:10px}}.it{{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 14px;text-decoration:none;color:inherit!important;font-weight:400!important;transition:transform .25s,box-shadow .25s}}
+.it:hover{{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08)}}.it img{{width:72px;height:72px;object-fit:contain;border-radius:12px;background:var(--card);mix-blend-mode:multiply}}
+.it b{{display:block;font-weight:700}}.it small{{color:var(--mute)}}.it .p{{font:800 15px/1 Unbounded,sans-serif;color:#fff;background:var(--car);border-radius:999px;padding:8px 12px;white-space:nowrap}}
+@media(max-width:560px){{.it{{grid-template-columns:56px minmax(0,1fr) auto}}.it img{{width:56px;height:56px}}}}</style></head>
+<body><header class="ph">{hwm}<div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="./">Sākums</a><a href="cenu-kritumi.html" aria-current="page">Cenu kritumi</a><a href="about.html">Par kaapa</a></nav></div>
+<div class="hd"><div class="kick">Atjaunots {lvd}</div><h1>Cenu kritumi šodien</h1><p class="lede">Tikai īstas atlaides: cena zem veikala paša 30 dienu vidējās vai iepriekšējās cenas.</p></div></header>
+<main><div class="how" data-x="none"><b>Seko automātiski</b>Iekopē šo adresi ziņu lasītājā (Feedly, Inoreader vai telefona lietotnē), un jaunie cenu kritumi parādīsies tur paši.<div class="r"><code>{SITE}/feed.xml</code><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('{SITE}/feed.xml').then(()=>this.textContent='Nokopēts')">Kopēt adresi</button></div></div>
+<div class="list" data-x="none">{cards or '<p>Šodien īstu atlaižu nav. Paskaties rīt.</p>'}</div></main>
+<footer class="pf"><div class="in"><img class="big" src="logo-white.svg" alt="kaapa" width="560" height="142"><div class="links"><a href="./">Sākums</a><a href="about.html">Par kaapa</a><a href="privacy.html">Privātuma politika</a><a href="feed.xml">RSS</a><a href="https://www.instagram.com/kaapa_latvia/">Instagram</a></div>
+<small>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small></div></footer><script src="pages.js?v=5" defer></script></body></html>'''
+    with open(os.path.join(ROOT, "cenu-kritumi.html"), "w", encoding="utf-8") as f:
+        f.write(html)
 
 
 INDEXNOW_KEY = "70052c3222db2b27d3d232525b830493"  # the same key is published at https://kaapa.lv/70052c3222db2b27d3d232525b830493.txt

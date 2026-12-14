@@ -13,7 +13,8 @@ if(h&&!RM)h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style
 const ph=$('.ph');
 if(ph&&!document.body.dataset.nochips){[['<s>89,90 €</s>','',18,'-4deg',0],['<s>74,50 €</s>','',42,'3deg',1.2],['59,99 € <i>LĒTĀKĀ</i>','w',66,'-2deg',.6]].forEach(([t,c,top,r,d])=>{const e=document.createElement('div');e.className='chipf '+c;e.innerHTML=t;e.style.top=top+'%';e.style.setProperty('--r',r);e.style.animationDelay=d+'s';if(c)e.style.right='clamp(16px,4vw,60px)';ph.appendChild(e)})}
 const wm=$('.ph .hwm');
-if(wm&&!RM)addEventListener('scroll',()=>{const y=scrollY;wm.style.transform=`translateY(${y*-.18}px) rotate(${y*.015}deg)`},{passive:true});
+const onScroll=f=>{let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;f()})}},{passive:true})};
+if(wm&&!RM)onScroll(()=>{const y=scrollY;if(y<innerHeight*1.2)wm.style.transform=`translate3d(0,${y*-.18}px,0) rotate(${y*.015}deg)`});
 // 3. reveal on scroll
 const io='IntersectionObserver' in window&&!RM?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.dispatchEvent(new Event('show'));io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'}):null;
 const watch=(el,fn)=>{if(fn)el.addEventListener('show',fn,{once:true});if(io){el.classList.add('rv');io.observe(el)}else{el.classList.add('in');fn&&fn()}};
@@ -34,20 +35,27 @@ const make={
    requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.row i',el).forEach((b,i)=>b.style.width=(x.offers[i].price/max*100).toFixed(1)+'%')));
    const sp=max-x.offers[0].price;$('.sv',el).textContent=sp>=1?`Ietaupījums, izvēloties lētāko: ${eur(sp)}`:'';$$('.dots b',el).forEach((b,i)=>b.classList.toggle('on',i===k));
    $('.ph2',el).onclick=()=>location.href=base+'#p-'+x.id};
-  watch(el,()=>{show();if(!RM&&ex.length>1)timer=setInterval(()=>{k=(k+1)%ex.length;show()},5200)})},
+  let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.2}).observe(el);
+  watch(el,()=>{show();if(!RM&&ex.length>1)timer=setInterval(()=>{if(!vis||document.hidden)return;const rows=$('.rows',el);rows.style.opacity=0;setTimeout(()=>{k=(k+1)%ex.length;show();rows.style.opacity=1},280)},5600)})},
  mani(el,d){const n=(d.examples&&d.examples[0]?d.examples[0].offers.length:3);const txt=`Viena un tā pati prece. ${n} veikali. ${n} dažādas cenas. Mēs parādām, *kur tā maksā vismazāk.*`;
   let red=false;el.className='mani';el.innerHTML=txt.split(' ').map(w=>{if(w.startsWith('*'))red=true;const s=`<span class="${red?'r':''}">${w.replace(/\*/g,'')}</span>`;if(w.endsWith('*'))red=false;return s}).join(' ');
   const sp=$$('span',el);if(RM){sp.forEach(s=>s.classList.add('on'));return}
-  const upd=()=>{const r=el.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const k=Math.round(p*sp.length);sp.forEach((s,i)=>s.classList.toggle('on',i<k))};addEventListener('scroll',upd,{passive:true});upd()},
+  const upd=()=>{const r=el.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const k=Math.round(p*sp.length);sp.forEach((s,i)=>s.classList.toggle('on',i<k))};onScroll(upd);upd()},
  photos(el,d){const ph=(d.photos||[]).filter(p=>p.img);if(ph.length<8){el.remove();return}const half=Math.ceil(ph.length/2);
   const row=(list,rev)=>`<div class="marq ${rev?'rev':''}"><div class="tr">${[...list,...list].map(p=>`<a href="${base}#p-${esc(p.id)}" title="${esc(p.name)}"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer"></a>`).join('')}</div></div>`;
-  el.classList.add('bleed');el.innerHTML=row(ph.slice(0,half))+row(ph.slice(half),1);watch(el)},
+  el.classList.add('bleed');el.innerHTML=row(ph.slice(0,half))+row(ph.slice(half),1);new IntersectionObserver(es=>el.classList.toggle('off',!es[0].isIntersecting)).observe(el);watch(el)},
  steps(el){el.innerHTML=`<div class="steps">${[['search','Meklē','Nosaukums, artikula numurs vai foto.'],['bars','Salīdzini','Tā pati prece visos veikalos, cenas līdz durvīm.'],['bag','Pērc lētāk','Ar piegādi un atlaižu kodiem jau aprēķinā.']].map(([i,b,p],k)=>`<div style="transition-delay:${k*120}ms"><em>0${k+1}</em>${icon[i]}<b>${b}</b><p>${p}</p></div>`).join('')}</div>`;$$('.steps>div',el).forEach(x=>watch(x))},
  vault(el){el.innerHTML=`<div class="vault"><h3>Kur paliek tavi dati?</h3><div class="br"><div class="tb"><i></i><i></i><i></i></div><div class="c">${['♥ Saglabātās preces','🔔 Cenu brīdinājumi','Meklējumu vēsture','Sīkdatņu izvēle'].map((t,i)=>`<span style="transition-delay:${.2+i*.25}s">${t}</span>`).join('')}</div></div><div class="ln"></div><div class="sv2"><b>0</b><small>personas datu kaapa serverī</small></div></div>`;watch($('.vault',el))},
- pace(el,d){el.innerHTML=`<div class="pace"><h3>Lēni un pieklājīgi</h3><p>Viena lapa ik pēc 3 sekundēm, tikai tās lapas, ko robots.txt atļauj. Šeit tas parādīts paātrināti.</p><div class="trk"><div class="bot"></div></div><div class="lg"><span><b>●</b> kaapa.lv price reader</span><span>▢ veikala preces lapa</span><span>robots.txt pārbaudīts pirms katras vizītes</span></div></div>`;
-  const trk=$('.trk',el),bot=$('.bot',el);let i=0;const N=12;
-  const step=()=>{const w=trk.clientWidth,x=14+(i%N)*((w-60)/N);if(i%N===0)$$('.pg',trk).forEach(p=>p.remove());bot.style.left=x+'px';const pg=document.createElement('div');pg.className='pg';pg.style.left=(x+4)+'px';trk.appendChild(pg);setTimeout(()=>pg.classList.add('on'),350);i++};
-  watch(el,()=>{step();if(!RM)setInterval(step,900)})},
+ pace(el){const N=8,prices=['89,90','64,99','119,95','74,50','35,00','99,20','52,00','140,00'];
+  el.innerHTML=`<div class="pace"><div class="pt"><div><h3>Lēni un pieklājīgi</h3><p>Viena lapa ik pēc 3 sekundēm, tikai tās lapas, ko robots.txt atļauj. Te tas parādīts paātrināti.</p></div><div class="tm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="ar" cx="22" cy="22" r="19"/></svg><b>3 s</b></div></div>
+  <div class="rb"><span class="rob">robots.txt</span><span class="rok">atļauts</span></div><div class="cards">${Array.from({length:N},(_,i)=>`<div class="pc"><i></i><i></i><i></i><span class="sc"></span><em>${prices[i]} €</em></div>`).join('')}</div>
+  <div class="lg"><span><b class="dot"></b>tiek lasīta</span><span><b class="ok">✓</b>cena nolasīta</span><span>${N} lapas ≈ ${N*3} sekundes</span></div></div>`;
+  const box=$('.pace',el),cards=$$('.pc',el),rob=$('.rb',el),tm=$('.tm',el);let i=-1,t=null,live=false;
+  const tick=()=>{if(!live)return;if(i===-1){cards.forEach(c=>c.className='pc');rob.classList.remove('on');setTimeout(()=>rob.classList.add('on'),350);i=0;t=setTimeout(tick,1100);return}
+   cards.forEach((c,k)=>c.classList.toggle('now',k===i));const c=cards[i];c.classList.add('read');tm.classList.remove('run');void tm.offsetWidth;tm.classList.add('run');
+   setTimeout(()=>{c.classList.remove('now');c.classList.add('done')},850);i++;if(i>=N){i=-1;t=setTimeout(tick,2600)}else t=setTimeout(tick,1000)};
+  if(RM){cards.forEach(c=>c.classList.add('done'));rob.classList.add('on');return}
+  new IntersectionObserver(es=>{live=es[0].isIntersecting&&!document.hidden;clearTimeout(t);if(live)tick()},{threshold:.3}).observe(box);watch(el)},
  bars(el,d){const l=d.perShop||[];if(!l.length){el.remove();return}const max=l[0][1];el.innerHTML=`<div class="card"><h2 data-n="DATI">Preces, ko nolasām no katra veikala</h2><div class="bars">${l.map(([s,n])=>`<div><span>${esc(s)}</span><i data-w="${(n/max*100).toFixed(1)}"></i><b>${n.toLocaleString('lv-LV')}</b></div>`).join('')}</div><p class="mute" style="font-size:13px;margin-top:12px">Atjaunots ${esc(String(d.updated||'').split('-').reverse().join('.'))}.</p></div>`;
   watch(el,()=>$$('.bars i',el).forEach((b,k)=>setTimeout(()=>b.style.width=b.dataset.w+'%',k*90)))}
 };
