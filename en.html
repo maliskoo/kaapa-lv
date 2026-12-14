@@ -746,7 +746,7 @@ const AI={lib:'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1',id:
 function aiModel(){return aiP||(aiP=(async()=>{const T=await import(AI.lib);
  const [proc,model]=await Promise.all([T.AutoProcessor.from_pretrained(AI.id),T.CLIPVisionModelWithProjection.from_pretrained(AI.id,{dtype:'q8',progress_callback:x=>{if(x.status==='progress'&&/onnx/.test(x.file||'')){const v=Math.round(x.progress||0);if(v!==aiPct){aiPct=v;if(photo&&photo.busy)renderPhoto()}}}})]);
  return{T,proc,model}})().catch(e=>{aiP=null;throw e}))}
-function vecs(){return vecP||(vecP=Promise.all([fetch('data/vec.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('no vec');return r.json()}),fetch('data/vec.bin',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('no vec');return r.arrayBuffer()})]).then(([m,b])=>({ids:m.ids,dim:m.dim,v:new Int8Array(b)})).catch(e=>{vecP=null;throw e}))}
+function vecs(){return vecP||(vecP=Promise.all([fetch('data/vec.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('no vec');return r.json()}),fetch('data/vec.bin',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('no vec');return r.arrayBuffer()})]).then(([m,b])=>{const v=new Int8Array(b);if(!m.ids||!m.ids.length||v.length!==m.ids.length*m.dim)throw new Error('vec mismatch');return{ids:m.ids,dim:m.dim,v}}).catch(e=>{vecP=null;throw e}))}
 async function aiSims(img){const V=await vecs();const{T,proc,model}=await aiModel();
  const cv=document.createElement('canvas');const W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,k=Math.min(1,640/Math.max(W,H));cv.width=Math.round(W*k);cv.height=Math.round(H*k);
  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(img,0,0,cv.width,cv.height);

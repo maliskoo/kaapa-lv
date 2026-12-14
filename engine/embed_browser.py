@@ -94,12 +94,16 @@ def main():
             try:
                 data, ctype = fetch(url)
                 q = page.evaluate("([b, t]) => window.fp(b, t)", [base64.b64encode(data).decode(), ctype])
-                ids.append(p["id"]); imgs.append(url); vecs.append(bytes(int(round(x)) & 0xFF for x in q)); made += 1
+                vec = bytes(int(round(x)) & 0xFF for x in q)
+                if len(vec) != DIM:
+                    raise ValueError(f"fingerprint has {len(vec)} numbers")
+                ids.append(p["id"]); imgs.append(url); vecs.append(vec); made += 1  # only once the fingerprint is complete
             except Exception as e:
                 failed += 1
                 if failed <= 5:
                     print(f"photo not read for {p['id']}: {str(e)[:100]}", file=sys.stderr)
         browser.close()
+    assert len(ids) == len(vecs) == len(imgs)
     with open(os.path.join(DATA, "vec.bin"), "wb") as f:
         f.write(b"".join(vecs))
     with open(os.path.join(DATA, "vec.json"), "w", encoding="utf-8") as f:
