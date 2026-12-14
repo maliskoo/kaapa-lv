@@ -260,8 +260,8 @@ def eur(v):
     return f"{v:.2f}".replace(".", ",") + "\u00a0€"
 
 
-def write_pages(products, updated):
-    """One real page per product: readable content + schema.org Product/AggregateOffer for search engines."""
+def write_site(products, updated):
+    """Everything built from the data: product and brand pages, live numbers (stats.json), checks, sitemap, RSS, price drops."""
     os.makedirs(os.path.join(ROOT, "p"), exist_ok=True)
     try:
         for s_ in json.load(open(os.path.join(DATA, "shops.json"), encoding="utf-8"))["shops"]:
@@ -420,6 +420,9 @@ def write_pages(live, updated):
             f.write(page_shell(title, desc, f"{SITE}/b/{brand_slug(b)}.html", body))
 
 
+BUILT = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds")  # one stamp per run: open pages reload when it changes
+
+
 def write_stats(live, updated):
     """Small numbers file for the About and price-reader pages (they must not download every product)."""
     shops_of = lambda p: {o["shop"] for o in p["offers"]}
@@ -433,7 +436,7 @@ def write_stats(live, updated):
         return max(pr) - min(pr)
     ex = sorted((p for p in multi if p.get("image") and spread(p) < 0.6 * min(o["price"] for o in p["offers"])), key=lambda p: (-len(shops_of(p)), -spread(p)))[:6]
     pics = [{"img": p["image"], "name": f'{p["brand"]} {p["name"]}', "id": p["id"]} for p in sorted((p for p in live if p.get("image")), key=lambda p: (-len(shops_of(p)), p["id"]))[:40]]
-    out = {"updated": updated, "products": len(live), "offers": sum(len(p["offers"]) for p in live), "shops": len(per_shop), "comparable": len(multi),
+    out = {"updated": updated, "built": BUILT, "products": len(live), "offers": sum(len(p["offers"]) for p in live), "shops": len(per_shop), "comparable": len(multi),
            "perShop": sorted(([SHOPNAMES.get(k, k), v] for k, v in per_shop.items()), key=lambda x: -x[1]),
            "examples": [{"id": p["id"], "name": f'{p["brand"]} {p["name"]}', "color": colour_lv(p["color"]), "img": p.get("image", ""),
                          "offers": sorted(({"shop": SHOPNAMES.get(sh, sh), "price": min(o["price"] for o in p["offers"] if o["shop"] == sh)} for sh in shops_of(p)), key=lambda x: x["price"])} for p in ex],
@@ -554,13 +557,14 @@ def main(argv=None):
                 else:
                     s.append([TODAY, min(fresh)])
     pj["products"] = products
+    pj["built"] = BUILT
     live = {p["id"] for p in products}
     hist = {k: v[-180:] for k, v in hist.items() if k in live}  # half a year per product is enough for "30-day" and trends
     with open(os.path.join(DATA, "products.json"), "w", encoding="utf-8") as f:
         json.dump(pj, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(DATA, "history.json"), "w", encoding="utf-8") as f:
         json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
-    write_pages(products, pj["updated"])
+    write_site(products, pj["updated"])
     print(f'{sum(1 for p in products if p["offers"])} products live, feeds refreshed: {sorted(refreshed) or "none"}')
 
 

@@ -558,6 +558,7 @@ const szKey=z=>{const m=szMap(z);return m.g*1000+m.o};
 const offHas=(o,z)=>Object.entries(o.sizes||{}).some(([k,v])=>v===true&&szMap(k).k===z);
 const szState=offs=>{if(!F.sizes.size)return'';const withData=offs.filter(o=>o.sizes&&Object.keys(o.sizes).length);if(!withData.length)return'unk';return withData.some(o=>[...F.sizes].some(z=>offHas(o,z)))?'ok':'no'};
 const gcEvent=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(e){}};
+const LIVEMSG='Cenas atjauninātas: %n preces no %s veikaliem';
 const MULTIL='Vairākos veikalos',EMPTYQ='„%q” vēl nav mūsu katalogā',EMPTYF='Nekas neatbilst šiem filtriem',EMPTYT='Katalogs aug katru dienu. Pamēģini kādu no šiem:',EMPTYC='Notīrīt filtrus';
 const nShopsOf=offs=>new Set(offs.map(o=>o.shop)).size;
 let photo=null,cur=null;
@@ -847,11 +848,20 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
  const draft=LS.get('kaapa-promo-draft');if(draft&&draft.shops){DRAFT=true;draft.shops.forEach(d=>{if(SHOPS[d.id])SHOPS[d.id]=Object.assign({},SHOPS[d.id],{promo:d.promo,affiliate:d.affiliate,delivery:d.delivery})})}
  if(location.hash==='#promo-demo')applyDemo();
  if(C&&C.pref){const s=LS.get('kaapa-data');if(s){D.fav=(s.fav||[]).filter(byId);D.alerts=(s.alerts||[]).filter(a=>byId(a.id));if(s.hist)D.hist={q:(s.hist.q||[]).slice(-20),v:(s.hist.v||[]).filter(byId).slice(-40)}}}
+ window.setStamp=()=>{
  const nShops=new Set(P.flatMap(p=>p.offers.map(o=>o.shop))).size,nOff=P.reduce((n,p)=>n+p.offers.length,0);
- const upd=META.updated?fmtD(pd(META.updated)):'';
+ const bt=META.built?new Date(META.built):null,hm=bt&&!isNaN(bt)?' '+bt.toLocaleTimeString('lv-LV',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Riga'}):'';
+ const upd=META.updated?fmtD(pd(META.updated))+hm:'';
  $('#stamp').textContent=`${P.length.toLocaleString('lv-LV')} preces, ${nOff.toLocaleString('lv-LV')} cenas no ${nShops} veikaliem, pārbaudīts ${upd}`;
  $('#fstamp').textContent=`Cenas pārbaudītas ${upd}. Tās var mainīties jebkurā brīdī, noteicošā ir cena veikalā norēķinu brīdī.`;
  $('#gnote').textContent=`Cenas katru rītu nolasām no veikalu Latvijas mājaslapām (pēdējā atjaunināšana: ${upd}). Katru dienu tiek pievienotas jaunas preces.`;
+ return[P.length,nShops]};setStamp();
+ // live numbers: a small check every 5 minutes and when the tab is opened again; new prices load without a page reload
+ let liveBusy=false;const liveCheck=async()=>{if(liveBusy||document.hidden||!META.built)return;liveBusy=true;try{const st=await getJSON('data/stats.json');
+  if(st.built&&st.built!==META.built){const[pj,hj]=await Promise.all([getJSON('data/products.json'),getJSON('data/history.json').catch(()=>HIST)]);
+   P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;HIST=hj||{};const[n,ns]=setStamp();all();if($('#pd').open&&byId(cur))renderProduct();
+   toast(LIVEMSG.replace('%n',n.toLocaleString('lv-LV')).replace('%s',ns))}}catch(e){}finally{liveBusy=false}};
+ setInterval(liveCheck,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveCheck()});
  const heroHTML=hp=>{const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);return`<div class="swap">${pic(hp)}<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)}, ${esc(col(hp.color))}</div>${o.slice(0,4).map((y,i)=>`<div class="${!i&&!ROLL?'w':''}" data-best="${i?0:1}"><span>${esc(shopOf(y.x).name)}</span><b data-v="${y.t}">${eur(y.t)}</b></div>`).join('')}</div></div>`};
  const ROLL=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const roll=()=>{if(!ROLL)return;const rows=[...document.querySelectorAll('#hart .tags div[data-best]')],t0=performance.now();
