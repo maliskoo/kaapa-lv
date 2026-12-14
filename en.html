@@ -547,7 +547,7 @@ const F={q:'',cat:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),s
 const SZ={h:'Size',n:'Showing items with your size in stock. Items without size data stay at the end of the list.',u:'Check the size at the shop',a:'Size '};
 const SZORD=['XXXS','XXS','XS','S','M','L','XL','XXL','3XL','4XL','5XL'],SZG=['Clothing','Shoes','Jeans, waist','Other'];
 const szMap=raw=>{let z=String(raw).trim().toUpperCase().replace(',', '.').replace(/^2XL$/,'XXL').replace(/^XXXL$/,'3XL').replace(/^4XS$/,'XXXS');
- let m=z.match(/^W\s?(\d{2})/);if(m)return{g:2,k:'W'+m[1],o:+m[1]};
+ let m=z.match(/^W\s?(\d{2})(?!\d)/);if(m&&+m[1]>=20&&+m[1]<=60)return{g:2,k:'W'+m[1],o:+m[1]};
  if(SZORD.includes(z))return{g:0,k:z,o:SZORD.indexOf(z)};
  m=z.match(/^(\d{2})([⅓½⅔])$/);if(m)return{g:1,k:z,o:+m[1]+({'⅓':.33,'½':.5,'⅔':.67})[m[2]]};
  m=z.match(/^(\d{2})(?:\.(\d+))?$/);if(m){const n=+m[1],f=m[2]?+('0.'+m[2]):0;const fr=f<.2?'':f<.45?'⅓':f<.6?'½':'⅔';return{g:1,k:m[1]+fr,o:n+(fr==='⅓'?.33:fr==='½'?.5:fr==='⅔'?.67:0)}}

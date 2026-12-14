@@ -67,15 +67,23 @@ SHOPS = {
     "sportland": dict(base="https://sportland.lv", sitemaps=["https://sportland.lv/media/sitemap_LV.xml"],
                       product=r"^https://sportland\.lv/product/[^?#]+$", render="browser"),
     # shops found automatically: sitemaps from robots.txt, any page with schema.org Product data counts
-    "weekend":   dict(base="https://www.weekend.lv", sitemaps="robots", render="auto"),
     "eiropasapavi": dict(base="https://eiropasapavi.lv", sitemaps="robots", render="auto"),
-    "eapavi":    dict(base="https://eapavi.lv", sitemaps="robots", render="auto"),
-    "modivo":    dict(base="https://modivo.lv", sitemaps="robots", render="auto"),
+    # Eapavi and Modivo publish no sitemap: product links are read from their category pages (?p=2, 3, ...),
+    # skipping filtered addresses (":" "%" "cena") that robots.txt asks robots to avoid.
+    "eapavi":    dict(base="https://eapavi.lv", sitemaps=[], listing=r"^/c/[a-z0-9/_-]+$", render="static",
+                      product=r"^https://eapavi\.lv/p/[a-z0-9-]+$"),
+    "modivo":    dict(base="https://modivo.lv", sitemaps=[], listing=r"^/c/[a-z0-9/_-]+$", render="static",
+                      product=r"^https://modivo\.lv/p/[a-z0-9-]+$"),
     "answear":   dict(base="https://answear.lv", sitemaps="robots", render="auto"),
     "sinsay":    dict(base="https://www.sinsay.com", sitemaps="robots", render="auto", path="/lv/lv/"),
     "house":     dict(base="https://www.housebrand.com", sitemaps="robots", render="auto", path="/lv/lv/"),
     "pigu220":   dict(base="https://220.lv", sitemaps="robots", render="auto"),
     "varuste":   dict(base="https://varuste.net", sitemaps="robots", render="auto", path="/lv/"),
+    # Weekend: pages are drawn by JavaScript, but its public Magento catalogue API (allowed by robots.txt) gives
+    # 50 products per request, so a run reads thousands of products with a few hundred polite requests.
+    "weekend":   dict(base="https://www.weekend.lv", sitemaps=["https://www.weekend.lv/media/sitemap/sitemap_lv.xml"],
+                      product=r"^https://www\.weekend\.lv/[a-z0-9-]+-\d{5,}\.html$", render="static",
+                      api="magento_gql", api_id=r"-(\d{5,})\.html$"),
     "footshop":  dict(base="https://www.footshop.eu", sitemaps="robots", render="auto", path="/en/", all_pages=True),
     "zalando":  dict(base="https://www.zalando.lv", sitemaps=[], delay=9,
                      search=["https://www.zalando.lv/apavi/?q={q}", "https://www.zalando.lv/apgerbs/?q={q}"],
@@ -143,11 +151,13 @@ class Polite:
         try:
             with urllib.request.urlopen(req, timeout=45) as r:
                 raw = r.read()
-                if r.headers.get("Content-Encoding") == "gzip" or url.endswith(".gz"):
+                for _ in range(3):  # a .gz sitemap can arrive gzipped a second time by the server
+                    if raw[:2] != b"\x1f\x8b":
+                        break
                     try:
                         raw = gzip.decompress(raw)
                     except OSError:
-                        pass
+                        break
                 return raw if binary else raw.decode(r.headers.get_content_charset() or "utf-8", errors="replace")
         except urllib.error.HTTPError as e:
             if e.code in (403, 429):
@@ -158,6 +168,36 @@ class Polite:
             return {"gone": True} if e.code in (404, 410) else None
         except Exception as e:
             log(self.shop, f"error {type(e).__name__} on {url[:90]}")
+            return None
+
+
+    def post_json(self, url, payload):
+        """Polite POST to a shop's public catalogue API (same delay, robots.txt and block rules as pages)."""
+        if not self.allowed(url) or self.blocks >= 2 or self.out_of_time():
+            return None
+        wait = self.last + self.delay - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        self.last = time.time()
+        self.count += 1
+        req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST",
+                                     headers={"User-Agent": UA, "Content-Type": "application/json", "Accept": "application/json",
+                                              "Accept-Language": "lv", "Accept-Encoding": "gzip"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                raw = r.read()
+                if raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                return json.loads(raw.decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429):
+                self.blocks += 1
+                log(self.shop, f"{e.code} on the catalogue API" + (" - stopping for today" if self.blocks >= 2 else ""))
+            else:
+                log(self.shop, f"HTTP {e.code} on the catalogue API")
+            return None
+        except Exception as e:
+            log(self.shop, f"error {type(e).__name__} on the catalogue API")
             return None
 
 
@@ -389,6 +429,75 @@ def parse_page(html, url, cat="shoes"):
     return r
 
 
+GQL_FIELDS = ("id sku name meta_title stock_status small_image{url} "
+              "price_range{minimum_price{regular_price{value} final_price{value}}} "
+              "... on ConfigurableProduct{configurable_options{attribute_code values{label value_index}} "
+              "variants{attributes{code value_index} product{sku stock_status}}}")
+
+
+def gql_record(it, cat):
+    """One Magento GraphQL product as the same record parse_page() returns."""
+    try:
+        mp = it["price_range"]["minimum_price"]
+        price, regular = float(mp["final_price"]["value"]), float(mp["regular_price"]["value"] or 0)
+    except (KeyError, TypeError, ValueError):
+        return None
+    name = unescape(str(it.get("name") or "")).strip()
+    if not name or not price:
+        return None
+    mt = unescape(str(it.get("meta_title") or ""))
+    color = mt[len(name):].rsplit(", ", 1)[-1].strip() if mt.startswith(name) and ", " in mt[len(name):] else ""
+    sku = str(it.get("sku") or "")
+    # Weekend puts a two-letter brand prefix before the maker's code: NICD7782-001 is Nike CD7782-001
+    mpn = sku[2:] if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{3,}\d[A-Z0-9]*(?:-[A-Z0-9]+)?", sku) else sku
+    sizes = {}
+    labels = {}
+    for o in it.get("configurable_options") or []:
+        if o.get("attribute_code") == "size":
+            labels = {v.get("value_index"): str(v.get("label") or "") for v in o.get("values") or []}
+    for v in it.get("variants") or []:
+        avail = ((v.get("product") or {}).get("stock_status") == "IN_STOCK")
+        lab = next((labels.get(a.get("value_index")) for a in v.get("attributes") or [] if a.get("code") == "size"), None)
+        if not lab:  # Weekend leaves attributes empty; the variant code ends with the size: NICD7782-001/36,5
+            vs = str((v.get("product") or {}).get("sku") or "")
+            lab = vs.rsplit("/", 1)[1] if "/" in vs else None
+        if lab:
+            z = N.norm_size(lab.replace(" ½", ".5").replace("½", ".5").replace(",", "."), cat)
+            if z:
+                sizes[z] = avail or sizes.get(z, False)
+    in_stock = it.get("stock_status") == "IN_STOCK"
+    return dict(name=name, brand=canon_brand("", name) or "", price=round(price, 2), old=round(regular, 2) if regular > price + 0.01 else None,
+                currency="EUR", image=((it.get("small_image") or {}).get("url") or ""), gtin="", mpn=mpn, color=color,
+                sizes=sizes, in_stock=in_stock)
+
+
+def api_read(polite, cfg, urls, cats, max_requests):
+    """{url: record} for shops read through their catalogue API, 50 products per request."""
+    idre = re.compile(cfg["api_id"])
+    ids = {}
+    for u in urls:
+        m = idre.search(u)
+        if m and m.group(1) not in ids:
+            ids[m.group(1)] = u
+    keys, out, req = list(ids), {}, 0
+    for i in range(0, len(keys), 50):
+        if req >= max_requests or polite.blocks >= 2 or polite.out_of_time():
+            break
+        chunk = keys[i:i + 50]
+        q = "{products(filter:{id:{in:%s}},pageSize:50){items{%s}}}" % (json.dumps(chunk), GQL_FIELDS)
+        data = polite.post_json(cfg["base"] + "/graphql", {"query": q})
+        req += 1
+        if not isinstance(data, dict):
+            continue
+        for it in (((data.get("data") or {}).get("products") or {}).get("items") or []):
+            u = ids.get(str(it.get("id")))
+            if u:
+                r = gql_record(it, cats.get(u) or N.guess_category(u))
+                if r:
+                    out[u] = r
+    return out
+
+
 # ----------------------------------------------------------------------------- discovery
 def url_key(url):
     return N.norm_text(url).replace("_", "-")
@@ -457,6 +566,41 @@ class Targets:
         return best
 
 
+LISTING_PAGES = 160  # category pages per run (about 70 product links each)
+
+
+def listing_urls(shop, cfg, polite, pat, seen, targets):
+    """Product links from a shop's category pages, for shops without a sitemap. Products other shops list come first."""
+    home = polite.get(cfg["base"] + "/")
+    if not isinstance(home, str):
+        return []
+    rx = re.compile(cfg["listing"])
+    cats = list(dict.fromkeys(h for h in re.findall(r'href="(/[^"#?]+)"', home) if rx.match(h)))
+    want = re.compile(r"snik|sport|kedas|apav|zabak|dzins|jak|dzemper|hood|virie|vira|unisex", re.I)
+    cats.sort(key=lambda c: (0 if want.search(c) else 1, c.count("/")))
+    links, pages = {}, 0
+    for c in cats:
+        for n in range(1, 41):
+            if pages >= LISTING_PAGES or polite.blocks >= 2 or polite.out_of_time():
+                break
+            html = polite.get(cfg["base"] + c + (f"?p={n}" if n > 1 else ""))
+            pages += 1
+            if not isinstance(html, str):
+                break
+            new = 0
+            for h in re.findall(r'href="(/p/[^"#?]+)"', html):
+                u = cfg["base"] + h
+                if pat.match(u) and u not in seen and u not in links:
+                    links[u] = targets.score(u) if targets else 0
+                    new += 1
+            if not new:
+                break
+        if pages >= LISTING_PAGES:
+            break
+    log(shop, f"category pages read: {pages}, product links: {len(links)}, already listed elsewhere: {sum(1 for v in links.values() if v)}")
+    return sorted(links, key=lambda u: -links[u])
+
+
 def discover(shop, cfg, polite, families, seen, targets=None):
     found = {}
     host = re.escape(re.sub(r"^https?://", "", cfg["base"]))
@@ -493,6 +637,8 @@ def discover(shop, cfg, polite, families, seen, targets=None):
             log(shop, f"pages for products other shops already list: {sum(1 for v in rank.values() if v)}")
             for u in sorted(extra, key=lambda x: (-rank[x], 0 if cat_rx.search(N.norm_text(x)) else 1)):
                 found.setdefault(u, [])
+    if cfg.get("listing"):
+        found.update({u: [] for u in listing_urls(shop, cfg, polite, pat, seen, targets) if u not in found})
     for tpl in cfg.get("search", []):
         for fam, q in SEARCH_Q.items():
             if fam not in families:
@@ -551,6 +697,19 @@ def run(shops, max_pages):
 
         refresh_cap = int(max_pages * REFRESH_SHARE)
         refresh_deadline = polite.deadline - SHOP_BUDGET * (1 - REFRESH_SHARE)
+        api = cfg.get("api") == "magento_gql"
+        if api:
+            if not st.get("api"):  # pages marked unreadable before the API reader existed get another chance
+                st["nomatch"], st["api"] = {}, 1
+            pre = api_read(polite, cfg, [o["url"] for _, o in known], {o["url"]: p["cat"] for p, o in known}, refresh_cap)
+            for p, o in known:
+                r = pre.get(o["url"])
+                if r:
+                    results.append(("refresh", p, o, r, None))
+                    s["refreshed"] += 1
+                else:
+                    s["failed"] += 1
+            known = []
         for p, o in known:  # 1. refresh existing offers (oldest first), leaving time to find new products
             if polite.count >= refresh_cap or polite.blocks >= 2 or time.time() > refresh_deadline:
                 break
@@ -571,14 +730,20 @@ def run(shops, max_pages):
         if polite.count < max_pages and polite.blocks < 2 and not polite.out_of_time():  # 2. discover new offers
             cand = discover(shop, cfg, polite, families, known_urls | set(st["nomatch"]), Targets(products, shop))
             s["discovered"] = len(cand)
+            if api:
+                pre = api_read(polite, cfg, list(cand), {}, max(0, max_pages - polite.count))
+                cand = {u: f for u, f in cand.items() if u in pre}
             for u, fams in cand.items():
-                if polite.count >= max_pages or polite.blocks >= 2 or polite.out_of_time():
+                if not api and (polite.count >= max_pages or polite.blocks >= 2 or polite.out_of_time()):
                     break
                 fam_products = [p for p in products if p["fam"] in fams]
                 cat = fam_products[0]["cat"] if fam_products else N.guess_category(u)
-                html = fetch(u)
-                r = parse_page(html, u, cat)
-                maybe_switch(html, r)
+                if api:
+                    html, r = "", pre.get(u)
+                else:
+                    html = fetch(u)
+                    r = parse_page(html, u, cat)
+                    maybe_switch(html, r)
                 if not r:
                     s["unreadable"] = s.get("unreadable", 0) + 1
                     if s["unreadable"] <= 2:
