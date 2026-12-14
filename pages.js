@@ -18,7 +18,7 @@ if(wm&&!RM)addEventListener('scroll',()=>{const y=scrollY;wm.style.transform=`tr
 const io='IntersectionObserver' in window&&!RM?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.dispatchEvent(new Event('show'));io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'}):null;
 const watch=(el,fn)=>{if(fn)el.addEventListener('show',fn,{once:true});if(io){el.classList.add('rv');io.observe(el)}else{el.classList.add('in');fn&&fn()}};
 // 4. live blocks, filled from data/stats.json (a small file the daily run writes)
-const base=document.querySelector('link[href$="pages.css"]').getAttribute('href').replace('pages.css','');
+const base=document.querySelector('link[href*="pages.css"]').getAttribute('href').replace(/pages\.css.*$/,'');
 const blocks=$$('[data-x]');
 const count=(el,to,ms=1600)=>{if(RM){el.textContent=to.toLocaleString('lv-LV');return}const t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-q,4);el.textContent=Math.round(to*e).toLocaleString('lv-LV');if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const icon={search:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="27" cy="27" r="16"/><path d="M39 39l14 14"/></svg>',
