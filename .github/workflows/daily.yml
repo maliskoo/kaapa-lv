@@ -25,6 +25,7 @@ jobs:
       - run: pip install numpy pillow playwright && python -m playwright install --with-deps chromium
       - name: Read shop pages
         continue-on-error: true
+        timeout-minutes: 55     # safety net: the reader itself stops after about 46 minutes
         run: python engine/reader.py
       - name: Feeds, history, pages
         env:
