@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaapa clothing price comparison</title>
-<meta name="claude:search" content="kaapa.lv, a clothing price comparison website for Latvia. It shows real prices from shops like Zalando.lv and Ballzy for sneakers, jeans, jackets and hoodies, with filters, photo search, saved items, price alerts, real-discount badges, price to your door and promo-code pop-ups before going to a shop. Carmine red and white design with a hanger logo.">
+<meta name="claude:search" content="kaapa.lv, a clothing price comparison website for Latvia. It shows real prices from shops like Zalando.lv and Ballzy for sneakers, jeans, jackets and hoodies, with filters, photo search, saved items, price alerts, real-discount badges, promo-code pop-ups and delivery terms before going to a shop. Carmine red and white design with a hanger logo.">
 <meta name="description" content="kaapa.lv compares clothing prices across shops that deliver to Latvia or have a store in Riga, and finds the exact same item.">
 <meta property="og:title" content="kaapa.lv: same clothes, every shop, cheapest first">
-<meta property="og:description" content="Real prices from Zalando.lv, Ballzy and more, with promo codes and price to your door.">
+<meta property="og:description" content="Real prices from Zalando.lv, Ballzy and more, with promo codes and delivery terms.">
 <meta property="og:url" content="https://kaapa.lv/en.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kaapa.lv/og.png">
@@ -131,7 +131,7 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 </style>
 <section class="hero band" id="top"><svg class="hwm" viewBox="-20 -640 1510 700" aria-hidden="true" fill="currentColor"><mask id="hwmm" maskUnits="userSpaceOnUse" x="-100" y="-800" width="3000" height="1000"><rect x="-100" y="-800" width="3000" height="1000" fill="#fff"/><path transform="translate(649 0)" d="M563 0 549 -107Q512 -52 458 -21Q394 17 312 17Q229 17 165.0 -21.0Q101 -59 65.5 -127.5Q30 -196 30 -286Q30 -378 65.5 -446.5Q101 -515 165.0 -552.5Q229 -590 312 -590Q394 -590 458 -553Q511 -522 549 -467L563 -573H801L763 -287L801 0ZM261 -286Q261 -248 276.5 -219.0Q292 -190 320.0 -173.0Q348 -156 384 -156Q421 -156 455.0 -173.0Q489 -190 515.0 -219.0Q541 -248 553 -286Q541 -324 515.0 -353.5Q489 -383 455.0 -400.0Q421 -417 384 -417Q348 -417 320.0 -400.0Q292 -383 276.5 -353.5Q261 -324 261 -286Z" fill="#000" stroke="#000" stroke-width="90" stroke-linejoin="round"/></mask><path d="M563 0 549 -107Q512 -52 458 -21Q394 17 312 17Q229 17 165.0 -21.0Q101 -59 65.5 -127.5Q30 -196 30 -286Q30 -378 65.5 -446.5Q101 -515 165.0 -552.5Q229 -590 312 -590Q394 -590 458 -553Q511 -522 549 -467L563 -573H801L763 -287L801 0ZM261 -286Q261 -248 276.5 -219.0Q292 -190 320.0 -173.0Q348 -156 384 -156Q421 -156 455.0 -173.0Q489 -190 515.0 -219.0Q541 -248 553 -286Q541 -324 515.0 -353.5Q489 -383 455.0 -400.0Q421 -417 384 -417Q348 -417 320.0 -400.0Q292 -383 276.5 -353.5Q261 -324 261 -286Z" mask="url(#hwmm)"/><path transform="translate(649 0)" d="M563 0 549 -107Q512 -52 458 -21Q394 17 312 17Q229 17 165.0 -21.0Q101 -59 65.5 -127.5Q30 -196 30 -286Q30 -378 65.5 -446.5Q101 -515 165.0 -552.5Q229 -590 312 -590Q394 -590 458 -553Q511 -522 549 -467L563 -573H801L763 -287L801 0ZM261 -286Q261 -248 276.5 -219.0Q292 -190 320.0 -173.0Q348 -156 384 -156Q421 -156 455.0 -173.0Q489 -190 515.0 -219.0Q541 -248 553 -286Q541 -324 515.0 -353.5Q489 -383 455.0 -400.0Q421 -417 384 -417Q348 -417 320.0 -400.0Q292 -383 276.5 -353.5Q261 -324 261 -286Z"/></svg><div class="wrap hgrid"><div>
   <h1 aria-label="Same clothes at every shop, for the lowest price"><span aria-hidden="true">Same clothes</span><span class="tw" aria-hidden="true"><span id="tw">at every shop</span><i class="caret"></i></span></h1>
-  <p class="plong">Type a name or drop a photo. We find the exact model in your colour at each shop, show the price to your door, and tell you why we are sure it is the same item.</p>
+  <p class="plong">Type a name or drop a photo. We find the exact model in your colour at each shop, show the price at every shop, and tell you why we are sure it is the same item.</p>
   <p class="pshort">The same item in every shop. We show you where it costs least.</p>
   <form class="sbar" id="sform" role="search">
     <input id="q" type="search" placeholder="e.g. Air Force 1 white, Levi's 501, Nuptse" aria-label="Search clothes" autocomplete="off">
@@ -241,7 +241,7 @@ input[type=range]{width:100%;accent-color:var(--car);height:32px}
   <div>
     <div id="photo"></div>
     <div class="rbar"><h2 id="rtitle">All products</h2><button id="fbtn" data-act="fopen">Filters</button>
-      <label for="sort" class="hint">Sort</label><select id="sort"><option value="pop">Most shops first</option><option value="door">Lowest price to your door</option><option value="disc">Biggest real discount</option><option value="match">Best photo match</option></select></div>
+      <label for="sort" class="hint">Sort</label><select id="sort"><option value="pop">Most shops first</option><option value="door">Lowest price</option><option value="disc">Biggest real discount</option><option value="match">Best photo match</option></select></div>
     <div class="active" id="active"></div>
     <div class="grid" id="grid"></div>
     <p class="note" id="gnote"></p>
@@ -499,7 +499,7 @@ const shopOf=o=>SHOPS[o.shop]||{name:o.shop,delivery:{},affiliate:{},promo:{}};
 function promoOf(shop){const pr=shop.promo||{};if(!pr.code)return null;if(pr.expires&&pr.expires<today)return null;return pr}
 function promoApplies(pr,price){return pr&&pr.percent>0&&(!pr.minSpend||price>=pr.minSpend)}
 function door(o){const s=shopOf(o),pr=promoOf(s);let v=o.price,saved=0;if(promoApplies(pr,o.price)){saved=Math.round(o.price*pr.percent)/100;v-=saved}
- const dl=s.delivery||{};let ship=0,shipTxt='';if(dl.freeOver!=null&&v<dl.freeOver){if(dl.fee!=null){ship=dl.fee;shipTxt='+ '+eur(dl.fee)+' delivery'}else shipTxt='delivery fee under '+eur(dl.freeOver)}else if(dl.freeOver!=null)shipTxt='free delivery';
+ const dl=s.delivery||{};let ship=0,shipTxt='';if(dl.freeOver!=null&&v<dl.freeOver){if(dl.fee!=null){shipTxt='+ '+eur(dl.fee)+' delivery'}else shipTxt='delivery fee under '+eur(dl.freeOver)}else if(dl.freeOver!=null)shipTxt='free delivery';
  return{total:Math.round((v+ship)*100)/100,saved,ship,shipTxt,pr}}
 function realDisc(o){return o.ref&&o.price<o.ref?Math.round((1-o.price/o.ref)*100):0}
 function affLink(o){const s=shopOf(o),l=(s.affiliate||{}).link;return l?l.replace('{url}',encodeURIComponent(o.url)):o.url}
@@ -668,21 +668,21 @@ function renderProduct(){const p=byId(cur);if(!p)return;
  $('#pdin').innerHTML=`${DEMO||DRAFT?`<div class="demo">${DRAFT?'Preview of promo codes from the owner page. Only you see this.':'Example promo codes for this preview. They are not real codes.'}</div>`:''}
  <div class="dtop"><div class="fig">${pic(p)}<span class="tag">${p.offers.length} shop${p.offers.length>1?'s':''}</span><button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="Save">${heartSvg}</button></div>
  <div class="info"><div class="br">${esc(p.brand)}, ${SUBN[p.sub]||CATN[p.cat]}${p.style?', '+STYLEN[p.style].toLowerCase():''}</div><h2>${esc(p.name)}</h2><div class="code">${p.code?`Article number <b>${esc(p.code)}</b>, `:''}colour <b>${esc(p.color)}</b></div>
- <div class="best"><span class="p">${eur(nowP)}</span><span>to your door at ${esc(shopOf(best).name)}</span>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<small>${esc([best.dd.saved?`includes code ${best.dd.pr.code} (−${eur(best.dd.saved)})`:'',best.dd.shipTxt].filter(Boolean).join(', '))||'Shop price'}</small><a class="bgo" href="${esc(affLink(best))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(best.shop)}">Go to ${esc(shopOf(best).name)} <span aria-hidden="true">→</span></a></div>
+ <div class="best"><span class="p">${eur(nowP)}</span><span>cheapest at ${esc(shopOf(best).name)}</span>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<small>${esc([best.dd.saved?`includes code ${best.dd.pr.code} (−${eur(best.dd.saved)})`:'',best.dd.shipTxt].filter(Boolean).join(', '))||'Shop price'}</small><a class="bgo" href="${esc(affLink(best))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(best.shop)}">Go to ${esc(shopOf(best).name)} <span aria-hidden="true">→</span></a></div>
  ${(()=>{const hiD=Math.max(...offs.map(o=>o.dd.total));return nShopsOf(offs)>1&&hiD-nowP>=1?`<div class="savep">Save ${eur(hiD-nowP)} compared with the priciest shop</div>`:''})()}${fam.length>1?`<div class="lab">Colour</div><div class="cols">${fam.map(f=>`<button data-act="open" data-id="${esc(f.id)}" aria-pressed="${f.id===p.id}" aria-label="${esc(f.color)}" title="${esc(f.color)}"><span style="background:${f.hex[0]}"></span></button>`).join('')}</div>`:''}
  <div class="lab">Size</div>${sizeLine(p)}
  <div class="acts"><button data-act="share">Copy link to this item</button></div>
  </div></div>
- <div class="offers"><h3>Prices, cheapest to your door first</h3><p class="sub">Under each shop: what the shop calls it, when the price was checked, and why we know it is the same item.</p><p class="autonote">kaapa finds prices and links products automatically, so the occasional mismatch can happen. Check the item on the shop's page before you buy. <a href="mailto:oskarsmalisko@gmail.com?subject=kaapa%20mismatch%20${encodeURIComponent(p.id)}">Report a mistake</a></p>
+ <div class="offers"><h3>Prices, cheapest first</h3><p class="sub">Under each shop: what the shop calls it, when the price was checked, and why we know it is the same item.</p><p class="autonote">kaapa finds prices and links products automatically, so the occasional mismatch can happen. Check the item on the shop's page before you buy. <a href="mailto:oskarsmalisko@gmail.com?subject=kaapa%20mismatch%20${encodeURIComponent(p.id)}">Report a mistake</a></p>
  ${offs.map(o=>{const s=shopOf(o),[fc,ft]=fresh(o),pr=o.dd.pr,disc=realDisc(o);return`<div class="off ${o===best?'win':''}"><div><div class="sn">${esc(s.name)}</div><div class="raw">"${esc(o.title)}"</div><span class="fresh ${fc}">${esc(ft)}</span></div>
   <div class="bw"><div class="bar"><i style="width:${(o.price/max*100).toFixed(1)}%"></i><span>${eur(o.price)}${o.ref&&o.ref>o.price?`<em>${o.refType==='avg30'?'avg.':'was'} ${eur(o.ref)}</em>`:''}</span></div>
   <div class="ev ${o.match==='N'?'n':''}"><b>${TIER[o.match]||'Match'}</b><span>${esc(o.why)}</span>${disc?`<b class="promo">Real −${disc}%</b>`:''}</div>
-  <div class="door">To your door: <b>${eur(o.dd.total)}</b>${pr?`, with code <b>${esc(pr.code)}</b>`:''}${o.dd.shipTxt?', '+esc(o.dd.shipTxt):''}</div></div>
+  <div class="door">Price: <b>${eur(o.dd.total)}</b>${pr?`, with code <b>${esc(pr.code)}</b>`:''}${o.dd.shipTxt?', '+esc(o.dd.shipTxt):''}</div></div>
   <a class="go ${pr?'code':''}" href="${esc(affLink(o))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(o.shop)}">${pr?'Get code & go':'Go to shop'}</a></div>`}).join('')}</div>
  <div class="more"><div class="hist"><h3>Price history</h3>${histBlock(p)}</div>
  <form class="alert" id="aform"><h3>${al?'Price alert set':'Price alert'}</h3><label for="atgt">Tell me when the price to my door drops below</label>
   <div class="arow"><div><input id="atgt" type="number" inputmode="decimal" min="1" step="1" value="${al?al.target:Math.floor(nowP*.9)}"></div><button type="submit">${al?'Update':'Set alert'}</button></div>
-  <p>${al?`Watching since ${fmtD(new Date(al.ts))}. `:''}You'll see it under Alerts when prices update. Or follow every price drop with the <a href="feed.xml">RSS feed</a>.</p></form></div><div class="stick"><div><small>Cheapest to your door</small><b>${eur(nowP)}</b><span>${esc(shopOf(best).name)}</span></div><a class="go" href="${esc(affLink(best))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(best.shop)}">Go to shop</a></div>`;
+  <p>${al?`Watching since ${fmtD(new Date(al.ts))}. `:''}You'll see it under Alerts when prices update. Or follow every price drop with the <a href="feed.xml">RSS feed</a>.</p></form></div><div class="stick"><div><small>Cheapest price</small><b>${eur(nowP)}</b><span>${esc(shopOf(best).name)}</span></div><a class="go" href="${esc(affLink(best))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(best.shop)}">Go to shop</a></div>`;
 }
 
 // ---------- promo pop-up
@@ -691,7 +691,7 @@ function openPromo(pid,shopId){const p=byId(pid),o=p.offers.find(x=>x.shop===sho
  $('#pmin').innerHTML=`<div class="pmtop"><small>Your kaapa code for</small><h2 id="pmt">${esc(s.name)}</h2><button class="x" data-act="pmclose" aria-label="Close">×</button></div>
  <div class="pmbody">${DEMO||DRAFT?`<div class="demo">${DRAFT?'Preview of your unsaved promo code.':'Example code for this preview, not a real code.'}</div>`:''}
  <div class="ticket"><small>Promo code</small><code id="pmcode">${esc(pr.code)}</code><p>${esc(pr.text||(pr.percent?`−${pr.percent}% at checkout`:'Use at checkout'))}</p></div>
- <div class="pmcalc"><span>${esc(p.brand+' '+p.name)}</span><b>${eur(o.price)}</b>${dd.saved?`<span>Code ${esc(pr.code)}</span><b>−${eur(dd.saved)}</b>`:pr.minSpend&&o.price<pr.minSpend?`<span>Code needs an order of ${eur(pr.minSpend)}+</span><b></b>`:''}${dd.ship?`<span>Delivery</span><b>+${eur(dd.ship)}</b>`:dd.shipTxt?`<span>${esc(dd.shipTxt)}</span><b></b>`:''}<span class="tot">To your door</span><b class="tot">${eur(dd.total)}</b></div>
+ <div class="pmcalc"><span>${esc(p.brand+' '+p.name)}</span><b>${eur(o.price)}</b>${dd.saved?`<span>Code ${esc(pr.code)}</span><b>−${eur(dd.saved)}</b>`:pr.minSpend&&o.price<pr.minSpend?`<span>Code needs an order of ${eur(pr.minSpend)}+</span><b></b>`:''}${dd.ship?`<span>Delivery</span><b>+${eur(dd.ship)}</b>`:dd.shipTxt?`<span>${esc(dd.shipTxt)}</span><b></b>`:''}<span class="tot">Your price</span><b class="tot">${eur(dd.total)}</b></div>
  <a class="pmbtn" id="pmgo" href="${esc(link)}" target="_blank" rel="noopener sponsored" data-act="copygo" data-code="${esc(pr.code)}">Copy code & go to ${esc(s.name)}</a>
  <div class="pmskip"><a href="${esc(link)}" target="_blank" rel="noopener sponsored" data-act="pmclose">Continue without the code</a></div>
  <p class="pmterms">${esc([pr.expires?`Valid until ${fmtD(pd(pr.expires))}.`:'',pr.terms||''].filter(Boolean).join(' '))} Paste the code at checkout. kaapa may earn a commission from this link.</p></div>`;

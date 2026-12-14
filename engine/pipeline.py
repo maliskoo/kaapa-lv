@@ -121,7 +121,23 @@ VARIANT = {"beta", "lv8", "se", "prm", "premium", "prem", "lx", "mid", "high", "
            "next", "nature", "nn", "crsnt", "shadow", "platform", "bold", "stack", "indoor", "pro", "wtr", "gs", "ps", "td", "kids",
            "kid", "junior", "jr", "plus", "lift", "move", "wide", "vintage", "deluxe", "dlx", "tech", "utility", "react", "sp", "lo",
            "mule", "slip", "boot", "winter", "ess", "trnd", "velvet", "ltr", "leather", "suede", "fleece", "crsnt", "jacquard", "knit",
-           "parka", "vest", "gilet", "short", "shorts", "pant", "pants", "tee", "shirt", "polo", "zip", "crew", "baby", "toddler", "bungee","rugged","lugged","cord","sniega","ziemas","zabaki","siltinati"}
+           "parka", "vest", "gilet", "short", "shorts", "pant", "pants", "tee", "shirt", "polo", "zip", "crew", "baby", "toddler", "bungee","rugged","lugged","cord","sniega","ziemas","zabaki","siltinati",
+           # slide families: Adilette, Adilette Aqua, Adilette Shower, Adilette Comfort and Adifom Adilette are different products
+           "aqua","shower","comfort","adifom","22"}
+# Family names that on their own do not say which product it is ("Adilette" alone can be any of five slides):
+# a kaapa product named only that is joined by article number or barcode, never by name.
+AMBIGUOUS = {"adilette"}
+
+
+LINE_WORDS = {"performance", "sportswear", "originals", "sportstyle", "baseina", "apavi", "ieslucenes", "slides", "slide", "sandales",
+              "sandals", "sandal", "pool", "unisex", "sporta", "iesluc", "flip", "flops", "cibas", "pludmales", "beach", "men", "women",
+              "vriesu", "sieviesu", "berniem", "kids"}
+
+
+def family_only(name, brand=""):
+    """The name says only an ambiguous family ("Adilette"), apart from shop words, the product line and colours."""
+    t = {w for w in tokens(name) - tokens(brand) - LINE_WORDS if not re.fullmatch(r"\d{5,}", w) and not N.norm_color(w)[0]}
+    return bool(t) and t <= AMBIGUOUS
 
 
 KIDS_MARK = re.compile(r"(?<![A-Za-z0-9])(J|C|I|EL|CF|K|W|M)(?![A-Za-z0-9])")
@@ -133,12 +149,21 @@ def url_words(url):
     return " ".join(w for w in re.split(r"[-_.]", slug) if w and not re.search(r"\d.*[a-z]|[a-z].*\d", w) or w in ("00s", "1906"))
 
 
+def name_numbers(name):
+    """Numbers in a model name, also inside codes ("MR530" -> 530, "2.0" -> 2); pack counts ("3 pāri", "2 gab") are left out."""
+    t = re.sub(r"\b\d+\s*(pari|pāri|gab|pack|pk|pcs|pairs?)\b", " ", N.norm_text(name or ""))
+    return {re.sub(r"\.0$", "", n).lstrip("0") or "0" for n in re.findall(r"\d+(?:\.\d+)?", t)}
+
+
 def variant_conflict(product_name, row_name, url=""):
     """True when the shop's name or page address shows a variant the kaapa product is not:
     'Campus 00s BETA', kids sizes ('Campus 00s J', 'GS'), editions ('LTR', 'SE')."""
     pt = tokens(product_name)
     rt = tokens(row_name) | tokens(url_words(url))
     if (rt - pt) & VARIANT:
+        return True
+    nums_p, nums_r = name_numbers(product_name), name_numbers(row_name)
+    if nums_p and nums_r and not nums_p <= nums_r:  # Galaxy 6 is not Galaxy 8, Runfalcon 2.0 is not Runfalcon 6; MR530 is a 530
         return True
     return bool(KIDS_MARK.search(row_name or "")) and not KIDS_MARK.search(product_name)
 
@@ -170,6 +195,8 @@ def match(row, products):
             continue
         if not pt or len(pt & rt) / len(pt) < 1:
             continue
+        if family_only(p["name"], p["brand"]) or family_only(row["name"], row["brand"] or p["brand"]):
+            continue  # the name alone cannot tell which model it is
         if variant_conflict(p["name"], row["name"], row.get("url", "")):
             continue
         pc, pc2 = N.norm_color(p["color"])
@@ -558,7 +585,7 @@ def write_drops_page(deals, updated):
 <main><div class="how" data-x="none"><b>Seko automātiski</b>Iekopē šo adresi ziņu lasītājā (Feedly, Inoreader vai telefona lietotnē), un jaunie cenu kritumi parādīsies tur paši.<div class="r"><code>{SITE}/feed.xml</code><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('{SITE}/feed.xml').then(()=>this.textContent='Nokopēts')">Kopēt adresi</button></div></div>
 <div class="list" data-x="none">{cards or '<p>Šodien īstu atlaižu nav. Paskaties rīt.</p>'}</div></main>
 <footer class="pf"><div class="in"><img class="big" src="logo-white.svg" alt="kaapa" width="560" height="142"><div class="links"><a href="./">Sākums</a><a href="about.html">Par kaapa</a><a href="privacy.html">Privātuma politika</a><a href="feed.xml">RSS</a><a href="https://www.instagram.com/kaapa_latvia/">Instagram</a></div>
-<small>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small></div></footer><script src="pages.js?v=5" defer></script></body></html>'''
+<small>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small></div></footer><script src="pages.js?v=8" defer></script></body></html>'''
     with open(os.path.join(ROOT, "cenu-kritumi.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -628,6 +655,17 @@ def main(argv=None):
                     s[-1][1] = min(fresh)
                 else:
                     s.append([TODAY, min(fresh)])
+    dropped = 0
+    for p in products:  # every run: a name-only match that the current rules reject leaves the product (another model or generation)
+        if len(p["offers"]) < 2:
+            continue
+        first = p["offers"][0]
+        keep = [o for o in p["offers"] if o is first or o.get("match") != "N" or not (
+            family_only(p["name"], p.get("brand", "")) or variant_conflict(p["name"], o.get("title", ""), o.get("url", "")))]
+        dropped += len(p["offers"]) - len(keep)
+        p["offers"] = keep
+    if dropped:
+        print(f"removed {dropped} shop listings that are another model or generation")
     from ptypes import type_and_style, GROUPS
     shoe_types = set(GROUPS[0][1])
     fix = {"jakas": "jacket", "dzemperi": "hoodie", "dzinsi": "jeans"}

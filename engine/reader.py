@@ -40,7 +40,7 @@ from html import unescape
 
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
-from pipeline import match, variant_conflict  # noqa: E402
+from pipeline import match, variant_conflict, family_only  # noqa: E402
 from catalog import make_product, url_has_brand, model_name, canon_brand, category, slug, family  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -812,6 +812,10 @@ def run(shops, max_pages):
 
     for kind, p, o, r, row in all_results:  # apply on the main thread
         if kind == "skip":
+            continue
+        if kind == "refresh" and o.get("match") == "N" and o is not p["offers"][0] and family_only(p["name"], p["brand"]):
+            print(f"[{o['shop']}] dropping name-only match to an ambiguous model name: {p['name']!r} <- {(r['name'] or '')[:60]!r}")
+            p["offers"] = [x for x in p["offers"] if x is not o]
             continue
         if kind == "refresh" and o.get("match") == "N" and variant_conflict(p["name"], r["name"] or o.get("title", ""), o["url"]):
             print(f"[{o['shop']}] dropping earlier match, shop name shows a different variant: {r['name'][:70]!r}")
