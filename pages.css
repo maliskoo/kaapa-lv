@@ -50,7 +50,7 @@ main a{color:var(--car);font-weight:600}
 @media(max-width:700px){.stats .g{grid-template-columns:1fr 1fr;gap:26px 14px}}
 /* price race */
 .race{background:var(--card);border-radius:26px;padding:clamp(16px,3vw,26px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:center;overflow:hidden}
-.race .ph2{background:#fff;border-radius:18px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}.race .ph2 img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .5s,transform .8s}
+.race .ph2{position:relative;background:#fff;border-radius:18px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}.race .ph2 img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .5s,transform .8s}
 .race .k{font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.16em;color:var(--car);text-transform:uppercase}
 .race h3{font:800 clamp(20px,2.6vw,28px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;margin:8px 0 14px}
 .race .rows{display:grid;gap:8px;transition:opacity .28s}.race .row{position:relative;border-radius:12px;overflow:hidden;background:#fff;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:600}
@@ -113,4 +113,3 @@ main a{color:var(--car);font-weight:600}
 @media(max-width:640px){.pace .cards{grid-template-columns:repeat(4,minmax(0,1fr))}.pace .pc em{font-size:9px}}
 .bars{display:grid;gap:8px}.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 60px;gap:10px;align-items:center;font-weight:600;font-size:14px}
 .bars i{display:block;height:14px;border-radius:7px;background:var(--car);width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}.bars b{text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.marq{padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}.marq .tr{gap:10px}.marq a{width:104px;height:104px;border-radius:14px}}
