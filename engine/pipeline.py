@@ -301,7 +301,7 @@ table{{width:100%;border-collapse:collapse;margin:16px 0}}td{{padding:10px 6px;b
 {f'<img src="{escape(img)}" alt="{escape(p["brand"] + " " + p["name"])}" referrerpolicy="no-referrer">' if img else ''}
 <p><b style="color:#9e1b32;font-size:22px">no {eur(lo)}</b> {nshops}{f" · artikula nr. {escape(p['code'])}" if p.get("code") else ""}</p>
 <table>{rows}</table><a class="cta" href="../#p-{p['id']}">Salīdzināt ar atlaižu kodiem un piegādi kaapa</a>
-<p>Cenas nolasām no veikalu Latvijas mājaslapām, un tās var mainīties jebkurā brīdī; noteicošā ir veikala cena norēķinos.</p></main></body></html>"""
+<p>Cenas nolasām no veikalu Latvijas mājaslapām, un tās var mainīties jebkurā brīdī. Noteicošā ir cena veikalā norēķinu brīdī.</p></main></body></html>"""
         with open(os.path.join(ROOT, "p", f'{p["id"]}.html'), "w", encoding="utf-8") as f:
             f.write(html)
     urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html"] + [f'{SITE}/p/{p["id"]}.html' for p in live]

@@ -64,6 +64,7 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
     <button data-act="drawer" data-v="alerts" aria-label="Price alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Alerts</span><i id="nalerts"></i></button>
   </div>
 </div></header>
+<div class="ticker" aria-hidden="true"><div class="tr" id="ticker"></div></div>
 
 <style>
 .hero{background:var(--car);color:#fff}
@@ -90,6 +91,32 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 .tags div.w{background:#16110f;color:#fff}
 .tags div.w b::after{content:" cheapest";font-weight:500;font-size:13px;opacity:.75}
 .tags .nm{font-weight:600;background:none;padding:2px 2px 0}
+</style>
+<style>
+/* moving strip of shops and brands */
+.ticker{position:relative;overflow:hidden;background:#16110f;color:#fff;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.ticker .tr{display:flex;width:max-content;animation:tick var(--dur,70s) linear infinite}
+.ticker:hover .tr{animation-play-state:paused}
+.ticker .set{display:flex;align-items:center;flex:none}
+.ticker .it{display:inline-flex;align-items:center;gap:18px;padding:11px 0 11px 18px;white-space:nowrap;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.ticker .it.s{font:800 13px/1 Unbounded,sans-serif;letter-spacing:.02em;text-transform:none;color:#fff}
+.ticker .it::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--car);flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* hero: soft moving light, floating card, rows that slide in */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-40% -20%;z-index:-1;pointer-events:none;background:radial-gradient(42% 38% at 30% 40%,rgba(255,255,255,.13),transparent 70%),radial-gradient(36% 32% at 75% 65%,rgba(0,0,0,.16),transparent 70%);animation:glow 18s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate3d(6%,4%,0) rotate(4deg)}}
+.hart{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hart .swap{transition:opacity .45s ease}
+.hart .swap.out{opacity:0}
+.tags div{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.tags div:nth-child(2){animation-delay:.08s}.tags div:nth-child(3){animation-delay:.16s}.tags div:nth-child(4){animation-delay:.24s}.tags div:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.hero h1,.hero p,.sbar,.quick{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}.hero p{animation-delay:.06s}.sbar{animation-delay:.12s}.quick{animation-delay:.18s}
+/* phones: two products per row */
+@media(max-width:560px){body .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body .cb{padding:9px 10px 11px}body .cb b{font-size:14px}body .cb small{font-size:12px}body .cb .cl{font-size:12px}
+ body .cb .pr{padding-top:6px;gap:4px}body .cb .pr strong{font-size:16px}body .cb .pr .hint,body .cb .pr s{font-size:12px}body .card .heart{width:36px;height:36px;right:6px;top:6px}body .card .heart svg{width:18px;height:18px}body .badge{font-size:12px;padding:2px 7px;left:7px;top:7px}.ticker .it{font-size:11px;gap:14px;padding-left:14px}.ticker .it.s{font-size:12px}}
 </style>
 <section class="hero band" id="top"><div class="wrap hgrid"><div>
   <h1>Same clothes, every shop, cheapest first</h1>
@@ -227,7 +254,7 @@ input[type=range]{width:100%;accent-color:var(--car);height:32px}
   <div class="tiers">
     <div class="tier"><div class="t">A</div><h3>Same barcode (EAN)</h3><p>Every size of every colour has its own EAN. Affiliate feeds carry it, so a shared EAN means the same model, colour and size.</p><div class="cbar"><i style="width:100%"></i></div><div class="cbl">Confidence 100%</div></div>
     <div class="tier"><div class="t">B</div><h3>Same article number</h3><p>The brand's style and colour code, e.g. Nike CW2288‑111, found in the shop's product code or page.</p><div class="cbar"><i style="width:97%"></i></div><div class="cbl">Confidence 97%</div></div>
-    <div class="tier"><div class="t">C</div><h3>Same photo and details</h3><p>Brand, model number and colour must agree, and the packshots must be near-duplicates in shape and colour.</p><div class="cbar"><i style="width:90%"></i></div><div class="cbl">Confidence 85–95%</div></div>
+    <div class="tier"><div class="t">C</div><h3>Same photo and details</h3><p>Brand, model number and colour must agree, and the packshots must be near-duplicates in shape and colour.</p><div class="cbar"><i style="width:90%"></i></div><div class="cbl">Confidence 85-95%</div></div>
     <div class="tier"><div class="t">N</div><h3>Same name and colour</h3><p>Used when a shop publishes no article number. Model name and colourway must both match. Shown with a softer label.</p><div class="cbar"><i style="width:80%"></i></div><div class="cbl">Confidence about 80%</div></div>
   </div>
   <div class="veto">
@@ -589,7 +616,7 @@ function openPromo(pid,shopId){const p=byId(pid),o=p.offers.find(x=>x.shop===sho
  $('#pmin').innerHTML=`<div class="pmtop"><small>Your kaapa code for</small><h2 id="pmt">${esc(s.name)}</h2><button class="x" data-act="pmclose" aria-label="Close">×</button></div>
  <div class="pmbody">${DEMO||DRAFT?`<div class="demo">${DRAFT?'Preview of your unsaved promo code.':'Example code for this preview, not a real code.'}</div>`:''}
  <div class="ticket"><small>Promo code</small><code id="pmcode">${esc(pr.code)}</code><p>${esc(pr.text||(pr.percent?`−${pr.percent}% at checkout`:'Use at checkout'))}</p></div>
- <div class="pmcalc"><span>${esc(p.brand+' '+p.name)}</span><b>${eur(o.price)}</b>${dd.saved?`<span>Code ${esc(pr.code)}</span><b>−${eur(dd.saved)}</b>`:pr.minSpend&&o.price<pr.minSpend?`<span>Code needs an order of ${eur(pr.minSpend)}+</span><b>–</b>`:''}${dd.ship?`<span>Delivery</span><b>+${eur(dd.ship)}</b>`:dd.shipTxt?`<span>${esc(dd.shipTxt)}</span><b></b>`:''}<span class="tot">To your door</span><b class="tot">${eur(dd.total)}</b></div>
+ <div class="pmcalc"><span>${esc(p.brand+' '+p.name)}</span><b>${eur(o.price)}</b>${dd.saved?`<span>Code ${esc(pr.code)}</span><b>−${eur(dd.saved)}</b>`:pr.minSpend&&o.price<pr.minSpend?`<span>Code needs an order of ${eur(pr.minSpend)}+</span><b></b>`:''}${dd.ship?`<span>Delivery</span><b>+${eur(dd.ship)}</b>`:dd.shipTxt?`<span>${esc(dd.shipTxt)}</span><b></b>`:''}<span class="tot">To your door</span><b class="tot">${eur(dd.total)}</b></div>
  <a class="pmbtn" id="pmgo" href="${esc(link)}" target="_blank" rel="noopener sponsored" data-act="copygo" data-code="${esc(pr.code)}">Copy code & go to ${esc(s.name)}</a>
  <div class="pmskip"><a href="${esc(link)}" target="_blank" rel="noopener sponsored" data-act="pmclose">Continue without the code</a></div>
  <p class="pmterms">${esc([pr.expires?`Valid until ${fmtD(pd(pr.expires))}.`:'',pr.terms||''].filter(Boolean).join(' '))} Paste the code at checkout. kaapa may earn a commission from this link.</p></div>`;
@@ -730,7 +757,15 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
  $('#stamp').textContent=`${P.length} products · ${nOff} live offers from ${nShops} shops · prices checked ${upd}`;
  $('#fstamp').textContent=`Prices checked ${upd}. They can change at any time; the shop's price at checkout counts.`;
  $('#gnote').textContent=`Prices are read every morning from the shops' Latvian websites (last update ${upd}). Offers marked "seen in search results" may be older.`;
- const hp=byId('af1w')||P[0];if(hp){const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);$('#hart').dataset.id=hp.id;$('#hart').innerHTML=pic(hp)+`<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)} · ${esc(hp.color)}</div>${o.slice(0,4).map((y,i)=>`<div class="${i?'':'w'}"><span>${esc(shopOf(y.x).name)}</span><b>${eur(y.t)}</b></div>`).join('')}</div>`}
+ const heroHTML=hp=>{const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);return`<div class="swap">${pic(hp)}<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)} · ${esc(hp.color)}</div>${o.slice(0,4).map((y,i)=>`<div class="${i?'':'w'}"><span>${esc(shopOf(y.x).name)}</span><b>${eur(y.t)}</b></div>`).join('')}</div></div>`};
+ const heroes=[byId('af1w'),...P.filter(p=>p.id!=='af1w'&&new Set(p.offers.map(o=>o.shop)).size>=2&&photoOf(p)).sort((a,b)=>b.offers.length-a.offers.length).slice(0,7)].filter(Boolean);
+ if(!heroes.length&&P[0])heroes.push(P[0]);
+ if(heroes.length){let hi=0;const show=()=>{const hp=heroes[hi];$('#hart').dataset.id=hp.id;$('#hart').setAttribute('aria-label',hp.brand+' '+hp.name);$('#hart').innerHTML=heroHTML(hp)};show();
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm&&heroes.length>1)setInterval(()=>{if(document.hidden||$('#hart').matches(':hover'))return;const sw=$('#hart .swap');if(sw)sw.classList.add('out');setTimeout(()=>{hi=(hi+1)%heroes.length;show()},450)},5200)}
+ {const shopNames=SHOPLIST.map(x=>x.name),brands=count(P,p=>p.brand).slice(0,18).map(x=>x[0]);const items=[];const n=Math.max(shopNames.length,brands.length);for(let i=0;i<n;i++){if(shopNames[i])items.push(`<span class="it s">${esc(shopNames[i])}</span>`);if(brands[i])items.push(`<span class="it">${esc(brands[i])}</span>`)}
+  const set=`<div class="set">${items.join('')}</div>`;$('#ticker').innerHTML=set+set;$('#ticker').style.setProperty('--dur',Math.max(40,items.length*2.4)+'s')}
+ {const el=$('#stamp'),txt=el.textContent,m=txt.match(/^[\d\s\u00a0.,]*\d/);if(m&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const N=P.length,t0=performance.now(),rest=txt.slice(m[0].length);const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString(LANG==='lv'?'lv-LV':'en-GB')+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
  $('#sgrid').innerHTML=SHOPLIST.map(s=>{const live=P.some(p=>p.offers.some(o=>o.shop===s.id));return`<div><b>${esc(s.name)}</b><span class="st ${live?'live':s.type==='store'?'store':''}">${live?'Live prices':s.type==='store'?'Riga store':'Feed pending'}</span><p>${esc(s.note_en||s.note)}</p>${s.where?`<small>${esc(s.where_en||s.where)}</small>`:''}</div>`}).join('');
  renderDeals();all();route();
  if(!C)renderConsent(false);
