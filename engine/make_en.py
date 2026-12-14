@@ -183,6 +183,8 @@ EXTRA = [
     ("`<div class=\"savep\">Ietaupi ${eur(hiD-nowP)}, salīdzinot ar dārgāko veikalu</div>`","`<div class=\"savep\">Save ${eur(hiD-nowP)} compared with the priciest shop</div>`"),
     ('<div class="stick"><div><small>Lētākā līdz durvīm</small>','<div class="stick"><div><small>Cheapest to your door</small>'),
     ('data-shop="${esc(best.shop)}">Uz veikalu</a></div>`;','data-shop="${esc(best.shop)}">Go to shop</a></div>`;'),
+    ('data-shop="${esc(best.shop)}">Uz veikalu ${esc(shopOf(best).name)} <span','data-shop="${esc(best.shop)}">Go to ${esc(shopOf(best).name)} <span'),
+    ("SZG=['Apģērbs','Apavi','Džinsi, jostasvieta','Citi']","SZG=['Clothing','Shoes','Jeans, waist','Other']"),
     ("const SZ={h:'Izmērs',n:'Rādām preces, kurām izvēlētais izmērs ir pieejams. Preces bez izmēru datiem paliek sarakstā beigās.',u:'Izmērs jāpārbauda veikalā',a:'Izmērs '};","const SZ={h:'Size',n:'Showing items with your size in stock. Items without size data stay at the end of the list.',u:'Check the size at the shop',a:'Size '};"),
     ("toLocaleString('lv-LV')", "toLocaleString('en-GB')"),
     ("const eur=n=>Number(n).toFixed(2).replace('.',',')+'\\u00a0€';", "const eur=n=>'€'+Number(n).toFixed(2);"),

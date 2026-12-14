@@ -343,7 +343,7 @@ dialog.pd{width:min(1120px,calc(100% - 32px));max-height:calc(100% - 32px);borde
 .best{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--car);color:#fff;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .best .p{font:800 34px/1 Unbounded,sans-serif}
 .best s{opacity:.7}
-.best small{flex-basis:100%;opacity:.85;font-size:13px}
+.best small{flex-basis:100%;opacity:.85;font-size:13px}.best .bgo{flex-basis:100%;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:4px;background:#fff;color:var(--car);font-weight:700;text-decoration:none;border-radius:10px;padding:13px 16px;font-size:16px;transition:transform .15s}.best .bgo:active{transform:scale(.98)}@media(hover:hover){.best .bgo:hover{background:#fff4f6}}
 .lab{font-size:14px;font-weight:600;margin:14px 0 6px}
 .cols{display:flex;gap:8px;flex-wrap:wrap}
 .cols button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);padding:3px;background:var(--bg)}
@@ -627,7 +627,7 @@ function counts(){$('#nsaved').textContent=D.fav.length||'';const hit=D.alerts.f
 function all(){SHOWN=48;renderFilters();renderGrid();renderPhoto();counts()}
 
 // ---------- product dialog
-function openProduct(id){const p=byId(id);if(!p)return;remember('v',id);cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();if(location.hash!=='#p-'+id)location.hash='p-'+id}
+function openProduct(id){const p=byId(id);if(!p)return;remember('v',id);cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();d.scrollTop=0;$('#pdin').scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0;$('#pdin').scrollTop=0});if(location.hash!=='#p-'+id)location.hash='p-'+id}
 function sizeLine(p){const m={};p.offers.forEach(o=>Object.entries(o.sizes||{}).forEach(([s,ok])=>{if(ok)(m[s]=m[s]||[]).push(shopOf(o).name)}));const ks=Object.keys(m).sort((a,b)=>parseFloat(a.replace(/[^0-9.]/g,''))-parseFloat(b.replace(/[^0-9.]/g,''))||a.localeCompare(b));
  return ks.length?`<p class="hint">Pēdējās pārbaudes laikā pieejamie izmēri: ${ks.map(k=>`<b style="color:var(--ink)">${esc(k)}</b>`).join(', ')}. Pirms pirkuma pārbaudi izmēru veikalā.</p>`:`<p class="hint">Izmēri un krājumi mainās katru stundu, tāpēc izmēru izvēlies veikalā.</p>`}
 function histBlock(p){const h=(HIST[p.id]||[]).filter(x=>x&&x[1]);if(h.length<2)return`<p>Cenu vēsture tiek veidota kopš ${h.length?fmtD(pd(h[0][0])):'šodienas'}: kaapa katru dienu pieraksta zemāko cenu.</p>`;
@@ -645,7 +645,7 @@ function renderProduct(){const p=byId(cur);if(!p)return;
  $('#pdin').innerHTML=`${DEMO||DRAFT?`<div class="demo">${DRAFT?'Atlaižu kodu priekšskatījums no īpašnieka lapas. To redzi tikai tu.':'Atlaižu kodu piemēri priekšskatījumam. Tie nav īsti kodi.'}</div>`:''}
  <div class="dtop"><div class="fig">${pic(p)}<span class="tag">${p.offers.length} ${p.offers.length%10===1&&p.offers.length%100!==11?'veikals':'veikali'}</span><button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="Saglabāt">${heartSvg}</button></div>
  <div class="info"><div class="br">${esc(p.brand)}, ${CATN[p.cat]}</div><h2>${esc(p.name)}</h2><div class="code">${p.code?`Artikula nr. <b>${esc(p.code)}</b>, `:''}krāsa <b>${esc(col(p.color))}</b></div>
- <div class="best"><span class="p">${eur(nowP)}</span><span>līdz durvīm, ${esc(shopOf(best).name)}</span>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<small>${esc([best.dd.saved?`ar kodu ${best.dd.pr.code} (−${eur(best.dd.saved)})`:'',best.dd.shipTxt].filter(Boolean).join(', '))||'Veikala cena'}</small></div>
+ <div class="best"><span class="p">${eur(nowP)}</span><span>līdz durvīm, ${esc(shopOf(best).name)}</span>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<small>${esc([best.dd.saved?`ar kodu ${best.dd.pr.code} (−${eur(best.dd.saved)})`:'',best.dd.shipTxt].filter(Boolean).join(', '))||'Veikala cena'}</small><a class="bgo" href="${esc(affLink(best))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(best.shop)}">Uz veikalu ${esc(shopOf(best).name)} <span aria-hidden="true">→</span></a></div>
  ${(()=>{const hiD=Math.max(...offs.map(o=>o.dd.total));return nShopsOf(offs)>1&&hiD-nowP>=1?`<div class="savep">Ietaupi ${eur(hiD-nowP)}, salīdzinot ar dārgāko veikalu</div>`:''})()}${fam.length>1?`<div class="lab">Krāsa</div><div class="cols">${fam.map(f=>`<button data-act="open" data-id="${esc(f.id)}" aria-pressed="${f.id===p.id}" aria-label="${esc(col(f.color))}" title="${esc(col(f.color))}"><span style="background:${f.hex[0]}"></span></button>`).join('')}</div>`:''}
  <div class="lab">Izmērs</div>${sizeLine(p)}
  <div class="acts"><button data-act="share">Kopēt saiti uz preci</button></div>
