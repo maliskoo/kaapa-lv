@@ -156,3 +156,18 @@ def test_auto_catalogue_creates_and_joins(tmp_path, monkeypatch):
     assert len(plus) == 1 and sorted(o["shop"] for o in plus[0]["offers"]) == ["sa", "sb"]
     assert plus[0]["brand"] == "Nike" and plus[0]["color"] == "black" and plus[0]["cat"] == "shoes"
     assert any(p["name"] == "Air Max Plus GS" for p in P)  # kids version stays separate
+
+
+def test_targets_rank_pages_for_products_other_shops_list():
+    import reader
+    products = [
+        {"brand": "Nike", "name": "Air Force 1 '07", "code": "CW2288-111", "offers": [{"shop": "ballzy"}]},
+        {"brand": "New Balance", "name": "550", "code": "", "offers": [{"shop": "ballzy"}]},
+        {"brand": "adidas", "name": "Samba OG", "code": "B75806", "offers": [{"shop": "sportland"}]},
+    ]
+    t = reader.Targets(products, "sportland")
+    assert t.score("https://shop.lv/nike-air-force-1-07-cw2288-111-white") == 3
+    assert t.score("https://shop.lv/sneakers/nike-air-force-1-07-white") == 2
+    assert t.score("https://shop.lv/new-balance-550-white-green") == 2
+    assert t.score("https://shop.lv/puma-550-socks") == 0  # "550" without the brand is not enough
+    assert t.score("https://shop.lv/adidas-samba-og-b75806") == 0  # sportland already lists Samba

@@ -41,7 +41,7 @@ from html import unescape
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
 from pipeline import match, variant_conflict  # noqa: E402
-from catalog import make_product, url_has_brand, model_name, canon_brand, category  # noqa: E402
+from catalog import make_product, url_has_brand, model_name, canon_brand, category, slug  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
@@ -51,7 +51,7 @@ ROBOTS_UA = "kaapa"
 MAX_PAGES = 700
 MIN_DELAY = 3.0
 SHOP_BUDGET = 38 * 60  # seconds per shop per run (shops run side by side), so the job stays under its 75-minute limit
-REFRESH_SHARE = 0.6    # share of the day's pages for re-checking known offers; the rest finds new products
+REFRESH_SHARE = 0.45   # share of the day's pages for re-checking known offers; the rest finds new products
 STALE_DAYS = 30        # an offer not seen for this long is removed
 MAX_PRODUCTS = 6000    # safety cap for the automatic catalogue
 
@@ -389,7 +389,44 @@ def sitemap_urls(polite, url, depth=0, budget=[0]):
             yield unescape(l)
 
 
-def discover(shop, cfg, polite, families, seen):
+class Targets:
+    """Models and article codes that kaapa already lists from OTHER shops.
+
+    Sitemap addresses that mention one of them are read first, so every run adds
+    second and third prices for products people can already see, instead of
+    yet another single-shop listing."""
+
+    def __init__(self, products, shop):
+        self.first = {}
+        for p in products:
+            if any(o["shop"] == shop for o in p["offers"]) or not p["offers"]:
+                continue
+            brand = slug(p.get("brand") or "")
+            for kind, text in (("code", p.get("code") or ""), ("name", p.get("name") or "")):
+                toks = tuple(t for t in slug(text).split("-") if t)
+                if not toks:
+                    continue
+                if kind == "name" and len(toks) == 1 and len(toks[0]) < 5:
+                    toks = None  # "550" or "Gel" alone says nothing; needs the brand next to it (below)
+                if toks:
+                    self.first.setdefault(toks[0], []).append((toks, 3 if kind == "code" else 2, brand))
+                if kind == "name" and brand:
+                    bt = tuple(brand.split("-")) + tuple(t for t in slug(text).split("-") if t)
+                    self.first.setdefault(bt[0], []).append((bt, 2, ""))
+
+    def score(self, url):
+        toks = [t for t in re.sub(r"[^a-z0-9]+", "-", url.lower()).split("-") if t]
+        best = 0
+        for i, t in enumerate(toks):
+            for seq, sc, _ in self.first.get(t, ()):
+                if sc > best and tuple(toks[i:i + len(seq)]) == seq:
+                    best = sc
+                    if best == 3:
+                        return 3
+        return best
+
+
+def discover(shop, cfg, polite, families, seen, targets=None):
     found = {}
     host = re.escape(re.sub(r"^https?://", "", cfg["base"]))
     pat = re.compile(cfg.get("product") or rf"^https?://{host}{re.escape(cfg.get('path', '/'))}[^?#]*[a-z0-9][^?#]*$", re.I)
@@ -406,17 +443,24 @@ def discover(shop, cfg, polite, families, seen):
         for sm in sitemaps[:6]:
             extra = {}
             for u in sitemap_urls(polite, sm, budget=[0]):
-                if polite.out_of_time() or len(extra) > 20000:
+                if polite.out_of_time() or len(extra) > 60000:
                     break
                 if pat.match(u) and u not in seen:
                     fams = wanted(u, families)
+                    if not fams and targets and targets.score(u):
+                        extra[u] = []  # always kept: a second price for a listed product
+                        continue
                     if fams:
                         found[u] = fams
-                    elif cfg.get("all_pages") or url_has_brand(u):
+                    elif len(extra) <= 20000 and (cfg.get("all_pages") or url_has_brand(u)):
                         extra[u] = []
             # pages for kaapa's own models first, then the rest; footwear/jeans/jackets/hoodies before other pages
             cat_rx = re.compile(r"apav|sneaker|shoe|kedas|boot|zabak|dzins|jeans|denim|jaka|jacket|parka|puffer|hood|dzemper|sweat|fleece", re.I)
-            for u in sorted(extra, key=lambda x: 0 if cat_rx.search(N.norm_text(x)) else 1):
+            # 1. pages for products already listed from other shops (a second price is worth most),
+            # 2. footwear/jeans/jackets/hoodies, 3. the rest
+            rank = {u: (targets.score(u) if targets else 0) for u in extra}
+            log(shop, f"pages for products other shops already list: {sum(1 for v in rank.values() if v)}")
+            for u in sorted(extra, key=lambda x: (-rank[x], 0 if cat_rx.search(N.norm_text(x)) else 1)):
                 found.setdefault(u, [])
     for tpl in cfg.get("search", []):
         for fam, q in SEARCH_Q.items():
@@ -494,7 +538,7 @@ def run(shops, max_pages):
                     log(shop, f"could not read price on {o['url'][:90]} (got {'page' if isinstance(html, str) else html!r:.20})")
 
         if polite.count < max_pages and polite.blocks < 2 and not polite.out_of_time():  # 2. discover new offers
-            cand = discover(shop, cfg, polite, families, known_urls | set(st["nomatch"]))
+            cand = discover(shop, cfg, polite, families, known_urls | set(st["nomatch"]), Targets(products, shop))
             s["discovered"] = len(cand)
             for u, fams in cand.items():
                 if polite.count >= max_pages or polite.blocks >= 2 or polite.out_of_time():

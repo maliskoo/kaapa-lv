@@ -542,7 +542,9 @@ function draw(p,w,cls){const [a,b,c]=p.hex,sh='rgba(0,0,0,.13)',hl='rgba(255,255
 
 // ---------- filter state
 let SHOWN=48,BALL=false;
-const F={q:'',cat:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),sale:false,sort:'pop'};
+const F={q:'',cat:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),sale:false,multi:false,sort:'pop'};
+const MULTIL='In 2+ shops';
+const nShopsOf=offs=>new Set(offs.map(o=>o.shop)).size;
 let photo=null,cur=null;
 const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[’'`´®™]/g,'');
 function qscore(p){const t=norm(F.q).split(/[^a-z0-9\-]+/).filter(Boolean).map(w=>SYN[w]||w);if(!t.length)return 1;
@@ -550,7 +552,7 @@ function qscore(p){const t=norm(F.q).split(/[^a-z0-9\-]+/).filter(Boolean).map(w
 const offersFor=p=>p.offers.filter(o=>!F.shops.size||F.shops.has(o.shop));
 function rowOf(p){const offs=offersFor(p);if(!offs.length)return null;const best=offs.reduce((a,b)=>door(a).total<=door(b).total?a:b);return{p,offs,best,bd:door(best).total,score:qscore(p),d:Math.max(0,...offs.map(realDisc)),m:photo?photo.match[p.id]:null}}
 function results(){
- const r=P.map(rowOf).filter(x=>x&&x.score>=.5&&(!F.cat||x.p.cat===F.cat)&&x.best.price<=F.max&&(!F.brands.size||F.brands.has(x.p.brand))&&(!F.colors.size||F.colors.has(BASE(x.p.color)))&&(!F.sale||x.d>0));
+ const r=P.map(rowOf).filter(x=>x&&x.score>=.5&&(!F.cat||x.p.cat===F.cat)&&x.best.price<=F.max&&(!F.brands.size||F.brands.has(x.p.brand))&&(!F.colors.size||F.colors.has(BASE(x.p.color)))&&(!F.sale||x.d>0)&&(!F.multi||nShopsOf(x.offs)>1));
  const s={pop:(a,b)=>b.score-a.score||b.offs.length-a.offs.length||b.d-a.d,door:(a,b)=>a.bd-b.bd,disc:(a,b)=>b.d-a.d||a.bd-b.bd,match:(a,b)=>(a.m?a.m.de:99)-(b.m?b.m.de:99)}[F.sort]||(()=>0);
  return r.sort(s)}
 
@@ -561,6 +563,7 @@ function renderFilters(){
  const base=P.filter(p=>!F.cat||p.cat===F.cat);
  const shopCounts=SHOPLIST.map(s=>[s,P.filter(p=>p.offers.some(o=>o.shop===s.id)).length]).filter(x=>x[1]);
  $('#fin').innerHTML=`
+ <div class="fg"><h3>Compare</h3><label class="ck"><input type="checkbox" data-act="multi" ${F.multi?'checked':''}>In 2+ shops<span>${P.filter(p=>nShopsOf(offersFor(p))>1).length}</span></label></div>
  <div class="fg"><h3>Category</h3><div class="chips">${[['','All'],...Object.entries(CATN)].map(([k,n])=>`<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${F.cat===k}">${n}</button>`).join('')}</div></div>
  <div class="fg"><h3><label for="fmax">Price up to <span id="fmaxv">${F.max>=400?'any':'€'+F.max}</span></label></h3><input type="range" id="fmax" min="40" max="400" step="10" value="${F.max}"><div class="rl"><span>€40</span><span>€400+</span></div></div>
  <div class="fg"><h3>Brand</h3>${(bl=>bl.filter((x,i)=>BALL||i<12||F.brands.has(x[0])))(count(base,p=>p.brand)).map(([b,n])=>`<label class="ck"><input type="checkbox" data-act="brand" data-v="${esc(b)}" ${F.brands.has(b)?'checked':''}>${esc(b)}<span>${n}</span></label>`).join('')}${count(base,p=>p.brand).length>12?`<button class="chip" data-act="brands" style="margin-top:6px">${BALL?'Fewer brands':'All brands ('+count(base,p=>p.brand).length+')'}</button>`:''}</div>
@@ -576,14 +579,14 @@ function renderGrid(){
  $('#fshow').textContent=`Show ${n} result${n===1?'':'s'}`;
  const act=[];
  if(F.q)act.push(['q','',`"${F.q}"`]);if(F.cat)act.push(['cat','',CATN[F.cat]]);if(F.max<400)act.push(['max','',`Up to €${F.max}`]);
- F.brands.forEach(b=>act.push(['brand',b,b]));F.colors.forEach(c=>act.push(['color',c,c]));F.shops.forEach(s=>act.push(['shop',s,SHOPS[s]?SHOPS[s].name:s]));if(F.sale)act.push(['sale','','Real discounts']);
+ F.brands.forEach(b=>act.push(['brand',b,b]));F.colors.forEach(c=>act.push(['color',c,c]));F.shops.forEach(s=>act.push(['shop',s,SHOPS[s]?SHOPS[s].name:s]));if(F.sale)act.push(['sale','','Real discounts']);if(F.multi)act.push(['multi','',MULTIL]);
  $('#active').innerHTML=act.map(([k,v,l])=>`<button data-act="rm" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)}</button>`).join('')+(act.length>1?'<button class="clr" data-act="clear">Clear all</button>':'');
  $('#sort').value=F.sort;$('#sort').querySelector('[value=match]').hidden=!photo;
  if(!n){$('#grid').innerHTML=`<div class="empty"><b>Nothing matches these filters</b>Remove a filter above, or try "Samba", "Nuptse" or "501".</div>`;return}
  const more=n>SHOWN;
  $('#grid').innerHTML=r.slice(0,SHOWN).map(({p,offs,best,bd,d,m})=>`<article class="card">${d?`<span class="badge">−${d}%</span>`:''}
   <button class="open" data-act="open" data-id="${esc(p.id)}">${pic(p,'pic')}<span class="cb"><small>${esc(p.brand)}</small><b>${esc(p.name)}</b><span class="cl">${esc(p.color)}, ${offs.length} shop${offs.length>1?'s':''}</span>
-  ${m?`<span class="m">${m.score}% colour match</span>`:''}<span class="pr"><strong>${eur(bd)}</strong>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<span class="hint">at ${esc(shopOf(best).name)}</span></span></span></button>
+  ${m?`<span class="m">${m.score}% colour match</span>`:''}<span class="pr"><strong>${eur(bd)}</strong>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<span class="hint">at ${esc(shopOf(best).name)}</span></span>${(()=>{const sp=Math.max(...offs.map(o=>door(o).total))-bd;return nShopsOf(offs)>1&&sp>=1?`<span class="sv">Up to ${eur(sp)} more elsewhere</span>`:''})()}</span></button>
   <button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${D.fav.includes(p.id)}" aria-label="Save ${esc(p.brand+' '+p.name)}">${heartSvg}</button></article>`).join('')+(more?`<div class="moreb"><button data-act="more">Show more (${(n-SHOWN).toLocaleString('en-GB')})</button></div>`:'');
 }
 function renderDeals(){const r=P.map(rowOf).filter(x=>x&&x.d>0).sort((a,b)=>b.d-a.d).slice(0,10);
@@ -705,7 +708,7 @@ async function photoSearch(src,label){photo={src,label,busy:true,match:{}};rende
   photo={src,label,a,near,match,same:Object.values(match).filter(m=>m.de<12).length,top:byId(top[0]),tde:top[1].de};F.sort='match';F.q='';$('#q').value='';all()}
  catch(e){photo={src,label,err:true,match:{}};renderPhoto()}}
 function renderPhoto(){const el=$('#photo'),f=photo;
- if(!f){el.innerHTML=`<div class="photo idle"><div><b>Search with a photo</b><p>Drop a picture on the search bar or press Photo. Or try a shop photo:</p><div class="chips" style="margin-top:8px">${['af1w','l501cym','nupn','chaseb'].filter(byId).map(id=>`<button class="chip" data-act="sample" data-id="${id}">${esc(byId(id).name)}</button>`).join('')}</div></div></div>`;return}
+ if(!f){el.innerHTML=`<div class="photo idle"><div><b>Search with a photo</b><p>Upload a photo of clothing or shoes and we find the same model. Or try a shop photo:</p><div class="chips" style="margin-top:8px"><button class="chip pk" data-act="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Upload photo</button>${['af1w','l501cym','nupn','chaseb'].filter(byId).map(id=>`<button class="chip" data-act="sample" data-id="${id}">${esc(byId(id).name)}</button>`).join('')}</div></div></div>`;return}
  if(f.busy){el.innerHTML=`<div class="photo"><img src="${f.src}" alt="Your photo"><b>Analysing photo…</b></div>`;return}
  if(f.err){el.innerHTML=`<div class="photo"><div></div><div><b>That image could not be read.</b><p>Try a JPEG or PNG.</p></div><button class="x" data-act="pclear">Close</button></div>`;return}
  el.innerHTML=`<div class="photo"><img src="${f.src}" alt="Your photo"><div><b>${esc(f.label||'Your photo')}</b>, ${f.same>1?`${f.same} items have this colour, so pick the right model`:`best guess ${esc(f.top.brand+' '+f.top.name)}`}
@@ -734,7 +737,7 @@ $('#fin').addEventListener('input',e=>{if(e.target.id==='fmax'){F.max=+e.target.
 $('#fin').addEventListener('change',e=>{const t=e.target,a=t.dataset.act,v=t.dataset.v;if(!a)return;
  if(a==='brand'){t.checked?F.brands.add(v):F.brands.delete(v)}
  if(a==='shop'){t.checked?F.shops.add(v):F.shops.delete(v)}
- if(a==='sale')F.sale=t.checked;renderGrid()});
+ if(a==='sale')F.sale=t.checked;if(a==='multi')F.multi=t.checked;renderGrid()});
 document.addEventListener('submit',e=>{if(e.target.id!=='aform')return;e.preventDefault();const v=parseFloat($('#atgt').value);if(!(v>0)){toast('Enter a price');return}
  const i=D.alerts.findIndex(a=>a.id===cur);const a={id:cur,target:Math.round(v*100)/100,ts:i>=0?D.alerts[i].ts:Date.now()};if(i>=0)D.alerts[i]=a;else D.alerts.push(a);
  persist();counts();renderProduct();toast(alertNow(a)<=a.target?'Alert set, and that price is available now':'Price alert set')});
@@ -750,11 +753,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'go':{const s=SHOPS[b.dataset.shop];if(s&&promoOf(s)){e.preventDefault();openPromo(id,b.dataset.shop)}break}
   case 'copygo':copyCode(b.dataset.code).then(ok=>toast(ok?`Code ${b.dataset.code} copied. Paste it at checkout.`:'Copy the code above before checkout.'));setTimeout(()=>$('#pm').close(),300);break;
   case 'pmclose':if(b.tagName!=='A')e.preventDefault();$('#pm').close();break;
-  case 'share':{const url=location.href.split('#')[0]+'#p-'+cur;(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied')).catch(()=>toast(url));break}
+  case 'share':{const url=location.href.split('#')[0]+'#p-'+cur;if(navigator.share&&matchMedia('(hover:none)').matches){const pp=byId(cur);navigator.share({title:pp?pp.brand+' '+pp.name:'kaapa.lv',url}).catch(()=>{});break}(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied')).catch(()=>toast(url));break}
   case 'cat':F.cat=v;F.brands.clear();F.colors.clear();all();break;
   case 'color':F.colors.has(v)?F.colors.delete(v):F.colors.add(v);all();break;
-  case 'rm':{const k=b.dataset.k;if(k==='q'){F.q='';$('#q').value=''}else if(k==='cat')F.cat='';else if(k==='max')F.max=400;else if(k==='brand')F.brands.delete(v);else if(k==='color')F.colors.delete(v);else if(k==='shop')F.shops.delete(v);else if(k==='sale')F.sale=false;all();break}
-  case 'clear':Object.assign(F,{q:'',cat:'',max:400,sale:false});F.brands.clear();F.colors.clear();F.shops.clear();$('#q').value='';all();break;
+  case 'rm':{const k=b.dataset.k;if(k==='q'){F.q='';$('#q').value=''}else if(k==='cat')F.cat='';else if(k==='max')F.max=400;else if(k==='brand')F.brands.delete(v);else if(k==='color')F.colors.delete(v);else if(k==='shop')F.shops.delete(v);else if(k==='sale')F.sale=false;else if(k==='multi')F.multi=false;all();break}
+  case 'clear':Object.assign(F,{q:'',cat:'',max:400,sale:false,multi:false});F.brands.clear();F.colors.clear();F.shops.clear();$('#q').value='';all();break;
   case 'nav':if($('#pd').open)$('#pd').close();photo=null;F.q='';$('#q').value='';F.brands.clear();F.colors.clear();if(v==='sale'){F.cat='';F.sale=true;F.sort='disc'}else{F.cat=v;F.sale=false;if(F.sort==='match')F.sort='pop'}all();go();break;
   case 'more':SHOWN+=48;renderGrid();break;
   case 'brands':BALL=!BALL;renderFilters();break;
@@ -762,6 +765,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'quick':$('#q').value=v;setQuery(v);break;
   case 'fopen':$('#filters').classList.add('open');break;
   case 'fclose':$('#filters').classList.remove('open');break;
+    case 'pick':$('#file').click();break;
   case 'sample':{const p=byId(id);photoSearch(svgUrl(p),`Shop photo: ${p.brand} ${p.name}`);break}
   case 'pclear':photo=null;if(F.sort==='match')F.sort='pop';all();break;
   case 'drawer':tab=v;renderDrawer();if(!$('#dr').open)$('#dr').showModal();break;
@@ -838,6 +842,8 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 </script>
 <style>
 /* polish, Dec 2026 */
+.cb .sv{display:block;margin-top:5px;font-size:12px;font-weight:600;color:var(--ok)}
+.chip.pk{display:inline-flex;align-items:center;gap:6px;background:var(--car);color:#fff;border-color:var(--car);font-weight:600}.chip.pk svg{width:16px;height:16px}
 .hwm{position:absolute;z-index:-1;right:-6%;bottom:-18%;width:min(760px,70vw);color:#000;opacity:.08;pointer-events:none}
 .hero .pshort{display:none}
 .sbar .go svg{display:none;width:22px;height:22px}
