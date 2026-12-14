@@ -1,0 +1,117 @@
+"""Practical product types and style for browsing (kedas, skriešanas apavi, t-krekli, šorti, ...; sporta / ikdienas).
+
+Read from the shops' own titles and page addresses (Latvian, English, Russian and German shop wording).
+The broad category ("cat": shoes, jeans, jacket, hoodie, apparel) stays as it is: matching relies on it.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+
+
+def _norm(s: str) -> str:
+    s = unicodedata.normalize("NFKD", (s or "").lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9а-я]+", " ", s)
+
+
+# (type, words); the first rule that matches wins, so specific kinds come before general ones
+SHOE_RULES = [
+    ("futbols", r"futbol|football|soccer|bucos|\bfg\b|\bag\b fg|\btf\b|turf|\bic\b indoor|predator|mercurial|phantom|copa |tiempo|futsal|zales futbol"),
+    ("basketbols", r"basketbol|basketball"),
+    ("skriesana", r"skriesan|running|\brun\b|trail|pegasus|vomero|invincible|ultraboost|adizero|supernova|gel nimbus|gel kayano|gel cumulus|novablast|fresh foam|cloud ?(monster|surfer|runner)|ghost \d|glycerin|speedcross|mach \d|clifton|bondi|\bhoka\b|gt ?2000|gt ?1000|nimbus|kayano|cumulus|gel excite|gel contend|gel pulse|novablast|superblast|react infinity|structure \d|zoom fly|vaporfly|alphafly|boston \d|endorphin|ride \d|triumph \d|kinvara|wave rider|rincon|arahi|mafate|solar ?boost|solar ?glide|adistar|duramo|runfalcon|galaxy \d|response (super|run)|downshifter|revolution \d|winflo|quest \d|velocity nitro|deviate nitro|magnify nitro|fuelcell|propel|\b880\b|\b1080\b|\bpegasus"),
+    ("zabaki", r"zabak|boot|stivel|ботин|сапог|puszabak|snow ?boot|ziemas apavi|winter shoe|chelsea|timberland 6|uggs?\b|pargajienu|hiking|trekking|gore tex boot"),
+    ("sandales", r"sandal|slide|iesluc|cibas|flip ?flop|clog|crocs|tapoc|шлеп|сланц|mule\b|kroksi"),
+    ("kurpes", r"kurpes|loafer|oxford|derby|brogue|mokasin|moccasin|balerin|ballerina|laivinas|espadril|туфл"),
+    ("kedas", r""),  # every other shoe: sneakers, lifestyle and training shoes
+]
+WEAR_RULES = [
+    ("pulksteni", r"pulkstenis|pulksteni|\bwatch(es)?\b|smartwatch|часы|armbanduhr"),
+    ("rotaslietas", r"rotaslie|kaklarot|auskar|gredzen|aproce|rokassprad|piekari|necklace|earring|\bring\b|bracelet|pendant|jewel|украшен|серьг|кольц|браслет|schmuck"),
+    ("brilles", r"brilles|sunglass|eyewear|очки|sonnenbrille"),
+    ("jostas", r"siksna|josta\b|jostas\b(?! soma)|\bbelt\b(?! bag)|ремень|gürtel"),
+    ("treninterpi", r"treninterp|sporta komplekt|tracksuit|track suit|спортивный костюм|jogging suit|2 piece set|piece set"),
+    ("peldkostimi", r"peld(kostim|bikses|sorti)|swim|bikini|купальн|плавк|badeanzug"),
+    ("zekes", r"zekes|sock|носк|socken"),
+    ("cepures", r"cepure|beanie|\bcap\b|kepka|bucket hat|\bhat\b|panama|шапк|кепк|mütze|headband|galvas saite|balaclava"),
+    ("cimdi", r"cimdi|glove|mitten|salle|scarf|perchatk|перчат|шарф|neck ?warmer|buff\b|gaiter"),
+    ("legingi", r"legging|legingi|tights|леггинс|тайтс|velosipedist|bike short"),
+    ("kleitas", r"kleita|dress|svark|skirt|плать|юбк|kombinezon|jumpsuit|playsuit"),
+    ("jakas", r"jaka\b|jakas|jacket|parka|coat|metel|puffer|vestes?\b|vest\b|anorak|bomber|windbreaker|vejjak|softshell|gilet|kurtk|куртк|пальто|жилет|nuptse|virsjaka|zakete|blazer|bleizer"),
+    ("sorti", r"\bshorts?\b|\bsorti\b|jorts|шорт"),
+    ("dzinsi", r"dzinsi\b|dzinsa bikses|\bjeans\b|джинсы"),
+    ("bikses", r"sweat ?pants|joggers?\b|\bpants?\b|bikses|trousers?|track ?pants|брюк|штан"),
+    ("dzemperi", r"dzemper|hood|hoodie|sweat|kapuc|pullover|fleece|flisa|cardigan|jacina|kofta|кофт|толстовк|свитер|худи|crewneck|1 4 zip|half zip|quarter zip|full zip|adijums|knit|\bcrew\b(?! sock)|crewneck"),
+    ("tkrekli", r"apakskrekl|sporta krekl|peldesanas krekl|rash ?guard|t ?krekl|t ?shirt|\btee\b|\btop\b|\btops\b|singlet|tank|longsleeve|long sleeve|футбол|майк|jersey|krustur|sports bra|\bbra\b|polo"),
+    ("krekli", r"krekls|krekli|shirt|блуз|рубаш|bluze|blouse|flannel|kreklkleita"),
+    ("sorti", r"sorti|shorts?\b|jorts|шорт|bermud"),
+    ("somas", r"\bsoma\b|somas|rokassom|mugursom|backpack|\bbag\b|bags|tote|waist ?bag|duffel|рюкзак|сумк|rucksack|\bmaks\b|wallet|kosmetik"),
+    ("dzinsi", r"dzins|jeans|denim|джинс"),
+    ("bikses", r"bikses|trouser|pants|jogger|cargo|chino|брюк|штан|sweatpant|track pant|bottoms|\bpant\b"),
+]
+SPORT = re.compile(r"sport(?!s?wear casual)|skriesan|running|trening|trenin|training|futbol|football|basketbol|basketball|tenis|tennis|fitness|gym\b|yoga|joga|treninterp|tracksuit|dri ?fit|climacool|aeroready|heat ?gear|legging|legingi|sports bra|velo|cycling|trail|hiking|pargajien|outdoor|ski\b|slepos|snowboard|swim|peld|compression|tights|"
+                   r"run\b|marathon|training shoe|cross ?fit|handbol|volejbol|volleyball|golf|badminton|squash|padel|hokej|hockey|boxing|boks")
+SPORT_TYPES = {"futbols", "basketbols", "skriesana", "treninterpi", "legingi", "peldkostimi"}
+
+TYPE_LABEL = {  # Latvian labels; the English page translates them
+    "kedas": "Kedas", "skriesana": "Skriešanas apavi", "futbols": "Futbola apavi", "basketbols": "Basketbola apavi",
+    "zabaki": "Zābaki", "sandales": "Sandales un čības", "kurpes": "Kurpes",
+    "tkrekli": "T-krekli un topi", "krekli": "Krekli", "dzemperi": "Džemperi un hūdiji", "jakas": "Jakas un mēteļi",
+    "dzinsi": "Džinsi", "bikses": "Bikses", "sorti": "Šorti", "legingi": "Legingi", "treninterpi": "Treniņtērpi",
+    "kleitas": "Kleitas un svārki", "peldkostimi": "Peldkostīmi", "zekes": "Zeķes", "cepures": "Cepures",
+    "somas": "Somas un mugursomas", "cimdi": "Cimdi un šalles", "jostas": "Jostas", "brilles": "Saulesbrilles",
+    "rotaslietas": "Rotaslietas", "pulksteni": "Pulksteņi", "citi": "Citi",
+}
+GROUPS = [  # how the filter shows them
+    ("apavi", ["kedas", "skriesana", "futbols", "basketbols", "zabaki", "sandales", "kurpes"]),
+    ("apgerbs", ["tkrekli", "krekli", "dzemperi", "jakas", "dzinsi", "bikses", "sorti", "legingi", "treninterpi", "kleitas", "peldkostimi"]),
+    ("aksesuari", ["zekes", "cepures", "somas", "cimdi", "jostas", "brilles", "rotaslietas", "pulksteni", "citi"]),
+]
+
+
+BRAND_NOISE = re.compile(r"sportland|mysport|sports ?direct|sportsdirect|intersport|sportisimo|https?|www|\blv\b|\bcom\b|\beu\b|"
+                         r"tommy jeans|calvin klein jeans|ck jeans|levi s|jack jones|g star raw|jeans co|true religion")
+SHOE_SIGNAL = re.compile(r"apavi|shoes?\b|sneaker|trainers?\b|boots?\b|zabak|kedas|sandal|iesluc|clog|crocs|loafer|kurpes|slides?\b|"
+                         r"mules?\b|\b1460\b|\b1461\b|chelsea|обув|кроссов|schuh")
+
+
+SHOE_NAMES = re.compile(r"\bugg\b|saucony|\bhoka\b|birkenstock|crocs|dr martens|air jordan|\bzoom\b|sabrina \d|terrex (free|swift|ax|trail|agravic)|\bon cloud|cloudmonster|cloudsurfer|cloudrunner|\bnitro\b|birkenstock|arizona|boston clog|\b1954r\b|abzorb|mafate|"
+                        r"\bbook \d|clifton|bondi|speedgoat|gel |\bair max|air force|dunk |jordan \d|samba|gazelle|campus|spezial|\bnmd|yeezy|old skool|"
+                        r"chuck|\b(5|9)\d0\b|\b2002r\b|\b1906|\b327\b|\b574\b|suede classic|palermo|speedcat|\bxt 6|\bxt 4")
+
+
+def shoe_sizes(sizes) -> bool:
+    """Most sizes look like shoe sizes (EU 34-50, e.g. "42.5")."""
+    nums = []
+    for z in sizes or []:
+        try:
+            nums.append(float(str(z).replace(",", ".")))
+        except ValueError:
+            pass
+    return len(nums) >= 3 and sum(34 <= n <= 50 for n in nums) >= 0.8 * len(list(sizes))
+
+
+def type_and_style(cat: str, texts: list[str], sizes=None) -> tuple[str, str]:
+    """("kedas", "casual") etc. from the broad category, the shops' titles/addresses and the sizes of one product."""
+    t = BRAND_NOISE.sub(" ", " " + " ".join(_norm(x) for x in texts if x) + " ")
+    if cat == "apparel" and (SHOE_SIGNAL.search(t) or SHOE_NAMES.search(t) or shoe_sizes(sizes)) and not re.search(r"\bsock|zekes|soma\b|bag\b|backpack", t):
+        cat = "shoes"  # shoes the broad sorting left among "other" items
+    if cat == "shoes":
+        typ = next(k for k, rx in SHOE_RULES if not rx or re.search(rx, t))
+    else:
+        typ = next((k for k, rx in WEAR_RULES if re.search(rx, t)), None)
+        if typ is None:
+            typ = {"jeans": "dzinsi", "jacket": "jakas", "hoodie": "dzemperi"}.get(cat, "citi")
+        elif cat == "jeans" and typ == "bikses":
+            typ = "dzinsi"
+        if cat == "jacket" and typ in ("dzemperi", "tkrekli", "bikses", "krekli"):
+            typ = "jakas" if not re.search(r"hood|kapuc|fleece|flisa", t) else "dzemperi"
+    # "sporta apavi" and Nike/adidas "Sportswear" are what Latvian shops call any sneaker or lifestyle piece: not a sign of sport
+    ts = re.sub(r"sporta apavi|sports? shoes?|sportswear|sport style|sportstyle|sneakers?|brivaa? laika|sporta dzemper|sporta jaka|sporta krekl|sporta zekes|\bjordan sport\b", " ", t)
+    if cat == "shoes":
+        sporty = typ in SPORT_TYPES or re.search(r"training|trening|trenin|trail|hiking|pargajien|tenis|tennis|volejbol|volleyball|handbol|"
+                                                  r"zales apavi|indoor|golf|fitness|gym\b|cross ?fit|walking|nuujas|skiing|slepos", ts)
+    else:
+        sporty = typ in SPORT_TYPES or SPORT.search(ts)
+    style = "sport" if sporty else "casual"
+    return typ, style

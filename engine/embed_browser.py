@@ -94,7 +94,7 @@ def main():
             try:
                 data, ctype = fetch(url)
                 q = page.evaluate("([b, t]) => window.fp(b, t)", [base64.b64encode(data).decode(), ctype])
-                ids.append(p["id"]); imgs.append(url); vecs.append(bytes(x & 0xFF for x in q)); made += 1
+                ids.append(p["id"]); imgs.append(url); vecs.append(bytes(int(round(x)) & 0xFF for x in q)); made += 1
             except Exception as e:
                 failed += 1
                 if failed <= 5:

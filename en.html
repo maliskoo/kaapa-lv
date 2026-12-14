@@ -543,7 +543,7 @@ function draw(p,w,cls){const [a,b,c]=p.hex,sh='rgba(0,0,0,.13)',hl='rgba(255,255
 
 // ---------- filter state
 let SHOWN=48,BALL=false;
-const F={q:'',cat:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),sale:false,multi:false,sizes:new Set(),sort:'pop'};
+const F={q:'',cat:'',sub:'',style:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),sale:false,multi:false,sizes:new Set(),sort:'pop'};
 const SZ={h:'Size',n:'Showing items with your size in stock. Items without size data stay at the end of the list.',u:'Check the size at the shop',a:'Size '};
 const SZORD=['XXXS','XXS','XS','S','M','L','XL','XXL','3XL','4XL','5XL'],SZG=['Clothing','Shoes','Jeans, waist','Other'];
 const szMap=raw=>{let z=String(raw).trim().toUpperCase().replace(',', '.').replace(/^2XL$/,'XXL').replace(/^XXXL$/,'3XL').replace(/^4XS$/,'XXXS');
@@ -562,7 +562,7 @@ const FOPEN={},FQ={},FSR={brand:'Search brands',shop:'Search shops',none:'No mat
 function collapseFilters(){document.querySelectorAll('#fin>.fg').forEach((g,i)=>{const h=g.querySelector(':scope>h3');if(!h)return;
  const key=h.textContent.split(':')[0].trim();
  const n=[...g.querySelectorAll('input[type=checkbox]:checked')].length+[...g.querySelectorAll('[aria-pressed=true]')].filter(b=>b.dataset.v!=='').length+(g.querySelector('#fmax')&&F.max<400?1:0);
- const short=!!g.querySelector('[data-act=multi],[data-act=cat],#fmax');
+ const short=!!g.querySelector('[data-act=multi],[data-act=cat],#fmax,[data-act=style]')||(!!g.querySelector('[data-act=sub]')&&!!F.cat);
  const d=document.createElement('details');d.className='fg';d.dataset.g=key;d.open=key in FOPEN?FOPEN[key]:(short||n>0);
  const sm=document.createElement('summary');sm.appendChild(h);if(n)sm.insertAdjacentHTML('beforeend',`<span class="fgn">${n}</span>`);
  sm.insertAdjacentHTML('beforeend','<svg class="fgc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
@@ -578,16 +578,17 @@ function fgBadges(){document.querySelectorAll('#fin>details.fg').forEach(d=>{con
  const n=[...b.querySelectorAll('input[type=checkbox]:checked')].length+[...b.querySelectorAll('[aria-pressed=true]')].filter(x=>x.dataset.v!=='').length+(b.querySelector('#fmax')&&F.max<400?1:0);
  let e=d.querySelector('summary .fgn');if(n){if(!e){d.querySelector('summary .fgc').insertAdjacentHTML('beforebegin','<span class="fgn"></span>');e=d.querySelector('summary .fgn')}e.textContent=n}else if(e)e.remove()})}
 ['change','click','input'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('#fin'))setTimeout(fgBadges,0)}));
+const SUBN={"kedas": "Sneakers", "skriesana": "Running shoes", "futbols": "Football boots", "basketbols": "Basketball shoes", "zabaki": "Boots", "sandales": "Sandals and slides", "kurpes": "Dress shoes", "tkrekli": "T-shirts and tops", "krekli": "Shirts", "dzemperi": "Sweatshirts and hoodies", "jakas": "Jackets and coats", "dzinsi": "Jeans", "bikses": "Trousers", "sorti": "Shorts", "legingi": "Leggings", "treninterpi": "Tracksuits", "kleitas": "Dresses and skirts", "peldkostimi": "Swimwear", "zekes": "Socks", "cepures": "Hats and caps", "somas": "Bags and backpacks", "cimdi": "Gloves and scarves", "jostas": "Belts", "brilles": "Sunglasses", "rotaslietas": "Jewellery", "pulksteni": "Watches", "citi": "Other"},SUBG=[["apavi", "Shoes", ["kedas", "skriesana", "futbols", "basketbols", "zabaki", "sandales", "kurpes"]], ["apgerbs", "Clothing", ["tkrekli", "krekli", "dzemperi", "jakas", "dzinsi", "bikses", "sorti", "legingi", "treninterpi", "kleitas", "peldkostimi"]], ["aksesuari", "Accessories", ["zekes", "cepures", "somas", "cimdi", "jostas", "brilles", "rotaslietas", "pulksteni", "citi"]]],STYLEN={sport:'Sport',casual:'Casual'},VEIDS='Type',STILS='Style',STVISI='All';
 const MULTIL='In 2+ shops',EMPTYQ='“%q” is not in our catalogue yet',EMPTYF='Nothing matches these filters',EMPTYT='The catalogue grows every day. Try one of these:',EMPTYC='Clear filters';
 const nShopsOf=offs=>new Set(offs.map(o=>o.shop)).size;
 let photo=null,cur=null;
 const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[’'`´®™]/g,'');
 function qscore(p){const t=norm(F.q).split(/[^a-z0-9\-]+/).filter(Boolean).map(w=>SYN[w]||w);if(!t.length)return 1;
- const hay=norm(`${p.brand} ${p.name} ${p.color} ${p.code} ${p.cat} ${CATN[p.cat]} ${p.t||''} ${p.offers.map(o=>o.title||'').join(' ')}`);return t.filter(w=>hay.includes(w)).length/t.length}
+ const hay=norm(`${p.brand} ${p.name} ${p.color} ${p.code} ${p.cat} ${CATN[p.cat]} ${SUBN[p.sub]||''} ${p.t||''} ${p.offers.map(o=>o.title||'').join(' ')}`);return t.filter(w=>hay.includes(w)).length/t.length}
 const offersFor=p=>p.offers.filter(o=>!F.shops.size||F.shops.has(o.shop));
 function rowOf(p){const offs=offersFor(p);if(!offs.length)return null;const best=offs.reduce((a,b)=>door(a).total<=door(b).total?a:b);return{p,offs,best,bd:door(best).total,score:qscore(p),d:Math.max(0,...offs.map(realDisc)),m:photo?photo.match[p.id]:null}}
 function results(){
- const r=P.map(rowOf).filter(x=>x&&x.score>=.5&&(!F.cat||x.p.cat===F.cat)&&x.best.price<=F.max&&(!F.brands.size||F.brands.has(x.p.brand))&&(!F.colors.size||F.colors.has(BASE(x.p.color)))&&(!F.sale||x.d>0)&&(!F.multi||nShopsOf(x.offs)>1)&&(x.sz=szState(x.offs))!=='no');
+ const r=P.map(rowOf).filter(x=>x&&x.score>=.5&&(!F.cat||x.p.cat===F.cat)&&(!F.sub||x.p.sub===F.sub)&&(!F.style||x.p.style===F.style)&&x.best.price<=F.max&&(!F.brands.size||F.brands.has(x.p.brand))&&(!F.colors.size||F.colors.has(BASE(x.p.color)))&&(!F.sale||x.d>0)&&(!F.multi||nShopsOf(x.offs)>1)&&(x.sz=szState(x.offs))!=='no');
  const s={pop:(a,b)=>b.score-a.score||nShopsOf(b.offs)-nShopsOf(a.offs)||b.d-a.d,door:(a,b)=>a.bd-b.bd,disc:(a,b)=>b.d-a.d||a.bd-b.bd,match:(a,b)=>(a.m?a.m.de:99)-(b.m?b.m.de:99)}[F.sort]||(()=>0);
  return r.sort((a,b)=>(a.sz==='unk')-(b.sz==='unk')||s(a,b))}
 
@@ -601,6 +602,8 @@ function renderFilters(){
  <div class="fg"><h3>Compare</h3><label class="ck"><input type="checkbox" data-act="multi" ${F.multi?'checked':''}>In 2+ shops<span>${P.filter(p=>nShopsOf(offersFor(p))>1).length}</span></label></div>
  ${(()=>{const cnt={};base.forEach(p=>{const z=new Set();offersFor(p).forEach(o=>Object.entries(o.sizes||{}).forEach(([k,v])=>{if(v)z.add(szMap(k).k)}));z.forEach(k=>cnt[k]=(cnt[k]||0)+1)});const ks=Object.keys(cnt).filter(k=>cnt[k]>1||F.sizes.has(k)).sort((a,b)=>szKey(a)-szKey(b));if(!ks.length)return'';const gs=SZG.map((t,i)=>[t,ks.filter(k=>szMap(k).g===i)]).filter(x=>x[1].length);return`<div class="fg"><h3>${SZ.h}</h3>${gs.map(([t,l])=>`${gs.length>1?`<p class="szg">${t}</p>`:''}<div class="szs">${l.map(k=>`<button data-act="size" data-v="${esc(k)}" aria-pressed="${F.sizes.has(k)}">${esc(k)}</button>`).join('')}</div>`).join('')}<p class="szn">${SZ.n}</p></div>`})()}
  <div class="fg"><h3>Category</h3><div class="chips">${[['','All'],...Object.entries(CATN)].map(([k,n])=>`<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${F.cat===k}">${n}</button>`).join('')}</div></div>
+ ${(()=>{const cnt={};base.forEach(p=>{if(p.sub)cnt[p.sub]=(cnt[p.sub]||0)+1});const gs=SUBG.map(([g,t,l])=>[t,l.filter(k=>cnt[k]||F.sub===k)]).filter(x=>x[1].length);if(!gs.length)return'';return`<div class="fg"><h3>${VEIDS}</h3>${gs.map(([t,l])=>`${gs.length>1?`<p class="szg">${t}</p>`:''}<div class="chips">${l.map(k=>`<button class="chip" data-act="sub" data-v="${k}" aria-pressed="${F.sub===k}">${SUBN[k]}<span class="cn">${cnt[k]||0}</span></button>`).join('')}</div>`).join('')}</div>`})()}
+ <div class="fg"><h3>${STILS}</h3><div class="chips">${[['',STVISI],['sport',STYLEN.sport],['casual',STYLEN.casual]].map(([k,n])=>`<button class="chip" data-act="style" data-v="${k}" aria-pressed="${F.style===k}">${n}</button>`).join('')}</div></div>
  <div class="fg"><h3><label for="fmax">Price up to <span id="fmaxv">${F.max>=400?'any':'€'+F.max}</span></label></h3><input type="range" id="fmax" min="40" max="400" step="10" value="${F.max}"><div class="rl"><span>€40</span><span>€400+</span></div></div>
  <div class="fg"><h3>Brand</h3><div class="fbl ${BALL?'all':''}">${count(base,p=>p.brand).map(([b,n],i)=>`<label class="ck ${i>=12&&!F.brands.has(b)?'more':''}"><input type="checkbox" data-act="brand" data-v="${esc(b)}" ${F.brands.has(b)?'checked':''}>${esc(b)}<span>${n}</span></label>`).join('')}</div>${count(base,p=>p.brand).length>12?`<button class="chip" data-act="brands" style="margin-top:6px">${BALL?'Fewer brands':'All brands ('+count(base,p=>p.brand).length+')'}</button>`:''}</div>
  <div class="fg"><h3>Colour</h3><div class="sws">${count(base,p=>BASE(p.color)).map(([c])=>`<button data-act="color" data-v="${esc(c)}" aria-pressed="${F.colors.has(c)}"><span style="background:${SW[c]||'#ccc'}"></span>${esc(c)}</button>`).join('')}</div></div>
@@ -614,7 +617,7 @@ function renderGrid(){
  $('#rtitle').textContent=photo?'Closest to your photo':F.q?`${n} result${n===1?'':'s'} for "${F.q}"`:F.cat?`${CATN[F.cat]}, ${n}`:`All products, ${n}`;
  $('#fshow').textContent=`Show ${n} result${n===1?'':'s'}`;
  const act=[];
- if(F.q)act.push(['q','',`"${F.q}"`]);if(F.cat)act.push(['cat','',CATN[F.cat]]);if(F.max<400)act.push(['max','',`Up to €${F.max}`]);
+ if(F.q)act.push(['q','',`"${F.q}"`]);if(F.cat)act.push(['cat','',CATN[F.cat]]);if(F.sub)act.push(['sub','',SUBN[F.sub]]);if(F.style)act.push(['style','',STYLEN[F.style]]);if(F.max<400)act.push(['max','',`Up to €${F.max}`]);
  F.brands.forEach(b=>act.push(['brand',b,b]));F.colors.forEach(c=>act.push(['color',c,c]));F.shops.forEach(s=>act.push(['shop',s,SHOPS[s]?SHOPS[s].name:s]));if(F.sale)act.push(['sale','','Real discounts']);if(F.multi)act.push(['multi','',MULTIL]);F.sizes.forEach(z=>act.push(['size',z,SZ.a+z]));
  $('#active').innerHTML=act.map(([k,v,l])=>`<button data-act="rm" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)}</button>`).join('')+(act.length>1?'<button class="clr" data-act="clear">Clear all</button>':'');
  $('#sort').value=F.sort;$('#sort').querySelector('[value=match]').hidden=!photo;
@@ -664,7 +667,7 @@ function renderProduct(){const p=byId(cur);if(!p)return;
  const fav=D.fav.includes(p.id);const al=D.alerts.find(a=>a.id===p.id);const nowP=best.dd.total;
  $('#pdin').innerHTML=`${DEMO||DRAFT?`<div class="demo">${DRAFT?'Preview of promo codes from the owner page. Only you see this.':'Example promo codes for this preview. They are not real codes.'}</div>`:''}
  <div class="dtop"><div class="fig">${pic(p)}<span class="tag">${p.offers.length} shop${p.offers.length>1?'s':''}</span><button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="Save">${heartSvg}</button></div>
- <div class="info"><div class="br">${esc(p.brand)}, ${CATN[p.cat]}</div><h2>${esc(p.name)}</h2><div class="code">${p.code?`Article number <b>${esc(p.code)}</b>, `:''}colour <b>${esc(p.color)}</b></div>
+ <div class="info"><div class="br">${esc(p.brand)}, ${SUBN[p.sub]||CATN[p.cat]}${p.style?', '+STYLEN[p.style].toLowerCase():''}</div><h2>${esc(p.name)}</h2><div class="code">${p.code?`Article number <b>${esc(p.code)}</b>, `:''}colour <b>${esc(p.color)}</b></div>
  <div class="best"><span class="p">${eur(nowP)}</span><span>to your door at ${esc(shopOf(best).name)}</span>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<small>${esc([best.dd.saved?`includes code ${best.dd.pr.code} (−${eur(best.dd.saved)})`:'',best.dd.shipTxt].filter(Boolean).join(', '))||'Shop price'}</small><a class="bgo" href="${esc(affLink(best))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(best.shop)}">Go to ${esc(shopOf(best).name)} <span aria-hidden="true">→</span></a></div>
  ${(()=>{const hiD=Math.max(...offs.map(o=>o.dd.total));return nShopsOf(offs)>1&&hiD-nowP>=1?`<div class="savep">Save ${eur(hiD-nowP)} compared with the priciest shop</div>`:''})()}${fam.length>1?`<div class="lab">Colour</div><div class="cols">${fam.map(f=>`<button data-act="open" data-id="${esc(f.id)}" aria-pressed="${f.id===p.id}" aria-label="${esc(f.color)}" title="${esc(f.color)}"><span style="background:${f.hex[0]}"></span></button>`).join('')}</div>`:''}
  <div class="lab">Size</div>${sizeLine(p)}
@@ -808,11 +811,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'copygo':copyCode(b.dataset.code).then(ok=>toast(ok?`Code ${b.dataset.code} copied. Paste it at checkout.`:'Copy the code above before checkout.'));setTimeout(()=>$('#pm').close(),300);break;
   case 'pmclose':if(b.tagName!=='A')e.preventDefault();$('#pm').close();break;
   case 'share':{const url=location.href.split('#')[0]+'#p-'+cur;if(navigator.share&&matchMedia('(hover:none)').matches){const pp=byId(cur);navigator.share({title:pp?pp.brand+' '+pp.name:'kaapa.lv',url}).catch(()=>{});break}(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied')).catch(()=>toast(url));break}
-  case 'cat':F.cat=v;F.brands.clear();F.colors.clear();F.sizes.clear();all();break;
+  case 'sub':F.sub=F.sub===v?'':v;all();break;
+  case 'style':F.style=v;all();break;
+  case 'cat':F.cat=v;F.sub='';F.brands.clear();F.colors.clear();F.sizes.clear();all();break;
   case 'color':F.colors.has(v)?F.colors.delete(v):F.colors.add(v);all();break;
-  case 'rm':{const k=b.dataset.k;if(k==='q'){F.q='';$('#q').value=''}else if(k==='cat')F.cat='';else if(k==='max')F.max=400;else if(k==='brand')F.brands.delete(v);else if(k==='color')F.colors.delete(v);else if(k==='shop')F.shops.delete(v);else if(k==='sale')F.sale=false;else if(k==='multi')F.multi=false;else if(k==='size')F.sizes.delete(v);all();break}
-  case 'clear':Object.assign(F,{q:'',cat:'',max:400,sale:false,multi:false});F.sizes.clear();F.brands.clear();F.colors.clear();F.shops.clear();$('#q').value='';all();break;
-  case 'nav':if($('#pd').open)$('#pd').close();photo=null;F.q='';$('#q').value='';F.brands.clear();F.colors.clear();if(v==='sale'){F.cat='';F.sale=true;F.sort='disc'}else{F.cat=v;F.sale=false;if(F.sort==='match')F.sort='pop'}all();go();break;
+  case 'rm':{const k=b.dataset.k;if(k==='q'){F.q='';$('#q').value=''}else if(k==='cat'){F.cat='';F.sub=''}else if(k==='sub')F.sub='';else if(k==='style')F.style='';else if(k==='max')F.max=400;else if(k==='brand')F.brands.delete(v);else if(k==='color')F.colors.delete(v);else if(k==='shop')F.shops.delete(v);else if(k==='sale')F.sale=false;else if(k==='multi')F.multi=false;else if(k==='size')F.sizes.delete(v);all();break}
+  case 'clear':Object.assign(F,{q:'',cat:'',sub:'',style:'',max:400,sale:false,multi:false});F.sizes.clear();F.brands.clear();F.colors.clear();F.shops.clear();$('#q').value='';all();break;
+  case 'nav':if($('#pd').open)$('#pd').close();photo=null;F.sub='';F.q='';$('#q').value='';F.brands.clear();F.colors.clear();if(v==='sale'){F.cat='';F.sale=true;F.sort='disc'}else{F.cat=v;F.sale=false;if(F.sort==='match')F.sort='pop'}all();go();break;
   case 'more':SHOWN+=48;renderGrid();break;
   case 'brands':BALL=!BALL;renderFilters();break;
   case 'fyclear':D.hist={q:[],v:[]};persist();renderForYou();break;
@@ -922,7 +927,7 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
 <style>
 /* polish, Dec 2026 */
 .szs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}.szs button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-variant-numeric:tabular-nums}
-.szs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.szn{font-size:12px;color:var(--mute);margin:8px 0 0}.szg{font-size:12px;font-weight:600;color:var(--mute);margin:12px 0 6px}.szg:first-of-type{margin-top:2px}
+.szs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip .cn{font-size:12px;color:var(--mute);margin-left:2px}.chip[aria-pressed=true] .cn{color:inherit;opacity:.75}.szn{font-size:12px;color:var(--mute);margin:8px 0 0}.szg{font-size:12px;font-weight:600;color:var(--mute);margin:12px 0 6px}.szg:first-of-type{margin-top:2px}
 .cb .szu{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
 .empty{grid-column:1/-1;display:grid;gap:10px;justify-items:start;background:var(--card);border-radius:18px;padding:22px}.empty b{font:800 20px/1.2 Unbounded,sans-serif}.empty span{color:var(--mute)}.empty .chip.clr2{background:var(--ink);color:var(--bg)}
 .savep{display:inline-block;margin:10px 0 4px;background:light-dark(#e6f4ec,#173527);color:var(--ok);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
