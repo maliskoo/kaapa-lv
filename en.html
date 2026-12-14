@@ -484,6 +484,7 @@ const heartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 // ---------- storage + consent
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let C=LS.get('kaapa-consent');
+setTimeout(()=>{if(C&&C.ana&&typeof loadGC==='function')loadGC()},0);
 const D={fav:[],alerts:[],skip:{},hist:{q:[],v:[]}};
 const persist=()=>{if(C&&C.pref)LS.set('kaapa-data',D)};
 const LANG='en';
@@ -544,8 +545,17 @@ function draw(p,w,cls){const [a,b,c]=p.hex,sh='rgba(0,0,0,.13)',hl='rgba(255,255
 let SHOWN=48,BALL=false;
 const F={q:'',cat:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),sale:false,multi:false,sizes:new Set(),sort:'pop'};
 const SZ={h:'Size',n:'Showing items with your size in stock. Items without size data stay at the end of the list.',u:'Check the size at the shop',a:'Size '};
-const SZORD=['XXS','XS','S','M','L','XL','XXL','3XL'];const szKey=z=>{const n=parseFloat(String(z).replace(/^W/,''));return isNaN(n)?1000+(SZORD.indexOf(z)+1||99):n};
-const szState=offs=>{if(!F.sizes.size)return'';const withData=offs.filter(o=>o.sizes&&Object.keys(o.sizes).length);if(!withData.length)return'unk';return withData.some(o=>[...F.sizes].some(z=>o.sizes[z]===true))?'ok':'no'};
+const SZORD=['XXXS','XXS','XS','S','M','L','XL','XXL','3XL','4XL','5XL'],SZG=['Clothing','Shoes','Jeans, waist','Other'];
+const szMap=raw=>{let z=String(raw).trim().toUpperCase().replace(',', '.').replace(/^2XL$/,'XXL').replace(/^XXXL$/,'3XL').replace(/^4XS$/,'XXXS');
+ let m=z.match(/^W\s?(\d{2})/);if(m)return{g:2,k:'W'+m[1],o:+m[1]};
+ if(SZORD.includes(z))return{g:0,k:z,o:SZORD.indexOf(z)};
+ m=z.match(/^(\d{2})([⅓½⅔])$/);if(m)return{g:1,k:z,o:+m[1]+({'⅓':.33,'½':.5,'⅔':.67})[m[2]]};
+ m=z.match(/^(\d{2})(?:\.(\d+))?$/);if(m){const n=+m[1],f=m[2]?+('0.'+m[2]):0;const fr=f<.2?'':f<.45?'⅓':f<.6?'½':'⅔';return{g:1,k:m[1]+fr,o:n+(fr==='⅓'?.33:fr==='½'?.5:fr==='⅔'?.67:0)}}
+ return{g:3,k:String(raw),o:0}};
+const szKey=z=>{const m=szMap(z);return m.g*1000+m.o};
+const offHas=(o,z)=>Object.entries(o.sizes||{}).some(([k,v])=>v===true&&szMap(k).k===z);
+const szState=offs=>{if(!F.sizes.size)return'';const withData=offs.filter(o=>o.sizes&&Object.keys(o.sizes).length);if(!withData.length)return'unk';return withData.some(o=>[...F.sizes].some(z=>offHas(o,z)))?'ok':'no'};
+const gcEvent=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(e){}};
 const MULTIL='In 2+ shops',EMPTYQ='“%q” is not in our catalogue yet',EMPTYF='Nothing matches these filters',EMPTYT='The catalogue grows every day. Try one of these:',EMPTYC='Clear filters';
 const nShopsOf=offs=>new Set(offs.map(o=>o.shop)).size;
 let photo=null,cur=null;
@@ -567,7 +577,7 @@ function renderFilters(){
  const shopCounts=SHOPLIST.map(s=>[s,P.filter(p=>p.offers.some(o=>o.shop===s.id)).length]).filter(x=>x[1]);
  $('#fin').innerHTML=`
  <div class="fg"><h3>Compare</h3><label class="ck"><input type="checkbox" data-act="multi" ${F.multi?'checked':''}>In 2+ shops<span>${P.filter(p=>nShopsOf(offersFor(p))>1).length}</span></label></div>
- ${(()=>{const cnt={};base.forEach(p=>{const z=new Set();offersFor(p).forEach(o=>Object.entries(o.sizes||{}).forEach(([k,v])=>{if(v)z.add(k)}));z.forEach(k=>cnt[k]=(cnt[k]||0)+1)});const ks=Object.keys(cnt).filter(k=>cnt[k]>1||F.sizes.has(k)).sort((a,b)=>szKey(a)-szKey(b));return ks.length?`<div class="fg"><h3>${SZ.h}</h3><div class="szs">${ks.map(k=>`<button data-act="size" data-v="${esc(k)}" aria-pressed="${F.sizes.has(k)}">${esc(k)}</button>`).join('')}</div><p class="szn">${SZ.n}</p></div>`:''})()}
+ ${(()=>{const cnt={};base.forEach(p=>{const z=new Set();offersFor(p).forEach(o=>Object.entries(o.sizes||{}).forEach(([k,v])=>{if(v)z.add(szMap(k).k)}));z.forEach(k=>cnt[k]=(cnt[k]||0)+1)});const ks=Object.keys(cnt).filter(k=>cnt[k]>1||F.sizes.has(k)).sort((a,b)=>szKey(a)-szKey(b));if(!ks.length)return'';const gs=SZG.map((t,i)=>[t,ks.filter(k=>szMap(k).g===i)]).filter(x=>x[1].length);return`<div class="fg"><h3>${SZ.h}</h3>${gs.map(([t,l])=>`${gs.length>1?`<p class="szg">${t}</p>`:''}<div class="szs">${l.map(k=>`<button data-act="size" data-v="${esc(k)}" aria-pressed="${F.sizes.has(k)}">${esc(k)}</button>`).join('')}</div>`).join('')}<p class="szn">${SZ.n}</p></div>`})()}
  <div class="fg"><h3>Category</h3><div class="chips">${[['','All'],...Object.entries(CATN)].map(([k,n])=>`<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${F.cat===k}">${n}</button>`).join('')}</div></div>
  <div class="fg"><h3><label for="fmax">Price up to <span id="fmaxv">${F.max>=400?'any':'€'+F.max}</span></label></h3><input type="range" id="fmax" min="40" max="400" step="10" value="${F.max}"><div class="rl"><span>€40</span><span>€400+</span></div></div>
  <div class="fg"><h3>Brand</h3>${(bl=>bl.filter((x,i)=>BALL||i<12||F.brands.has(x[0])))(count(base,p=>p.brand)).map(([b,n])=>`<label class="ck"><input type="checkbox" data-act="brand" data-v="${esc(b)}" ${F.brands.has(b)?'checked':''}>${esc(b)}<span>${n}</span></label>`).join('')}${count(base,p=>p.brand).length>12?`<button class="chip" data-act="brands" style="margin-top:6px">${BALL?'Fewer brands':'All brands ('+count(base,p=>p.brand).length+')'}</button>`:''}</div>
@@ -686,7 +696,8 @@ function renderConsent(open){const el=$('#consent');const c=C||{pref:false,ana:f
   <label><b>Partner shops</b><small>Affiliate networks set a cookie when you click to a shop, so the sale is credited to kaapa. Prices stay the same.</small><input type="checkbox" id="ck-mkt" ${c.mkt?'checked':''}></label></div>`:''}
  <div class="ckb"><button data-act="ck-reject">Reject all</button><button class="ghost" data-act="${open?'ck-save':'ck-more'}">${open?'Save choices':'Settings'}</button><button data-act="ck-accept">Accept all</button></div>`;
  el.hidden=false}
-function setConsent(pref,ana,mkt){C={v:1,pref,ana,mkt,ts:Date.now()};LS.set('kaapa-consent',C);if(pref)persist();else LS.del('kaapa-data');$('#consent').hidden=true;
+function loadGC(){if(window.__gc)return;window.__gc=1;const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://kaapa.goatcounter.com/count';document.head.appendChild(sc)}
+function setConsent(pref,ana,mkt){C={v:1,pref,ana,mkt,ts:Date.now()};LS.set('kaapa-consent',C);if(ana)loadGC();if(pref)persist();else LS.del('kaapa-data');$('#consent').hidden=true;
  toast(pref?'Saved. kaapa will remember your lists.':'Saved. Only necessary cookies are used.');renderDrawer();if($('#pd').open)renderProduct()}
 
 // ---------- photo search (in-browser colour analysis; the engine adds the SigLIP model check)
@@ -754,7 +765,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'open':if($('#dr').open)$('#dr').close();openProduct(id);break;
   case 'close':$('#pd').close();break;
   case 'fav':toggleFav(id);break;
-  case 'go':{const s=SHOPS[b.dataset.shop];if(s&&promoOf(s)){e.preventDefault();openPromo(id,b.dataset.shop)}break}
+  case 'go':{const s=SHOPS[b.dataset.shop];gcEvent('veikals/'+b.dataset.shop,(s?s.name:b.dataset.shop)+': '+(byId(id)?byId(id).brand+' '+byId(id).name:id));if(s&&promoOf(s)){e.preventDefault();openPromo(id,b.dataset.shop)}break}
   case 'copygo':copyCode(b.dataset.code).then(ok=>toast(ok?`Code ${b.dataset.code} copied. Paste it at checkout.`:'Copy the code above before checkout.'));setTimeout(()=>$('#pm').close(),300);break;
   case 'pmclose':if(b.tagName!=='A')e.preventDefault();$('#pm').close();break;
   case 'share':{const url=location.href.split('#')[0]+'#p-'+cur;if(navigator.share&&matchMedia('(hover:none)').matches){const pp=byId(cur);navigator.share({title:pp?pp.brand+' '+pp.name:'kaapa.lv',url}).catch(()=>{});break}(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied')).catch(()=>toast(url));break}
@@ -848,7 +859,7 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 <style>
 /* polish, Dec 2026 */
 .szs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}.szs button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-variant-numeric:tabular-nums}
-.szs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.szn{font-size:12px;color:var(--mute);margin:8px 0 0}
+.szs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.szn{font-size:12px;color:var(--mute);margin:8px 0 0}.szg{font-size:12px;font-weight:600;color:var(--mute);margin:12px 0 6px}.szg:first-of-type{margin-top:2px}
 .cb .szu{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
 .empty{grid-column:1/-1;display:grid;gap:10px;justify-items:start;background:var(--card);border-radius:18px;padding:22px}.empty b{font:800 20px/1.2 Unbounded,sans-serif}.empty span{color:var(--mute)}.empty .chip.clr2{background:var(--ink);color:var(--bg)}
 .savep{display:inline-block;margin:10px 0 4px;background:light-dark(#e6f4ec,#173527);color:var(--ok);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
