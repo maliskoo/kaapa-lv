@@ -62,13 +62,14 @@ SHOP_WORDS = [
     "skriešanas", "pārgājienu", "basketbola", "piegulošs", "pakapēniski sašaurināts piegriezums", "taisns piegriezums", "brīvs piegriezums",
     "big & tall", "sportland", "bikses", "cimdi", "sandales", "džemperi", "jakas", "zābaki", "treniņtērpi", "treniņtērps", "šorti",
     "zeķes", "cepure", "soma", "mugursoma", "krekls", "t-krekls", "veste", "legingi", "sportisks", "sportiska", "sportiski", "sportiskas", "zemie sporta", "laika",
+    "tipa", "platas staras", "standarta", "vaļīgs piegriezums", "brīvā laika", "taisns",
     # English shop wording
     "men's", "women's", "kid's", "kids'", "mens", "womens", "kids", "men", "women", "boys", "girls", "junior",
     "trail running", "running", "hiking", "training", "walking", "football", "low-top", "high-top", "lace up",
     "sneakers", "sneaker", "trainers", "shoes", "shoe", "hoodie", "hooded sweatshirt", "sweatshirt", "jacket", "jeans",
     "originals", "sportswear", "performance", "lifestyle",
 ]
-KEEP_UPPER = {"og", "gtx", "lx", "se", "sp", "nn", "xt", "wip", "ii", "iii", "iv", "gs", "ps", "td", "lv8", "prm", "x", "cs", "tr", "gt", "ess", "rs", "xc", "sg", "fg", "ag", "tf", "ic"}
+KEEP_UPPER = {"2e", "4e", "2a", "psv", "tdv", "og", "gtx", "lx", "se", "sp", "nn", "xt", "wip", "ii", "iii", "iv", "gs", "ps", "td", "lv8", "prm", "x", "cs", "tr", "gt", "ess", "rs", "xc", "sg", "fg", "ag", "tf", "ic"}
 NOT_CLOTHES = re.compile(r"\b(socks?|sox|zeķ\w*|zek\w*|tracksuit|treniņtērp\w*|trenintērp\w*|set|pants?|bikses|shorts?|šort\w*|sort\w*|leggings?|tights|cap|cepure|beanie|bag|soma|backpack|mugursoma|gloves?|cimdi\w*|ball|bumba|insoles?|zolīt\w*|laces|šņores|sandal\w*|slides?|čības|flip.?flops?|t-shirt|tee|krekls|top|bra|krūšturis|swim\w*|peld\w*)\b", re.I)
 WINTER = re.compile(r"\b(sniega|ziemas)\b", re.I)
 
@@ -90,7 +91,8 @@ def model_name(name: str, brand: str) -> str:
     s = re.sub(r"[´’`‘]", "'", name or "")
     s = re.sub(r"\s+", " ", re.sub(r"[®™©]", "", s)).strip()
     outside = s
-    quoted = re.findall(r"(?:^|\s)['\"“]([^'\"”]{2,60})['\"”](?=\s|$|\))", s)
+    whole = re.search(r"(?:^|\s)['\"“](.{2,60}?)['\"”]\s*$", s)  # 'AIR FORCE 1 '07' keeps its inner apostrophe
+    quoted = [whole.group(1)] if whole else re.findall(r"(?:^|\s)['\"“]([^'\"”]{2,60})['\"”](?=\s|$|\))", s)
     if quoted:  # About You puts the model in quotes: take the last quoted part
         s = quoted[-1]
         if WINTER.search(outside) and "winter" not in s.lower():
@@ -104,6 +106,8 @@ def model_name(name: str, brand: str) -> str:
     s = re.sub(r"^\s*w'\s*", "W' ", s, flags=re.I)  # Carhartt WIP women's line "W' Saledo"
     s = _strip_words(s, words_out)
     s = re.sub(r"\s+", " ", s).strip(" -·,|/()'")
+    if s.count("(") != s.count(")"):  # "Tatum 4 (GS" after the shop's size note was cut
+        s = re.sub(r"\s+", " ", s.replace("(", " ").replace(")", " ")).strip()
     if not s or N.norm_text(s) in {"w", "w'", "m", "s", "vest", "x"}:
         return ""
     shout = sum(1 for w in s.split() if w.isupper() and len(w) > 2) >= max(1, len(s.split()) // 2)
@@ -143,11 +147,34 @@ def article_code(brand: str, *texts: str) -> str:
     return a
 
 
+# Shoe models that shops list without any "shoe" word ("adidas Gazelle - Beige", "KNU SKOOL")
+SHOE_MODELS = re.compile(r"\b(gazelle|samba|spezial|campus|superstar|stan smith|forum (low|mid|high|84)|sl ?72|ozweego|ultraboost|nmd|adizero|"
+                         r"knu skool|old skool|sk8|slip-on|authentic|air force 1|air max|dunk|blazer|cortez|vomero|pegasus|p-6000|"
+                         r"(air )?jordan \d|tatum|luka \d|chuck|all star|run star|gel[- ]|gt-\d|nimbus|kayano|speedcross|xt-[46]|"
+                         r"suede|palermo|speedcat|clyde|club c|classic leather|9060|2002r|1906r|990v|530|550|574|327|480|740|"
+                         r"handball|bw army|court|retro|clog)\b", re.I)
+GARMENT = re.compile(r"\b(jacket|jaka|hood|hoodie|dzemper|džemper|sweat|fleece|jeans|džins|dzins|denim|shirt|krekl|pants|bikses|"
+                     r"shorts?|šort|vest|veste|parka|coat|tee|top|dress|kleit|skirt|svārk|socks?|zeķ|cap|cepure|bag|soma)", re.I)
+
+
 def category(name: str, url: str = "") -> str:
     """shoes | jeans | jacket | hoodie, or apparel for everything else (socks, trousers, t-shirts, bags...)."""
-    if NOT_CLOTHES.search(N.strip_accents(name or "") + " " + (name or "")):
+    both = N.strip_accents(name or "") + " " + (name or "")
+    if NOT_CLOTHES.search(both):
         return "apparel"
-    return N.guess_category(f"{name} {url}")
+    cat = N.guess_category(f"{name} {url}")
+    if cat == "apparel" and not GARMENT.search(both) and SHOE_MODELS.search(N.strip_accents(f"{name} {url}").replace("-", " ")):
+        return "shoes"
+    if cat == "apparel" and not GARMENT.search(both) and re.search(r"new balance\s*\d{3,4}", both, re.I):
+        return "shoes"
+    if cat == "jeans" and not re.search(r"jeans|denim|dzins|džins", N.strip_accents(f"{name} {url}"), re.I) and not re.search(r"levi", f"{name} {url}", re.I):
+        return "apparel"  # a bare 50x/51x number is a Levi's fit, not "New Balance 509" or a shop's size code
+    return cat
+
+
+def family(brand: str, name: str, cat: str) -> str:
+    """Colour variants of one model: same brand, model name and kind of item (a Firebird jacket is not a Firebird trouser)."""
+    return slug(f"{BRANDS.get(brand, brand)} {name} {cat}")[:60]
 
 
 def make_product(r: dict, url: str, existing_ids: set) -> tuple[dict | None, str]:
@@ -168,7 +195,7 @@ def make_product(r: dict, url: str, existing_ids: set) -> tuple[dict | None, str
     name = model_name(r.get("name", ""), brand)
     if len(name) < 2 or len(name) > 60:
         return None, "unclear model name"
-    fam = slug(f"{BRANDS.get(brand, brand)} {name}")[:50]
+    fam = family(brand, name, cat)
     pid = slug(f"{fam} {color} {color2 or ''}")[:60]
     base, i = pid, 2
     while pid in existing_ids:

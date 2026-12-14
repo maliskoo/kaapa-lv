@@ -171,3 +171,16 @@ def test_targets_rank_pages_for_products_other_shops_list():
     assert t.score("https://shop.lv/new-balance-550-white-green") == 2
     assert t.score("https://shop.lv/puma-550-socks") == 0  # "550" without the brand is not enough
     assert t.score("https://shop.lv/adidas-samba-og-b75806") == 0  # sportland already lists Samba
+
+
+def test_kinds_names_and_families():
+    from catalog import category, model_name, family
+    from matcher import normalize as N
+    assert category("adidas Gazelle - Beige | Footshop", "https://www.footshop.eu/en/727-adidas-gazelle/colour-beige") == "shoes"
+    assert category("KNU SKOOL", "https://ballzy.eu/en/product/knu-skool-vn000d6zcjk1-045-cnf") == "shoes"
+    assert category("W NSW TEE", "https://ballzy.eu/en/product/w-nsw-tee-ii4228-503-m-cnf") == "apparel"  # 503 is no Levi's fit
+    assert category("Samba OG T-Shirt") == "apparel"
+    assert model_name("Nike Sportswear Zemie brīvā laika apavi 'Air Force 1 '07'", "nike") == "Air Force 1 '07"
+    assert model_name("Jordan Tatum 4 (GS", "jordan").endswith("Tatum 4 GS")
+    assert family("adidas", "Firebird", "jacket") != family("adidas", "Firebird", "jeans")
+    assert N.same_kind("hoodie", "jacket") and not N.same_kind("shoes", "jacket") and not N.same_kind("jeans", "jacket")

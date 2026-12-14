@@ -147,11 +147,14 @@ def match(row, products):
     """Returns (product, tier, why) or (None, ...). EAN > article number > name + colour."""
     brand = N.norm_brand(row["brand"]) if row["brand"] else None
     blob = f'{row["name"]} {row["mpn"]} {row["url"]}'.upper()
+    kind = N.guess_category(f'{row["name"]} {row.get("url", "")}')
     for p in products:
         if row["ean"] and row["ean"] in p.get("eans", []):
             return p, "A", f'Same EAN barcode {row["ean"]}'
     for p in products:
         code = (p.get("code") or "").upper()
+        if brand and N.norm_brand(p["brand"]) != brand or not N.same_kind(kind, p.get("cat", "")):
+            continue
         if code and len(code) >= 5 and (code in blob or code.replace("-", "_") in blob or code.replace("-", "") in blob.replace("-", "")):
             return p, "B", f"Article number {p['code']} in the shop's product data"
     rc, rc2 = N.norm_color(row["color"] or row["name"])
@@ -159,7 +162,7 @@ def match(row, products):
         rc2 = N.norm_color(row["name"])[1] if N.norm_color(row["name"])[0] == rc else None
     rt = tokens(row["name"])
     for p in products:
-        if brand and N.norm_brand(p["brand"]) != brand:
+        if brand and N.norm_brand(p["brand"]) != brand or not N.same_kind(kind, p.get("cat", "")):
             continue
         pt = tokens(p["name"])
         nums_p, nums_r = N.model_numbers(pt), N.model_numbers(rt)

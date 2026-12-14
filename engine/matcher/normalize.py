@@ -190,12 +190,17 @@ def norm_size(raw: str, category: str) -> str | None:
     return eu_to_int.get(s)
 
 
+def same_kind(a: str, b: str) -> bool:
+    """Can a shop item of kind a be the same product as kind b? Zip hoodies are sold as jackets too."""
+    return a == b or "apparel" in (a, b) or {a, b} == {"hoodie", "jacket"}
+
+
 def guess_category(title: str) -> str:
     """shoes | jeans | jacket | hoodie | apparel. Understands English, German and Latvian shop words."""
     t = norm_text(title)
     if re.search(r"sneaker|trainer|shoe|boot|schuh|loafer|sandal|apav|kurpe|kedas|zabak|botas", t):
         return "shoes"
-    if re.search(r"jeans|denim trousers|dzins|\b50[1-9]\b|\b51[0-9]\b", t):
+    if re.search(r"jeans|denim trousers|dzins", t) or (re.search(r"levi", t) and re.search(r"\b50[1-9]\b|\b51[0-9]\b", t)):
         return "jeans"
     if re.search(r"jacket|jaka|parka|coat|metel|puffer|nuptse|vest", t):
         return "jacket"
