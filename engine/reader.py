@@ -53,7 +53,7 @@ MIN_DELAY = 3.0
 SHOP_BUDGET = 38 * 60  # seconds per shop per run (shops run side by side), so the job stays under its 75-minute limit
 REFRESH_SHARE = 0.45   # share of the day's pages for re-checking known offers; the rest finds new products
 STALE_DAYS = 30        # an offer not seen for this long is removed
-MAX_PRODUCTS = 10000   # safety cap for the automatic catalogue (about 9 MB of JSON, ~1.5 MB gzipped)
+MAX_PRODUCTS = float("inf")   # no cap on the automatic catalogue (was 6000, then 10000); watch data/products.json size
 
 SHOPS = {
     "ballzy":   dict(base="https://ballzy.eu", sitemaps=["https://ballzy.eu/en/pub/media/sitemap/en_sitemap.xml"], all_pages=True,
