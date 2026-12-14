@@ -51,5 +51,8 @@ jobs:
           git add b cenu-kritumi.html 2>/dev/null || true   # brand pages and the price-drops page
           git diff --cached --quiet && exit 0
           git commit -m "Daily prices $(date -u +%F)"
-          git pull --rebase -X theirs     # if data changed meanwhile, this run's fresh results win
-          git push
+          for i in 1 2 3 4 5; do          # another change can land meanwhile: fetch it and try again
+            git pull --rebase -X theirs && git push && exit 0
+            echo "save raced with another change, trying again ($i)"; sleep $((i * 10))
+          done
+          exit 1
