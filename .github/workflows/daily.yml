@@ -15,7 +15,7 @@ concurrency: kaapa-prices
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,11 +37,23 @@ jobs:
           else
             python engine/pipeline.py
           fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Photo fingerprints for photo search
+        continue-on-error: true   # photo search keeps the last good file if this step fails
+        timeout-minutes: 30
+        env:
+          EMBED_MINUTES: "22"
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @huggingface/transformers@3.8.1
+          node engine/embed.mjs
       - name: Save changes
         run: |
           git config user.name "kaapa-bot"
           git config user.email "kaapa-bot@users.noreply.github.com"
           git add data p sitemap.xml feed.xml
+          git add b cenu-kritumi.html 2>/dev/null || true   # brand pages and the price-drops page
           git diff --cached --quiet && exit 0
           git commit -m "Daily prices $(date -u +%F)"
           git pull --rebase -X theirs     # if data changed meanwhile, this run's fresh results win
