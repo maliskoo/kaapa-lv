@@ -294,10 +294,10 @@ def write_pages(products, updated):
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{SITE}/p/{p['id']}.html">
 {f'<meta property="og:image" content="{escape(img)}">' if img else ''}<link rel="canonical" href="{SITE}/p/{p['id']}.html"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#16110f;background:#fff}}header{{background:#9e1b32;color:#fff;padding:14px 20px}}header a{{color:#fff;font-weight:800;text-decoration:none;font-size:22px}}
+<style>body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:#16110f;background:#fff}}header{{background:#9e1b32;color:#fff;padding:14px 20px}}header a{{display:inline-block;line-height:0}}header img{{height:26px;width:auto}}
 main{{max-width:860px;margin:0 auto;padding:20px}}h1{{font-size:28px;line-height:1.15;margin:8px 0}}img{{max-width:100%;max-height:340px;display:block;margin:10px 0;object-fit:contain}}
 table{{width:100%;border-collapse:collapse;margin:16px 0}}td{{padding:10px 6px;border-top:1px solid #e8e2df}}td a{{color:#9e1b32;font-weight:700}}.cta{{display:inline-block;background:#9e1b32;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}}p{{color:#6b625f}}</style></head>
-<body><header><a href="../">kaapa</a></header><main><p>{escape(p["brand"])} · {CAT_LV.get(p["cat"], p["cat"])}</p><h1>{escape(p["brand"] + " " + p["name"])} ({escape(cl)})</h1>
+<body><header><a href="../"><img src="../logo-white.svg" alt="kaapa" width="111" height="28"></a></header><main><p>{escape(p["brand"])} · {CAT_LV.get(p["cat"], p["cat"])}</p><h1>{escape(p["brand"] + " " + p["name"])} ({escape(cl)})</h1>
 {f'<img src="{escape(img)}" alt="{escape(p["brand"] + " " + p["name"])}" referrerpolicy="no-referrer">' if img else ''}
 <p><b style="color:#9e1b32;font-size:22px">no {eur(lo)}</b> {nshops}{f" · artikula nr. {escape(p['code'])}" if p.get("code") else ""}</p>
 <table>{rows}</table><a class="cta" href="../#p-{p['id']}">Salīdzināt ar atlaižu kodiem un piegādi kaapa</a>
