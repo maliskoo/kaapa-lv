@@ -1,16 +1,16 @@
 {
 "updated": "2026-12-14",
-"count": 17,
+"count": 18,
 "items": [
+{
+"id": "gazb",
+"why": "price gap 60.49 to 109.00",
+"name": "adidas Gazelle"
+},
 {
 "id": "asics-dynablast-black-digital-grape-black",
 "why": "price gap 64.98 to 129.00",
 "name": "ASICS Dynablast"
-},
-{
-"id": "adidas-runfalcon-2-0-grey-six-iron-metallic-grey",
-"why": "price gap 29.97 to 59.99",
-"name": "adidas Runfalcon 2.0"
 },
 {
 "id": "nike-pegasus-40-women-black",
@@ -28,14 +28,14 @@
 "name": "adidas Supernova Rise 2"
 },
 {
+"id": "adidas-supernova-rise-3-white",
+"why": "price gap 75.00 to 149.00",
+"name": "adidas Supernova Rise 3"
+},
+{
 "id": "nike-v5-rnr-with-reflective-accents-white",
 "why": "price gap 51.50 to 99.99",
 "name": "Nike v5 Rnr With Reflective Accents"
-},
-{
-"id": "adidas-grand-court-3-0-white",
-"why": "price gap 28.90 to 63.00",
-"name": "adidas Grand Court 3.0"
 },
 {
 "id": "nike-unlimited-repel-hooded-versatile-un-parkas-black",
@@ -86,6 +86,11 @@
 "id": "puma-up-apparel-black",
 "why": "odd model name",
 "name": "PUMA Up"
+},
+{
+"id": "nike-pro-older-shorts-apparel-black-white",
+"why": "odd model name",
+"name": "Nike Pro Older ( ) Shorts"
 }
 ]
 }
