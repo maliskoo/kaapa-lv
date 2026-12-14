@@ -753,7 +753,7 @@ async function photoSearch(src,label){aiPct=0;photo={src,label,busy:true,match:{
  try{const im=await loadImg(src);const a=analyse(im);const R=await refsReady();const match={};
   P.forEach(p=>{const de=Math.hypot(...a.lab.map((v,i)=>v-R[p.id].lab[i]));match[p.id]={de,score:Math.max(0,Math.round(100-de*2.2))}});
   let sims=null;try{sims=await aiSims(im)}catch(e){sims=null}
-  if(sims&&Object.keys(sims).length){P.forEach(p=>{const s=sims[p.id],c=match[p.id];match[p.id]=s==null?{de:900+c.de,score:0,ai:1,none:1}:{de:(1-s)*100+c.de*.06,score:Math.max(1,Math.min(99,Math.round((s-.3)/.55*100))),ai:1}})}
+  if(sims&&Object.keys(sims).length){P.forEach(p=>{const s=sims[p.id],c=match[p.id];match[p.id]=s==null?{de:900+c.de,score:0,ai:1,none:1}:{de:(1-s)*100+c.de*.06,score:Math.max(1,Math.min(99,Math.round((s-.5)/.45*100))),ai:1}})}
   const near=Object.entries(SW).map(([k,h])=>[k,Math.hypot(...toLab(h.match(/\w\w/g).map(x=>parseInt(x,16))).map((v,i)=>v-a.lab[i]))]).sort((x,y)=>x[1]-y[1])[0][0];
   const top=Object.entries(match).sort((x,y)=>x[1].de-y[1].de)[0];
   photo={src,label,a,near,match,ai:!!sims,same:sims?0:Object.values(match).filter(m=>m.de<12).length,top:byId(top[0]),tde:top[1].de};F.sort='match';F.q='';$('#q').value='';all()}
