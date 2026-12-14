@@ -111,7 +111,7 @@
    "name": "Answear",
    "type": "web",
    "url": "https://answear.com",
-   "note": "Premium platforma. Cenas pievienosies ar partneru plūsmu.",
+   "note": "Premium modes platforma. Cenas nolasām no answear.lv.",
    "delivery": {
     "freeOver": null,
     "fee": null
@@ -130,7 +130,7 @@
     "terms": ""
    },
    "where": null,
-   "note_en": "Premium marketplace. Prices arrive with the affiliate feed."
+   "note_en": "Premium fashion marketplace. Prices read from answear.lv."
   },
   {
    "id": "yoox",
@@ -345,6 +345,216 @@
    },
    "note_en": "Sneaker and streetwear store. In-store prices need a partner feed.",
    "where_en": "Kalēju 18/20, Old Riga"
+  },
+  {
+   "id": "weekend",
+   "name": "Weekend",
+   "type": "web",
+   "url": "https://www.weekend.lv",
+   "where": "Internetā un veikalos Latvijā",
+   "note": "Latvijas apavu un apģērbu veikals. Cenas nolasām no weekend.lv.",
+   "note_en": "Latvian shoe and clothing shop. Prices read from weekend.lv.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": 0,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   },
+   "where_en": "Online and stores in Latvia"
+  },
+  {
+   "id": "eiropasapavi",
+   "name": "Eiropas Apavi",
+   "type": "web",
+   "url": "https://eiropasapavi.lv",
+   "where": null,
+   "note": "Latvijas apavu interneta veikals. Cenas nolasām no eiropasapavi.lv.",
+   "note_en": "Latvian online shoe shop. Prices read from eiropasapavi.lv.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": 0,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "eapavi",
+   "name": "Eapavi",
+   "type": "web",
+   "url": "https://eapavi.lv",
+   "where": null,
+   "note": "Apavu interneta veikals. Cenas nolasām no eapavi.lv.",
+   "note_en": "Online shoe shop. Prices read from eapavi.lv.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": 0,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "modivo",
+   "name": "Modivo",
+   "type": "web",
+   "url": "https://modivo.lv",
+   "where": null,
+   "note": "Modes platforma. Cenas nolasām no modivo.lv.",
+   "note_en": "Fashion marketplace. Prices read from modivo.lv.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": 0,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "sinsay",
+   "name": "Sinsay",
+   "type": "web",
+   "url": "https://www.sinsay.com/lv/lv/",
+   "where": "Internetā un veikalos Latvijā",
+   "note": "Apģērbu zīmols. Cenas nolasām no sinsay.com.",
+   "note_en": "Clothing brand. Prices read from sinsay.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": 0,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   },
+   "where_en": "Online and stores in Latvia"
+  },
+  {
+   "id": "house",
+   "name": "House",
+   "type": "web",
+   "url": "https://www.housebrand.com/lv/lv/",
+   "where": "Internetā un veikalos Latvijā",
+   "note": "Apģērbu zīmols. Cenas nolasām no housebrand.com.",
+   "note_en": "Clothing brand. Prices read from housebrand.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": 0,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   },
+   "where_en": "Online and stores in Latvia"
+  },
+  {
+   "id": "pigu220",
+   "name": "220.lv",
+   "type": "web",
+   "url": "https://220.lv",
+   "where": null,
+   "note": "Tirdzniecības platforma. Cenas nolasām no 220.lv.",
+   "note_en": "Marketplace. Prices read from 220.lv.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": 0,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "varuste",
+   "name": "Varuste.net",
+   "type": "web",
+   "url": "https://varuste.net/lv/",
+   "where": null,
+   "note": "Āra un sporta preču veikals. Cenas nolasām no varuste.net.",
+   "note_en": "Outdoor and sports shop. Prices read from varuste.net.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": 0,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "footshop",
+   "name": "Footshop",
+   "type": "web",
+   "url": "https://www.footshop.eu/en/",
+   "where": null,
+   "note": "Sporta apavu un ielas stila veikals. Cenas nolasām no footshop.eu.",
+   "note_en": "Sneaker and streetwear shop. Prices read from footshop.eu.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": 0,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
   }
  ]
 }

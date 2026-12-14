@@ -301,7 +301,7 @@ footer li button:hover,footer li a:hover{text-decoration:underline}
 .fbase{margin-top:32px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.8}
 </style>
 <section class="shops band" id="shops"><div class="wrap">
-  <h2>13 veikali, internetā un Rīgā</h2>
+  <h2 id="shopsh">22 veikali, internetā un Rīgā</h2>
   <p class="hint" style="margin:-6px 0 18px;max-width:70ch">Veikalu ar atzīmi „Aktuālas cenas” cenas katru rītu nolasām no to Latvijas mājaslapām. Pārējie veikali pievienosies, kad tiks pieslēgtas to preču datu plūsmas. BestSecret nav sarakstā, jo tā cenas redzamas tikai pēc pieslēgšanās.</p>
   <div class="sgrid" id="sgrid"></div>
   <div class="forshops"><div><b>Tev ir veikals?</b><p>Pievieno savas preces kaapa.lv bez maksas. Atsūti to pašu XML plūsmu, ko jau sūti uz salidzini.lv, kurpirkt.lv vai Google Shopping, un cenas atjaunosies katru rītu.</p></div><a href="mailto:oskarsmalisko@gmail.com?subject=Pievienot%20veikalu%20kaapa.lv&amp;body=Veikala%20nosaukums%3A%0APl%C5%ABsmas%20adrese%3A%0AForm%C4%81ts%20(salidzini%20%2F%20kurpirkt%20%2F%20google)%3A">Pievienot veikalu</a></div>
@@ -821,6 +821,7 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
  {const shopNames=SHOPLIST.map(x=>x.name),brands=count(P,p=>p.brand).slice(0,18).map(x=>x[0]);const items=[];const n=Math.max(shopNames.length,brands.length);for(let i=0;i<n;i++){if(shopNames[i])items.push(`<span class="it s">${esc(shopNames[i])}</span>`);if(brands[i])items.push(`<span class="it">${esc(brands[i])}</span>`)}
   const set=`<div class="set">${items.join('')}</div>`;$('#ticker').innerHTML=set+set;$('#ticker').style.setProperty('--dur',Math.max(40,items.length*2.4)+'s')}
  {const el=$('#stamp'),txt=el.textContent,m=txt.match(/^[\d\s\u00a0.,]*\d/);if(m&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const N=P.length,t0=performance.now(),rest=txt.slice(m[0].length);const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString(LANG==='lv'?'lv-LV':'en-GB')+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
+ {const n=SHOPLIST.length;$('#shopsh').textContent=LANG==='lv'?`${n} ${n%10===1&&n%100!==11?'veikals':'veikali'}, internetā un Rīgā`:`${n} shops, online and in Riga`}
  $('#sgrid').innerHTML=SHOPLIST.map(s=>{const live=P.some(p=>p.offers.some(o=>o.shop===s.id));return`<div><b>${esc(s.name)}</b><span class="st ${live?'live':s.type==='store'?'store':''}">${live?'Aktuālas cenas':s.type==='store'?'Veikals Rīgā':'Drīzumā'}</span><p>${esc(s.note)}</p>${s.where?`<small>${esc(s.where)}</small>`:''}</div>`}).join('');
  SUGG=shuffle(POOL.filter(t=>hits(t)>0));if(SUGG.length<5)SUGG=shuffle(POOL);renderQuick();
  renderDeals();all();renderForYou();route();

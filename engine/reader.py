@@ -66,6 +66,17 @@ SHOPS = {
                      product=r"^https://www\.mysport\.lv/[^?#]+\.html$", render="static"),
     "sportland": dict(base="https://sportland.lv", sitemaps=["https://sportland.lv/media/sitemap_LV.xml"],
                       product=r"^https://sportland\.lv/product/[^?#]+$", render="browser"),
+    # shops found automatically: sitemaps from robots.txt, any page with schema.org Product data counts
+    "weekend":   dict(base="https://www.weekend.lv", sitemaps="robots", render="auto"),
+    "eiropasapavi": dict(base="https://eiropasapavi.lv", sitemaps="robots", render="auto"),
+    "eapavi":    dict(base="https://eapavi.lv", sitemaps="robots", render="auto"),
+    "modivo":    dict(base="https://modivo.lv", sitemaps="robots", render="auto"),
+    "answear":   dict(base="https://answear.lv", sitemaps="robots", render="auto"),
+    "sinsay":    dict(base="https://www.sinsay.com", sitemaps="robots", render="auto", path="/lv/lv/"),
+    "house":     dict(base="https://www.housebrand.com", sitemaps="robots", render="auto", path="/lv/lv/"),
+    "pigu220":   dict(base="https://220.lv", sitemaps="robots", render="auto"),
+    "varuste":   dict(base="https://varuste.net", sitemaps="robots", render="auto", path="/lv/"),
+    "footshop":  dict(base="https://www.footshop.eu", sitemaps="robots", render="auto", path="/en/", all_pages=True),
     "zalando":  dict(base="https://www.zalando.lv", sitemaps=[], delay=9,
                      search=["https://www.zalando.lv/apavi/?q={q}", "https://www.zalando.lv/apgerbs/?q={q}"],
                      product=r"^https://www\.zalando\.lv/[a-z0-9-]+-[a-z0-9]{9}-[a-z0-9]{3}\.html$", render="static"),
@@ -151,6 +162,7 @@ class Polite:
 
 
 _lock = threading.Lock()
+_browser_slots = threading.Semaphore(3)
 
 
 def log(shop, msg):
@@ -379,9 +391,19 @@ def sitemap_urls(polite, url, depth=0, budget=[0]):
 
 def discover(shop, cfg, polite, families, seen):
     found = {}
-    pat = re.compile(cfg["product"])
-    if cfg.get("sitemaps"):
-        for sm in cfg["sitemaps"]:
+    host = re.escape(re.sub(r"^https?://", "", cfg["base"]))
+    pat = re.compile(cfg.get("product") or rf"^https?://{host}{re.escape(cfg.get('path', '/'))}[^?#]*[a-z0-9][^?#]*$", re.I)
+    sitemaps = cfg.get("sitemaps") or []
+    if sitemaps == "robots":  # the shop lists its sitemaps in robots.txt
+        try:
+            sitemaps = list(dict.fromkeys(polite.rp.site_maps() or []))
+        except Exception:
+            sitemaps = []
+        if not sitemaps:
+            sitemaps = [cfg["base"] + "/sitemap.xml"]
+        log(shop, f"sitemaps from robots.txt: {len(sitemaps)}")
+    if sitemaps:
+        for sm in sitemaps[:6]:
             extra = {}
             for u in sitemap_urls(polite, sm, budget=[0]):
                 if polite.out_of_time() or len(extra) > 20000:
@@ -439,6 +461,18 @@ def run(shops, max_pages):
         results = []
         browser = Browser() if cfg["render"] == "browser" else None  # one browser per shop thread
         fetch = (lambda u: browser.html(polite, u)) if browser else polite.get
+        static_misses = [0]
+
+        def maybe_switch(html, r):
+            """render="auto": if plain pages carry no product data, read the rest with a browser (max 3 at once)."""
+            nonlocal browser, fetch
+            if cfg["render"] != "auto" or browser is not None:
+                return
+            static_misses[0] = 0 if r else static_misses[0] + (1 if isinstance(html, str) else 0)
+            if static_misses[0] >= 8 and _browser_slots.acquire(blocking=False):
+                log(shop, "pages need JavaScript: switching to the browser")
+                browser = Browser()
+                fetch = (lambda u: browser.html(polite, u))
 
         refresh_cap = int(max_pages * REFRESH_SHARE)
         refresh_deadline = polite.deadline - SHOP_BUDGET * (1 - REFRESH_SHARE)
@@ -469,6 +503,7 @@ def run(shops, max_pages):
                 cat = fam_products[0]["cat"] if fam_products else N.guess_category(u)
                 html = fetch(u)
                 r = parse_page(html, u, cat)
+                maybe_switch(html, r)
                 if not r:
                     s["unreadable"] = s.get("unreadable", 0) + 1
                     if s["unreadable"] <= 2:
@@ -496,6 +531,8 @@ def run(shops, max_pages):
                 s["new"] += 1
         if browser:
             browser.close()
+            if cfg["render"] == "auto":
+                _browser_slots.release()
         s["blocked"] = polite.blocks >= 2
         s["pages"] = polite.count
         stats[shop] = s
