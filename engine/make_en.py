@@ -188,6 +188,7 @@ EXTRA = [
     ('data-shop="${esc(best.shop)}">Uz veikalu</a></div>`;','data-shop="${esc(best.shop)}">Go to shop</a></div>`;'),
     ('data-shop="${esc(best.shop)}">Uz veikalu ${esc(shopOf(best).name)} <span','data-shop="${esc(best.shop)}">Go to ${esc(shopOf(best).name)} <span'),
     ("const LIVEMSG='Cenas atjauninātas: %n preces no %s veikaliem';","const LIVEMSG='Prices updated: %n items from %s shops';"),
+    ("FSR={brand:'Meklēt zīmolu',shop:'Meklēt veikalu',none:'Nekas neatbilst'}","FSR={brand:'Search brands',shop:'Search shops',none:'No match'}"),
     ("SZG=['Apģērbs','Apavi','Džinsi, jostasvieta','Citi']","SZG=['Clothing','Shoes','Jeans, waist','Other']"),
     ("const SZ={h:'Izmērs',n:'Rādām preces, kurām izvēlētais izmērs ir pieejams. Preces bez izmēru datiem paliek sarakstā beigās.',u:'Izmērs jāpārbauda veikalā',a:'Izmērs '};","const SZ={h:'Size',n:'Showing items with your size in stock. Items without size data stay at the end of the list.',u:'Check the size at the shop',a:'Size '};"),
     ("toLocaleString('lv-LV')", "toLocaleString('en-GB')"),
