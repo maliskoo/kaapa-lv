@@ -7,6 +7,8 @@ on:
     - cron: "23 14 * * *"        # 16:23 Riga time: second daily pass, more shops and prices
     - cron: "41 2 * * 1"        # Mondays: also check that shop links still work
     - cron: "41 5 * * *"        # 07:41 Riga: backup, runs only if the morning run did not happen (GitHub sometimes drops scheduled runs)
+    - cron: "23 8 * * *"        # 10:23 Riga: extra pass, more shop pages read
+    - cron: "47 19 * * *"       # 21:47 Riga: extra pass, more shop pages read
   workflow_dispatch:
   push:
     paths: ["data/feeds.json", "engine/**"]
