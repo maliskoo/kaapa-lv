@@ -26,8 +26,17 @@ BRANDS = {
     "fila": "FILA", "kappa": "Kappa", "ellesse": "Ellesse", "stone island": "Stone Island", "stussy": "Stüssy",
     "dickies": "Dickies", "wrangler": "Wrangler", "lee": "Lee", "g-star": "G-Star RAW", "diesel": "Diesel",
     "jack & jones": "Jack & Jones", "jack jones": "Jack & Jones", "under armour": "Under Armour", "guess": "GUESS",
+    # sold by several Latvian shops at once (Eapavi, Modivo, Weekend, Sportland, MySport, About You), so they add comparisons
+    "skechers": "Skechers", "ecco": "ECCO", "merrell": "Merrell", "brooks": "Brooks", "geox": "Geox", "tamaris": "Tamaris",
+    "rieker": "Rieker", "viking": "Viking", "reima": "Reima", "icepeak": "Icepeak", "4f": "4F", "hummel": "Hummel",
+    "diadora": "Diadora", "superdry": "Superdry", "pepe jeans": "Pepe Jeans", "tommy jeans": "Tommy Jeans", "lyle & scott": "Lyle & Scott",
+    "fred perry": "Fred Perry", "peak performance": "Peak Performance", "keen": "KEEN", "salewa": "Salewa", "craft": "Craft",
+    "clarks": "Clarks", "onitsuka tiger": "Onitsuka Tiger", "joma": "Joma", "umbro": "Umbro", "le coq sportif": "Le Coq Sportif",
+    "jack wolfskin": "Jack Wolfskin", "gant": "GANT", "kangol": "Kangol", "mammut": "Mammut", "arc'teryx": "Arc'teryx",
+    "arcteryx": "Arc'teryx", "rossignol": "Rossignol", "didriksons": "Didriksons", "luhta": "Luhta", "rukka": "Rukka",
+    "lenne": "Lenne", "kuoma": "Kuoma", "calvin klein jeans": "Calvin Klein", "polo ralph lauren": "Ralph Lauren", "ellesse ": "Ellesse",
 }
-CANON = {"carhartt": "carhartt wip", "levi's": "levis", "dr martens": "dr. martens", "jack jones": "jack & jones", "boss": "hugo boss"}
+CANON = {"arcteryx": "arc'teryx", "calvin klein jeans": "calvin klein", "polo ralph lauren": "ralph lauren", "ellesse ": "ellesse", "carhartt": "carhartt wip", "levi's": "levis", "dr martens": "dr. martens", "jack jones": "jack & jones", "boss": "hugo boss"}
 SUPPORTED = ("shoes", "jeans", "jacket", "hoodie", "apparel")
 
 

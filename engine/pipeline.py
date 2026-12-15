@@ -155,6 +155,52 @@ def name_numbers(name):
     return {re.sub(r"\.0$", "", n).lstrip("0") or "0" for n in re.findall(r"\d+(?:\.\d+)?", t)}
 
 
+CODE_RX = re.compile(r"\b([A-Z]{1,3}\d{4,6}(?:[-_ ]?\d{3})?|\d{6}[-_]\d{3}|[A-Z]{2}\d{4}[A-Z]?\d{0,3})\b")
+
+
+def article_codes(p):
+    """Maker's article codes seen in a product's data and in the shops' titles and addresses ("DD8959-100", "JQ5859")."""
+    out = set()
+    if p.get("code"):
+        out.add(re.sub(r"[^A-Z0-9]", "", p["code"].upper()))
+    for o in p["offers"]:
+        for t in (o.get("title", ""), (o.get("url") or "").upper().replace("-", " ").replace("_", " ")):
+            for m in CODE_RX.findall((t or "").upper()):
+                c = re.sub(r"[^A-Z0-9]", "", m)
+                if len(c) >= 6 and re.search(r"\d{4}", c):
+                    out.add(c)
+    return out
+
+
+def merge_same_code(products):
+    """One product per item: two kaapa products with the same article code, brand, kind and colour become one."""
+    groups = {}
+    for p in products:
+        if not p["offers"]:
+            continue
+        for c in article_codes(p):
+            groups.setdefault((c, N.norm_brand(p.get("brand", "")), p.get("cat", ""), N.norm_color(p.get("color", ""))[0]), []).append(p)
+    gone, merged = set(), 0
+    for key, ps in groups.items():
+        ps = list({id(p): p for p in ps if id(p) not in gone}.values())
+        if len(ps) < 2 or not key[3]:
+            continue
+        ps.sort(key=lambda p: (-len({o["shop"] for o in p["offers"]}), p["id"]))
+        keep = ps[0]
+        for other in ps[1:]:
+            have = {o["shop"]: o for o in keep["offers"]}
+            for o in other["offers"]:
+                if o["shop"] not in have:
+                    o = dict(o, match="B", why=f"Article number {key[0]} in the shop's data")
+                    keep["offers"].append(o)
+                    have[o["shop"]] = o
+            gone.add(id(other))
+            merged += 1
+    if merged:
+        print(f"merged {merged} products that had the same article number and colour")
+    return [p for p in products if id(p) not in gone]
+
+
 def gen_numbers(name):
     """Stand-alone generation / model numbers ("Novablast 5", "Air Max 90", "Grand Court 3.0"), not parts of article codes
     ("DD1503 118", "1012C010"), pack counts ("3 pāri") or design names ("3-Stripes", "1-Piece")."""
@@ -682,6 +728,7 @@ def main(argv=None):
         p["offers"] = keep
     if dropped:
         print(f"removed {dropped} shop listings that are another model or generation")
+    products = merge_same_code(products)
     from ptypes import type_and_style, GROUPS, gender
     shoe_types = set(GROUPS[0][1])
     fix = {"jakas": "jacket", "dzemperi": "hoodie", "dzinsi": "jeans"}
