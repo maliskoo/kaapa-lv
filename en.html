@@ -472,6 +472,9 @@ dialog.dr{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%)}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+// A reload opens at the top. The browser would otherwise put you back at your old place while the list is still loading,
+// and on the short half-loaded page that place is the footer. A shared product link (#p-...) still opens that product.
+try{history.scrollRestoration='manual'}catch(e){}if(!/^#p-/.test(location.hash)){if(location.hash&&location.hash!=='#promo-demo')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}scrollTo(0,0)}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -649,7 +652,7 @@ function renderFilters(){
  <div class="fg"><h3>Colour</h3><div class="sws">${Object.entries(cC).concat([...F.colors].filter(c=>!cC[c]).map(c=>[c,0])).sort((a,b)=>b[1]-a[1]).map(([c])=>`<button data-act="color" data-v="${esc(c)}" aria-pressed="${F.colors.has(c)}"><span style="background:${SW[c]||'#ccc'}"></span>${esc(c)}</button>`).join('')}</div></div>
  <div class="fg"><h3>Shops with prices</h3>${shopCounts.map(([s,n])=>`<label class="ck"><input type="checkbox" data-act="shop" data-v="${esc(s.id)}" ${F.shops.has(s.id)?'checked':''}>${esc(s.name)}<span>${n}</span></label>`).join('')}<p class="hint" style="margin-top:6px">More shops appear as their feeds connect.</p></div>
  <div class="fg"><label class="ck"><input type="checkbox" data-act="sale" data-v="1" ${F.sale?'checked':''}>Real discounts only</label></div>`;collapseFilters();
- if(key){const el=$('#fin').querySelector(key);if(el)el.focus()}
+ if(key){const el=$('#fin').querySelector(key);if(el)el.focus({preventScroll:true})}
 }
 // ---------- render: results
 function renderGrid(){
@@ -687,7 +690,10 @@ function renderForYou(){const sec=$('#foryou');if(!sec)return;const H=D.hist;if(
  $('#fyrow').innerHTML=rows.map(({p,offs,best,bd})=>`<button class="dcard" data-act="open" data-id="${esc(p.id)}">${pic(p)}<span><small>${esc(p.brand)}, ${esc(col(p.color))}</small><b>${esc(p.name)}</b><em>${eur(bd)}</em><small>${esc(shopOf(best).name)}${offs.length>1?(lv?`, ${offs.length} veikali`:`, ${offs.length} shops`):''}</small></span></button>`).join('');
  sec.hidden=false}
 function counts(){$('#nsaved').textContent=D.fav.length||'';const hit=D.alerts.filter(a=>alertNow(a)<=a.target).length;$('#nalerts').textContent=D.alerts.length?(hit?`${hit}!`:D.alerts.length):''}
-function all(){SHOWN=48;renderFilters();renderGrid();renderPhoto();counts()}
+// After a filter change the list gets shorter: if you were scrolled into the results, land on the top of the new results
+// instead of wherever the shorter page ends. Price refreshes in the background (live) keep your place exactly.
+function all(live){const y=scrollY,b=$('#browse'),t0=b?b.getBoundingClientRect().top:1;SHOWN=48;renderFilters();renderGrid();renderPhoto();counts();
+ if(live)scrollTo(0,y);else if(t0<0&&b)scrollTo(0,Math.max(0,b.getBoundingClientRect().top+scrollY-(($('header')||{}).offsetHeight||0)-8))}
 
 // ---------- product dialog
 function openProduct(id){const p=byId(id);if(!p)return;if(LISTMODE&&!p._full){fullOf(p).catch(()=>{p._full=true}).then(()=>openProduct(id));return}remember('v',id);cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();d.scrollTop=0;$('#pdin').scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0;$('#pdin').scrollTop=0});if(location.hash!=='#p-'+id)location.hash='p-'+id}
@@ -956,7 +962,7 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
  // live numbers: a small check every 5 minutes and when the tab is opened again; new prices load without a page reload
  let liveBusy=false;const liveCheck=async()=>{if(liveBusy||document.hidden||!META.built)return;liveBusy=true;try{const st=await getJSON('data/stats.json');
   if(st.built&&st.built!==META.built){const[pj,hj]=await Promise.all([loadList(),getJSON('data/history.json').catch(()=>HIST)]);
-   P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;HIST=hj||{};const[n,ns]=setStamp();all();if($('#pd').open&&byId(cur))openProduct(cur);
+   P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;HIST=hj||{};const[n,ns]=setStamp();all(true);if($('#pd').open&&byId(cur))openProduct(cur);
    toast(LIVEMSG.replace('%n',n.toLocaleString('en-GB')).replace('%s',ns))}}catch(e){}finally{liveBusy=false}};
  setInterval(liveCheck,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveCheck()});
  const heroHTML=hp=>{const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);return`<div class="swap">${pic(hp)}<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)}, ${esc(hp.color)}</div>${o.slice(0,4).map((y,i)=>`<div class="${!i&&!ROLL?'w':''}" data-best="${i?0:1}"><span>${esc(shopOf(y.x).name)}</span><b data-v="${y.t}">${eur(y.t)}</b></div>`).join('')}</div></div>`};
