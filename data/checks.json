@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-15",
-"count": 27,
+"count": 28,
 "items": [
 {
 "id": "gazb",
@@ -136,6 +136,11 @@
 "id": "new-balance-furon-pro-v7-fg-2e-width-soccer-cleats-sf3fz75-d",
 "why": "odd model name",
 "name": "New Balance Furon Pro v7+ FG (2e Width) Soccer Cleats SF3FZ75 Dzeltens"
+},
+{
+"id": "new-balance-80-sneakers-briva-laika-apavi-shoes-beige",
+"why": "odd model name",
+"name": "New Balance 80"
 }
 ]
 }
