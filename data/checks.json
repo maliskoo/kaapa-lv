@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-14",
+"updated": "2026-12-15",
 "count": 20,
 "items": [
 {
@@ -36,11 +36,6 @@
 "id": "nike-v5-rnr-with-reflective-accents-white",
 "why": "price gap 51.50 to 99.99",
 "name": "Nike v5 Rnr With Reflective Accents"
-},
-{
-"id": "adidas-court-3-0-black",
-"why": "price gap 34.90 to 90.99",
-"name": "adidas Court 3.0"
 },
 {
 "id": "nike-unlimited-repel-hooded-versatile-un-parkas-black",
@@ -101,6 +96,11 @@
 "id": "nike-lightweight-no-show-3-pair-socks-apparel-black",
 "why": "odd model name",
 "name": "Nike Lightweight No-Show (3 Pair) Socks"
+},
+{
+"id": "new-balance-we-hoodie-black",
+"why": "odd model name",
+"name": "New Balance WE"
 }
 ]
 }
