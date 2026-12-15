@@ -115,3 +115,34 @@ def type_and_style(cat: str, texts: list[str], sizes=None) -> tuple[str, str]:
         sporty = typ in SPORT_TYPES or SPORT.search(ts)
     style = "sport" if sporty else "casual"
     return typ, style
+
+
+# Who it is for. Kids first ("Kids", "GS", "Bērnu"), then women / men; both or "unisex" -> unisex.
+KIDS = re.compile(r"bernu|berniem|bernie|\bkids?\b|\bjunior\b|\bjr\b|\bgs\b|\bps\b|\btd\b|toddler|\bbaby\b|youth|детск|kinder|"
+                  r"big kid|little kid|zenu|meitenem|meitenu|puikam|zeniem|\bgirls?\b|\bboys?\b|\bteen")
+WOMEN = re.compile(r"sieviesu|sievietem|sievietes|\bwomen|\bwomens\b|\bwmns\b|ladies|damen|женск|\bher\b|\bfemale")
+MEN = re.compile(r"viriesu|virietem|viriesiem|\bmen\b|\bmens\b|herren|мужск|\bhis\b|\bmale\b")
+
+
+def gender(texts, sizes=None, cat="") -> str:
+    """"kids", "women", "men", "unisex" or "" from the shops' titles, addresses and category paths, and the sizes sold."""
+    t = BRAND_NOISE.sub(" ", " " + " ".join(_norm(x) for x in texts if x) + " ")
+    if KIDS.search(t):
+        return "kids"
+    w, m = bool(WOMEN.search(t)), bool(MEN.search(t))
+    w = w or any(re.match(r"\s*w\s", _norm(x)) for x in texts if x)  # Ballzy: "W NIKE AIR MAX 95"
+    nums = []
+    for z in sizes or []:
+        try:
+            nums.append(float(str(z).replace(",", ".")))
+        except ValueError:
+            pass
+    shoe = [n for n in nums if 15 <= n <= 50]
+    if cat == "shoes" and len(shoe) >= 3 and not (w or m):
+        if max(shoe) <= 36:
+            return "kids"
+        if min(shoe) <= 38 and max(shoe) >= 44:
+            return "unisex"  # sold from small women's to large men's sizes
+    if "unisex" in t or (w and m):
+        return "unisex"
+    return "women" if w else "men" if m else ""

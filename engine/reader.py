@@ -361,7 +361,23 @@ def parse_page(html, url, cat="shoes"):
                 break
         if prod:
             break
-    r = dict(name="", brand="", price=None, currency="EUR", image="", gtin="", mpn="", color="", sizes={}, in_stock=None)
+    r = dict(name="", brand="", price=None, currency="EUR", image="", gtin="", mpn="", color="", sizes={}, in_stock=None, crumbs="")
+    crumbs = []  # the shop's own category path ("Sievietēm > Apavi > Kedas"): who it is for and what kind of item
+    for block in LD_RE.findall(html):
+        try:
+            data = json.loads(block.strip())
+        except Exception:
+            continue
+        for d in _walk(data):
+            if "BreadcrumbList" in _types(d):
+                for li in d.get("itemListElement") or []:
+                    nm = li.get("name") or (li.get("item") or {}).get("name") if isinstance(li, dict) else ""
+                    if nm and str(nm) not in crumbs:
+                        crumbs.append(str(nm))
+            aud = d.get("audience") if isinstance(d, dict) else None
+            if isinstance(aud, dict) and aud.get("suggestedGender"):
+                crumbs.append(str(aud["suggestedGender"]))
+    r["crumbs"] = unescape(" > ".join(crumbs))[:300]
     if prod:
         r["name"] = unescape(str(prod.get("name") or ""))
         b = prod.get("brand")
@@ -429,7 +445,7 @@ def parse_page(html, url, cat="shoes"):
     return r
 
 
-GQL_FIELDS = ("id sku name meta_title stock_status small_image{url} "
+GQL_FIELDS = ("id sku name meta_title stock_status small_image{url} categories{url_path} "
               "price_range{minimum_price{regular_price{value} final_price{value}}} "
               "... on ConfigurableProduct{configurable_options{attribute_code values{label value_index}} "
               "variants{attributes{code value_index} product{sku stock_status}}}")
@@ -466,7 +482,8 @@ def gql_record(it, cat):
             if z:
                 sizes[z] = avail or sizes.get(z, False)
     in_stock = it.get("stock_status") == "IN_STOCK"
-    return dict(name=name, brand=canon_brand("", name) or "", price=round(price, 2), old=round(regular, 2) if regular > price + 0.01 else None,
+    crumbs = " ".join(sorted({c["url_path"] for c in it.get("categories") or [] if isinstance(c, dict) and c.get("url_path")}))[:300]
+    return dict(crumbs=crumbs, name=name, brand=canon_brand("", name) or "", price=round(price, 2), old=round(regular, 2) if regular > price + 0.01 else None,
                 currency="EUR", image=((it.get("small_image") or {}).get("url") or ""), gtin="", mpn=mpn, color=color,
                 sizes=sizes, in_stock=in_stock)
 
@@ -764,10 +781,10 @@ def run(shops, max_pages):
                             log(shop, f"not added ({reason}): {r['brand']!r} {r['name'][:60]!r} colour={r['color']!r}")
                         st["nomatch"][u] = TODAY
                         continue
-                    results.append(("create", np_, dict(shop=shop, title=r["name"], url=u, match="N", why="Read from the shop's page"), r, row))
+                    results.append(("create", np_, dict(shop=shop, title=r["name"], url=u, match="N", why="Read from the shop's page", crumbs=r.get("crumbs", "")), r, row))
                     s["created"] = s.get("created", 0) + 1
                     continue
-                results.append(("new", p, dict(shop=shop, title=r["name"], url=u, match=tier, why=why), r, row))
+                results.append(("new", p, dict(shop=shop, title=r["name"], url=u, match=tier, why=why, crumbs=r.get("crumbs", "")), r, row))
                 s["new"] += 1
         if browser:
             browser.close()
@@ -838,7 +855,7 @@ def run(shops, max_pages):
             p["offers"].append(o)
         if o.get("price") and r["price"] != o["price"] and o.get("ref") and r["price"] >= o["ref"]:
             o["ref"] = None
-        o.update(price=r["price"], checked=TODAY, how="reader", title=r["name"] or o.get("title", ""))
+        o.update(price=r["price"], checked=TODAY, how="reader", title=r["name"] or o.get("title", ""), crumbs=r.get("crumbs") or o.get("crumbs", ""))
         if r["in_stock"] is not None:
             o["inStock"] = r["in_stock"]
         if r["sizes"]:

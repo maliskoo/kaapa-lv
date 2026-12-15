@@ -453,7 +453,7 @@ BUILT = __import__("datetime").datetime.now(__import__("datetime").timezone.utc)
 
 SHARDS = 64
 SLIM_OFFER = ("shop", "price", "ref", "refType", "sizes", "inStock")
-SLIM_PRODUCT = ("id", "fam", "brand", "name", "cat", "sub", "style", "color", "hex", "code", "image")
+SLIM_PRODUCT = ("id", "fam", "brand", "name", "cat", "sub", "style", "gender", "color", "hex", "code", "image")
 
 
 def shard_of(pid):
@@ -666,17 +666,18 @@ def main(argv=None):
         p["offers"] = keep
     if dropped:
         print(f"removed {dropped} shop listings that are another model or generation")
-    from ptypes import type_and_style, GROUPS
+    from ptypes import type_and_style, GROUPS, gender
     shoe_types = set(GROUPS[0][1])
     fix = {"jakas": "jacket", "dzemperi": "hoodie", "dzinsi": "jeans"}
     for p in products:  # practical type (kedas, šorti, ...) and style (sport / casual) for browsing
         if not p["offers"]:
             continue
-        texts = [p.get("name", ""), p.get("brand", "")] + [o.get("title", "") for o in p["offers"]] + [o.get("url", "") for o in p["offers"]]
+        texts = [p.get("name", ""), p.get("brand", "")] + [o.get("title", "") for o in p["offers"]] + [o.get("url", "") for o in p["offers"]] + [o.get("crumbs", "") for o in p["offers"]]
         sizes = {k for o in p["offers"] for k in (o.get("sizes") or {})}
         p["sub"], p["style"] = type_and_style(p["cat"], texts, sizes)
         if p["cat"] == "apparel":  # an item the broad sorting left among "other": put it where people look for it
             p["cat"] = "shoes" if p["sub"] in shoe_types else fix.get(p["sub"], "apparel")
+        p["gender"] = gender(texts, sizes, p["cat"])
     pj["products"] = products
     pj["built"] = BUILT
     live = {p["id"] for p in products}
