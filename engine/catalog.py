@@ -34,9 +34,19 @@ BRANDS = {
     "clarks": "Clarks", "onitsuka tiger": "Onitsuka Tiger", "joma": "Joma", "umbro": "Umbro", "le coq sportif": "Le Coq Sportif",
     "jack wolfskin": "Jack Wolfskin", "gant": "GANT", "kangol": "Kangol", "mammut": "Mammut", "arc'teryx": "Arc'teryx",
     "arcteryx": "Arc'teryx", "rossignol": "Rossignol", "didriksons": "Didriksons", "luhta": "Luhta", "rukka": "Rukka",
-    "lenne": "Lenne", "kuoma": "Kuoma", "calvin klein jeans": "Calvin Klein", "polo ralph lauren": "Ralph Lauren", "ellesse ": "Ellesse",
+    "lenne": "Lenne", "kuoma": "Kuoma",
+    # everyday fashion sold by several of the same shops (Weekend, Modivo, About You, Zalando)
+    "only": "ONLY", "only & sons": "Only & Sons", "vero moda": "VERO MODA", "selected homme": "SELECTED", "selected femme": "SELECTED",
+    "vila": "VILA", "pieces": "Pieces", "noisy may": "Noisy May", "name it": "name it", "jjxx": "JJXX", "mango": "MANGO",
+    "hugo": "HUGO", "michael kors": "Michael Kors", "armani exchange": "Armani Exchange", "emporio armani": "Emporio Armani",
+    "ea7": "EA7 Emporio Armani", "liu jo": "Liu Jo", "desigual": "Desigual", "marc o'polo": "Marc O'Polo", "marc opolo": "Marc O'Polo",
+    "s.oliver": "s.Oliver", "esprit": "Esprit", "mavi": "Mavi", "replay": "Replay", "scotch & soda": "Scotch & Soda",
+    "barbour": "Barbour", "woolrich": "Woolrich", "karl lagerfeld": "Karl Lagerfeld", "dkny": "DKNY", "tom tailor": "Tom Tailor",
+    "jack wills": "Jack Wills", "new era": "New Era", "von dutch": "Von Dutch", "converse x": "Converse", "lindex": "Lindex",
+    "trussardi": "Trussardi", "versace jeans couture": "Versace Jeans Couture", "moschino": "Moschino", "love moschino": "Love Moschino",
+    "pinko": "Pinko", "twinset": "Twinset", "max mara": "Max Mara", "weekend max mara": "Max Mara", "morgan": "Morgan", "calvin klein jeans": "Calvin Klein", "polo ralph lauren": "Ralph Lauren", "ellesse ": "Ellesse",
 }
-CANON = {"arcteryx": "arc'teryx", "calvin klein jeans": "calvin klein", "polo ralph lauren": "ralph lauren", "ellesse ": "ellesse", "carhartt": "carhartt wip", "levi's": "levis", "dr martens": "dr. martens", "jack jones": "jack & jones", "boss": "hugo boss"}
+CANON = {"arcteryx": "arc'teryx", "calvin klein jeans": "calvin klein", "polo ralph lauren": "ralph lauren", "marc opolo": "marc o'polo", "selected femme": "selected homme", "weekend max mara": "max mara", "converse x": "converse", "ellesse ": "ellesse", "carhartt": "carhartt wip", "levi's": "levis", "dr martens": "dr. martens", "jack jones": "jack & jones", "boss": "hugo boss"}
 SUPPORTED = ("shoes", "jeans", "jacket", "hoodie", "apparel")
 
 
@@ -48,9 +58,24 @@ def canon_brand(raw: str, name: str = "") -> str | None:
             continue
         for k in sorted(BRANDS, key=len, reverse=True):
             nk = N.norm_text(k)
-            if b == nk or b.startswith(nk + " ") or (text is name and (" " + nk + " ") in (" " + N.norm_text(name) + " ")):
+            if b == nk or b.startswith(nk + " "):
                 return CANON.get(k, k)
+        if text is name:  # brand somewhere in the name: the one named first wins ("3 pieces socks Nike" is Nike)
+            t = " " + N.norm_text(name) + " "
+            hits = []
+            for k in BRANDS:
+                nk = N.norm_text(k)
+                i = t.find(" " + nk + " ")
+                if i >= 0 and (i == 0 or nk not in WORD_BRANDS):  # brands that are also everyday words only count first
+                    hits.append((i, -len(nk), k))
+            if hits:
+                return CANON.get(min(hits)[2], min(hits)[2])
     return None
+
+
+# Brand names that are also ordinary words in shop titles ("only", "pieces", "mango"): they count only at the start of a title.
+WORD_BRANDS = {"only", "pieces", "vila", "mango", "morgan", "name it", "hugo", "lee", "craft", "keen", "viking", "on running",
+               "champion", "replay", "boss", "esprit", "kappa", "umbro"}
 
 
 _BRAND_URL_RX = re.compile(r"(?:^|[/_-])(?:" + "|".join(sorted({re.escape(re.sub(r"[^a-z0-9]+", "-", N.norm_text(k)).strip("-"))

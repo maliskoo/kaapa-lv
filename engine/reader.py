@@ -59,7 +59,7 @@ SHOPS = {
     "ballzy":   dict(base="https://ballzy.eu", sitemaps=["https://ballzy.eu/en/pub/media/sitemap/en_sitemap.xml"], all_pages=True,
                      product=r"^https://ballzy\.eu/en/(product/)?[a-z0-9-]+-cnf(\.html)?$", render="static"),
     "aboutyou": dict(base="https://www.aboutyou.lv", sitemaps=["https://www.aboutyou.lv/sitemap/lv/sitemap-index.xml"],
-                     product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="browser"),
+                     product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="auto"),   # plain pages carry the Product data; browser only if they stop
     "aio":      dict(base="https://aio.lv", sitemaps=["https://aio.lv/export/sitemap.xml"],
                      product=r"^https://aio\.lv/(lv/|en/|ru/)?product--[^?#]+$", render="static"),
     "mysport":  dict(base="https://www.mysport.lv", sitemaps=["https://www.mysport.lv/media/sitemap_lv.xml"],
@@ -555,10 +555,13 @@ class Targets:
 
     def __init__(self, products, shop):
         self.first = {}
+        self.brands = {}   # brand address words -> how many products other shops list from it
         for p in products:
             if any(o["shop"] == shop for o in p["offers"]) or not p["offers"]:
                 continue
             brand = slug(p.get("brand") or "")
+            if brand:
+                self.brands[brand] = self.brands.get(brand, 0) + 1
             for kind, text in (("code", p.get("code") or ""), ("name", p.get("name") or "")):
                 toks = tuple(t for t in slug(text).split("-") if t)
                 if not toks:
@@ -580,6 +583,10 @@ class Targets:
                     best = sc
                     if best == 3:
                         return 3
+        if not best:  # an item of a brand other shops sell may well be one of theirs: before brands only this shop has
+            u = "-" + "-".join(toks) + "-"
+            if any(n >= 20 and f"-{b}-" in u for b, n in self.brands.items()):
+                best = 1
         return best
 
 
@@ -593,7 +600,7 @@ def listing_urls(shop, cfg, polite, pat, seen, targets):
         return []
     rx = re.compile(cfg["listing"])
     cats = list(dict.fromkeys(h for h in re.findall(r'href="(/[^"#?]+)"', home) if rx.match(h)))
-    want = re.compile(r"snik|sport|kedas|apav|zabak|dzins|jak|dzemper|hood|virie|vira|unisex", re.I)
+    want = re.compile(r"snik|sport|kedas|apav|zabak|dzins|jak|dzemper|hood|virie|vira|unisex|krekl|bikse|kleit|metel|apgerb|sievie|apgērb", re.I)
     cats.sort(key=lambda c: (0 if want.search(c) else 1, c.count("/")))
     links, pages = {}, 0
     for c in cats:
@@ -614,7 +621,7 @@ def listing_urls(shop, cfg, polite, pat, seen, targets):
                 break
         if pages >= LISTING_PAGES:
             break
-    log(shop, f"category pages read: {pages}, product links: {len(links)}, already listed elsewhere: {sum(1 for v in links.values() if v)}")
+    log(shop, f"category pages read: {pages}, product links: {len(links)}, already listed elsewhere: {sum(1 for v in links.values() if v >= 2)}")
     return sorted(links, key=lambda u: -links[u])
 
 
@@ -639,7 +646,7 @@ def discover(shop, cfg, polite, families, seen, targets=None):
                     break
                 if pat.match(u) and u not in seen:
                     fams = wanted(u, families)
-                    if not fams and targets and targets.score(u):
+                    if not fams and targets and targets.score(u) >= 2:
                         extra[u] = []  # always kept: a second price for a listed product
                         continue
                     if fams:
@@ -651,7 +658,7 @@ def discover(shop, cfg, polite, families, seen, targets=None):
             # 1. pages for products already listed from other shops (a second price is worth most),
             # 2. footwear/jeans/jackets/hoodies, 3. the rest
             rank = {u: (targets.score(u) if targets else 0) for u in extra}
-            log(shop, f"pages for products other shops already list: {sum(1 for v in rank.values() if v)}")
+            log(shop, f"pages for products other shops already list: {sum(1 for v in rank.values() if v >= 2)}, of brands they sell: {sum(1 for v in rank.values() if v == 1)}")
             for u in sorted(extra, key=lambda x: (-rank[x], 0 if cat_rx.search(N.norm_text(x)) else 1)):
                 found.setdefault(u, [])
     if cfg.get("listing"):

@@ -155,7 +155,8 @@ def name_numbers(name):
     return {re.sub(r"\.0$", "", n).lstrip("0") or "0" for n in re.findall(r"\d+(?:\.\d+)?", t)}
 
 
-CODE_RX = re.compile(r"\b([A-Z]{1,3}\d{4,6}(?:[-_ ]?\d{3})?|\d{6}[-_]\d{3}|[A-Z]{2}\d{4}[A-Z]?\d{0,3})\b")
+CODE_RX = re.compile(r"\b([A-Z]{1,3}\d{4,6}(?:[-_ ]?\d{3})?|\d{6}[-_]\d{3}|[A-Z]{2}\d{4}[A-Z]?\d{0,3}"
+                     r"|[A-Z]{2}0[A-Z]{2}\d{5}|[A-Z]\d{2}[A-Z]\d{6}|[MW]\d[A-Z]{2,4}\d{2}[A-Z0-9]{0,5}|\d{5}-\d{4}|A\d{4}-\d{4}|12\d{6}|50\d{6})\b")
 
 
 def article_codes(p):

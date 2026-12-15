@@ -198,7 +198,7 @@ def same_kind(a: str, b: str) -> bool:
 def guess_category(title: str) -> str:
     """shoes | jeans | jacket | hoodie | apparel. Understands English, German and Latvian shop words."""
     t = norm_text(title)
-    if re.search(r"sneaker|trainer|shoe|boot|schuh|loafer|sandal|apav|kurpe|kedas|zabak|botas|ieslucen|cibas|slides\b", t):
+    if re.search(r"sneaker|trainer|shoe|boot|schuh|loafer|sandal|apav|kurpe|kedas|zabak|botas|ieslucen|cibas|slides\b|sniker|snikeri|espadril|balerin|mokasin|tupele|clogs?\b|loafers?\b", t):
         return "shoes"
     if re.search(r"jeans|denim trousers|dzins", t) or (re.search(r"levi", t) and re.search(r"\b50[1-9]\b|\b51[0-9]\b", t)):
         return "jeans"
