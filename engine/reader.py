@@ -59,7 +59,7 @@ SHOPS = {
     "ballzy":   dict(base="https://ballzy.eu", sitemaps=["https://ballzy.eu/en/pub/media/sitemap/en_sitemap.xml"], all_pages=True,
                      product=r"^https://ballzy\.eu/en/(product/)?[a-z0-9-]+-cnf(\.html)?$", render="static"),
     "aboutyou": dict(base="https://www.aboutyou.lv", sitemaps=["https://www.aboutyou.lv/sitemap/lv/sitemap-index.xml"],
-                     product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="auto"),   # plain pages carry the Product data; browser only if they stop
+                     product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="browser"),   # plain pages lack the Product data for robots (all 434 refreshes failed on 15 Dec)
     "aio":      dict(base="https://aio.lv", sitemaps=["https://aio.lv/export/sitemap.xml"],
                      product=r"^https://aio\.lv/(lv/|en/|ru/)?product--[^?#]+$", render="static"),
     "mysport":  dict(base="https://www.mysport.lv", sitemaps=["https://www.mysport.lv/media/sitemap_lv.xml"],
@@ -434,6 +434,13 @@ def parse_page(html, url, cat="shoes"):
         m = re.search(r"(?:Krāsa|Krasa|Colou?r|Цвет)\s*:\s*([A-Za-zĀ-žа-я]+(?:\s*/\s*[A-Za-zĀ-žа-я]+){0,2})", text)
         if m:
             r["color"] = m.group(1).strip()
+    if not r["color"]:  # About You: the page title starts with the colour ("Zaļš Carhartt WIP T-Krekls 'Chase' | ABOUT YOU")
+        t = re.search(r"<title[^>]*>([^<]+)</title>", html or "", re.I)
+        words = unescape(t.group(1)).split() if t else []
+        for n in ((2, 1) if words and N.strip_accents(words[0]).lower() in ("gaisi", "tumsi", "gaiss", "tumss", "spilgti", "pastela") else (1,)):
+            if len(words) > n and N.norm_color(" ".join(words[:n]))[0]:
+                r["color"] = " ".join(words[:n])
+                break
     if not r["sizes"]:
         for size, avail in page_sizes(html):
             ns = N.norm_size(size, cat)
