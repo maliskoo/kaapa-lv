@@ -123,7 +123,7 @@ VARIANT = {"beta", "lv8", "se", "prm", "premium", "prem", "lx", "mid", "high", "
            "mule", "slip", "boot", "winter", "ess", "trnd", "velvet", "ltr", "leather", "suede", "fleece", "crsnt", "jacquard", "knit",
            "parka", "vest", "gilet", "short", "shorts", "pant", "pants", "tee", "shirt", "polo", "zip", "crew", "baby", "toddler", "bungee","rugged","lugged","cord","sniega","ziemas","zabaki","siltinati",
            # slide families: Adilette, Adilette Aqua, Adilette Shower, Adilette Comfort and Adifom Adilette are different products
-           "aqua","shower","comfort","adifom","22"}
+           "aqua","shower","comfort","adifom","22","atr","tr"}
 # Family names that on their own do not say which product it is ("Adilette" alone can be any of five slides):
 # a kaapa product named only that is joined by article number or barcode, never by name.
 AMBIGUOUS = {"adilette"}
@@ -155,12 +155,28 @@ def name_numbers(name):
     return {re.sub(r"\.0$", "", n).lstrip("0") or "0" for n in re.findall(r"\d+(?:\.\d+)?", t)}
 
 
+def gen_numbers(name):
+    """Stand-alone generation / model numbers ("Novablast 5", "Air Max 90", "Grand Court 3.0"), not parts of article codes
+    ("DD1503 118", "1012C010"), pack counts ("3 pāri") or design names ("3-Stripes", "1-Piece")."""
+    t = re.sub(r"\b\d+\s*(pari|pāri|gab|pack|pk|pcs|pairs?)\b|\b\d+\s*-?\s*(stripes?|piece|pc|pakas?)\b|\d+(\"|in|cm|mm)\b", " ", N.norm_text(name or ""))
+    toks = re.findall(r"[a-z0-9]+(?:\.[0-9]+)?", t.replace(" .", " "))
+    out, prev = set(), ""
+    for w in toks:
+        if re.fullmatch(r"\d{1,3}(\.\d)?", w) and not (re.search(r"[a-z]", prev) and re.search(r"\d{3,}", prev)) and not re.fullmatch(r"\d{4,}", prev):
+            out.add(re.sub(r"\.0$", "", w).lstrip("0") or "0")
+        prev = w
+    return out
+
+
 def variant_conflict(product_name, row_name, url=""):
     """True when the shop's name or page address shows a variant the kaapa product is not:
     'Campus 00s BETA', kids sizes ('Campus 00s J', 'GS'), editions ('LTR', 'SE')."""
     pt = tokens(product_name)
     rt = tokens(row_name) | tokens(url_words(url))
     if (rt - pt) & VARIANT:
+        return True
+    gp, gr = gen_numbers(product_name), gen_numbers(row_name)
+    if bool(gp) != bool(gr):  # "Dynablast" next to "Dynablast 6", "Air Max" next to "Air Max 90": which generation is unknown
         return True
     nums_p, nums_r = name_numbers(product_name), name_numbers(row_name)
     if nums_p and nums_r and not nums_p <= nums_r:  # Galaxy 6 is not Galaxy 8, Runfalcon 2.0 is not Runfalcon 6; MR530 is a 530

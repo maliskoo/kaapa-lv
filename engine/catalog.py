@@ -193,6 +193,11 @@ def make_product(r: dict, url: str, existing_ids: set) -> tuple[dict | None, str
     if not r.get("image"):
         return None, "no photo"
     name = model_name(r.get("name", ""), brand)
+    if 0 < len(name.replace(" ", "")) <= 3:  # "Go", "WE", "LS" alone say nothing: keep the shop's words for the item ("Go T-krekls")
+        rest = re.sub(re.escape(brand), " ", r.get("name", ""), flags=re.I) if brand else r.get("name", "")
+        rest = re.sub(r"\s+", " ", re.sub(r"[|,(].*$", "", rest)).strip(" -")
+        if 3 < len(rest) <= 60:
+            name = rest[:1].upper() + rest[1:]
     if len(name) < 2 or len(name) > 60:
         return None, "unclear model name"
     fam = family(brand, name, cat)
