@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-15",
-"count": 17,
+"count": 27,
 "items": [
 {
 "id": "gazb",
@@ -23,19 +23,24 @@
 "name": "adidas Supernova Rise 3"
 },
 {
-"id": "adidas-sporta-blue",
-"why": "price gap 45.64 to 89.99",
-"name": "adidas Sporta"
-},
-{
 "id": "nike-court-borough-low-recraft-white-3",
 "why": "price gap 28.50 to 54.99",
 "name": "Nike Court Borough Low Recraft Bpv"
 },
 {
-"id": "adidas-court-stabil-indoor-ki8043-balts-shoes-white",
-"why": "price gap 31.80 to 80.99",
-"name": "adidas Court Stabil Indoor ki8043 Balts"
+"id": "nike-unlimited-repel-hooded-versatile-un-parkas-black",
+"why": "price gap 45.60 to 87.99",
+"name": "Nike Sporta Unlimited"
+},
+{
+"id": "adidas-barreda-decode-red-2",
+"why": "price gap 27.50 to 54.90",
+"name": "adidas Snīkeri Barreda Decode jr0759 Sarkans"
+},
+{
+"id": "nike-studio-fleece-medium-weight-mid-rise-open-hem-pants-app-4",
+"why": "price gap 28.80 to 55.99",
+"name": "Nike Sporta"
 },
 {
 "id": "nike-air-zoom-crossover-2-gs-fb2689-melns-shoes-black",
@@ -56,6 +61,11 @@
 "id": "jack-jones-go-apparel-black",
 "why": "odd model name",
 "name": "Jack & Jones Go"
+},
+{
+"id": "calvin-klein-kleita-apparel-black",
+"why": "price gap 49.79 to 89.99",
+"name": "Calvin Klein Kleita"
 },
 {
 "id": "guess-ls-apparel-green",
@@ -86,6 +96,46 @@
 "id": "new-balance-we-hoodie-black",
 "why": "odd model name",
 "name": "New Balance WE"
+},
+{
+"id": "nike-pro-older-shorts-apparel-black-white",
+"why": "odd model name",
+"name": "Nike Pro Older ( ) Shorts"
+},
+{
+"id": "noisy-may-bikses-be-apparel-blue",
+"why": "odd model name",
+"name": "Noisy May Be"
+},
+{
+"id": "vero-moda-t-krekls-va-apparel-green",
+"why": "odd model name",
+"name": "VERO MODA Va"
+},
+{
+"id": "only-bikses-my-apparel-black",
+"why": "odd model name",
+"name": "ONLY My"
+},
+{
+"id": "noisy-may-t-krekls-apparel-black",
+"why": "odd model name",
+"name": "Noisy May T"
+},
+{
+"id": "noisy-may-t-krekls-apparel-white",
+"why": "odd model name",
+"name": "Noisy May T"
+},
+{
+"id": "new-balance-80-sneakers-briva-laika-apavi-shoes-blue",
+"why": "odd model name",
+"name": "New Balance 80"
+},
+{
+"id": "new-balance-furon-pro-v7-fg-2e-width-soccer-cleats-sf3fz75-d",
+"why": "odd model name",
+"name": "New Balance Furon Pro v7+ FG (2e Width) Soccer Cleats SF3FZ75 Dzeltens"
 }
 ]
 }
