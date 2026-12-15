@@ -184,11 +184,11 @@ if(ses&&ses.token&&ses.exp>Date.now()&&LS.getItem(V)){enter(ses,!!LS.getItem(S))
 </script>
 <script>
 {
-const REPORT_API={url:'',key:''};  // same values as in index.html
+const REPORT_API={url:'https://wvwfqetrttyizuoreqfn.supabase.co',key:'sb_publishable_DvKqFUr7INAnUMS187U4bQ_1fVMpj7l'};  // same values as in index.html
 const KIND={match:'Tā nav tā pati prece',price:'Nepareiza cena',stock:'Izpārdota / nav pieejama',link:'Saite nestrādā',size:'Nepareizi izmēri',photo:'Nepareiza bilde vai krāsa',cat:'Nepareiza kategorija',broken:'Lapa salauzta',search:'Meklēšana neatrod',photosearch:'Foto meklēšana',shop:'Trūkst veikala vai zīmola',other:'Cits'};
 const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let rows=[],onlyNew=true;
-const rpc=(fn,body)=>fetch(`${REPORT_API.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:REPORT_API.key,Authorization:'Bearer '+REPORT_API.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+const rpc=(fn,body)=>fetch(`${REPORT_API.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:REPORT_API.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
 function draw(){const list=onlyNew?rows.filter(r=>r.status==='new'):rows;const n=rows.filter(r=>r.status==='new').length;$('#rcount').textContent=n||'';
  $('#rlist').innerHTML=list.length?list.map(r=>`<div class="rep ${r.status==='done'?'done':''}"><div class="rh"><span class="rk">${esc(KIND[r.kind]||r.kind)}</span><span class="rd">${new Date(r.created_at).toLocaleString('lv-LV',{dateStyle:'short',timeStyle:'short'})}${r.lang==='en'?', EN':''}</span><button class="ghost" data-id="${r.id}" data-st="${r.status==='new'?'done':'new'}" type="button">${r.status==='new'?'Atrisināts':'Atvērt no jauna'}</button></div>
  ${r.text?`<div class="rt">${esc(r.text)}</div>`:''}<div class="rx">${r.product?`<a href="./#p-${encodeURIComponent(r.product)}" target="_blank" rel="noopener">${esc(r.product_name||r.product)}</a>, `:''}${esc(r.page||'')}</div></div>`).join(''):`<p>${onlyNew?'Jaunu ziņojumu nav.':'Ziņojumu vēl nav.'}</p>`}

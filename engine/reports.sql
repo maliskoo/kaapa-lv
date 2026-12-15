@@ -17,6 +17,7 @@ create table if not exists public.kaapa_reports (
   status text not null default 'new' check (status in ('new','done'))
 );
 alter table public.kaapa_reports enable row level security;
+grant insert on public.kaapa_reports to anon;   -- needed when new tables are not exposed to the API automatically
 drop policy if exists "visitors can send reports" on public.kaapa_reports;
 create policy "visitors can send reports" on public.kaapa_reports
   for insert to anon with check (status = 'new');

@@ -79,13 +79,13 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.hart{max-width:460px}}
 .hero h1{font-size:clamp(30px,4.6vw,50px);max-width:17ch}
 .hero p{margin:14px 0 0;max-width:60ch;opacity:.9}
-.sbar{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;background:#fff;border-radius:14px;padding:6px;max-width:860px;box-shadow:0 10px 30px rgba(40,0,10,.25)}
-.sbar input{border:0;background:transparent;color:#16110f;padding:12px 14px;min-height:48px;outline:none}
-.sbar .go{background:var(--car);color:#fff;border:0;border-radius:10px;padding:0 22px;font-weight:600;min-height:48px}
-.sbar .ph{background:#f3eeec;color:#16110f;border:0;border-radius:10px;padding:0 16px;font-weight:600;display:flex;align-items:center;gap:8px;min-height:48px}
+.sbar{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;background:#fff;border-radius:14px;padding:6px;max-width:860px;box-shadow:0 10px 30px rgba(40,0,10,.25);border-radius:999px}
+.sbar input{border:0;background:transparent;color:#16110f;padding:12px 14px 12px 20px;min-height:48px;outline:none}
+.sbar .go{background:var(--car);color:#fff;border:0;border-radius:999px;padding:0 22px;font-weight:600;min-height:48px}
+.sbar .ph{background:#f3eeec;color:#16110f;border:0;border-radius:999px;padding:0 16px;font-weight:600;display:flex;align-items:center;gap:8px;min-height:48px}
 .sbar .ph svg{width:20px;height:20px}
 .sbar.drop{outline:3px dashed #fff;outline-offset:6px}
-@media(max-width:560px){.sbar{grid-template-columns:1fr 1fr}.sbar input{grid-column:1/-1}}
+@media(max-width:560px){.sbar{grid-template-columns:1fr 1fr;border-radius:999px}.sbar input{grid-column:1/-1}}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .quick button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 14px;min-height:40px}
 .quick button:hover{background:rgba(255,255,255,.25)}
@@ -597,7 +597,7 @@ document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('#fin details.fg'))FOPEN[d.dataset.g]=d.open},true);
 function fgBadges(){document.querySelectorAll('#fin>details.fg').forEach(d=>{const t=fgSummary(d.querySelector('.fgb'));const e=d.querySelector('summary .fgs');if(e)e.textContent=t;d.classList.toggle('on',!!t&&d.dataset.g!=='sort')})}
 ['change','click','input'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('#fin'))setTimeout(fgBadges,0)}));
-const REPORT_API={url:'',key:''};  // Supabase project URL and its public anon key; reports go to the table kaapa_reports (insert only)
+const REPORT_API={url:'https://wvwfqetrttyizuoreqfn.supabase.co',key:'sb_publishable_DvKqFUr7INAnUMS187U4bQ_1fVMpj7l'};  // Supabase project URL and its public (publishable) key; reports go to the table kaapa_reports (insert only)
 const RPT={h:'Ziņot par kļūdu',sub:'Kas nav kārtībā?',item:'Prece',pc:[['match','Tā nav tā pati prece'],['price','Nepareiza cena'],['stock','Prece izpārdota vai nav pieejama'],['link','Saite uz veikalu nestrādā'],['size','Nepareizi izmēri'],['photo','Nepareiza bilde vai krāsa'],['cat','Nepareiza kategorija vai „kam”'],['other','Cits']],sc:[['broken','Lapa nestrādā vai izskatās salauzta'],['search','Meklēšana neatrod preci'],['photosearch','Foto meklēšana nestrādā'],['shop','Trūkst veikala vai zīmola'],['other','Cits']],d:'Apraksts (nav obligāts)',ph:'Piemēram, kurā veikalā un kas tieši nesakrīt',send:'Nosūtīt',cancel:'Atcelt',pick:'Izvēlies kategoriju.',ok:'Paldies! Ziņojums nosūtīts, apskatīsim to.',fail:'Neizdevās nosūtīt. Pamēģini vēlreiz pēc brīža.',wait:'Ziņojums jau nosūtīts. Pagaidi mirkli pirms nākamā.'};
 const PHT={res:'Rezultāti pēc tava foto',clear:'Notīrīt foto',yours:'Tavs foto'};
 const OFFT={h:'Cenas %n veikalos',best:'Lētākā',go:'Uz veikalu',code:'Saņemt kodu',was:'bija',avg:'vid.',real:'Īsta atlaide',with:'ar kodu',why:'Kāpēc tā pati prece?',calls:'Veikalā saucas'};
@@ -725,7 +725,7 @@ async function sendReport(e){e.preventDefault();const f=$('#rpf'),k=(f.querySele
  const pid=f.dataset.pid,p=pid?byId(pid):null,row={kind:k,text:$('#rpd').value.trim().slice(0,1000),product:pid||null,product_name:p?`${p.brand} ${p.name}`.slice(0,200):null,page:(location.pathname+location.hash).slice(0,300),lang:document.documentElement.lang,agent:navigator.userAgent.slice(0,200)};
  const btn=f.querySelector('.snd');btn.disabled=true;
  try{if(!REPORT_API.url){const lbl=[...RPT.pc,...RPT.sc].find(x=>x[0]===k)[1];location.href=`mailto:oskarsmalisko@gmail.com?subject=${encodeURIComponent('kaapa: '+lbl+(pid?' '+pid:''))}&body=${encodeURIComponent((row.product_name?row.product_name+'\n':'')+row.text)}`}
-  else{const r=await fetch(REPORT_API.url+'/rest/v1/kaapa_reports',{method:'POST',headers:{apikey:REPORT_API.key,Authorization:'Bearer '+REPORT_API.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw new Error(r.status)}
+  else{const r=await fetch(REPORT_API.url+'/rest/v1/kaapa_reports',{method:'POST',headers:{apikey:REPORT_API.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw new Error(r.status)}
   try{localStorage.setItem('kaapa-report-at',Date.now())}catch(x){}$('#rp').close();toast(RPT.ok)}
  catch(x){m.textContent=RPT.fail}finally{btn.disabled=false}}
 function openPromo(pid,shopId){const p=byId(pid),o=p.offers.find(x=>x.shop===shopId);if(!o)return;const s=shopOf(o),pr=promoOf(s),dd=door(o);
