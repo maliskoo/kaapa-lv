@@ -77,7 +77,8 @@
     "terms": ""
    },
    "where": null,
-   "note_en": "Free membership, weekly deals. Prices arrive with the partner feed."
+   "note_en": "Free membership, weekly deals. Prices arrive with the partner feed.",
+   "group": "aboutyou"
   },
   {
    "id": "ballzy",
@@ -263,7 +264,8 @@
     "terms": ""
    },
    "note_en": "Stores in Riga. Prices arrive with the partner feed.",
-   "where_en": "Store: Domina, Ieriķu iela 3, Riga"
+   "where_en": "Store: Domina, Ieriķu iela 3, Riga",
+   "group": "sportland"
   },
   {
    "id": "nikeout",
@@ -414,7 +416,8 @@
     "minSpend": null,
     "expires": "",
     "terms": ""
-   }
+   },
+   "group": "modivo"
   },
   {
    "id": "modivo",
@@ -437,7 +440,8 @@
     "minSpend": null,
     "expires": "",
     "terms": ""
-   }
+   },
+   "group": "modivo"
   },
   {
    "id": "sinsay",

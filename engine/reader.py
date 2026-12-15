@@ -42,6 +42,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
 from pipeline import match, variant_conflict, family_only  # noqa: E402
 from catalog import make_product, url_has_brand, model_name, canon_brand, category, slug, family  # noqa: E402
+import quality as Q  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
@@ -349,7 +350,7 @@ def parse_page(html, url, cat="shoes"):
         return None
     meta = {k.lower(): unescape(v) for k, v in META_RE.findall(html)}
     meta.update({k.lower(): unescape(v) for v, k in META_RE2.findall(html)})
-    prod = None
+    prod = prod_block = None
     for block in LD_RE.findall(html):
         try:
             data = json.loads(block.strip())
@@ -357,11 +358,11 @@ def parse_page(html, url, cat="shoes"):
             continue
         for d in _walk(data):
             if any(t in ("Product", "ProductGroup", "IndividualProduct") for t in _types(d)):
-                prod = d
+                prod, prod_block = d, data
                 break
         if prod:
             break
-    r = dict(name="", brand="", price=None, currency="EUR", image="", gtin="", mpn="", color="", sizes={}, in_stock=None, crumbs="")
+    r = dict(name="", brand="", price=None, currency="EUR", image="", gtin="", gtins=[], mpn="", color="", sizes={}, in_stock=None, crumbs="")
     crumbs = []  # the shop's own category path ("Sievietēm > Apavi > Kedas"): who it is for and what kind of item
     for block in LD_RE.findall(html):
         try:
@@ -383,7 +384,10 @@ def parse_page(html, url, cat="shoes"):
         b = prod.get("brand")
         r["brand"] = (b.get("name") if isinstance(b, dict) else b) or ""
         r["image"] = _img(prod.get("image"))
-        r["gtin"] = str(prod.get("gtin13") or prod.get("gtin") or prod.get("gtin12") or "")
+        # every size's barcode (About You lists one Product per size, Modivo, Eapavi and Footshop a ProductGroup with hasVariant)
+        found = Q.collect_gtins(prod_block if isinstance(prod_block, list) else prod)
+        r["gtins"] = sorted(found) if len(found) <= 80 else []  # more than 80 is a product list, not one product's sizes
+        r["gtin"] = r["gtins"][0] if r["gtins"] else (Q.gtin(prod.get("gtin13") or prod.get("gtin") or prod.get("gtin12")) or "")
         r["mpn"] = str(prod.get("mpn") or prod.get("sku") or "")
         r["color"] = str(prod.get("color") or "")
         prices, stock = [], []
@@ -695,6 +699,7 @@ def run(shops, max_pages):
     by_brand = {}
     for p in products:
         by_brand.setdefault(N.norm_brand(p["brand"]), []).append(p)
+    ean_index = {e: p for p in products for e in (p.get("eans") or [])}  # barcode -> product, for exact matches across shops
     stats = {}
 
     def work(shop):
@@ -783,12 +788,16 @@ def run(shops, max_pages):
                         st["nomatch"][u] = TODAY
                     continue
                 row = dict(name=r["name"], url=u, price=r["price"], old=None, image=r["image"], brand=r["brand"],
-                           ean=r["gtin"], mpn=r["mpn"], color=r["color"], category="", stock="")
-                p, tier, why = match(row, fam_products or products) if fam_products else (None, None, None)
+                           ean=r["gtin"], eans=r.get("gtins") or [], mpn=r["mpn"], color=r["color"], category="", stock="")
+                hit = next((ean_index[e] for e in row["eans"] if e in ean_index), None)  # a size barcode another shop already lists
+                if hit is not None:
+                    p, tier, why = hit, "A", f"Same barcode {next(e for e in row['eans'] if e in ean_index)}"
+                else:
+                    p, tier, why = match(row, fam_products or products) if fam_products else (None, None, None)
                 if p is None:
                     p, tier, why = match(row, by_brand.get(N.norm_brand(r["brand"]), products) if r["brand"] else products)
                 if p is None:  # not on kaapa yet: becomes a new product if it can be described exactly
-                    np_, reason = make_product(r, u, set())
+                    np_, reason = make_product(r, u, set(), allow_unlisted=bool(r.get("gtins")))
                     if np_ is None:
                         s["skipped"] = s.get("skipped", 0) + 1
                         if s["skipped"] <= 3:
@@ -834,7 +843,7 @@ def run(shops, max_pages):
             o.update(match=tier, why=why)
             all_results[i] = ("new", q, o, r, row)
         elif len(products) < MAX_PRODUCTS:
-            p, _ = make_product(r, o["url"], ids)
+            p, _ = make_product(r, o["url"], ids, allow_unlisted=bool(r.get("gtins")))
             ids.add(p["id"])
             products.append(p)
             all_results[i] = ("new", p, o, r, row)
@@ -878,10 +887,10 @@ def run(shops, max_pages):
             o["image"] = r["image"]
             if not p.get("image"):
                 p["image"] = r["image"]
-        if r["gtin"]:
-            p.setdefault("eans", [])
-            if r["gtin"] not in p["eans"]:
-                p["eans"].append(r["gtin"])
+        if r.get("gtins"):
+            o["gtins"] = r["gtins"]
+        if r.get("gtins") and (o is p["offers"][0] or o.get("match") in ("A", "B")):
+            p["eans"] = sorted(set(p.get("eans") or []) | set(r["gtins"]))
 
     cutoff = (date.today() - timedelta(days=STALE_DAYS)).isoformat()
     for p in products:  # offers nobody could confirm for a month are removed; empty automatic products too

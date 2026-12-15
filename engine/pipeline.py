@@ -236,12 +236,19 @@ def match(row, products):
     brand = N.norm_brand(row["brand"]) if row["brand"] else None
     blob = f'{row["name"]} {row["mpn"]} {row["url"]}'.upper()
     kind = N.guess_category(f'{row["name"]} {row.get("url", "")}')
-    for p in products:
-        if row["ean"] and row["ean"] in p.get("eans", []):
-            return p, "A", f'Same EAN barcode {row["ean"]}'
+    from quality import gtin as _gtin, kind_of_texts, anchor_kind, kinds_conflict, weak_name, hood_conflict
+    row_eans = {g for g in ([_gtin(row.get("ean"))] + [_gtin(x) for x in (row.get("eans") or [])]) if g}
+    if row_eans:
+        for p in products:
+            shared = row_eans & set(p.get("eans") or [])
+            if shared and (not brand or not p.get("brand") or N.norm_brand(p["brand"]) == brand):
+                return p, "A", f"Same barcode {min(shared)}"
+    row_kind = kind_of_texts([row["name"], row.get("url", "")])
     for p in products:
         code = (p.get("code") or "").upper()
         if brand and N.norm_brand(p["brand"]) != brand or not N.same_kind(kind, p.get("cat", "")):
+            continue
+        if kinds_conflict(row_kind, anchor_kind(p), strong=True):
             continue
         if code and len(code) >= 5 and (code in blob or code.replace("-", "_") in blob or code.replace("-", "") in blob.replace("-", "")):
             return p, "B", f"Article number {p['code']} in the shop's product data"
@@ -252,7 +259,14 @@ def match(row, products):
     for p in products:
         if brand and N.norm_brand(p["brand"]) != brand or not N.same_kind(kind, p.get("cat", "")):
             continue
+        ak = anchor_kind(p)
+        if kinds_conflict(row_kind, ak):
+            continue
         pt = tokens(p["name"])
+        if weak_name(pt, p.get("cat", "")) and (row_kind is None or ak is None):
+            continue  # "Chase", "Club", "Essentials": a collection name, not a model; both shops must name the same garment
+        if p.get("offers") and hood_conflict(row["name"], p["offers"][0].get("title", "")):
+            continue
         nums_p, nums_r = N.model_numbers(pt), N.model_numbers(rt)
         if nums_p and nums_r and not nums_p <= nums_r:
             continue
@@ -302,6 +316,8 @@ def apply_feed(products, shop, rows):
                 p["eans"].append(r["ean"])
         o = dict(shop=shop, title=r["name"], price=round(r["price"], 2), ref=r["old"] if r["old"] and r["old"] > r["price"] else None,
                  refType="was" if r["old"] else None, url=r["url"], checked=TODAY, how="feed", match=tier, why=why)
+        if r["ean"]:
+            o["gtins"] = [r["ean"]]
         if p["id"] not in fresh or o["price"] < fresh[p["id"]]["price"]:
             fresh[p["id"]] = o
     for p in products:
@@ -585,6 +601,9 @@ def write_lists(live, updated):
             json.dump(part, f, ensure_ascii=False, separators=(",", ":"))
 
 
+ACTIONS = {}
+
+
 def write_stats(live, updated):
     """Small numbers file for the About and price-reader pages (they must not download every product)."""
     shops_of = lambda p: {o["shop"] for o in p["offers"]}
@@ -598,7 +617,7 @@ def write_stats(live, updated):
         return max(pr) - min(pr)
     ex = sorted((p for p in multi if p.get("image") and spread(p) < 0.6 * min(o["price"] for o in p["offers"])), key=lambda p: (-len(shops_of(p)), -spread(p)))[:6]
     pics = [{"img": p["image"], "name": f'{p["brand"]} {p["name"]}', "id": p["id"]} for p in sorted((p for p in live if p.get("image")), key=lambda p: (-len(shops_of(p)), p["id"]))[:40]]
-    out = {"updated": updated, "built": BUILT, "products": len(live), "offers": sum(len(p["offers"]) for p in live), "shops": len(per_shop), "comparable": len(multi),
+    out = {"updated": updated, "built": BUILT, "products": len(live), "offers": sum(len(p["offers"]) for p in live), "shops": len(per_shop), "comparable": sum(1 for p in multi if len(__import__("quality").owners_of(p)) > 1), "comparableStorefronts": len(multi),
            "perShop": sorted(([SHOPNAMES.get(k, k), v] for k, v in per_shop.items()), key=lambda x: -x[1]),
            "examples": [{"id": p["id"], "name": f'{p["brand"]} {p["name"]}', "color": colour_lv(p["color"]), "img": p.get("image", ""),
                          "offers": sorted(({"shop": SHOPNAMES.get(sh, sh), "price": min(o["price"] for o in p["offers"] if o["shop"] == sh)} for sh in shops_of(p)), key=lambda x: x["price"])} for p in ex],
@@ -729,7 +748,33 @@ def main(argv=None):
         p["offers"] = keep
     if dropped:
         print(f"removed {dropped} shop listings that are another model or generation")
+    import quality as Q
+    wrong_kind = weak = 0
+    for p in products:  # every run: a listing of another kind of item (swim shorts on a hoodie, a bag on a hoodie) leaves the product
+        if len(p["offers"]) < 2:
+            continue
+        ak = Q.anchor_kind(p)
+        keep = [p["offers"][0]]
+        for o in p["offers"][1:]:
+            if o.get("match") != "A" and Q.kinds_conflict(ak, Q.offer_kind(o), strong=o.get("match") == "B"):
+                wrong_kind += 1
+                continue
+            if o.get("match") == "N" and Q.weak_name(tokens(p["name"]), p.get("cat", "")) and (ak is None or Q.offer_kind(o) is None):
+                weak += 1
+                continue
+            if o.get("match") == "N" and Q.hood_conflict(p["offers"][0].get("title", ""), o.get("title", "")):
+                wrong_kind += 1
+                continue
+            keep.append(o)
+        p["offers"] = keep
+    print(f"removed {wrong_kind} shop listings of another kind of item, {weak} matched only on a collection name")
+    Q.refresh_eans(products)
+    merged_ean = Q.merge_same_ean(products)
+    print(f"merged {merged_ean} products that share barcodes")
+    n_before = len([p for p in products if p["offers"]])
     products = merge_same_code(products)
+    merged_code = n_before - len([p for p in products if p["offers"]])
+    ACTIONS.update(nameRule=dropped, wrongKind=wrong_kind, collectionName=weak, mergedBarcode=merged_ean, mergedArticle=merged_code)
     from ptypes import type_and_style, GROUPS, gender
     shoe_types = set(GROUPS[0][1])
     fix = {"jakas": "jacket", "dzemperi": "hoodie", "dzinsi": "jeans"}
@@ -751,7 +796,10 @@ def main(argv=None):
     with open(os.path.join(DATA, "history.json"), "w", encoding="utf-8") as f:
         json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
     write_site(products, pj["updated"])
-    print(f'{sum(1 for p in products if p["offers"])} products live, feeds refreshed: {sorted(refreshed) or "none"}')
+    live = [p for p in products if p["offers"]]
+    snap = Q.snapshot(live, pj.get("reader"), ACTIONS, BUILT)
+    Q.print_report(snap, Q.append_run(snap))
+    print(f'{len(live)} products live, feeds refreshed: {sorted(refreshed) or "none"}')
 
 
 if __name__ == "__main__":

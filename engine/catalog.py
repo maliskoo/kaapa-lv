@@ -213,9 +213,18 @@ def family(brand: str, name: str, cat: str) -> str:
     return slug(f"{BRANDS.get(brand, brand)} {name} {cat}")[:60]
 
 
-def make_product(r: dict, url: str, existing_ids: set) -> tuple[dict | None, str]:
-    """Product from a parsed page, or (None, reason)."""
+def make_product(r: dict, url: str, existing_ids: set, allow_unlisted: bool = False) -> tuple[dict | None, str]:
+    """Product from a parsed page, or (None, reason).
+    allow_unlisted: a brand we do not follow may start a product when the page carries size barcodes (they prove which item
+    it is, so other shops can join it exactly) and the item is clothing, shoes or a bag/hat, not cosmetics or homeware."""
     brand = canon_brand(r.get("brand", ""), r.get("name", ""))
+    display = None
+    if not brand and allow_unlisted and r.get("brand"):
+        from quality import kind_of_texts
+        if kind_of_texts([r.get("name", ""), url]) not in (None, "jewellery", "watch", "glasses"):
+            brand = N.norm_brand(r["brand"])
+            raw = re.sub(r"\s+", " ", str(r["brand"])).strip()
+            display = raw if not raw.isupper() or len(raw) <= 4 else raw.title()
     if not brand:
         return None, "brand not followed"
     cat = category(r.get("name", ""), url)
@@ -241,8 +250,8 @@ def make_product(r: dict, url: str, existing_ids: set) -> tuple[dict | None, str
     base, i = pid, 2
     while pid in existing_ids:
         pid, i = f"{base}-{i}", i + 1
-    p = dict(id=pid, fam=fam, brand=BRANDS.get(brand, brand), name=name, cat=cat,
+    p = dict(id=pid, fam=fam, brand=display or BRANDS.get(brand, brand), name=name, cat=cat,
              color=f"{color}/{color2}" if color2 else color, hex=HEX.get(color, ["#9a9a9a", "#7d7d82", "#e9e6df"]),
-             code=article_code(brand, r.get("mpn", ""), r.get("name", ""), url), eans=[r["gtin"]] if r.get("gtin") else [],
+             code=article_code(brand, r.get("mpn", ""), r.get("name", ""), url), eans=list(r.get("gtins") or ([r["gtin"]] if r.get("gtin") else [])),
              image=r["image"], auto=True, offers=[])
     return p, ""

@@ -10,7 +10,8 @@ import unicodedata
 
 
 def _norm(s: str) -> str:
-    s = unicodedata.normalize("NFKD", (s or "").lower())
+    s = re.sub(r"https?://[^/\s]+", " ", s or "")  # the shop's domain ("eapavi.lv") says nothing about the item
+    s = unicodedata.normalize("NFKD", s.lower())
     s = "".join(c for c in s if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9а-я]+", " ", s)
 
@@ -37,16 +38,16 @@ WEAR_RULES = [
     ("cimdi", r"cimdi|glove|mitten|salle|scarf|perchatk|перчат|шарф|neck ?warmer|buff\b|gaiter"),
     ("legingi", r"legging|legingi|tights|леггинс|тайтс|velosipedist|bike short"),
     ("kleitas", r"kleita|dress|svark|skirt|плать|юбк|kombinezon|jumpsuit|playsuit"),
+    ("tkrekli", r"\b[sl]s (crew|tee|top|t shirt|shirt)\b|short sleeve crew|\bss tee\b|short ?sleeve (top|t ?shirt|tee|shirt|polo|crew)|short sleeve$"),  # "SS CREW", "SHORT-SLEEVE TOP" are T-shirts
     ("jakas", r"jaka\b|jakas|jacket|parka|coat|metel|puffer|vestes?\b|vest\b|anorak|bomber|windbreaker|vejjak|softshell|gilet|kurtk|куртк|пальто|жилет|nuptse|virsjaka|zakete|blazer|bleizer"),
-    ("sorti", r"\bshorts?\b|\bsorti\b|jorts|шорт"),
+    ("sorti", r"\bshorts?\b(?! ?sleeve)|\bsorti\b|jorts|шорт"),
     ("dzinsi", r"dzinsi\b|dzinsa bikses|\bjeans\b|джинсы"),
     ("bikses", r"sweat ?pants|joggers?\b|\bpants?\b|bikses|trousers?|track ?pants|брюк|штан"),
-    ("tkrekli", r"\b[sl]s (crew|tee|top|t shirt|shirt)\b|short sleeve crew|\bss tee\b"),  # Ballzy "M J BRK SS CREW" is a T-shirt
     ("dzemperi", r"dzemper|hood|hoodie|sweat|kapuc|pullover|fleece|flisa|cardigan|jacina|kofta|кофт|толстовк|свитер|худи|crewneck|1 4 zip|half zip|quarter zip|full zip|adijums|knit|\bcrew\b(?! sock)|crewneck"),
     ("tkrekli", r"apakskrekl|sporta krekl|peldesanas krekl|rash ?guard|t ?krekl|t ?shirt|\btee\b|\btop\b|\btops\b|singlet|tank|longsleeve|long sleeve|футбол|майк|jersey|krustur|sports bra|\bbra\b|polo"),
     ("krekli", r"krekls|krekli|shirt|блуз|рубаш|bluze|blouse|flannel|kreklkleita"),
-    ("sorti", r"sorti|shorts?\b|jorts|шорт|bermud"),
-    ("somas", r"\bsoma\b|somas|rokassom|mugursom|backpack|\bbag\b|bags|tote|waist ?bag|duffel|рюкзак|сумк|rucksack|\bmaks\b|wallet|kosmetik"),
+    ("sorti", r"sorti|shorts?\b(?! ?sleeve)|jorts|шорт|bermud"),
+    ("somas", r"\bsoma\b|somas|maisin|drawstr|gym ?sack|\b\d{1,3}l\b|rokassom|mugursom|backpack|\bbag\b|bags|tote|waist ?bag|duffel|рюкзак|сумк|rucksack|\bmaks\b|wallet|kosmetik"),
     ("dzinsi", r"dzins|jeans|denim|джинс"),
     ("bikses", r"bikses|trouser|pants|jogger|cargo|chino|брюк|штан|sweatpant|track pant|bottoms|\bpant\b"),
 ]
