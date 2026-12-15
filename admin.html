@@ -34,6 +34,8 @@ summary i.on{background:light-dark(#e6f4ec,#173527);color:var(--ok)}
 details>div{padding:0 14px 14px}
 .msg{font-weight:600;margin-top:10px}
 code{background:var(--card);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.rep{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;display:grid;gap:4px}.rep.done{opacity:.55}.rep .rh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rep .rk{font-weight:700}.rep .rd{color:var(--mute);font-size:13px}.rep .rt{white-space:pre-wrap;overflow-wrap:anywhere}.rep .rx{font-size:13px;color:var(--mute);overflow-wrap:anywhere}.rep .rx a{color:var(--car)}.rep button{min-height:36px;margin-left:auto;font-size:14px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#rcount{font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--car);color:#fff;vertical-align:3px}#rcount:empty{display:none}
 :focus-visible{outline:3px solid #1f47e6;outline-offset:2px}
 </style>
 <style>
@@ -79,6 +81,20 @@ code{background:var(--card);padding:1px 6px;border-radius:6px;overflow-wrap:anyw
  <input id="tok" type="hidden">
  <div class="row"><button class="pri" id="psave" type="button">Saglabāt profilu</button><button class="pri" id="load" type="button">Ielādēt veikalus</button></div>
  <div class="msg" id="m1" role="status"></div>
+</section>
+<section id="reports">
+ <h2>Ziņojumi par kļūdām <span id="rcount"></span></h2>
+ <p>Ko apmeklētāji nosūta ar „Ziņot par kļūdu” preces logā vai lapas apakšā. Jaunākie augšā.</p>
+ <div class="row" style="margin-top:0"><button class="ghost" id="rnew" type="button" aria-pressed="true">Jaunie</button><button class="ghost" id="rall" type="button" aria-pressed="false">Visi</button><button class="ghost" id="rref" type="button">Atjaunot</button></div>
+ <div id="rlist"><p>Ielādē…</p></div>
+ <details id="rkeyw"><summary>Ziņojumu atslēga</summary><div>
+  <p>Atslēga, ar ko panelis nolasa ziņojumus. To ielīmē vienreiz, un tā tiek šifrēta kopā ar GitHub atslēgu.</p>
+  <div class="g"><div><label for="rkeyin">Ziņojumu atslēga</label><input id="rkeyin" type="password" autocomplete="off"></div>
+  <div><label for="rkpass">Tava paneļa parole</label><input id="rkpass" type="password" autocomplete="current-password"></div></div>
+  <div class="row"><button class="pri" id="rksave" type="button">Saglabāt atslēgu</button></div>
+ </div></details>
+ <input id="rkey" type="hidden">
+ <div class="msg" id="m3" role="status"></div>
 </section>
 <section>
  <h2>Veikali</h2>
@@ -140,7 +156,7 @@ let setup=!LS.getItem(V);
 function gateUI(){$('#gsetup').hidden=!setup;$('#gp2w').hidden=!setup;$('#greset').hidden=setup;$('#gpass').autocomplete=setup?'new-password':'current-password';
  $('#gtitle').textContent=setup?'Iestatīt piekļuvi':`Sveiki${prof().name?', '+prof().name.split(' ')[0]:''}!`;$('#gsub').textContent=setup?'Vienreiz ievadi GitHub atslēgu un izvēlies paroli. Turpmāk pietiks ar paroli.':'Ievadi paroli, lai atvērtu paneli.';
  $('#gbtn').textContent=setup?'Saglabāt un ieiet':'Pieslēgties';const old=LS.getItem('kaapa-admin-token');if(setup&&old)$('#gtok').value=old;const p=prof();if(setup){$('#gname').value=p.name||'';$('#gmail').value=p.email||''}}
-function enter(sec,remember){$('#tok').value=sec.token;$('#repo').value=sec.repo||'maliskoo/kaapa-lv';const p=prof();$('#pname').value=p.name||'';$('#pmail').value=p.email||'';
+function enter(sec,remember){$('#tok').value=sec.token;$('#rkey').value=sec.rkey||'';setTimeout(()=>window.kaapaReports&&window.kaapaReports(),0);$('#repo').value=sec.repo||'maliskoo/kaapa-lv';const p=prof();$('#pname').value=p.name||'';$('#pmail').value=p.email||'';
  $('#whoName').textContent=p.name||p.email||'';$('#who2').hidden=false;$('#gate').hidden=true;
  const sess=JSON.stringify({...sec,exp:Date.now()+30*864e5});if(remember)LS.setItem(S,sess);else sessionStorage.setItem(S,sess);$('#load').click()}
 async function check(sec){const r=await fetch(`https://api.github.com/repos/${sec.repo}/contents/data/shops.json`,{headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${sec.token}`}});if(!r.ok)throw new Error(r.status===401?'GitHub atslēga netika pieņemta.':r.status===404?'Repozitorijs nav atrasts vai atslēgai nav piekļuves.':'GitHub atbilde '+r.status);}
@@ -152,14 +168,40 @@ $('#gform').addEventListener('submit',async e=>{e.preventDefault();const pass=$(
   if(window.PasswordCredential&&navigator.credentials){try{navigator.credentials.store(new PasswordCredential({id:'kaapa-admin',password:pass,name:prof().name||'kaapa'})).catch(()=>{})}catch(x){}}
   msg('')}catch(x){msg(x.message)}});
 $('#greset').onclick=()=>{if(!confirm('Dzēst saglabāto piekļuvi šajā pārlūkā? Būs jāievada GitHub atslēga no jauna.'))return;LS.removeItem(V);LS.removeItem(S);sessionStorage.removeItem(S);setup=true;gateUI()};
+$('#rksave').onclick=async()=>{const k=$('#rkeyin').value.trim(),pass=$('#rkpass').value;if(!k){$('#m3').textContent='Ielīmē atslēgu.';return}
+ let sec;try{sec=await unlock(LS.getItem(V),pass)}catch(x){$('#m3').textContent='Nepareiza parole.';return}
+ sec.rkey=k;LS.setItem(V,await lock(sec,pass));const cur=LS.getItem(S)?LS:sessionStorage;try{const c=JSON.parse(cur.getItem(S)||'{}');if(c.token)cur.setItem(S,JSON.stringify({...c,rkey:k}))}catch(x){}
+ $('#rkey').value=k;$('#rkeyin').value='';$('#rkpass').value='';$('#rkeyw').open=false;$('#m3').textContent='Atslēga saglabāta.';window.kaapaReports()};
 $('#logout').onclick=()=>{LS.removeItem(S);sessionStorage.removeItem(S);$('#tok').value='';location.reload()};
 $('#psave').onclick=async()=>{LS.setItem(P,JSON.stringify({name:$('#pname').value.trim(),email:$('#pmail').value.trim()}));$('#whoName').textContent=$('#pname').value.trim();
- const sec={token:$('#tok').value,repo:$('#repo').value.trim()};const np=$('#npass').value;
+ const sec={token:$('#tok').value,repo:$('#repo').value.trim(),rkey:$('#rkey').value};const np=$('#npass').value;
  if(np){if(np.length<8){$('#m1').textContent='Parolei vajag vismaz 8 zīmes.';return}LS.setItem(V,await lock(sec,np));$('#npass').value=''}
  else{const cur=JSON.parse(LS.getItem(S)||sessionStorage.getItem(S)||'{}');if(cur.token){const keep=JSON.stringify({...sec,exp:cur.exp});LS.getItem(S)?LS.setItem(S,keep):sessionStorage.setItem(S,keep)}}
  $('#m1').textContent=np?'Profils un jaunā parole saglabāti.':'Profils saglabāts.'};
 const raw=LS.getItem(S)||sessionStorage.getItem(S);let ses=null;try{ses=JSON.parse(raw)}catch(e){}
 if(ses&&ses.token&&ses.exp>Date.now()&&LS.getItem(V)){enter(ses,!!LS.getItem(S))}else{LS.removeItem(S);gateUI();setTimeout(()=>$(setup?'#gname':'#gpass').focus(),50)}
+}
+</script>
+<script>
+{
+const REPORT_API={url:'',key:''};  // same values as in index.html
+const KIND={match:'Tā nav tā pati prece',price:'Nepareiza cena',stock:'Izpārdota / nav pieejama',link:'Saite nestrādā',size:'Nepareizi izmēri',photo:'Nepareiza bilde vai krāsa',cat:'Nepareiza kategorija',broken:'Lapa salauzta',search:'Meklēšana neatrod',photosearch:'Foto meklēšana',shop:'Trūkst veikala vai zīmola',other:'Cits'};
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rows=[],onlyNew=true;
+const rpc=(fn,body)=>fetch(`${REPORT_API.url}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:REPORT_API.key,Authorization:'Bearer '+REPORT_API.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+function draw(){const list=onlyNew?rows.filter(r=>r.status==='new'):rows;const n=rows.filter(r=>r.status==='new').length;$('#rcount').textContent=n||'';
+ $('#rlist').innerHTML=list.length?list.map(r=>`<div class="rep ${r.status==='done'?'done':''}"><div class="rh"><span class="rk">${esc(KIND[r.kind]||r.kind)}</span><span class="rd">${new Date(r.created_at).toLocaleString('lv-LV',{dateStyle:'short',timeStyle:'short'})}${r.lang==='en'?', EN':''}</span><button class="ghost" data-id="${r.id}" data-st="${r.status==='new'?'done':'new'}" type="button">${r.status==='new'?'Atrisināts':'Atvērt no jauna'}</button></div>
+ ${r.text?`<div class="rt">${esc(r.text)}</div>`:''}<div class="rx">${r.product?`<a href="./#p-${encodeURIComponent(r.product)}" target="_blank" rel="noopener">${esc(r.product_name||r.product)}</a>, `:''}${esc(r.page||'')}</div></div>`).join(''):`<p>${onlyNew?'Jaunu ziņojumu nav.':'Ziņojumu vēl nav.'}</p>`}
+async function load(){const k=$('#rkey').value;if(!REPORT_API.url){$('#rlist').innerHTML='<p>Ziņojumu krātuve vēl nav pieslēgta.</p>';return}
+ if(!k){$('#rlist').innerHTML='<p>Ielīmē ziņojumu atslēgu zemāk.</p>';$('#rkeyw').open=true;return}
+ try{const r=await rpc('kaapa_reports_list',{k});if(!r.ok)throw new Error('Krātuve atbildēja '+r.status);rows=await r.json();if(!rows.length&&!(await rpc('kaapa_key_ok',{k}).then(x=>x.json())))throw new Error('Ziņojumu atslēga nav pareiza.');draw()}
+ catch(e){$('#rlist').innerHTML=`<p>${esc(e.message)}</p>`}}
+window.kaapaReports=load;
+$('#rnew').onclick=()=>{onlyNew=true;$('#rnew').setAttribute('aria-pressed','true');$('#rall').setAttribute('aria-pressed','false');draw()};
+$('#rall').onclick=()=>{onlyNew=false;$('#rall').setAttribute('aria-pressed','true');$('#rnew').setAttribute('aria-pressed','false');draw()};
+$('#rref').onclick=load;
+$('#rlist').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b)return;b.disabled=true;
+ const r=await rpc('kaapa_report_set',{k:$('#rkey').value,rid:+b.dataset.id,st:b.dataset.st});if(r.ok){const x=rows.find(x=>x.id==b.dataset.id);if(x)x.status=b.dataset.st;draw()}else{$('#m3').textContent='Neizdevās saglabāt ('+r.status+').';b.disabled=false}});
 }
 </script>
 </body>
