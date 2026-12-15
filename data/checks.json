@@ -1,16 +1,11 @@
 {
 "updated": "2026-12-15",
-"count": 19,
+"count": 17,
 "items": [
 {
 "id": "gazb",
 "why": "price gap 60.49 to 109.00",
 "name": "adidas Gazelle"
-},
-{
-"id": "asics-dynablast-black-digital-grape-black",
-"why": "price gap 64.98 to 129.00",
-"name": "ASICS Dynablast"
 },
 {
 "id": "nike-pegasus-40-women-black",
@@ -28,14 +23,14 @@
 "name": "adidas Supernova Rise 3"
 },
 {
-"id": "nike-unlimited-repel-hooded-versatile-un-parkas-black",
-"why": "price gap 45.60 to 87.99",
-"name": "Nike Unlimited Repel Hooded Versatile Un Parkas"
+"id": "adidas-sporta-blue",
+"why": "price gap 45.64 to 89.99",
+"name": "adidas Sporta"
 },
 {
-"id": "nike-studio-fleece-medium-weight-mid-rise-open-hem-pants-app-4",
-"why": "price gap 28.80 to 55.99",
-"name": "Nike Studio Fleece Medium Weight Mid-Rise Open-Hem Pants"
+"id": "nike-court-borough-low-recraft-white-3",
+"why": "price gap 28.50 to 54.99",
+"name": "Nike Court Borough Low Recraft Bpv"
 },
 {
 "id": "adidas-court-stabil-indoor-ki8043-balts-shoes-white",
@@ -81,11 +76,6 @@
 "id": "puma-up-apparel-black",
 "why": "odd model name",
 "name": "PUMA Up"
-},
-{
-"id": "nike-pro-older-shorts-apparel-black-white",
-"why": "odd model name",
-"name": "Nike Pro Older ( ) Shorts"
 },
 {
 "id": "nike-lightweight-no-show-3-pair-socks-apparel-black",
