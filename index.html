@@ -409,6 +409,7 @@ dialog.pm{width:min(440px,calc(100% - 32px));border-radius:22px;overflow:hidden}
 .pmcalc .tot{font-weight:800;border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
 .pmcalc .tot b{color:var(--car);font-size:18px}
 .pmbtn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:52px;border-radius:12px;background:var(--car);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+#fin .seg{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:4px;margin:2px 0 12px}#fin .seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 14px "Inter Tight",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}#fin .seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.12)}#fin .seg .cn{font-weight:500;color:var(--mute);font-size:12px}
 .rlink{background:none;border:0;padding:0;font:inherit;color:var(--car);font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 dialog.rp form{padding:22px;display:grid;gap:12px}.rp h2{margin:0;font:800 20px/1.15 Unbounded,sans-serif}.rp .rs{margin:0;color:var(--mute);font-size:14px}.rp .ri{font-size:13px;color:var(--mute);background:var(--card);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
 .rp .rc{display:grid;gap:6px;border:0;margin:0;padding:0}.rp .rc label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px}.rp .rc label:has(input:checked){border-color:var(--car);box-shadow:inset 0 0 0 1px var(--car)}.rp .rc input{accent-color:var(--car);width:18px;height:18px;margin:0;flex:none}
@@ -551,7 +552,7 @@ function draw(p,w,cls){const [a,b,c]=p.hex,sh='rgba(0,0,0,.13)',hl='rgba(255,255
 
 // ---------- filter state
 let SHOWN=48,BALL=false;
-const F={q:'',cat:'',sub:'',style:'',gender:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),sale:false,multi:false,sizes:new Set(),sort:'pop'};
+const F={q:'',cat:'',grp:'',sub:'',style:'',gender:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),sale:false,multi:false,sizes:new Set(),sort:'pop'};
 const SZ={h:'Izmērs',n:'Rādām preces, kurām izvēlētais izmērs ir pieejams. Preces bez izmēru datiem paliek sarakstā beigās.',u:'Izmērs jāpārbauda veikalā',a:'Izmērs '};
 const SZORD=['XXXS','XXS','XS','S','M','L','XL','XXL','3XL','4XL','5XL'],SZG=['Apģērbs','Apavi','Džinsi, jostasvieta','Citi'];
 const szMap=raw=>{let z=String(raw).trim().toUpperCase().replace(',', '.').replace(/^2XL$/,'XXL').replace(/^XXXL$/,'3XL').replace(/^4XS$/,'XXXS');
@@ -569,8 +570,8 @@ const LIVEMSG='Cenas atjauninātas: %n preces no %s veikaliem';
 const FOPEN={},FQ={},FSR={brand:'Meklēt zīmolu',shop:'Meklēt veikalu',none:'Nekas neatbilst'};
 // Filter panel laid out like the big fashion shops: a fixed order, every group folded with its current choice shown on the
 // folded line, sorting inside the panel; kaapa's own filters (several shops, real discounts, shops) come last.
-const FORDER=['sort','gender','cat','sub','size','brand','color','price','style','KAAPA','multi','sale','shop'];
-function fgKey(g){const q=s=>g.querySelector(s);return q('[data-act=sortby]')?'sort':q('[data-act=gender]')?'gender':q('[data-act=cat]')?'cat':q('[data-act=sub]')?'sub':q('[data-act=size]')?'size':q('[data-act=brand]')?'brand':q('[data-act=color]')?'color':q('#fmax')?'price':q('[data-act=style]')?'style':q('[data-act=multi]')?'multi':q('[data-act=sale]')?'sale':q('[data-act=shop]')?'shop':'x'}
+const FORDER=['sort','cat','gender','size','brand','color','price','KAAPA','multi','sale','shop'];
+function fgKey(g){const q=s=>g.querySelector(s);return q('[data-act=sortby]')?'sort':q('[data-act=grp]')?'cat':q('[data-act=gender]')?'gender':q('[data-act=cat]')?'cat':q('[data-act=sub]')?'sub':q('[data-act=size]')?'size':q('[data-act=brand]')?'brand':q('[data-act=color]')?'color':q('#fmax')?'price':q('[data-act=style]')?'style':q('[data-act=multi]')?'multi':q('[data-act=sale]')?'sale':q('[data-act=shop]')?'shop':'x'}
 function fgSummary(b){const lab=e=>{const c=e.cloneNode(true);c.querySelectorAll('span,.cn,input').forEach(x=>x.remove());return c.textContent.trim()};
  const picked=[...b.querySelectorAll('input[type=checkbox]:checked')].map(x=>lab(x.closest('label'))).concat([...b.querySelectorAll('[aria-pressed=true]')].filter(x=>x.dataset.v!==''&&x.dataset.act!=='sortby').map(lab));
  if(b.querySelector('#fmax')&&F.max<400)picked.push(PRICEMAX.replace('%s',eur(F.max)));
@@ -601,7 +602,7 @@ const REPORT_API={url:'https://wvwfqetrttyizuoreqfn.supabase.co',key:'sb_publish
 const RPT={h:'Ziņot par kļūdu',sub:'Kas nav kārtībā?',item:'Prece',pc:[['match','Tā nav tā pati prece'],['price','Nepareiza cena'],['stock','Prece izpārdota vai nav pieejama'],['link','Saite uz veikalu nestrādā'],['size','Nepareizi izmēri'],['photo','Nepareiza bilde vai krāsa'],['cat','Nepareiza kategorija vai „kam”'],['other','Cits']],sc:[['broken','Lapa nestrādā vai izskatās salauzta'],['search','Meklēšana neatrod preci'],['photosearch','Foto meklēšana nestrādā'],['shop','Trūkst veikala vai zīmola'],['other','Cits']],d:'Apraksts (nav obligāts)',ph:'Piemēram, kurā veikalā un kas tieši nesakrīt',send:'Nosūtīt',cancel:'Atcelt',pick:'Izvēlies kategoriju.',ok:'Paldies! Ziņojums nosūtīts, apskatīsim to.',fail:'Neizdevās nosūtīt. Pamēģini vēlreiz pēc brīža.',wait:'Ziņojums jau nosūtīts. Pagaidi mirkli pirms nākamā.'};
 const PHT={res:'Rezultāti pēc tava foto',clear:'Notīrīt foto',yours:'Tavs foto'};
 const OFFT={h:'Cenas %n veikalos',best:'Lētākā',go:'Uz veikalu',code:'Saņemt kodu',was:'bija',avg:'vid.',real:'Īsta atlaide',with:'ar kodu',why:'Kāpēc tā pati prece?',calls:'Veikalā saucas'};
-const GENDN={women:'Sievietēm',men:'Vīriešiem',kids:'Bērniem'},KAM='Kam',SORTL='Kārtot',KAAPA='Tikai kaapa',PRICEMAX='līdz %s';
+const GENDN={women:'Sievietēm',men:'Vīriešiem',kids:'Bērniem'},KAM='Kam',KAMN='Rāda preces, ko veikals norādījis šai grupai. Unisex preces ir gan sievietēm, gan vīriešiem.',CATALL='Visas',SORTL='Kārtot',KAAPA='Tikai kaapa',PRICEMAX='līdz %s';
 const SUBN={"kedas": "Kedas", "skriesana": "Skriešanas apavi", "futbols": "Futbola apavi", "basketbols": "Basketbola apavi", "zabaki": "Zābaki", "sandales": "Sandales un čības", "kurpes": "Kurpes", "tkrekli": "T-krekli un topi", "krekli": "Krekli", "dzemperi": "Džemperi un hūdiji", "jakas": "Jakas un mēteļi", "dzinsi": "Džinsi", "bikses": "Bikses", "sorti": "Šorti", "legingi": "Legingi", "treninterpi": "Treniņtērpi", "kleitas": "Kleitas un svārki", "peldkostimi": "Peldkostīmi", "zekes": "Zeķes", "cepures": "Cepures", "somas": "Somas un mugursomas", "cimdi": "Cimdi un šalles", "jostas": "Jostas", "brilles": "Saulesbrilles", "rotaslietas": "Rotaslietas", "pulksteni": "Pulksteņi", "citi": "Citi"},SUBG=[["apavi", "Apavi", ["kedas", "skriesana", "futbols", "basketbols", "zabaki", "sandales", "kurpes"]], ["apgerbs", "Apģērbs", ["tkrekli", "krekli", "dzemperi", "jakas", "dzinsi", "bikses", "sorti", "legingi", "treninterpi", "kleitas", "peldkostimi"]], ["aksesuari", "Aksesuāri", ["zekes", "cepures", "somas", "cimdi", "jostas", "brilles", "rotaslietas", "pulksteni", "citi"]]],STYLEN={sport:'Sporta',casual:'Ikdienas'},VEIDS='Veids',STILS='Stils',STVISI='Visi';
 const MULTIL='Vairākos veikalos',EMPTYQ='„%q” vēl nav mūsu katalogā',EMPTYF='Nekas neatbilst šiem filtriem',EMPTYT='Katalogs aug katru dienu. Pamēģini kādu no šiem:',EMPTYC='Notīrīt filtrus';
 const nShopsOf=offs=>new Set(offs.map(o=>o.shop)).size;
@@ -609,29 +610,45 @@ let photo=null,cur=null;
 const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[’'`´®™]/g,'');
 function qscore(p){const t=norm(F.q).split(/[^a-z0-9\-]+/).filter(Boolean).map(w=>SYN[w]||w);if(!t.length)return 1;
  const hay=norm(`${p.brand} ${p.name} ${p.color} ${col(p.color)} ${p.code} ${p.cat} ${CATN[p.cat]} ${SUBN[p.sub]||''} ${p.t||''} ${p.offers.map(o=>o.title||'').join(' ')}`);return t.filter(w=>hay.includes(w)).length/t.length}
-const offersFor=p=>p.offers.filter(o=>!F.shops.size||F.shops.has(o.shop));
-function rowOf(p){const offs=offersFor(p);if(!offs.length)return null;const best=offs.reduce((a,b)=>door(a).total<=door(b).total?a:b);return{p,offs,best,bd:door(best).total,score:qscore(p),d:Math.max(0,...offs.map(realDisc)),m:photo?photo.match[p.id]:null}}
+const offersFor=(p,all)=>p.offers.filter(o=>all||!F.shops.size||F.shops.has(o.shop));
+function rowOf(p,all){const offs=offersFor(p,all);if(!offs.length)return null;const best=offs.reduce((a,b)=>door(a).total<=door(b).total?a:b);return{p,offs,best,bd:door(best).total,score:qscore(p),d:Math.max(0,...offs.map(realDisc)),m:photo?photo.match[p.id]:null}}
+const GRPOF={},GRPN={};SUBG.forEach(([g,t,l])=>{GRPN[g]=t;l.forEach(k=>GRPOF[k]=g)});
+const grpOf=p=>GRPOF[p.sub]||(p.cat==='shoes'?'apavi':'apgerbs');
+// Kam: only items a shop marks for that group (unisex counts for women and men); items with no marking are left out, as in big shops
+const gOk=(p,g)=>!g||p.gender===g||(p.gender==='unisex'&&g!=='kids');
+// every filter except "skip": results use none skipped; each filter group counts with only its own choice skipped
+function pass(x,skip){const p=x.p;return x.score>=.5&&(skip==='grp'||!F.cat||p.cat===F.cat)&&(skip==='grp'||!F.grp||grpOf(p)===F.grp)&&(skip==='grp'||skip==='sub'||!F.sub||p.sub===F.sub)
+ &&(skip==='style'||!F.style||p.style===F.style)&&(skip==='gender'||gOk(p,F.gender))&&(skip==='max'||x.best.price<=F.max)&&(skip==='brand'||!F.brands.size||F.brands.has(p.brand))
+ &&(skip==='color'||!F.colors.size||F.colors.has(BASE(p.color)))&&(skip==='sale'||!F.sale||x.d>0)&&(skip==='multi'||!F.multi||nShopsOf(x.offs)>1)&&(skip==='size'||szState(x.offs)!=='no')}
+let ROWS=null,ROWSALL=null;const rows=()=>ROWS||(ROWS=P.map(p=>rowOf(p)).filter(Boolean)),rowsAll=()=>ROWSALL||(ROWSALL=P.map(p=>rowOf(p,true)).filter(Boolean));
 function results(){
- const r=P.map(rowOf).filter(x=>x&&x.score>=.5&&(!F.cat||x.p.cat===F.cat)&&(!F.sub||x.p.sub===F.sub)&&(!F.style||x.p.style===F.style)&&(!F.gender||!x.p.gender||x.p.gender===F.gender||(x.p.gender==='unisex'&&F.gender!=='kids'))&&x.best.price<=F.max&&(!F.brands.size||F.brands.has(x.p.brand))&&(!F.colors.size||F.colors.has(BASE(x.p.color)))&&(!F.sale||x.d>0)&&(!F.multi||nShopsOf(x.offs)>1)&&(x.sz=szState(x.offs))!=='no');
+ ROWS=null;const r=rows().filter(x=>pass(x));r.forEach(x=>x.sz=szState(x.offs));
  const s={pop:(a,b)=>b.score-a.score||nShopsOf(b.offs)-nShopsOf(a.offs)||b.d-a.d,door:(a,b)=>a.bd-b.bd,disc:(a,b)=>b.d-a.d||a.bd-b.bd,match:(a,b)=>(a.m?a.m.de:99)-(b.m?b.m.de:99)}[F.sort]||(()=>0);
- const gu=x=>F.gender&&!x.p.gender?1:0;return r.sort((a,b)=>(a.sz==='unk')-(b.sz==='unk')||gu(a)-gu(b)||s(a,b))}
+ return r.sort((a,b)=>(a.sz==='unk')-(b.sz==='unk')||s(a,b))}
 
 // ---------- render: filters
 function count(list,fn){const m={};list.forEach(p=>{const k=fn(p);m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function renderFilters(){
  const fe=document.activeElement,key=fe&&fe.dataset&&fe.dataset.act?`[data-act="${fe.dataset.act}"][data-v="${fe.dataset.v}"]`:null;
- const base=P.filter(p=>!F.cat||p.cat===F.cat);
- const shopCounts=SHOPLIST.map(s=>[s,P.filter(p=>p.offers.some(o=>o.shop===s.id)).length]).filter(x=>x[1]);
+ ROWS=ROWSALL=null;const R=rows(),cnt=(skip,key)=>{const m={};R.forEach(x=>{if(pass(x,skip))[].concat(key(x.p,x)).forEach(k=>{if(k!=null&&k!=='')m[k]=(m[k]||0)+1})});return m};
+ const cG=cnt('grp',grpOf),cS=cnt('sub',p=>p.sub),cSt=cnt('style',p=>p.style),cK=cnt('gender',p=>p.gender==='unisex'?['women','men']:p.gender),
+  cB=cnt('brand',p=>p.brand),cC=cnt('color',p=>BASE(p.color)),cM=R.filter(x=>pass(x,'multi')&&nShopsOf(x.offs)>1).length;
+ const cZ={};R.forEach(x=>{if(!pass(x,'size'))return;const z=new Set();x.offs.forEach(o=>Object.entries(o.sizes||{}).forEach(([k,v])=>{if(v)z.add(szMap(k).k)}));z.forEach(k=>cZ[k]=(cZ[k]||0)+1)});
+ const cSh={};rowsAll().forEach(x=>{if(!pass(x))return;new Set(x.p.offers.map(o=>o.shop)).forEach(s=>cSh[s]=(cSh[s]||0)+1)});
+ const brandList=Object.entries(cB).concat([...F.brands].filter(b=>!cB[b]).map(b=>[b,0])).sort((a,b)=>b[1]-a[1]);
+ const tot=Object.values(cG).reduce((a,b)=>a+b,0);
+ const shopCounts=SHOPLIST.map(s=>[s,cSh[s.id]||0]).filter(x=>x[1]||F.shops.has(x[0].id));
+ const chip=(act,k,n,on,c)=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${on}">${n}${c!=null?`<span class="cn">${c}</span>`:''}</button>`;
  $('#fin').innerHTML=`
- <div class="fg"><h3>Salīdzināšana</h3><label class="ck"><input type="checkbox" data-act="multi" ${F.multi?'checked':''}>Vairākos veikalos<span>${P.filter(p=>nShopsOf(offersFor(p))>1).length}</span></label></div>
- ${(()=>{const cnt={};base.forEach(p=>{const z=new Set();offersFor(p).forEach(o=>Object.entries(o.sizes||{}).forEach(([k,v])=>{if(v)z.add(szMap(k).k)}));z.forEach(k=>cnt[k]=(cnt[k]||0)+1)});const ks=Object.keys(cnt).filter(k=>cnt[k]>1||F.sizes.has(k)).sort((a,b)=>szKey(a)-szKey(b));if(!ks.length)return'';const gs=SZG.map((t,i)=>[t,ks.filter(k=>szMap(k).g===i)]).filter(x=>x[1].length);return`<div class="fg"><h3>${SZ.h}</h3>${gs.map(([t,l])=>`${gs.length>1?`<p class="szg">${t}</p>`:''}<div class="szs">${l.map(k=>`<button data-act="size" data-v="${esc(k)}" aria-pressed="${F.sizes.has(k)}">${esc(k)}</button>`).join('')}</div>`).join('')}<p class="szn">${SZ.n}</p></div>`})()}
- <div class="fg"><h3>Kategorija</h3><div class="chips">${[['','Visas'],...Object.entries(CATN)].map(([k,n])=>`<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${F.cat===k}">${n}</button>`).join('')}</div></div>
- ${(()=>{const cnt={};base.forEach(p=>{if(p.sub)cnt[p.sub]=(cnt[p.sub]||0)+1});const gs=SUBG.map(([g,t,l])=>[t,l.filter(k=>cnt[k]||F.sub===k)]).filter(x=>x[1].length);if(!gs.length)return'';return`<div class="fg"><h3>${VEIDS}</h3>${gs.map(([t,l])=>`${gs.length>1?`<p class="szg">${t}</p>`:''}<div class="chips">${l.map(k=>`<button class="chip" data-act="sub" data-v="${k}" aria-pressed="${F.sub===k}">${SUBN[k]}<span class="cn">${cnt[k]||0}</span></button>`).join('')}</div>`).join('')}</div>`})()}
- ${(()=>{const c={women:0,men:0,kids:0};base.forEach(p=>{const g=p.gender;if(g==='unisex'){c.women++;c.men++}else if(c[g]!=null)c[g]++});return`<div class="fg"><h3>${KAM}</h3><div class="chips">${['women','men','kids'].map(k=>`<button class="chip" data-act="gender" data-v="${k}" aria-pressed="${F.gender===k}">${GENDN[k]}<span class="cn">${c[k]}</span></button>`).join('')}</div></div>`})()}
- <div class="fg"><h3>${STILS}</h3><div class="chips">${[['',STVISI],['sport',STYLEN.sport],['casual',STYLEN.casual]].map(([k,n])=>`<button class="chip" data-act="style" data-v="${k}" aria-pressed="${F.style===k}">${n}</button>`).join('')}</div></div>
+ <div class="fg"><h3>Salīdzināšana</h3><label class="ck"><input type="checkbox" data-act="multi" ${F.multi?'checked':''}>Vairākos veikalos<span>${cM}</span></label></div>
+ ${(()=>{const ks=Object.keys(cZ).filter(k=>cZ[k]>1||F.sizes.has(k)).sort((a,b)=>szKey(a)-szKey(b));if(!ks.length)return'';const gs=SZG.map((t,i)=>[t,ks.filter(k=>szMap(k).g===i)]).filter(x=>x[1].length);return`<div class="fg"><h3>${SZ.h}</h3>${gs.map(([t,l])=>`${gs.length>1?`<p class="szg">${t}</p>`:''}<div class="szs">${l.map(k=>`<button data-act="size" data-v="${esc(k)}" aria-pressed="${F.sizes.has(k)}">${esc(k)}</button>`).join('')}</div>`).join('')}<p class="szn">${SZ.n}</p></div>`})()}
+ <div class="fg"><h3>Kategorija</h3><div class="seg" role="group" aria-label="${STILS}">${[['',STVISI],['casual',STYLEN.casual],['sport',STYLEN.sport]].map(([k,n])=>`<button data-act="style" data-v="${k}" aria-pressed="${F.style===k}">${n}${k?`<span class="cn">${cSt[k]||0}</span>`:''}</button>`).join('')}</div>
+  <div class="chips">${chip('grp','',CATALL,!F.grp&&!F.cat,tot)}${SUBG.map(([g,t])=>cG[g]||F.grp===g?chip('grp',g,t,F.grp===g,cG[g]||0):'').join('')}</div>
+  ${F.grp?`<p class="szg">${VEIDS}</p><div class="chips">${SUBG.find(x=>x[0]===F.grp)[2].filter(k=>cS[k]||F.sub===k).map(k=>chip('sub',k,SUBN[k],F.sub===k,cS[k]||0)).join('')}</div>`:''}</div>
+ <div class="fg"><h3>${KAM}</h3><div class="chips">${['women','men','kids'].map(k=>chip('gender',k,GENDN[k],F.gender===k,cK[k]||0)).join('')}</div><p class="szn">${KAMN}</p></div>
  <div class="fg"><h3><label for="fmax">Maksimālā cena: <span id="fmaxv">${F.max>=400?'jebkura':F.max+'\u00a0€'}</span></label></h3><input type="range" id="fmax" min="40" max="400" step="10" value="${F.max}"><div class="rl"><span>40 €</span><span>400+ €</span></div></div>
- <div class="fg"><h3>Zīmols</h3><div class="fbl ${BALL?'all':''}">${count(base,p=>p.brand).map(([b,n],i)=>`<label class="ck ${i>=12&&!F.brands.has(b)?'more':''}"><input type="checkbox" data-act="brand" data-v="${esc(b)}" ${F.brands.has(b)?'checked':''}>${esc(b)}<span>${n}</span></label>`).join('')}</div>${count(base,p=>p.brand).length>12?`<button class="chip" data-act="brands" style="margin-top:6px">${BALL?'Mazāk zīmolu':'Visi zīmoli ('+count(base,p=>p.brand).length+')'}</button>`:''}</div>
- <div class="fg"><h3>Krāsa</h3><div class="sws">${count(base,p=>BASE(p.color)).map(([c])=>`<button data-act="color" data-v="${esc(c)}" aria-pressed="${F.colors.has(c)}"><span style="background:${SW[c]||'#ccc'}"></span>${esc(col(c))}</button>`).join('')}</div></div>
+ <div class="fg"><h3>Zīmols</h3><div class="fbl ${BALL?'all':''}">${brandList.map(([b,n],i)=>`<label class="ck ${i>=12&&!F.brands.has(b)?'more':''}"><input type="checkbox" data-act="brand" data-v="${esc(b)}" ${F.brands.has(b)?'checked':''}>${esc(b)}<span>${n}</span></label>`).join('')}</div>${brandList.length>12?`<button class="chip" data-act="brands" style="margin-top:6px">${BALL?'Mazāk zīmolu':'Visi zīmoli ('+brandList.length+')'}</button>`:''}</div>
+ <div class="fg"><h3>Krāsa</h3><div class="sws">${Object.entries(cC).concat([...F.colors].filter(c=>!cC[c]).map(c=>[c,0])).sort((a,b)=>b[1]-a[1]).map(([c])=>`<button data-act="color" data-v="${esc(c)}" aria-pressed="${F.colors.has(c)}"><span style="background:${SW[c]||'#ccc'}"></span>${esc(col(c))}</button>`).join('')}</div></div>
  <div class="fg"><h3>Veikali ar cenām</h3>${shopCounts.map(([s,n])=>`<label class="ck"><input type="checkbox" data-act="shop" data-v="${esc(s.id)}" ${F.shops.has(s.id)?'checked':''}>${esc(s.name)}<span>${n}</span></label>`).join('')}<p class="hint" style="margin-top:6px">Vairāk veikalu parādīsies, kad pieslēgsies to datu plūsmas.</p></div>
  <div class="fg"><label class="ck"><input type="checkbox" data-act="sale" data-v="1" ${F.sale?'checked':''}>Tikai īstas atlaides</label></div>`;collapseFilters();
  if(key){const el=$('#fin').querySelector(key);if(el)el.focus()}
@@ -639,10 +656,10 @@ function renderFilters(){
 // ---------- render: results
 function renderGrid(){
  const r=results(),n=r.length;
- $('#rtitle').textContent=photo?'Līdzīgākais tavam foto':F.q?`„${F.q}”: ${n} ${n%10===1&&n%100!==11?'rezultāts':'rezultāti'}`:F.cat?`${CATN[F.cat]}, ${n}`:`Visas preces, ${n}`;
+ $('#rtitle').textContent=photo?'Līdzīgākais tavam foto':F.q?`„${F.q}”: ${n} ${n%10===1&&n%100!==11?'rezultāts':'rezultāti'}`:F.sub?`${SUBN[F.sub]}, ${n}`:F.grp?`${GRPN[F.grp]}, ${n}`:F.cat?`${CATN[F.cat]}, ${n}`:`Visas preces, ${n}`;
  $('#fshow').textContent=`Rādīt ${n} ${n%10===1&&n%100!==11?'rezultātu':'rezultātus'}`;
  const act=[];
- if(F.q)act.push(['q','',`"${F.q}"`]);if(F.cat)act.push(['cat','',CATN[F.cat]]);if(F.sub)act.push(['sub','',SUBN[F.sub]]);if(F.style)act.push(['style','',STYLEN[F.style]]);if(F.gender)act.push(['gender','',GENDN[F.gender]]);if(F.max<400)act.push(['max','',`Līdz ${F.max}\u00a0€`]);
+ if(F.q)act.push(['q','',`"${F.q}"`]);if(F.cat)act.push(['cat','',CATN[F.cat]]);if(F.grp&&!F.sub)act.push(['grp','',GRPN[F.grp]]);if(F.sub)act.push(['sub','',SUBN[F.sub]]);if(F.style)act.push(['style','',STYLEN[F.style]]);if(F.gender)act.push(['gender','',GENDN[F.gender]]);if(F.max<400)act.push(['max','',`Līdz ${F.max}\u00a0€`]);
  F.brands.forEach(b=>act.push(['brand',b,b]));F.colors.forEach(c=>act.push(['color',c,col(c)]));F.shops.forEach(s=>act.push(['shop',s,SHOPS[s]?SHOPS[s].name:s]));if(F.sale)act.push(['sale','','Īstas atlaides']);if(F.multi)act.push(['multi','',MULTIL]);F.sizes.forEach(z=>act.push(['size',z,SZ.a+z]));
  $('#active').innerHTML=act.map(([k,v,l])=>`<button data-act="rm" data-k="${k}" data-v="${esc(v)}" aria-label="Noņemt filtru ${esc(l)}">${esc(l)}</button>`).join('')+(act.length>1?'<button class="clr" data-act="clear">Notīrīt visu</button>':'');
  $('#sort').value=F.sort;$('#sort').querySelector('[value=match]').hidden=!photo;
@@ -854,11 +871,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'style':F.style=v;all();break;
   case 'gender':F.gender=F.gender===v?'':v;all();break;
   case 'sortby':{const so=$('#sort');so.value=v;so.dispatchEvent(new Event('change',{bubbles:true}));break}
-  case 'cat':F.cat=v;F.sub='';F.brands.clear();F.colors.clear();F.sizes.clear();all();break;
+  case 'cat':F.cat=v;F.grp='';F.sub='';all();break;
+  case 'grp':F.grp=F.grp===v&&v?'':v;F.cat='';F.sub='';all();break;
   case 'color':F.colors.has(v)?F.colors.delete(v):F.colors.add(v);all();break;
-  case 'rm':{const k=b.dataset.k;if(k==='q'){F.q='';$('#q').value=''}else if(k==='cat'){F.cat='';F.sub=''}else if(k==='sub')F.sub='';else if(k==='style')F.style='';else if(k==='gender')F.gender='';else if(k==='max')F.max=400;else if(k==='brand')F.brands.delete(v);else if(k==='color')F.colors.delete(v);else if(k==='shop')F.shops.delete(v);else if(k==='sale')F.sale=false;else if(k==='multi')F.multi=false;else if(k==='size')F.sizes.delete(v);all();break}
-  case 'clear':Object.assign(F,{q:'',cat:'',sub:'',style:'',gender:'',max:400,sale:false,multi:false});F.sizes.clear();F.brands.clear();F.colors.clear();F.shops.clear();$('#q').value='';all();break;
-  case 'nav':if($('#pd').open)$('#pd').close();photo=null;F.sub='';F.q='';$('#q').value='';F.brands.clear();F.colors.clear();if(v==='sale'){F.cat='';F.sale=true;F.sort='disc'}else{F.cat=v;F.sale=false;if(F.sort==='match')F.sort='pop'}all();go();break;
+  case 'rm':{const k=b.dataset.k;if(k==='q'){F.q='';$('#q').value=''}else if(k==='cat'){F.cat='';F.sub=''}else if(k==='grp'){F.grp='';F.sub=''}else if(k==='sub')F.sub='';else if(k==='style')F.style='';else if(k==='gender')F.gender='';else if(k==='max')F.max=400;else if(k==='brand')F.brands.delete(v);else if(k==='color')F.colors.delete(v);else if(k==='shop')F.shops.delete(v);else if(k==='sale')F.sale=false;else if(k==='multi')F.multi=false;else if(k==='size')F.sizes.delete(v);all();break}
+  case 'clear':Object.assign(F,{q:'',cat:'',grp:'',sub:'',style:'',gender:'',max:400,sale:false,multi:false});F.sizes.clear();F.brands.clear();F.colors.clear();F.shops.clear();$('#q').value='';all();break;
+  case 'nav':if($('#pd').open)$('#pd').close();photo=null;F.sub='';F.grp='';F.q='';$('#q').value='';F.brands.clear();F.colors.clear();if(v==='sale'){F.cat='';F.sale=true;F.sort='disc'}else{const m={shoes:['apavi',''],jeans:['apgerbs','dzinsi'],jacket:['apgerbs','jakas'],hoodie:['apgerbs','dzemperi']}[v];F.cat=m?'':v;if(m){F.grp=m[0];F.sub=m[1]}F.sale=false;if(F.sort==='match')F.sort='pop'}all();go();break;
   case 'more':SHOWN+=48;renderGrid();break;
   case 'brands':BALL=!BALL;renderFilters();break;
   case 'fyclear':D.hist={q:[],v:[]};persist();renderForYou();break;

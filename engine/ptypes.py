@@ -41,6 +41,7 @@ WEAR_RULES = [
     ("sorti", r"\bshorts?\b|\bsorti\b|jorts|шорт"),
     ("dzinsi", r"dzinsi\b|dzinsa bikses|\bjeans\b|джинсы"),
     ("bikses", r"sweat ?pants|joggers?\b|\bpants?\b|bikses|trousers?|track ?pants|брюк|штан"),
+    ("tkrekli", r"\b[sl]s (crew|tee|top|t shirt|shirt)\b|short sleeve crew|\bss tee\b"),  # Ballzy "M J BRK SS CREW" is a T-shirt
     ("dzemperi", r"dzemper|hood|hoodie|sweat|kapuc|pullover|fleece|flisa|cardigan|jacina|kofta|кофт|толстовк|свитер|худи|crewneck|1 4 zip|half zip|quarter zip|full zip|adijums|knit|\bcrew\b(?! sock)|crewneck"),
     ("tkrekli", r"apakskrekl|sporta krekl|peldesanas krekl|rash ?guard|t ?krekl|t ?shirt|\btee\b|\btop\b|\btops\b|singlet|tank|longsleeve|long sleeve|футбол|майк|jersey|krustur|sports bra|\bbra\b|polo"),
     ("krekli", r"krekls|krekli|shirt|блуз|рубаш|bluze|blouse|flannel|kreklkleita"),
@@ -118,10 +119,11 @@ def type_and_style(cat: str, texts: list[str], sizes=None) -> tuple[str, str]:
 
 
 # Who it is for. Kids first ("Kids", "GS", "Bērnu"), then women / men; both or "unisex" -> unisex.
-KIDS = re.compile(r"bernu|berniem|bernie|\bkids?\b|\bjunior\b|\bjr\b|\bgs\b|\bps\b|\btd\b|toddler|\bbaby\b|youth|детск|kinder|"
+KIDS = re.compile(r"bernu|berniem|bernie|\bberni\b|zidain|mazul|\bkids?\b|\bjunior\b|\bjr\b|\bgs\b|\bps\b|\btd\b|toddler|\bbaby\b|youth|детск|kinder|"
                   r"big kid|little kid|zenu|meitenem|meitenu|puikam|zeniem|\bgirls?\b|\bboys?\b|\bteen")
-WOMEN = re.compile(r"sieviesu|sievietem|sievietes|\bwomen|\bwomens\b|\bwmns\b|ladies|damen|женск|\bher\b|\bfemale")
-MEN = re.compile(r"viriesu|virietem|viriesiem|\bmen\b|\bmens\b|herren|мужск|\bhis\b|\bmale\b")
+WOMEN = re.compile(r"sievie[stm]\w*|sieviesu|\bwom[ae]n|\bwomens\b|\bwmns\b|\bwmn\b|ladies|damen|женск|\bher\b|\bfemale|\bdames\b")
+MEN = re.compile(r"virie[stm]\w*|viriesu|\bmen\b|\bmens\b|\bman\b|herren|мужск|\bhis\b|\bmale\b|\bhomme\b")
+ONLY_WOMEN = re.compile(r"kleita|\bdress\b|svark|skirt|sports? bra|\bbra\b|krustur|bikini|bodijs|\bbody\b|blouse|bluze|leggings? women")
 
 
 def gender(texts, sizes=None, cat="") -> str:
@@ -130,7 +132,10 @@ def gender(texts, sizes=None, cat="") -> str:
     if KIDS.search(t):
         return "kids"
     w, m = bool(WOMEN.search(t)), bool(MEN.search(t))
-    w = w or any(re.match(r"\s*w\s", _norm(x)) for x in texts if x)  # Ballzy: "W NIKE AIR MAX 95"
+    w = w or any(re.match(r"\s*w(?: s)?\s", _norm(x)) for x in texts if x)  # Ballzy: "W NIKE AIR MAX 95", "W's ..."
+    m = m or any(re.match(r"\s*m(?: s)?\s", _norm(x)) for x in texts if x)  # Ballzy: "M J STAR GFX SS CREW"
+    if not (w or m) and ONLY_WOMEN.search(t):
+        w = True  # dresses, skirts, bras: women's items even when no shop says so
     nums = []
     for z in sizes or []:
         try:
