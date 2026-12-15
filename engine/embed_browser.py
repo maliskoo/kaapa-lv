@@ -70,8 +70,9 @@ def main():
         old = json.load(open(os.path.join(DATA, "vec.json"), encoding="utf-8"))
         raw = open(os.path.join(DATA, "vec.bin"), "rb").read()
         if old.get("tag") == TAG and old.get("dim") == DIM:
-            for i, (pid, img) in enumerate(zip(old["ids"], old["img"])):
-                cache[(pid, img)] = raw[i * DIM:(i + 1) * DIM]
+            if len(raw) == len(old["ids"]) * DIM:  # files from a broken run are not reused
+                for i, (pid, img) in enumerate(zip(old["ids"], old["img"])):
+                    cache[(pid, img)] = raw[i * DIM:(i + 1) * DIM]
     except Exception:
         pass
     shops = lambda p: len({o["shop"] for o in p["offers"]})
