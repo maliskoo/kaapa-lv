@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-15",
-"count": 20,
+"count": 19,
 "items": [
 {
 "id": "gazb",
@@ -23,19 +23,9 @@
 "name": "adidas Runfalcon 5"
 },
 {
-"id": "adidas-supernova-rise-2-black",
-"why": "price gap 75.00 to 149.95",
-"name": "adidas Supernova Rise 2"
-},
-{
 "id": "adidas-supernova-rise-3-white",
 "why": "price gap 75.00 to 149.00",
 "name": "adidas Supernova Rise 3"
-},
-{
-"id": "nike-v5-rnr-with-reflective-accents-white",
-"why": "price gap 51.50 to 99.99",
-"name": "Nike v5 Rnr With Reflective Accents"
 },
 {
 "id": "nike-unlimited-repel-hooded-versatile-un-parkas-black",
@@ -46,6 +36,11 @@
 "id": "nike-studio-fleece-medium-weight-mid-rise-open-hem-pants-app-4",
 "why": "price gap 28.80 to 55.99",
 "name": "Nike Studio Fleece Medium Weight Mid-Rise Open-Hem Pants"
+},
+{
+"id": "adidas-court-stabil-indoor-ki8043-balts-shoes-white",
+"why": "price gap 31.80 to 80.99",
+"name": "adidas Court Stabil Indoor ki8043 Balts"
 },
 {
 "id": "nike-air-zoom-crossover-2-gs-fb2689-melns-shoes-black",
