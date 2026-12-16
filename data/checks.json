@@ -28,6 +28,11 @@
 "name": "adidas Sporta"
 },
 {
+"id": "adidas-vl-court-bold-pink",
+"why": "price gap 39.00 to 79.99",
+"name": "adidas Vl Court Bold"
+},
+{
 "id": "nike-court-borough-low-recraft-white-3",
 "why": "price gap 28.50 to 54.99",
 "name": "Nike Court Borough Low Recraft Bpv"
@@ -106,11 +111,6 @@
 "id": "new-balance-we-hoodie-black",
 "why": "odd model name",
 "name": "New Balance WE"
-},
-{
-"id": "nike-pro-older-shorts-apparel-black-white",
-"why": "odd model name",
-"name": "Nike Pro Older ( ) Shorts"
 },
 {
 "id": "noisy-may-bikses-be-apparel-blue",
