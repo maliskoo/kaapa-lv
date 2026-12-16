@@ -1,12 +1,7 @@
 {
 "updated": "2026-12-16",
-"count": 35,
+"count": 37,
 "items": [
-{
-"id": "gazb",
-"why": "price gap 60.49 to 109.00",
-"name": "adidas Gazelle"
-},
 {
 "id": "nike-pegasus-40-women-black",
 "why": "price gap 63.60 to 125.95",
@@ -36,11 +31,6 @@
 "id": "nike-court-borough-low-recraft-white-3",
 "why": "price gap 28.50 to 54.99",
 "name": "Nike Court Borough Low Recraft Bpv"
-},
-{
-"id": "adidas-spiritain-white",
-"why": "price gap 54.90 to 99.99",
-"name": "adidas Spiritain"
 },
 {
 "id": "nike-unlimited-repel-hooded-versatile-un-parkas-black",
@@ -128,6 +118,11 @@
 "name": "New Balance WE"
 },
 {
+"id": "adidas-breaknet-sleek-shoes-blue",
+"why": "price gap 24.00 to 57.99",
+"name": "adidas Snīkeri Ceo-Breaknet Sleek ih1389 Zils"
+},
+{
 "id": "noisy-may-bikses-be-apparel-blue",
 "why": "odd model name",
 "name": "Noisy May Be"
@@ -153,6 +148,11 @@
 "name": "Noisy May T"
 },
 {
+"id": "adidas-rapid-court-mid-winterized-shoes-green",
+"why": "price gap 20.00 to 69.99",
+"name": "adidas Snīkeri Rapid Court Mid Winterized ki3908 Zaļš"
+},
+{
 "id": "new-balance-80-sneakers-briva-laika-apavi-shoes-blue",
 "why": "odd model name",
 "name": "New Balance 80"
@@ -176,6 +176,16 @@
 "id": "nike-pro-older-shorts-apparel-black-white",
 "why": "odd model name",
 "name": "Nike Pro Older ( ) Shorts"
+},
+{
+"id": "copenhagen-studios-zemie-briva-laika-apavi-98-shoes-white",
+"why": "odd model name",
+"name": "Copenhagen Studios 98"
+},
+{
+"id": "ecco-mx-men-s-shoes-shoes-beige",
+"why": "odd model name",
+"name": "ECCO MX"
 }
 ]
 }
