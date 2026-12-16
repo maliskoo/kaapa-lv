@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-16",
-"count": 31,
+"count": 35,
 "items": [
 {
 "id": "gazb",
@@ -38,6 +38,11 @@
 "name": "Nike Court Borough Low Recraft Bpv"
 },
 {
+"id": "adidas-spiritain-white",
+"why": "price gap 54.90 to 99.99",
+"name": "adidas Spiritain"
+},
+{
 "id": "nike-unlimited-repel-hooded-versatile-un-parkas-black",
 "why": "price gap 45.60 to 87.99",
 "name": "Nike Sporta Unlimited"
@@ -63,6 +68,11 @@
 "name": "Nike Revolution 7 (TDV) fb7691 500 Zils"
 },
 {
+"id": "calvin-klein-ziemas-jacket-black",
+"why": "price gap 113.74 to 223.99",
+"name": "Calvin Klein Ziemas"
+},
+{
 "id": "crocs-classic-apparel-black",
 "why": "price gap 28.79 to 54.99",
 "name": "Crocs Classic"
@@ -80,6 +90,11 @@
 {
 "id": "calvin-klein-kleita-apparel-black",
 "why": "price gap 49.79 to 89.99",
+"name": "Calvin Klein Kleita"
+},
+{
+"id": "calvin-klein-kleita-apparel-brown",
+"why": "price gap 39.00 to 75.99",
 "name": "Calvin Klein Kleita"
 },
 {
@@ -156,6 +171,11 @@
 "id": "kappa-garas-wb-as-kappa-008-w-aw26-3-pack-melns-apparel-blac",
 "why": "odd model name",
 "name": "Kappa Garās WB_AS_KAPPA_008_W_AW26 (3 -Pack) Melns"
+},
+{
+"id": "nike-pro-older-shorts-apparel-black-white",
+"why": "odd model name",
+"name": "Nike Pro Older ( ) Shorts"
 }
 ]
 }
