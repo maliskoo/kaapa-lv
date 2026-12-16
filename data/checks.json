@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-15",
-"count": 29,
+"updated": "2026-12-16",
+"count": 31,
 "items": [
 {
 "id": "gazb",
@@ -21,6 +21,11 @@
 "id": "adidas-supernova-rise-3-white",
 "why": "price gap 75.00 to 149.00",
 "name": "adidas Supernova Rise 3"
+},
+{
+"id": "adidas-sporta-black",
+"why": "price gap 82.40 to 150.00",
+"name": "adidas Sporta"
 },
 {
 "id": "nike-court-borough-low-recraft-white-3",
@@ -146,6 +151,11 @@
 "id": "new-balance-80-sneakers-briva-laika-apavi-shoes-beige",
 "why": "odd model name",
 "name": "New Balance 80"
+},
+{
+"id": "kappa-garas-wb-as-kappa-008-w-aw26-3-pack-melns-apparel-blac",
+"why": "odd model name",
+"name": "Kappa Garās WB_AS_KAPPA_008_W_AW26 (3 -Pack) Melns"
 }
 ]
 }
