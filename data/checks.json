@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-15",
-"count": 28,
+"count": 29,
 "items": [
 {
 "id": "gazb",
@@ -51,6 +51,11 @@
 "id": "nike-revolution-7-tdv-fb7691-500-zils-shoes-blue",
 "why": "odd model name",
 "name": "Nike Revolution 7 (TDV) fb7691 500 Zils"
+},
+{
+"id": "crocs-classic-apparel-black",
+"why": "price gap 28.79 to 54.99",
+"name": "Crocs Classic"
 },
 {
 "id": "guess-4g-hoodie-beige",
