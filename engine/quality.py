@@ -279,8 +279,16 @@ def snapshot(live, reader=None, actions=None, built="") -> dict:
     rd = {}
     for sh, s in ((reader or {}).get("shops") or {}).items():
         rd[sh] = {k: s.get(k) for k in ("pages", "refreshed", "new", "created", "skipped", "failed", "unreadable", "discovered", "blocked", "late") if s.get(k)}
+    # The selling point: a woman looking for a dress or trousers finds many of them compared across shops
+    focus = {}
+    for p in live:
+        if p.get("gender") in ("women", "unisex") and p.get("cat") != "shoes" and p.get("sub"):
+            d = focus.setdefault(p["sub"], [0, 0])
+            d[0] += 1
+            d[1] += len(owners_of(p)) > 1
     return {
         "built": built, "products": len(live), "offers": sum(len(p["offers"]) for p in live),
+        "women": {k: {"listed": v[0], "compared": v[1]} for k, v in sorted(focus.items(), key=lambda x: -x[1][1])},
         "multiShop": sum(v for k, v in dist_shops.items() if k > 1), "multiOwner": len(multi_owner),
         "owners": {str(k): v for k, v in sorted(dist_owners.items())},
         "proof": conf, "links": tiers,
@@ -312,6 +320,8 @@ def print_report(snap: dict, prev: dict | None):
     print(f"  compared across independent companies: {snap['multiOwner']}{d('multiOwner')} "
           f"(by storefront {snap['multiShop']}); proof: barcode {snap['proof']['barcode']}, article no. {snap['proof']['article']}, name {snap['proof']['name']}")
     print(f"  companies per product: {snap['owners']}; products with barcodes: {snap['withBarcodes']}{d('withBarcodes')}")
+    w = snap.get("women", {})
+    print("  women's clothing compared / listed: " + ", ".join(f"{k} {v['compared']}/{v['listed']}" for k, v in list(w.items())[:10]))
     for sh, s in snap["perShop"].items():
         r = snap["reader"]["shops"].get(sh, {})
         print(f"  {sh:13} products {s['products']:5} compared {s['compared']:4} barcodes {s['withBarcodes']:5}  read: {r}")

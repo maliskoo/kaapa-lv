@@ -35,7 +35,7 @@ from html import escape
 
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
-from catalog import article_code  # noqa: E402
+from catalog import article_code, canon_brand  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
@@ -102,7 +102,14 @@ def parse(raw: bytes, fmt: str) -> list[dict]:
 
 # ----------------------------------------------------------------------------- matching
 GENERIC = {"hoodie", "hooded", "hood", "hoody", "sweat", "sweatshirt", "jacket", "jeans", "shoes", "shoe", "sneaker", "sneakers",
-           "trainers", "mens", "men", "womens", "women", "unisex", "the", "and", "with"}
+           "trainers", "mens", "men", "womens", "women", "unisex", "the", "and", "with",
+           # garment and shop words that one shop writes and another does not ("Guess kreklkleita Active" = "GUESS Kleita 'Active'")
+           "kleita", "kleitas", "kreklkleita", "dzemperkleita", "adita", "maksi", "midi", "mini", "dress", "bikses", "dzinsi", "dzinsa",
+           "jaka", "jakas", "virsjaka", "veste", "vestes", "krekls", "kreklins", "tkrekls", "dzemperis", "dzemperi", "adijums", "kardigans",
+           "sorti", "svarki", "metelis", "meteli", "parka", "topi", "tops", "top", "bluze", "blouse", "legingi", "leggings", "pants",
+           "trousers", "shorts", "skirt", "coat", "vest", "shirt", "tee", "cardigan", "sweater", "sporta", "briva", "laika", "ziemas",
+           "sieviesu", "viriesu", "bernu", "sievietem", "viriesiem", "berniem", "ar", "kapuci", "rava", "dzersija",
+           "socks", "sock", "backpack", "bag", "cap", "beanie", "crewneck", "zekes", "cepure", "soma", "mugursoma"}
 SYNONYM = {"ox": "low", "high": "hi"}
 
 
@@ -240,6 +247,11 @@ def variant_conflict(product_name, row_name, url=""):
 def match(row, products):
     """Returns (product, tier, why) or (None, ...). EAN > article number > name + colour."""
     brand = N.norm_brand(row["brand"]) if row["brand"] else None
+    if not brand:  # Weekend's catalogue data has no brand field: the title names it ("Athlecia sporta jaka Hero")
+        from catalog import canon_brand
+        cb = canon_brand("", row["name"])
+        brand = N.norm_brand(cb) if cb else None
+    row_words = " " + N.norm_text(row["name"]) + " "
     blob = f'{row["name"]} {row["mpn"]} {row["url"]}'.upper()
     kind = N.guess_category(f'{row["name"]} {row.get("url", "")}')
     from quality import gtin as _gtin, kind_of_texts, anchor_kind, kinds_conflict, weak_name, hood_conflict
@@ -254,6 +266,8 @@ def match(row, products):
         code = (p.get("code") or "").upper()
         if brand and N.norm_brand(p["brand"]) != brand or not N.same_kind(kind, p.get("cat", "")):
             continue
+        if not brand and (" " + N.norm_text(p.get("brand", "")) + " ") not in row_words:
+            continue  # brand unknown: the other brand's model of the same name ("Hero") is not this one
         if kinds_conflict(row_kind, anchor_kind(p), strong=True):
             continue
         if code and len(code) >= 5 and (code in blob or code.replace("-", "_") in blob or code.replace("-", "") in blob.replace("-", "")):
@@ -270,6 +284,8 @@ def match(row, products):
     for p in products:
         if brand and N.norm_brand(p["brand"]) != brand or not N.same_kind(kind, p.get("cat", "")):
             continue
+        if not brand and (" " + N.norm_text(p.get("brand", "")) + " ") not in row_words:
+            continue  # brand unknown: the other brand's model of the same name ("Hero") is not this one
         ak = anchor_kind(p)
         if kinds_conflict(row_kind, ak):
             continue
@@ -760,13 +776,19 @@ def main(argv=None):
     if dropped:
         print(f"removed {dropped} shop listings that are another model or generation")
     import quality as Q
-    wrong_kind = weak = 0
+    wrong_kind = weak = other_brand = 0
     for p in products:  # every run: a listing of another kind of item (swim shorts on a hoodie, a bag on a hoodie) leaves the product
         if len(p["offers"]) < 2:
             continue
         ak = Q.anchor_kind(p)
         keep = [p["offers"][0]]
         for o in p["offers"][1:]:
+            ob = canon_brand("", o.get("title", ""))
+            nb, pb = N.norm_brand(ob) if ob else "", N.norm_brand(p.get("brand", ""))
+            if o.get("match") != "A" and ob and not (nb.startswith(pb) or pb.startswith(nb)) and \
+                    (" " + N.norm_text(p.get("brand", "")) + " ") not in (" " + N.norm_text(o.get("title", "")) + " "):
+                other_brand += 1  # "Athlecia sporta jaka Hero" on Jack & Jones "Hero": another brand's item
+                continue
             if o.get("match") != "A" and Q.kinds_conflict(ak, Q.offer_kind(o), strong=o.get("match") == "B"):
                 wrong_kind += 1
                 continue
@@ -778,7 +800,8 @@ def main(argv=None):
                 continue
             keep.append(o)
         p["offers"] = keep
-    print(f"removed {wrong_kind} shop listings of another kind of item, {weak} matched only on a collection name")
+    print(f"removed {wrong_kind} shop listings of another kind of item, {weak} matched only on a collection name, {other_brand} of another brand")
+    ACTIONS["otherBrand"] = other_brand
     filled = 0
     for p in products:  # products made before a brand's code format was known get their maker's code from trusted listings
         if p["offers"] and not p.get("code"):
