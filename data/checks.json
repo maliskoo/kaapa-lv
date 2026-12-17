@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-17",
-"count": 38,
+"count": 37,
 "items": [
 {
 "id": "nike-pegasus-40-women-black",
@@ -113,11 +113,6 @@
 "name": "New Balance WE"
 },
 {
-"id": "adidas-breaknet-sleek-shoes-blue",
-"why": "price gap 24.00 to 57.99",
-"name": "adidas Snīkeri Ceo-Breaknet Sleek ih1389 Zils"
-},
-{
 "id": "noisy-may-bikses-be-apparel-blue",
 "why": "odd model name",
 "name": "Noisy May Be"
@@ -141,11 +136,6 @@
 "id": "noisy-may-t-krekls-apparel-white",
 "why": "odd model name",
 "name": "Noisy May T"
-},
-{
-"id": "adidas-rapid-court-mid-winterized-shoes-green",
-"why": "price gap 20.00 to 69.99",
-"name": "adidas Snīkeri Rapid Court Mid Winterized ki3908 Zaļš"
 },
 {
 "id": "new-balance-80-sneakers-briva-laika-apavi-shoes-blue",
@@ -191,6 +181,11 @@
 "id": "nike-snikeri-air-force-1-lv8-1-gs-hq1907-001-melns-shoes-bla",
 "why": "odd model name",
 "name": "Nike Snīkeri Air Force 1 LV8 1 (GS) hq1907 001 Melns"
+},
+{
+"id": "salomon-xa-cepure-apparel-black",
+"why": "odd model name",
+"name": "Salomon XA"
 }
 ]
 }
