@@ -173,12 +173,14 @@ def slug(s: str) -> str:
 
 
 def article_code(brand: str, *texts: str) -> str:
+    # a shop's own product id at the end of an address ("...-31976076", "-1115299.html") is not the maker's number
+    texts = [re.sub(r"[-/]\d{6,}(?:\.html)?/?(?:[?#].*)?$", " ", t or "") for t in texts]
     a, b = N.parse_style_code(brand, *[re.sub(r"[_/.]", " ", t or "") for t in texts])
     if not a:
         return ""
-    if brand in ("nike", "levis") and b:
+    if brand in ("nike", "levis", "jordan", "puma", "under armour") and b:
         return f"{a}-{b}"
-    if brand == "new balance" and b:
+    if brand in ("new balance", "vans") and b:
         return a + b
     return a
 

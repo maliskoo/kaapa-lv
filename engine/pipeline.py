@@ -35,6 +35,7 @@ from html import escape
 
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
+from catalog import article_code  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
@@ -165,6 +166,10 @@ def article_codes(p):
     if p.get("code"):
         out.add(re.sub(r"[^A-Z0-9]", "", p["code"].upper()))
     for o in p["offers"]:
+        if o.get("mpn") and (o is p["offers"][0] or o.get("match") in ("A", "B")):
+            c = article_code(N.norm_brand(p.get("brand", "")), o["mpn"])
+            if c:
+                out.add(re.sub(r"[^A-Z0-9]", "", c.upper()))
         for t in (o.get("title", ""), (o.get("url") or "").upper().replace("-", " ").replace("_", " ")):
             for m in CODE_RX.findall((t or "").upper()):
                 c = re.sub(r"[^A-Z0-9]", "", m)
@@ -180,7 +185,8 @@ def merge_same_code(products):
         if not p["offers"]:
             continue
         for c in article_codes(p):
-            groups.setdefault((c, N.norm_brand(p.get("brand", "")), p.get("cat", ""), N.norm_color(p.get("color", ""))[0]), []).append(p)
+            grp = "shoes" if p.get("cat") == "shoes" else (__import__("quality").group_of(__import__("quality").anchor_kind(p)) or "clothes")
+            groups.setdefault((c, N.norm_brand(p.get("brand", "")), grp, N.norm_color(p.get("color", ""))[0]), []).append(p)
     gone, merged = set(), 0
     for key, ps in groups.items():
         ps = list({id(p): p for p in ps if id(p) not in gone}.values())
@@ -251,6 +257,11 @@ def match(row, products):
         if kinds_conflict(row_kind, anchor_kind(p), strong=True):
             continue
         if code and len(code) >= 5 and (code in blob or code.replace("-", "_") in blob or code.replace("-", "") in blob.replace("-", "")):
+            if N.norm_brand(p["brand"]) in N.STYLE_ONLY:  # the number names the item, not its colour: colours must agree
+                pc = N.norm_color(p.get("color"))[0]
+                rc0 = N.norm_color(row.get("color") or "")[0] or N.norm_color(row["name"])[0]
+                if not (pc and rc0 and pc == rc0):
+                    continue
             return p, "B", f"Article number {p['code']} in the shop's product data"
     rc, rc2 = N.norm_color(row["color"] or row["name"])
     if row["color"] and not rc2:
@@ -768,6 +779,17 @@ def main(argv=None):
             keep.append(o)
         p["offers"] = keep
     print(f"removed {wrong_kind} shop listings of another kind of item, {weak} matched only on a collection name")
+    filled = 0
+    for p in products:  # products made before a brand's code format was known get their maker's code from trusted listings
+        if p["offers"] and not p.get("code"):
+            texts = [x for o in p["offers"] if o is p["offers"][0] or o.get("match") in ("A", "B")
+                     for x in (o.get("mpn", ""), o.get("title", ""), o.get("url", ""))]
+            c = article_code(N.norm_brand(p.get("brand", "")), *texts)
+            if c:
+                p["code"] = c
+                filled += 1
+    print(f"filled in {filled} article numbers")
+    ACTIONS["codesFilled"] = filled
     Q.refresh_eans(products)
     merged_ean = Q.merge_same_ean(products)
     print(f"merged {merged_ean} products that share barcodes")

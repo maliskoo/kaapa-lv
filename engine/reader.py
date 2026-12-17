@@ -917,6 +917,8 @@ def finish(pj, products, all_results, stats, state, state_path):
             if not p.get("image"):
                 p["image"] = r["image"]
         o["gtins"] = r.get("gtins") or o.get("gtins") or []
+        if r.get("mpn"):
+            o["mpn"] = str(r["mpn"])[:60]  # the maker's article number as the shop gives it (Weekend: "12293763-ODYSSEYGRAY...")
         if r.get("gtins") and (o is p["offers"][0] or o.get("match") in ("A", "B")):
             p["eans"] = sorted(set(p.get("eans") or []) | set(r["gtins"]))
 

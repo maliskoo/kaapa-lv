@@ -111,7 +111,29 @@ STYLE_PATTERNS = {
     "new balance": re.compile(r"\b([A-Z]{1,2}\d{3,4})([A-Z]{2,4})\b"),
     # The North Face: NF0A3C8D + colour code JK3
     "the north face": re.compile(r"\b(NF0A[0-9A-Z]{4})[-\s]?([0-9A-Z]{3})?\b"),
+    "jordan": re.compile(r"\b([A-Z]{2}\d{4})[-\s]?(\d{3})\b"),
+    # Tommy Hilfiger / Tommy Jeans: MW0MW33787 (+ colour DW5); Calvin Klein: J30J325498, K60K610000, HW0HW03205
+    "tommy hilfiger": re.compile(r"\b([A-Z]{2}0[A-Z]{2}\d{5})\b[-\s]?([A-Z0-9]{3})?"),
+    "calvin klein": re.compile(r"\b([A-Z]\d{2}[A-Z]\d{6}|[A-Z]{2}0[A-Z]{2}\d{5})\b[-\s]?([A-Z0-9]{3})?"),
+    # GUESS: W4RI23D4Q00, M4YI10K8FQ4 (colour sold separately)
+    "guess": re.compile(r"\b([MWLJHE][0-9][A-Z]{1,3}[0-9]{2}[A-Z0-9]{4,6})\b()"),
+    "carhartt wip": re.compile(r"\b(I0\d{5})\b()"),
+    # Puma: 376128_01 / 376128-01 (style + colour)
+    "puma": re.compile(r"\b(\d{6})[-_\s](\d{2})\b"),
+    "under armour": re.compile(r"\b(1\d{6})[-\s]?(\d{3})\b"),
+    "asics": re.compile(r"\b(1[0-2]\d{2}[A-Z]\d{3})[-\s]?(\d{3})?\b"),
+    "vans": re.compile(r"\b(VN0[A-Z0-9]{5})[-\s]?([A-Z0-9]{4})?\b"),   # VN000D7Q + colour BKA1, written VN000D7QBKA1 or VN000D7Q-BKA1
+    "converse": re.compile(r"\b(A\d{5}C|\d{6}C|M\d{4}C?)\b()"),
+    "timberland": re.compile(r"\b(TB0[A-Z0-9]{5,8})\b()"),
+    "salomon": re.compile(r"\b(L\d{8})\b()"),
+    "dickies": re.compile(r"\b(DK0A[0-9A-Z]{4,8})\b()"),
 }
+# Bestseller brands share one 8-digit style number (12293763 is a Jack & Jones jumper in every shop); the colour is separate.
+for _b in ("jack & jones", "only", "only & sons", "vero moda", "selected", "selected homme", "vila", "pieces", "noisy may", "name it", "jjxx", "object"):
+    STYLE_PATTERNS[_b] = re.compile(r"(?<![0-9])((?:1[0-7]|2[0-9])\d{6})(?![0-9])()")
+# Brands whose code above names the item but not its colour: an article-number match must also agree on colour.
+STYLE_ONLY = {"the north face", "tommy hilfiger", "calvin klein", "guess", "carhartt wip", "dickies", "jack & jones", "only", "only & sons",
+              "vero moda", "selected", "selected homme", "vila", "pieces", "noisy may", "name it", "jjxx", "object", "asics", "converse"}
 GENERIC_PATTERN = re.compile(r"\b([A-Z0-9]{2,}[-_.]?[A-Z0-9]{3,})\b")
 
 
