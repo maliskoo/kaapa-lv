@@ -1,6 +1,7 @@
 name: kaapa daily prices
-# Free on public repositories. Every morning: read shop pages (robots.txt-compliant), load feeds,
-# update history, product pages, RSS and sitemap. Also runs on demand.
+# Free on public repositories. Each store is read in its own job, for up to about 5 hours at the same polite pace per store
+# (robots.txt respected, 2 s or the store's crawl-delay between pages), saving what it read every 10 minutes. One job then
+# merges what the stores' jobs read, updates history, product pages, RSS, sitemap and photo fingerprints. Also runs on demand.
 on:
   schedule:
     - cron: "17 3 * * *"        # 05:17 Riga time (winter)
@@ -36,9 +37,49 @@ jobs:
           print(f'prices updated {h:.1f} h ago')
           open('$GITHUB_OUTPUT', 'a').write('skip=' + ('true' if h < 3 else 'false') + chr(10))
           "
-  update:
+  read:                          # one job per store: a slow or failing store never holds up or loses the others
     needs: fresh
     if: needs.fresh.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: aboutyou, shops: aboutyou, minutes: 285 }
+          - { name: sportland, shops: sportland, minutes: 285 }
+          - { name: modivo, shops: modivo, minutes: 285 }
+          - { name: eapavi, shops: eapavi, minutes: 285 }
+          - { name: weekend, shops: weekend, minutes: 285 }
+          - { name: mysport, shops: mysport, minutes: 285 }
+          - { name: ballzy, shops: ballzy, minutes: 285 }
+          - { name: footshop, shops: footshop, minutes: 285 }
+          - { name: zalando, shops: zalando, minutes: 60 }
+          - { name: other, shops: "eiropasapavi,answear,sinsay,house,pigu220,varuste,aio", minutes: 45 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pillow playwright && python -m playwright install --with-deps chromium
+      - name: Read ${{ matrix.name }}
+        continue-on-error: true
+        timeout-minutes: 310     # safety net: the reader itself stops after READ_MINUTES
+        env:
+          READ_MINUTES: ${{ matrix.minutes }}
+        run: python engine/reader.py --shops "${{ matrix.shops }}" --max 15000 --out "reads/${{ matrix.name }}.json"
+      - uses: actions/upload-artifact@v4
+        if: always()             # also after a time-out: the last 10-minute save is kept
+        with:
+          name: read-${{ matrix.name }}
+          path: reads/${{ matrix.name }}.json
+          retention-days: 3
+          if-no-files-found: warn
+  update:
+    needs: [fresh, read]
+    if: always() && needs.fresh.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
@@ -49,10 +90,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy pillow playwright && python -m playwright install --with-deps chromium
-      - name: Read shop pages
+      - uses: actions/download-artifact@v4
         continue-on-error: true
-        timeout-minutes: 55     # safety net: the reader itself stops after about 46 minutes
-        run: python engine/reader.py
+        with:
+          pattern: read-*
+          path: reads
+          merge-multiple: true
+      - name: Merge what the stores' jobs read
+        run: python engine/reader.py --apply reads
       - name: Feeds, history, pages
         env:
           FEEDS_JSON: ${{ secrets.FEEDS_JSON }}   # optional: private affiliate feed URLs
