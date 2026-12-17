@@ -54,6 +54,7 @@ jobs:
           - { name: mysport, shops: mysport, minutes: 285 }
           - { name: ballzy, shops: ballzy, minutes: 285 }
           - { name: footshop, shops: footshop, minutes: 285 }
+          - { name: boozt, shops: boozt, minutes: 285 }
           - { name: zalando, shops: zalando, minutes: 60 }
           - { name: other, shops: "eiropasapavi,answear,sinsay,house,pigu220,varuste,aio", minutes: 45 }
     steps:
