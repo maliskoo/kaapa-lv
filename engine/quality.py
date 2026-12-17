@@ -70,13 +70,20 @@ def offer_kind(o) -> str | None:
     return kind_of_texts([o.get("title", ""), o.get("url", "")])
 
 
+_ANCHOR: dict = {}
+
+
 def anchor_kind(p) -> str | None:
-    """Kind of a product from its first (anchor) offer and its name: later offers may be wrong, so they do not count."""
+    """Kind of a product from its first (anchor) offer and its name: later offers may be wrong, so they do not count.
+    Remembered per product and first offer: matching asks this for thousands of products on every page."""
     if not p.get("offers"):
         return CAT_KIND.get(p.get("cat", ""))
     o = p["offers"][0]
-    k = kind_of_texts([o.get("title", ""), o.get("url", ""), p.get("name", "")])
-    return k or CAT_KIND.get(p.get("cat", ""))
+    key = (p.get("id"), o.get("url"), p.get("name"), p.get("cat"))
+    if key not in _ANCHOR:
+        k = kind_of_texts([o.get("title", ""), o.get("url", ""), p.get("name", "")])
+        _ANCHOR[key] = k or CAT_KIND.get(p.get("cat", ""))
+    return _ANCHOR[key]
 
 
 CAT_KIND = {"shoes": "shoes", "hoodie": "warm", "jacket": "warm", "jeans": "trousers"}

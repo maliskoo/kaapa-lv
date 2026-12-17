@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import glob
 import json
 import os
 import re
@@ -51,7 +52,10 @@ UA = "Mozilla/5.0 (compatible; kaapa.lv price reader/1.0; +https://kaapa.lv/bot.
 ROBOTS_UA = "kaapa"
 MAX_PAGES = 1000   # pages per shop per run; with 2 s between pages this fits the 38-minute shop budget
 MIN_DELAY = 2.0   # seconds between requests to one shop; a crawl-delay in its robots.txt always wins
-SHOP_BUDGET = 38 * 60  # seconds per shop per run (shops run side by side), so the job stays under its 75-minute limit
+# Seconds per shop per run. All shops in one job (the old way): 38 minutes, side by side. One job per shop (the workflow's
+# "read" jobs): READ_MINUTES, up to about 5 hours, at the same pace per shop, so far more pages a day with no more load per minute.
+SHOP_BUDGET = int(float(os.environ.get("READ_MINUTES", "38")) * 60)
+OUT = None  # --out: write this run's results to a file instead of products.json (one job per shop; --apply merges them)
 REFRESH_SHARE = 0.45   # share of the day's pages for re-checking known offers; the rest finds new products
 STALE_DAYS = 30        # an offer not seen for this long is removed
 MAX_PRODUCTS = float("inf")   # no cap on the automatic catalogue (was 6000, then 10000); watch data/products.json size
@@ -601,7 +605,7 @@ class Targets:
         return best
 
 
-LISTING_PAGES = 160  # category pages per run (about 70 product links each)
+LISTING_PAGES = min(1200, max(160, int(160 * SHOP_BUDGET / (38 * 60))))  # category pages per run (about 70 product links each)
 
 
 def listing_urls(shop, cfg, polite, pat, seen, targets):
@@ -716,6 +720,15 @@ def run(shops, max_pages):
         known.sort(key=lambda x: x[1].get("checked") or "")  # oldest first: shops that cut us off still rotate through all offers
         known_urls = {o["url"] for _, o in known}
         results = []
+        partial[shop] = results  # kept even if this shop is cut off by the time limit
+        last_ck = [time.time()]
+
+        def checkpoint():
+            """Long jobs save what they have every 10 minutes: a job that is stopped keeps its pages."""
+            if OUT and time.time() - last_ck[0] > 600:
+                last_ck[0] = time.time()
+                s["pages"] = polite.count
+                dump_results(OUT, results, {shop: dict(s, partial=True)}, {shop: st})
         browser = Browser() if cfg["render"] == "browser" else None  # one browser per shop thread
         fetch = (lambda u: browser.html(polite, u)) if browser else polite.get
         static_misses = [0]
@@ -749,6 +762,9 @@ def run(shops, max_pages):
         for p, o in known:  # 1. refresh existing offers (oldest first), leaving time to find new products
             if polite.count >= refresh_cap or polite.blocks >= 2 or time.time() > refresh_deadline:
                 break
+            if o.get("checked") == TODAY and "gtins" in o:
+                continue  # read today already: once a day is enough, the time goes to finding new products
+            checkpoint()
             html = fetch(o["url"])
             if isinstance(html, dict) and html.get("gone"):
                 results.append(("gone", p, o, None, None))
@@ -772,6 +788,7 @@ def run(shops, max_pages):
             for u, fams in cand.items():
                 if not api and (polite.count >= max_pages or polite.blocks >= 2 or polite.out_of_time()):
                     break
+                checkpoint()
                 fam_products = [p for p in products if p["fam"] in fams]
                 cat = fam_products[0]["cat"] if fam_products else N.guess_category(u)
                 if api:
@@ -819,6 +836,7 @@ def run(shops, max_pages):
         log(shop, f"done: {s}")
         return results
 
+    partial = {}
     ex = ThreadPoolExecutor(max_workers=len(shops))
     futs = {ex.submit(work, sh): sh for sh in shops}
     done, late = wait(futs, timeout=SHOP_BUDGET + 8 * 60)  # a hung page must not take the whole day's work down
@@ -829,9 +847,20 @@ def run(shops, max_pages):
         except Exception as e:
             print(f"[{futs[f]}] failed: {type(e).__name__}: {e}")
     for f in late:
-        print(f"[{futs[f]}] did not finish in time; its pages are skipped today")
+        kept = list(partial.get(futs[f], []))
+        print(f"[{futs[f]}] did not finish in time; keeping the {len(kept)} pages it read before the cut-off")
+        all_results += kept
         stats.setdefault(futs[f], {})["late"] = True
     ex.shutdown(wait=False, cancel_futures=True)
+    if OUT:  # one job per shop: hand the results to the merge job
+        dump_results(OUT, all_results, stats, {sh: state.get(sh, {"nomatch": {}}) for sh in shops})
+        print(f"results saved to {OUT}: {len(all_results)}")
+        return
+    finish(pj, products, all_results, stats, state, state_path)
+
+
+def finish(pj, products, all_results, stats, state, state_path):
+    """Applies read results to the catalogue and writes products.json and the reader state."""
 
     ids = {p["id"] for p in products}
     for i, (kind, p, o, r, row) in enumerate(all_results):  # new products: join one another across shops, or start a product
@@ -887,8 +916,7 @@ def run(shops, max_pages):
             o["image"] = r["image"]
             if not p.get("image"):
                 p["image"] = r["image"]
-        if r.get("gtins"):
-            o["gtins"] = r["gtins"]
+        o["gtins"] = r.get("gtins") or o.get("gtins") or []
         if r.get("gtins") and (o is p["offers"][0] or o.get("match") in ("A", "B")):
             p["eans"] = sorted(set(p.get("eans") or []) | set(r["gtins"]))
 
@@ -921,11 +949,73 @@ def run(shops, max_pages):
     print(json.dumps(stats, indent=1))
 
 
+def dump_results(path, results, stats, state_part):
+    """Results of one shop job as plain JSON: existing products and offers by id and address, new ones in full."""
+    out = []
+    for kind, p, o, r, row in list(results):
+        if kind in ("refresh", "gone"):
+            out.append({"k": kind, "pid": p["id"], "shop": o["shop"], "url": o["url"], "r": r})
+        elif kind == "new":
+            out.append({"k": "new", "pid": p["id"], "o": o, "r": r, "row": row})
+        elif kind == "create":
+            out.append({"k": "create", "p": p, "o": o, "r": r, "row": row})
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"date": TODAY, "stats": stats, "state": state_part, "results": out}, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, path)
+
+
+def apply_files(folder):
+    """The merge job: applies every shop job's results to the latest catalogue in one go."""
+    pj = json.load(open(os.path.join(DATA, "products.json"), encoding="utf-8"))
+    products = pj["products"]
+    state_path = os.path.join(DATA, "reader-state.json")
+    state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
+    by_id = {p["id"]: p for p in products}
+    stats, all_results, lost = {}, [], 0
+    files = sorted(glob.glob(os.path.join(folder, "**", "*.json"), recursive=True))
+    for path in files:
+        try:
+            d = json.load(open(path, encoding="utf-8"))
+        except Exception as e:
+            print(f"{path}: unreadable ({e}); skipped")
+            continue
+        stats.update(d.get("stats") or {})
+        for sh, st in (d.get("state") or {}).items():
+            state[sh] = st
+        for x in d.get("results") or []:
+            k = x.get("k")
+            if k in ("refresh", "gone", "new"):
+                p = by_id.get(x["pid"])
+                if p is None:  # the product left the catalogue meanwhile
+                    lost += 1
+                    continue
+                if k == "new":
+                    all_results.append(("new", p, x["o"], x["r"], x["row"]))
+                    continue
+                o = next((o for o in p["offers"] if o["url"] == x["url"] and o["shop"] == x["shop"]), None)
+                if o is None:
+                    lost += 1
+                    continue
+                all_results.append((k, p, o, x.get("r"), None))
+            elif k == "create":
+                all_results.append(("create", x["p"], x["o"], x["r"], x["row"]))
+    print(f"applying {len(all_results)} results from {len(files)} shop files ({lost} referred to listings no longer there)")
+    finish(pj, products, all_results, stats, state, state_path)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--shops", default=",".join(SHOPS))
     ap.add_argument("--max", type=int, default=MAX_PAGES)
+    ap.add_argument("--out", help="write results to this file (one job per shop) instead of products.json")
+    ap.add_argument("--apply", help="apply all result files in this folder to products.json")
     a = ap.parse_args()
-    run([s for s in a.shops.split(",") if s in SHOPS], a.max)
+    if a.apply:
+        apply_files(a.apply)
+    else:
+        OUT = a.out
+        run([s for s in a.shops.split(",") if s in SHOPS], a.max)
     sys.stdout.flush()
     os._exit(0)  # do not wait for a browser thread that is still stuck

@@ -13,6 +13,7 @@ def _norm(s: str) -> str:
     s = re.sub(r"https?://[^/\s]+", " ", s or "")  # the shop's domain ("eapavi.lv") says nothing about the item
     s = unicodedata.normalize("NFKD", s.lower())
     s = "".join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r"teniskurp\w*", "kedas", s)  # Latvian shops call sneakers "teniskurpes": not dress shoes ("kurpes"), not tennis
     return re.sub(r"[^a-z0-9а-я]+", " ", s)
 
 
