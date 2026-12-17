@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-16",
-"count": 37,
+"updated": "2026-12-17",
+"count": 38,
 "items": [
 {
 "id": "nike-pegasus-40-women-black",
@@ -21,11 +21,6 @@
 "id": "adidas-sporta-black",
 "why": "price gap 82.40 to 150.00",
 "name": "adidas Sporta"
-},
-{
-"id": "adidas-vl-court-bold-pink",
-"why": "price gap 39.00 to 79.99",
-"name": "adidas Vl Court Bold"
 },
 {
 "id": "nike-court-borough-low-recraft-white-3",
@@ -186,6 +181,16 @@
 "id": "ecco-mx-men-s-shoes-shoes-beige",
 "why": "odd model name",
 "name": "ECCO MX"
+},
+{
+"id": "nike-snikeri-air-force-1-gs-ct3839-700-bruns-shoes-brown",
+"why": "odd model name",
+"name": "Nike Snīkeri Air Force 1 (GS) ct3839 700 Brūns"
+},
+{
+"id": "nike-snikeri-air-force-1-lv8-1-gs-hq1907-001-melns-shoes-bla",
+"why": "odd model name",
+"name": "Nike Snīkeri Air Force 1 LV8 1 (GS) hq1907 001 Melns"
 }
 ]
 }
