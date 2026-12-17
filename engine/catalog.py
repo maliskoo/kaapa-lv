@@ -46,9 +46,13 @@ BRANDS = {
     "trussardi": "Trussardi", "versace jeans couture": "Versace Jeans Couture", "moschino": "Moschino", "love moschino": "Love Moschino",
     "billabong": "Billabong", "quiksilver": "Quiksilver", "roxy": "Roxy", "o'neill": "O'Neill", "oneill": "O'Neill", "protest": "Protest",
     "rip curl": "Rip Curl", "volcom": "Volcom", "hunter": "Hunter", "timberland pro": "Timberland", "aigle": "Aigle", "sorel": "Sorel",
+    "y.a.s": "Y.A.S", "yas": "Y.A.S", "jdy": "JDY", "object": "OBJECT", "only play": "ONLY PLAY", "mamalicious": "Mamalicious",
+    "kaffe": "Kaffe", "culture": "Culture", "soaked in luxury": "Soaked in Luxury", "part two": "Part Two", "inwear": "InWear", "b.young": "b.young",
+    "ichi": "ICHI", "saint tropez": "Saint Tropez", "fransa": "Fransa", "minus": "Minus", "co'couture": "Co'Couture", "neo noir": "Neo Noir",
+    "gestuz": "Gestuz", "samsoe samsoe": "Samsøe Samsøe", "ganni": "GANNI", "envii": "Envii", "msch copenhagen": "MSCH Copenhagen",
     "pinko": "Pinko", "twinset": "Twinset", "max mara": "Max Mara", "weekend max mara": "Max Mara", "morgan": "Morgan", "calvin klein jeans": "Calvin Klein", "polo ralph lauren": "Ralph Lauren", "ellesse ": "Ellesse",
 }
-CANON = {"arcteryx": "arc'teryx", "calvin klein jeans": "calvin klein", "polo ralph lauren": "ralph lauren", "marc opolo": "marc o'polo", "selected femme": "selected homme", "weekend max mara": "max mara", "converse x": "converse", "oneill": "o'neill", "timberland pro": "timberland", "ellesse ": "ellesse", "carhartt": "carhartt wip", "levi's": "levis", "dr martens": "dr. martens", "jack jones": "jack & jones", "boss": "hugo boss"}
+CANON = {"arcteryx": "arc'teryx", "calvin klein jeans": "calvin klein", "polo ralph lauren": "ralph lauren", "marc opolo": "marc o'polo", "selected femme": "selected homme", "weekend max mara": "max mara", "converse x": "converse", "yas": "y.a.s", "oneill": "o'neill", "timberland pro": "timberland", "ellesse ": "ellesse", "carhartt": "carhartt wip", "levi's": "levis", "dr martens": "dr. martens", "jack jones": "jack & jones", "boss": "hugo boss"}
 SUPPORTED = ("shoes", "jeans", "jacket", "hoodie", "apparel")
 
 

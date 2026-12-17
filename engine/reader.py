@@ -65,6 +65,9 @@ SHOPS = {
                      product=r"^https://ballzy\.eu/en/(product/)?[a-z0-9-]+-cnf(\.html)?$", render="static"),
     "aboutyou": dict(base="https://www.aboutyou.lv", sitemaps=["https://www.aboutyou.lv/sitemap/lv/sitemap-index.xml"],
                      product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="browser"),   # plain pages lack the Product data for robots (all 434 refreshes failed on 15 Dec)
+    # Boozt: Latvian-language section only (robots.txt disallows /lv/en/); pages carry size barcodes and Bestseller style numbers
+    "boozt":    dict(base="https://www.boozt.com", sitemaps=["https://www.boozt.com/lv/lv/sitemap.xml"],
+                     product=r"^https://www\.boozt\.com/lv/lv/[a-z0-9-]+/[a-z0-9-]+_\d+(?:/\d+)?$", render="auto"),
     "aio":      dict(base="https://aio.lv", sitemaps=["https://aio.lv/export/sitemap.xml"],
                      product=r"^https://aio\.lv/(lv/|en/|ru/)?product--[^?#]+$", render="static"),
     "mysport":  dict(base="https://www.mysport.lv", sitemaps=["https://www.mysport.lv/media/sitemap_lv.xml"],
@@ -442,6 +445,10 @@ def parse_page(html, url, cat="shoes"):
         m = re.search(r"(?:Krāsa|Krasa|Colou?r|Цвет)\s*:\s*([A-Za-zĀ-žа-я]+(?:\s*/\s*[A-Za-zĀ-žа-я]+){0,2})", text)
         if m:
             r["color"] = m.group(1).strip()
+    if not r["color"]:  # Boozt: the colour in brackets in the title ("YAS Yaslacilla Lace Long Dress - Show (Black/Black) - 71.99 €")
+        t = re.search(r"<title[^>]*>[^<]*?\(([^()<]{2,40})\)[^<]*</title>", html or "", re.I)
+        if t and N.norm_color(unescape(t.group(1)))[0]:
+            r["color"] = unescape(t.group(1)).strip()
     if not r["color"]:  # About You: the page title starts with the colour ("Zaļš Carhartt WIP T-Krekls 'Chase' | ABOUT YOU")
         t = re.search(r"<title[^>]*>([^<]+)</title>", html or "", re.I)
         words = unescape(t.group(1)).split() if t else []

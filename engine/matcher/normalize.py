@@ -129,11 +129,13 @@ STYLE_PATTERNS = {
     "dickies": re.compile(r"\b(DK0A[0-9A-Z]{4,8})\b()"),
 }
 # Bestseller brands share one 8-digit style number (12293763 is a Jack & Jones jumper in every shop); the colour is separate.
-for _b in ("jack & jones", "only", "only & sons", "vero moda", "selected", "selected homme", "vila", "pieces", "noisy may", "name it", "jjxx", "object"):
+for _b in ("jack & jones", "only", "only & sons", "vero moda", "selected", "selected homme", "selected femme", "vila", "pieces", "noisy may",
+           "name it", "jjxx", "object", "yas", "y.a.s", "jdy", "only play", "mamalicious", "vero moda curve", "only carmakoma"):
     STYLE_PATTERNS[_b] = re.compile(r"(?<![0-9])((?:1[0-7]|2[0-9])\d{6})(?![0-9])()")
 # Brands whose code above names the item but not its colour: an article-number match must also agree on colour.
 STYLE_ONLY = {"the north face", "tommy hilfiger", "calvin klein", "guess", "carhartt wip", "dickies", "jack & jones", "only", "only & sons",
-              "vero moda", "selected", "selected homme", "vila", "pieces", "noisy may", "name it", "jjxx", "object", "asics", "converse"}
+              "vero moda", "selected", "selected homme", "selected femme", "vila", "pieces", "noisy may", "name it", "jjxx", "object", "yas",
+              "y.a.s", "jdy", "only play", "mamalicious", "vero moda curve", "only carmakoma", "asics", "converse"}
 GENERIC_PATTERN = re.compile(r"\b([A-Z0-9]{2,}[-_.]?[A-Z0-9]{3,})\b")
 
 

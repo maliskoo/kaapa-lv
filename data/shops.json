@@ -559,6 +559,29 @@
     "expires": "",
     "terms": ""
    }
+  },
+  {
+   "id": "boozt",
+   "name": "Boozt",
+   "type": "web",
+   "url": "https://www.boozt.com/lv/lv",
+   "where": null,
+   "note": "Ziemeļvalstu modes platforma. Cenas nolasām no boozt.com latviešu sadaļas.",
+   "note_en": "Nordic fashion marketplace. Prices read from boozt.com (Latvian section).",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
   }
  ]
 }
