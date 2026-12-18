@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-18",
-"count": 149,
+"count": 162,
 "items": [
 {
 "id": "nike-pegasus-40-women-black",
@@ -54,7 +54,7 @@
 },
 {
 "id": "adidas-barreda-decode-blue",
-"why": "price gap 27.50 to 50.99",
+"why": "price gap 27.50 to 54.99",
 "name": "adidas Barreda Decode"
 },
 {
@@ -81,6 +81,11 @@
 "id": "guess-4g-hoodie-beige",
 "why": "odd model name",
 "name": "GUESS 4g"
+},
+{
+"id": "asics-skriesanai-patriot-14-shoes-white",
+"why": "price gap 33.50 to 64.99",
+"name": "ASICS Patriot 14 1012B836 Balts"
 },
 {
 "id": "adidas-handball-spezial-shoes-brown",
@@ -128,6 +133,11 @@
 "name": "New Balance WE"
 },
 {
+"id": "adidas-court-3-0-shoes-black",
+"why": "price gap 31.41 to 59.50",
+"name": "adidas Court 3.0"
+},
+{
 "id": "converse-chuck-taylor-all-star-shoes-brown",
 "why": "price gap 38.94 to 84.99",
 "name": "Converse Chuck Taylor All Star"
@@ -136,6 +146,16 @@
 "id": "adidas-breaknet-sleek-shoes-blue",
 "why": "price gap 24.00 to 57.99",
 "name": "adidas Breaknet Sleek"
+},
+{
+"id": "pieces-svarki-franan-apparel-blue",
+"why": "price gap 14.40 to 29.95",
+"name": "Pieces Midi Svārki Franan 17116541 Gaiši Zils Regular Fit"
+},
+{
+"id": "tommy-hilfiger-ar-nagu-heritage-core-apparel-white",
+"why": "price gap 17.99 to 32.39",
+"name": "Tommy Hilfiger Ar Nagu Tjw Heritage Core 5 Panel Cap AW0AW16991 Balts"
 },
 {
 "id": "noisy-may-bikses-be-apparel-blue",
@@ -638,6 +658,11 @@
 "name": "Beverly Hills Polo Club Beverly Hills Polo Club CWBEO-CSS20377-77(DZ) Violets"
 },
 {
+"id": "adidas-snikeri-grand-court-2-0-el-ie3851-balts-shoes-white",
+"why": "price gap 15.60 to 29.99",
+"name": "adidas Snīkeri Grand Court 2.0 El ie3851 Balts"
+},
+{
 "id": "gino-rossi-garas-gino-rossi-ceo-as-gr-3mb-002w-aw26-3-pack-t",
 "why": "odd model name",
 "name": "Gino Rossi Garās Gino Rossi CEO_AS_GR_3MB_002W-AW26 (3-PACK) Tumši Zils"
@@ -723,6 +748,11 @@
 "name": "Nike Pro Older ( ) Shorts"
 },
 {
+"id": "the-north-face-never-stop-cush-slides-apparel-pink",
+"why": "price gap 26.00 to 46.99",
+"name": "The North Face Never Stop Cush Slides"
+},
+{
 "id": "salomon-xc-rs8-and-prolink-pro-ski-set-slepes-apparel-blue",
 "why": "odd model name",
 "name": "Salomon XC rs8 (and Prolink Pro) Ski Set Slēpes"
@@ -746,6 +776,41 @@
 "id": "nike-go-women-apparel-black",
 "why": "odd model name",
 "name": "Nike GO"
+},
+{
+"id": "gino-rossi-isas-gino-rossi-ceo-as-gr-3mb-001s-aw26-3-pack-pe",
+"why": "odd model name",
+"name": "Gino Rossi Īsās Gino Rossi CEO_AS_GR_3MB_001S-AW26 (3-PACK) Pelēks"
+},
+{
+"id": "roxy-garas-as-roxy-01w-aw26-3-pack-roza-apparel-pink",
+"why": "odd model name",
+"name": "Roxy Garās AS_ROXY_01W_AW26 (3-PACK) Rozā"
+},
+{
+"id": "kappa-snikeri-ceowb-wk243139-w-melns-shoes-black",
+"why": "odd model name",
+"name": "Kappa Snīkeri CEOWB-WK243139(W) Melns"
+},
+{
+"id": "kappa-snikeri-ceo-351p8pw-w-bess-shoes-beige",
+"why": "odd model name",
+"name": "Kappa Snīkeri CEO-351P8PW(W) Bēšs"
+},
+{
+"id": "nike-snikeri-dunk-high-gs-db2179-008-gaisi-zila-shoes-blue",
+"why": "odd model name",
+"name": "Nike Snīkeri Dunk High (GS) db2179 008 Gaiši Zila"
+},
+{
+"id": "clara-barson-clara-barson-balerinas-wyl3395-7-melns-shoes-bl",
+"why": "price gap 15.99 to 29.99",
+"name": "Clara Barson Clara Barson Balerīnas WYL3395-7 Melns"
+},
+{
+"id": "nike-snikeri-manoa-ltr-gs-bq5372-700-bruns-shoes-brown",
+"why": "odd model name",
+"name": "Nike Snīkeri Manoa Ltr (Gs) bq5372 700 Brūns"
 }
 ]
 }
