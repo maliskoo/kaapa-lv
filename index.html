@@ -506,7 +506,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 
 // ---------- data
 let P=[],SHOPS={},SHOPLIST=[],HIST={},META={updated:''},DEMO=false,DRAFT=false;
-const byId=id=>P.find(p=>p.id===id);
+let IDX={P:null,m:null};const byId=id=>{if(IDX.P!==P||IDX.n!==P.length)IDX={P,n:P.length,m:new Map(P.map(p=>[p.id,p]))};return IDX.m.get(id)};
 const shopOf=o=>SHOPS[o.shop]||{name:o.shop,delivery:{},affiliate:{},promo:{}};
 function promoOf(shop){const pr=shop.promo||{};if(!pr.code)return null;if(pr.expires&&pr.expires<today)return null;return pr}
 function promoApplies(pr,price){return pr&&pr.percent>0&&(!pr.minSpend||price>=pr.minSpend)}
@@ -838,6 +838,7 @@ const POOL=LANG==='lv'?['Nike Air Force 1 balti','adidas Samba','Levi\'s 501','T
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let SUGG=shuffle(POOL);
 function hits(term){const keep=F.q;F.q=term;const n=P.filter(p=>qscore(p)>=.75).length;F.q=keep;return n}
+function has(term){const keep=F.q;F.q=term;try{return P.some(p=>qscore(p)>=.75)}finally{F.q=keep}}
 function renderQuick(){$('#quick').innerHTML=SUGG.slice(0,5).map(q=>`<button type="button" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('')}
 renderQuick();
 const go=()=>$('#browse').scrollIntoView({behavior:'smooth'});
@@ -934,7 +935,8 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 // Catalogue: a slim list (cards, filters, search) kept by the browser; later visits download only what changed
 // (data/delta.json); full details of one product load when it is opened (data/d/NN.json, 64 parts).
 let LISTMODE=false;const PARTS={};
-async function loadList(){let cache=null;try{cache=await caches.open('kaapa-list-v1')}catch(e){}
+async function loadList(stale){let cache=null;try{cache=await caches.open('kaapa-list-v1')}catch(e){}
+ if(stale&&cache){try{const hit=await cache.match('list');const C0=hit&&await hit.json();if(C0&&C0.built&&C0.products&&Date.now()-new Date(C0.built)<2*864e5){LISTMODE=true;return C0}}catch(e){}}
  try{let L=null;const st=await getJSON('data/stats.json').catch(()=>null);
   if(cache&&st&&st.built){const hit=await cache.match('list').catch(()=>null);if(hit){const C0=await hit.json().catch(()=>null);
    if(C0&&C0.built===st.built)L=C0;
@@ -947,8 +949,8 @@ async function loadList(){let cache=null;try{cache=await caches.open('kaapa-list
 async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].reduce((a,c)=>a+c.charCodeAt(0),0)%64).padStart(2,'0');
  const part=PARTS[k]||(PARTS[k]=getJSON('data/d/'+k+'.json').catch(e=>{delete PARTS[k];throw e}));const f=(await part)[p.id];if(f){p.offers=f.offers;p.eans=f.eans}p._full=true}
 (async()=>{
- try{const [pj,sj,hj]=await Promise.all([loadList(),getJSON('data/shops.json'),getJSON('data/history.json').catch(()=>({}))]);
-  P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;HIST=hj||{};SHOPLIST=sj.shops;SHOPLIST.forEach(s=>SHOPS[s.id]=s);
+ try{const [pj,sj]=await Promise.all([loadList(true),getJSON('data/shops.json')]);
+  P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;SHOPLIST=sj.shops;SHOPLIST.forEach(s=>SHOPS[s.id]=s);
  }catch(e){$('#stamp').textContent='Cenas neizdevās ielādēt. Lūdzu, pārlādē lapu.';$('#grid').innerHTML='<div class="empty"><b>Cenas neizdevās ielādēt</b>Lūdzu, pārlādē lapu.</div>';return}
  const draft=LS.get('kaapa-promo-draft');if(draft&&draft.shops){DRAFT=true;draft.shops.forEach(d=>{if(SHOPS[d.id])SHOPS[d.id]=Object.assign({},SHOPS[d.id],{promo:d.promo,affiliate:d.affiliate,delivery:d.delivery})})}
  if(location.hash==='#promo-demo')applyDemo();
@@ -962,10 +964,10 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
  $('#gnote').textContent=`Cenas katru rītu nolasām no veikalu Latvijas mājaslapām (pēdējā atjaunināšana: ${upd}). Katru dienu tiek pievienotas jaunas preces.`;
  return[P.length,nShops]};setStamp();
  // live numbers: a small check every 5 minutes and when the tab is opened again; new prices load without a page reload
- let liveBusy=false;const liveCheck=async()=>{if(liveBusy||document.hidden||!META.built)return;liveBusy=true;try{const st=await getJSON('data/stats.json');
+ let liveBusy=false;const liveCheck=async quiet=>{if(liveBusy||document.hidden||!META.built)return;liveBusy=true;try{const st=await getJSON('data/stats.json');
   if(st.built&&st.built!==META.built){const[pj,hj]=await Promise.all([loadList(),getJSON('data/history.json').catch(()=>HIST)]);
    P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;HIST=hj||{};const[n,ns]=setStamp();all(true);if($('#pd').open&&byId(cur))openProduct(cur);
-   toast(LIVEMSG.replace('%n',n.toLocaleString('lv-LV')).replace('%s',ns))}}catch(e){}finally{liveBusy=false}};
+   if(quiet!==true)toast(LIVEMSG.replace('%n',n.toLocaleString('lv-LV')).replace('%s',ns))}}catch(e){}finally{liveBusy=false}};
  setInterval(liveCheck,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveCheck()});
  const heroHTML=hp=>{const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);return`<div class="swap">${pic(hp)}<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)}, ${esc(col(hp.color))}</div>${o.slice(0,4).map((y,i)=>`<div class="${!i&&!ROLL?'w':''}" data-best="${i?0:1}"><span>${esc(shopOf(y.x).name)}</span><b data-v="${y.t}">${eur(y.t)}</b></div>`).join('')}</div></div>`};
  const ROLL=!matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -983,9 +985,14 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
  const LIVE=SHOPLIST.filter(s=>P.some(p=>p.offers.some(o=>o.shop===s.id))),nOf=id=>P.filter(p=>p.offers.some(o=>o.shop===id)).length;
  {const n=LIVE.length;$('#shopsh').textContent=LANG==='lv'?`${n} ${n%10===1&&n%100!==11?'veikals':'veikali'} ar aktuālām cenām`:`${n} shop${n===1?'':'s'} with live prices`}
  $('#sgrid').innerHTML=LIVE.sort((a,b)=>nOf(b.id)-nOf(a.id)).map(s=>{const k=nOf(s.id);return`<div><b>${esc(s.name)}</b><span class="st live">${LANG==='lv'?`${k.toLocaleString('lv-LV')} ${k%10===1&&k%100!==11?'prece':'preces'}`:`${k.toLocaleString('en-GB')} product${k===1?'':'s'}`}</span><p>${esc(s.note)}</p>${s.where?`<small>${esc(s.where)}</small>`:''}</div>`}).join('');
- SUGG=shuffle(POOL.filter(t=>hits(t)>0));if(SUGG.length<5)SUGG=shuffle(POOL);renderQuick();
- renderDeals();all();renderForYou();route();
+ SUGG=shuffle(POOL);renderQuick();
+ renderDeals();all();route();setTimeout(renderForYou,50);
  if(!C)renderConsent(false);
+ {const ok=[],todo=SUGG.slice(),later=f=>('requestIdleCallback' in window)?requestIdleCallback(f,{timeout:1500}):setTimeout(f,60);
+  const step=dl=>{do{const t=todo.shift();if(t&&has(t))ok.push(t)}while(todo.length&&dl&&dl.timeRemaining&&dl.timeRemaining()>20);
+   if(todo.length)later(step);else if(ok.length>=5){SUGG=ok;renderQuick()}};later(step)}
+ getJSON('data/history.json').then(h=>{HIST=h||{};if($('#pd').open&&byId(cur))openProduct(cur)}).catch(()=>{});
+ setTimeout(()=>liveCheck(true),1200);
  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/kaapa\.lv$|github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 })();
 }
