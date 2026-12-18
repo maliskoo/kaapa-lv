@@ -870,18 +870,26 @@ def finish(pj, products, all_results, stats, state, state_path):
     """Applies read results to the catalogue and writes products.json and the reader state."""
 
     ids = {p["id"] for p in products}
+    by_brand = {}
+    for x in products:
+        by_brand.setdefault(N.norm_brand(x["brand"]), []).append(x)
     for i, (kind, p, o, r, row) in enumerate(all_results):  # new products: join one another across shops, or start a product
         if kind != "create":
             continue
-        brand_list = [x for x in products if N.norm_brand(x["brand"]) == N.norm_brand(p["brand"])]
+        brand_list = by_brand.get(N.norm_brand(p["brand"]), [])
         q, tier, why = match(row, brand_list)
         if q is not None:
             o.update(match=tier, why=why)
             all_results[i] = ("new", q, o, r, row)
         elif len(products) < MAX_PRODUCTS:
-            p, _ = make_product(r, o["url"], ids, allow_unlisted=bool(r.get("gtins")))
+            p, why_not = make_product(r, o["url"], ids, allow_unlisted=bool(r.get("gtins")))
+            if p is None:
+                print(f"[{o['shop']}] merge could not add {(r.get('name') or '')[:60]!r}: {why_not}")  # the shop job could describe it but the merge cannot (rules changed meanwhile): skip, never stop the merge
+                all_results[i] = ("skip", None, o, r, row)
+                continue
             ids.add(p["id"])
             products.append(p)
+            by_brand.setdefault(N.norm_brand(p["brand"]), []).append(p)
             all_results[i] = ("new", p, o, r, row)
         else:
             all_results[i] = ("skip", p, o, r, row)

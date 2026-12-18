@@ -9,6 +9,7 @@ same model from another shop matches it later by article number, barcode or name
 """
 from __future__ import annotations
 
+import functools
 import re
 
 from matcher import normalize as N
@@ -56,6 +57,7 @@ CANON = {"arcteryx": "arc'teryx", "calvin klein jeans": "calvin klein", "polo ra
 SUPPORTED = ("shoes", "jeans", "jacket", "hoodie", "apparel")
 
 
+@functools.lru_cache(maxsize=200000)
 def canon_brand(raw: str, name: str = "") -> str | None:
     """'ADIDAS ORIGINALS' -> 'adidas'; brand from the name when the shop gives none. None if not a kaapa brand."""
     for text in (raw, name):
@@ -126,6 +128,7 @@ def _strip_words(s: str, words) -> str:
     return s
 
 
+@functools.lru_cache(maxsize=200000)
 def model_name(name: str, brand: str) -> str:
     """Shop title -> clean model name. "ADIDAS ORIGINALS Brīvā laika apavi 'SAMBA OG'" -> "Samba OG"."""
     s = re.sub(r"[´’`‘]", "'", name or "")

@@ -27,16 +27,19 @@ BRAND_ALIASES = {
 }
 
 
+@functools.lru_cache(maxsize=300000)
 def strip_accents(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
 
 
+@functools.lru_cache(maxsize=300000)
 def norm_text(s: str | None) -> str:
     s = strip_accents((s or "").lower())
     s = s.replace("’", "'").replace("`", "'")
     return re.sub(r"\s+", " ", s).strip()
 
 
+@functools.lru_cache(maxsize=100000)
 def norm_brand(raw: str | None) -> str:
     b = norm_text(raw)
     if b in BRAND_ALIASES:
