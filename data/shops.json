@@ -582,6 +582,156 @@
     "expires": "",
     "terms": ""
    }
+  },
+  {
+   "id": "only",
+   "name": "ONLY",
+   "type": "web",
+   "url": "https://www.only.com/lv-lv",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "bestseller",
+   "note": "Zīmola ONLY oficiālais interneta veikals Latvijai. Cenas nolasām no only.com.",
+   "note_en": "ONLY's official online shop for Latvia. Prices read from only.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "veromoda",
+   "name": "VERO MODA",
+   "type": "web",
+   "url": "https://www.veromoda.com/lv-lv",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "bestseller",
+   "note": "Zīmola VERO MODA oficiālais interneta veikals Latvijai. Cenas nolasām no veromoda.com.",
+   "note_en": "VERO MODA's official online shop for Latvia. Prices read from veromoda.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "jackjones",
+   "name": "JACK & JONES",
+   "type": "web",
+   "url": "https://www.jackjones.com/lv-lv",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "bestseller",
+   "note": "Zīmola JACK & JONES oficiālais interneta veikals Latvijai. Cenas nolasām no jackjones.com.",
+   "note_en": "JACK & JONES's official online shop for Latvia. Prices read from jackjones.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "tommy",
+   "name": "Tommy Hilfiger",
+   "type": "web",
+   "url": "https://lv.tommy.com",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "pvh",
+   "note": "Zīmola Tommy Hilfiger oficiālais interneta veikals Latvijai. Cenas nolasām no lv.tommy.com.",
+   "note_en": "Tommy Hilfiger's official online shop for Latvia. Prices read from lv.tommy.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "calvinklein",
+   "name": "Calvin Klein",
+   "type": "web",
+   "url": "https://www.calvinklein.lv",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "pvh",
+   "note": "Zīmola Calvin Klein oficiālais interneta veikals Latvijai. Cenas nolasām no calvinklein.lv.",
+   "note_en": "Calvin Klein's official online shop for Latvia. Prices read from calvinklein.lv.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "levis",
+   "name": "Levi's",
+   "type": "web",
+   "url": "https://www.levi.com/LV/en",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "levis",
+   "note": "Zīmola Levi's oficiālais interneta veikals Latvijai. Cenas nolasām no levi.com.",
+   "note_en": "Levi's official online shop for Latvia. Prices read from levi.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
   }
  ]
 }

@@ -65,6 +65,22 @@ SHOPS = {
                      product=r"^https://ballzy\.eu/en/(product/)?[a-z0-9-]+-cnf(\.html)?$", render="static"),
     "aboutyou": dict(base="https://www.aboutyou.lv", sitemaps=["https://www.aboutyou.lv/sitemap/lv/sitemap-index.xml"],
                      product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="browser"),   # plain pages lack the Product data for robots (all 434 refreshes failed on 15 Dec)
+    # Bestseller's own Latvian shops (ONLY, VERO MODA, JACK & JONES): the style number is in the address,
+    # every size's barcode in the page; the same items Weekend (style numbers), About You and Modivo (barcodes) sell
+    "only":       dict(base="https://www.only.com", sitemaps=["https://www.only.com/feeds/lv-lv/sitemap_index.xml"],
+                       product=r"^https://www\.only\.com/lv-lv/product/\d{8}_[0-9_]+/[a-z0-9-]+$", render="auto", all_pages=True),
+    "veromoda":   dict(base="https://www.veromoda.com", sitemaps=["https://www.veromoda.com/feeds/lv-lv/sitemap_index.xml"],
+                       product=r"^https://www\.veromoda\.com/lv-lv/product/\d{8}_[0-9_]+/[a-z0-9-]+$", render="auto", all_pages=True),
+    "jackjones":  dict(base="https://www.jackjones.com", sitemaps=["https://www.jackjones.com/feeds/lv-lv/sitemap_index.xml"],
+                       product=r"^https://www\.jackjones\.com/lv-lv/product/\d{8}_[0-9_]+/[a-z0-9-]+$", render="auto", all_pages=True),
+    # PVH's own Latvian shops: style + colour code in the address and the data, each size's barcode as the offer's sku
+    "tommy":      dict(base="https://lv.tommy.com", sitemaps=["https://lv.tommy.com/sitemap_3_Product_en.xml"],
+                       product=r"^https://lv\.tommy\.com/[a-z0-9-]+-[a-z0-9]{10,16}$", render="auto", all_pages=True),
+    "calvinklein": dict(base="https://www.calvinklein.lv", sitemaps=["https://www.calvinklein.lv/sitemap_3_Product_en.xml"],
+                        product=r"^https://www\.calvinklein\.lv/[a-z0-9-]+-[a-z0-9]{10,16}$", render="auto", all_pages=True),
+    # Levi's own Latvian shop (English): the style + colour number at the end of the address ("/p/A34100168")
+    "levis":      dict(base="https://www.levi.com", sitemaps=["https://www.levi.com/LV/en/sitemap.xml"],
+                       product=r"^https://www\.levi\.com/LV/en/[^?#]+/p/[A-Z0-9]{6,12}$", render="auto", all_pages=True),
     # Boozt: Latvian-language section only (robots.txt disallows /lv/en/); pages carry size barcodes and Bestseller style numbers
     "boozt":    dict(base="https://www.boozt.com", sitemaps=["https://www.boozt.com/lv/lv/sitemap.xml"],
                      product=r"^https://www\.boozt\.com/lv/lv/[a-z0-9-]+/[a-z0-9-]+_\d+(?:/\d+)?$", render="auto"),
@@ -390,15 +406,25 @@ def parse_page(html, url, cat="shoes"):
         r["name"] = unescape(str(prod.get("name") or ""))
         b = prod.get("brand")
         r["brand"] = (b.get("name") if isinstance(b, dict) else b) or ""
+        if "levi strauss" in str(r["brand"]).lower():  # Levi's own shop names the company
+            r["brand"] = "Levi's"
         r["image"] = _img(prod.get("image"))
         # every size's barcode (About You lists one Product per size, Modivo, Eapavi and Footshop a ProductGroup with hasVariant)
         found = Q.collect_gtins(prod_block if isinstance(prod_block, list) else prod)
         r["gtins"] = sorted(found) if len(found) <= 80 else []  # more than 80 is a product list, not one product's sizes
         r["gtin"] = r["gtins"][0] if r["gtins"] else (Q.gtin(prod.get("gtin13") or prod.get("gtin") or prod.get("gtin12")) or "")
-        r["mpn"] = str(prod.get("mpn") or prod.get("sku") or "")
-        r["color"] = str(prod.get("color") or "")
+        r["mpn"] = str(prod.get("mpn") or prod.get("sku") or prod.get("productGroupID") or "")
+        r["color"] = str(prod.get("color") or next((v.get("color") for v in prod.get("hasVariant") or []
+                                                      if isinstance(v, dict) and isinstance(v.get("color"), str) and v.get("color")), "") or "")
         prices, stock = [], []
-        for o in _offers(prod.get("offers")):
+        offers = _offers(prod.get("offers") or prod.get("Offers"))  # PVH shops (Tommy Hilfiger, Calvin Klein) write "Offers"
+        for o in offers:  # ... and give each size's barcode as the offer's sku
+            g = Q.gtin(o.get("gtin13") or o.get("gtin") or (o.get("sku") if re.fullmatch(r"\d{12,14}", str(o.get("sku") or "")) else None))
+            if g and g not in r["gtins"] and len(r["gtins"]) < 80:
+                r["gtins"].append(g)
+        if r["gtins"] and not r["gtin"]:
+            r["gtin"] = r["gtins"][0]
+        for o in offers:
             p = _num(o.get("price") or o.get("lowPrice"))
             if p:
                 prices.append(p)
@@ -461,10 +487,20 @@ def parse_page(html, url, cat="shoes"):
             ns = N.norm_size(size, cat)
             if ns:
                 r["sizes"][ns] = avail or r["sizes"].get(ns, False)
+    # Bestseller writes the brand's prefix into the model name ("ONLALMA Midi kleita" = ONLY Alma, "VMTESSY", "JJEBRADLEY")
+    m = BESTSELLER_PREFIX.match(r["name"] or "") if N.norm_brand(r["brand"] or "") in BESTSELLER_BRANDS else None
+    if m:
+        r["name"] = m.group(2).capitalize() + r["name"][m.end():]
     if not r["name"] or not r["price"] or str(r["currency"]).upper() != "EUR":
         return None
     r["price"] = round(r["price"], 2)
     return r
+
+
+BESTSELLER_BRANDS = {N.norm_brand(b) for b in ("ONLY", "ONLY & SONS", "VERO MODA", "JACK & JONES", "JJXX", "VILA", "PIECES", "NOISY MAY",
+                                                  "JDY", "OBJECT", "SELECTED FEMME", "SELECTED HOMME", "Y.A.S", "YAS", "ONLY PLAY",
+                                                  "MAMALICIOUS", "NAME IT", "ONLY CARMAKOMA", "VERO MODA CURVE", "KIDS ONLY")}
+BESTSELLER_PREFIX = re.compile(r"^(ONL|ONS|VM|JJE|JJ|JPST|JOR|JCO|JX|VI|PC|NM|JDY|OBJ|SLF|SLH|YAS|KOG|CAR|ONP|MLL|NKF|NKM|NMF|NMM)([A-Z]{3,})\b")
 
 
 GQL_FIELDS = ("id sku name meta_title stock_status small_image{url} categories{url_path} "
