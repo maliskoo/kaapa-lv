@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-19",
-"count": 243,
+"count": 268,
 "items": [
 {
 "id": "nike-pegasus-40-women-black",
@@ -38,9 +38,9 @@
 "name": "Nike Court Borough Low Recraft Bpv"
 },
 {
-"id": "adidas-streettalk-white",
-"why": "price gap 26.18 to 52.00",
-"name": "adidas Streettalk"
+"id": "nike-flex-runner-4-black",
+"why": "price gap 25.00 to 47.99",
+"name": "Nike Skriešanai Flex Runner 4 PS"
 },
 {
 "id": "nike-unlimited-repel-hooded-versatile-un-parkas-black",
@@ -76,6 +76,11 @@
 "id": "converse-chuck-taylor-all-star-shoes-pink",
 "why": "price gap 31.99 to 58.99",
 "name": "Converse Chuck Taylor All Star"
+},
+{
+"id": "adidas-adi365-t-apparel-green",
+"why": "price gap 18.00 to 34.90",
+"name": "adidas adi365 Cheering T-Shirt Topi Un Krekli"
 },
 {
 "id": "guess-4g-hoodie-beige",
@@ -133,16 +138,6 @@
 "name": "New Balance WE"
 },
 {
-"id": "adidas-court-3-0-shoes-black",
-"why": "price gap 31.41 to 59.50",
-"name": "adidas Court 3.0"
-},
-{
-"id": "converse-chuck-taylor-all-star-shoes-brown",
-"why": "price gap 38.94 to 84.99",
-"name": "Converse Chuck Taylor All Star"
-},
-{
 "id": "adidas-breaknet-sleek-shoes-blue",
 "why": "price gap 24.00 to 57.99",
 "name": "adidas Breaknet Sleek"
@@ -163,6 +158,11 @@
 "name": "Noisy May Be"
 },
 {
+"id": "jjxx-hayden-apparel-white",
+"why": "price gap 8.60 to 19.95",
+"name": "JJXX Hayden 12249361 Balts Slim Fit"
+},
+{
 "id": "vero-moda-t-krekls-va-apparel-green",
 "why": "odd model name",
 "name": "VERO MODA Va"
@@ -171,6 +171,11 @@
 "id": "only-bikses-my-apparel-black",
 "why": "odd model name",
 "name": "ONLY My"
+},
+{
+"id": "pieces-skylar-apparel-pink",
+"why": "price gap 10.50 to 19.95",
+"name": "Pieces Skylar 17155376 Rozā Regular Fit"
 },
 {
 "id": "noisy-may-t-krekls-apparel-black",
@@ -201,11 +206,6 @@
 "id": "new-balance-80-sneakers-briva-laika-apavi-shoes-beige",
 "why": "odd model name",
 "name": "New Balance 80"
-},
-{
-"id": "tommy-hilfiger-bikini-apaksdala-uw0uw05293-sarkans-apparel-r",
-"why": "price gap 23.75 to 44.90",
-"name": "Tommy Hilfiger Bikini Apakšdaļa UW0UW05293 Sarkans"
 },
 {
 "id": "kappa-garas-wb-as-kappa-008-w-aw26-3-pack-melns-apparel-blac",
@@ -248,11 +248,6 @@
 "name": "Nike Snīkeri Air Force 1 LV8 1 (GS) hq1907 001 Melns"
 },
 {
-"id": "eva-minge-augstpapezu-kurpes-eva-minge-eo-lt2357-4-melns-sho",
-"why": "price gap 69.99 to 127.99",
-"name": "Eva Minge Augstpapēžu Kurpes Eva Minge EO-LT2357-4 Melns"
-},
-{
 "id": "asics-gel-dedicate-9-shoes-white-2",
 "why": "price gap 38.43 to 74.99",
 "name": "ASICS Gel-Dedicate 9"
@@ -261,11 +256,6 @@
 "id": "salomon-xa-cepure-apparel-black",
 "why": "odd model name",
 "name": "Salomon XA"
-},
-{
-"id": "guess-gedali-shoes-black",
-"why": "price gap 71.40 to 131.99",
-"name": "GUESS Gedali"
 },
 {
 "id": "hummel-sporta-jaka-go-jacket-black",
@@ -623,11 +613,6 @@
 "name": "New Balance RC"
 },
 {
-"id": "new-balance-harmony-high-rise-shorts-6-apparel-black",
-"why": "price gap 20.00 to 36.80",
-"name": "New Balance Harmony High Rise Shorts 6\""
-},
-{
 "id": "adidas-sl-72-og-shoes-white",
 "why": "price gap 40.00 to 90.49",
 "name": "adidas SL 72 OG"
@@ -748,14 +733,14 @@
 "name": "Ralph Lauren Zīdaiņu (ne Staigāšanai) RL03477410 Tumši Zils"
 },
 {
-"id": "nike-pro-older-shorts-apparel-black-white",
-"why": "odd model name",
-"name": "Nike Pro Older ( ) Shorts"
-},
-{
 "id": "the-north-face-never-stop-cush-slides-apparel-pink",
 "why": "price gap 26.00 to 46.99",
 "name": "The North Face Never Stop Cush Slides"
+},
+{
+"id": "adidas-lightblaze-shoes-black",
+"why": "price gap 32.50 to 61.99",
+"name": "adidas Lightblaze"
 },
 {
 "id": "salomon-xc-rs8-and-prolink-pro-ski-set-slepes-apparel-blue",
@@ -1216,6 +1201,146 @@
 "id": "reebok-snikeri-v9-25198-01-iv-ch-melns-shoes-black",
 "why": "odd model name",
 "name": "Reebok Snīkeri V9-25198-01(IV)CH Melns"
+},
+{
+"id": "only-madison-15282980-zils-wide-leg-jeans-blue",
+"why": "price gap 25.99 to 47.83",
+"name": "ONLY Madison 15282980 Zils Wide Leg"
+},
+{
+"id": "sprandi-sniega-sprandi-ceo-cp87-26471-iii-dz-gaisi-roza-shoe",
+"why": "odd model name",
+"name": "Sprandi Sniega Sprandi CEO-CP87-26471(III)DZ Gaiši Rozā"
+},
+{
+"id": "deezee-deezee-ceo-cm240429-9-iii-dz-gaisi-roza-apparel-pink",
+"why": "odd model name",
+"name": "DeeZee DeeZee CEO-CM240429-9(III)DZ Gaiši Rozā"
+},
+{
+"id": "sprandi-sprandi-yl201407-iv-dz-roza-shoes-pink",
+"why": "odd model name",
+"name": "Sprandi Sprandi YL201407(IV)DZ Rozā"
+},
+{
+"id": "sprandi-snikeri-sprandi-ceo-cp66-23018-iv-dz-roza-shoes-pink",
+"why": "odd model name",
+"name": "Sprandi Snīkeri Sprandi CEO-CP66-23018(IV)DZ Rozā"
+},
+{
+"id": "sprandi-sprandi-yl201407-iv-dz-violets-shoes-purple",
+"why": "odd model name",
+"name": "Sprandi Sprandi YL201407(IV)DZ Violets"
+},
+{
+"id": "sprandi-sprandi-ceo-cs201406-iv-dz-melns-shoes-black",
+"why": "odd model name",
+"name": "Sprandi Sprandi CEO-CS201406(IV)DZ Melns"
+},
+{
+"id": "sprandi-snikeri-sprandi-ceo-bic-aw25-zy03spr-iii-dz-roza-sho",
+"why": "odd model name",
+"name": "Sprandi Snīkeri Sprandi CEO-BIC-AW25-ZY03SPR(III)DZ Rozā"
+},
+{
+"id": "guess-snikeri-ceo-ci12-3210-02-dz-zils-shoes-green",
+"why": "odd model name",
+"name": "GUESS Snīkeri CEO-CI12-3210-02(DZ) Zils"
+},
+{
+"id": "sprandi-sprandi-ceo-cm-03112025-dz-gaisi-roza-apparel-pink",
+"why": "odd model name",
+"name": "Sprandi Sprandi CEO-CM-03112025(DZ) Gaiši Rozā"
+},
+{
+"id": "kappa-snikeri-ceo-cp40-241216yx-dz-roza-shoes-pink",
+"why": "odd model name",
+"name": "Kappa Snīkeri CEO-CP40-241216YX(DZ) Rozā"
+},
+{
+"id": "sprandi-sprandi-ceo-cp88-23732-dz-bess-shoes-beige",
+"why": "odd model name",
+"name": "Sprandi Sprandi CEO-CP88-23732(DZ) Bēšs"
+},
+{
+"id": "guess-snikeri-ceo-ci12-3210-02-dz-roza-shoes-pink",
+"why": "odd model name",
+"name": "GUESS Snīkeri CEO-CI12-3210-02(DZ) Rozā"
+},
+{
+"id": "sprandi-sprandi-ceo-cp92-26367-dz-violets-apparel-purple",
+"why": "odd model name",
+"name": "Sprandi Sprandi CEO-CP92-26367(DZ) Violets"
+},
+{
+"id": "kappa-snikeri-ceo-351p8pw-dz-roza-shoes-pink",
+"why": "odd model name",
+"name": "Kappa Snīkeri CEO-351P8PW(DZ) Rozā"
+},
+{
+"id": "sprandi-snikeri-sprandi-ceo-k23325-ii-ch-tumsi-zils-shoes-na",
+"why": "odd model name",
+"name": "Sprandi Snīkeri Sprandi CEO-K23325(II)CH Tumši Zils"
+},
+{
+"id": "reebok-cp50-26023-iv-melns-apparel-black",
+"why": "odd model name",
+"name": "Reebok CP50-26023(IV) Melns"
+},
+{
+"id": "lasocki-young-snikeri-lasocki-young-ceo-ci12-sam-07-iv-dz-tu",
+"why": "odd model name",
+"name": "Lasocki Young Snīkeri Lasocki Young CEO-CI12-SAM-07(IV)DZ Tumši Rozā"
+},
+{
+"id": "reebok-864023adz-iii-roza-apparel-pink",
+"why": "odd model name",
+"name": "Reebok 864023Adz(III) Rozā"
+},
+{
+"id": "nike-snikeri-crater-impact-gs-db3551-001-melns-shoes-black",
+"why": "odd model name",
+"name": "Nike Snīkeri Crater Impact (Gs) db3551 001 Melns"
+},
+{
+"id": "g-star-raw-raw-eo-hy19788-1-dz-roza-apparel-pink",
+"why": "odd model name",
+"name": "G-Star RAW Raw EO-HY19788-1(DZ) Rozā"
+},
+{
+"id": "reebok-ceowb-cp50-26023-iii-dz-bess-apparel-beige",
+"why": "odd model name",
+"name": "Reebok CEOWB-CP50-26023(III)dz Bēšs"
+},
+{
+"id": "reebok-ceowb-cp50-26023-iv-dz-bess-apparel-beige",
+"why": "odd model name",
+"name": "Reebok CEOWB-CP50-26023(IV)dz Bēšs"
+},
+{
+"id": "reebok-cp50-26023-iii-melns-apparel-black",
+"why": "odd model name",
+"name": "Reebok CP50-26023(III) Melns"
+},
+{
+"id": "reebok-snikeri-ceo-24kc2080-iii-dz-balts-shoes-white",
+"why": "odd model name",
+"name": "Reebok Snīkeri CEO-24KC2080(III)DZ Balts"
+},
+{
+"id": "reebok-snikeri-23kc391-iv-dz-melns-shoes-black",
+"why": "odd model name",
+"name": "Reebok Snīkeri 23KC391(IV)DZ Melns"
+},
+{
+"id": "reebok-ceowb-cp50-26023-iii-dz-gaisi-roza-apparel-pink",
+"why": "odd model name",
+"name": "Reebok CEOWB-CP50-26023(III)dz Gaiši Rozā"
+},
+{
+"id": "herskind-herskind-bleizers-5508519-g-balts-regular-fit-appar",
+"why": "odd model name",
+"name": "Herskind Herskind Bleizers 5508519(G) Balts Regular Fit"
 }
 ]
 }
