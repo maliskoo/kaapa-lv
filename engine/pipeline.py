@@ -282,9 +282,12 @@ def match(row, products):
     if row["color"] and not rc2:
         rc2 = N.norm_color(row["name"])[1] if N.norm_color(row["name"])[0] == rc else None
     rt = tokens(row["name"])
+    rcode = article_code(brand, row["name"], row.get("mpn") or "", row.get("url", "")) if brand in N.STYLE_ONLY else ""
     for p in products:
         if brand and N.norm_brand(p["brand"]) != brand or not N.same_kind(kind, p.get("cat", "")):
             continue
+        if rcode and p.get("code") and rcode.replace("-", "") != p["code"].replace("-", ""):
+            continue  # both carry the maker's number and it differs: same model name, another item
         if not brand and (" " + N.norm_text(p.get("brand", "")) + " ") not in row_words:
             continue  # brand unknown: the other brand's model of the same name ("Hero") is not this one
         ak = anchor_kind(p)
@@ -814,6 +817,20 @@ def main(argv=None):
                 filled += 1
     print(f"filled in {filled} article numbers")
     ACTIONS["codesFilled"] = filled
+    other_code = 0
+    for p in products:  # a name match whose own maker's number differs ("Only kleita Nova 15222214" vs "Midi svārki Nova 15222223")
+        if len(p["offers"]) < 2 or not p.get("code") or N.norm_brand(p.get("brand", "")) not in N.STYLE_ONLY:
+            continue
+        keep = [p["offers"][0]]
+        for o in p["offers"][1:]:
+            oc = article_code(N.norm_brand(p.get("brand", "")), o.get("mpn", ""), o.get("title", ""), o.get("url", "")) if o.get("match") == "N" else ""
+            if oc and oc.replace("-", "") != p["code"].replace("-", ""):
+                other_code += 1
+                continue
+            keep.append(o)
+        p["offers"] = keep
+    print(f"removed {other_code} name matches with a different article number")
+    ACTIONS["otherCode"] = other_code
     Q.refresh_eans(products)
     merged_ean = Q.merge_same_ean(products)
     print(f"merged {merged_ean} products that share barcodes")

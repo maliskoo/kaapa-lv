@@ -41,7 +41,7 @@ from html import unescape
 
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
-from pipeline import match, variant_conflict, family_only  # noqa: E402
+from pipeline import match, variant_conflict, family_only, GENERIC  # noqa: E402
 from catalog import make_product, url_has_brand, model_name, canon_brand, category, slug, family  # noqa: E402
 import quality as Q  # noqa: E402
 
@@ -578,12 +578,20 @@ class Targets:
     def __init__(self, products, shop):
         self.first = {}
         self.brands = {}   # brand address words -> how many products other shops list from it
+        self.big = None
+        self.models = {}   # brand address words -> model names other shops list ("only" -> {("siesta",), ("nova", "life")})
         for p in products:
             if any(o["shop"] == shop for o in p["offers"]) or not p["offers"]:
                 continue
             brand = slug(p.get("brand") or "")
             if brand:
                 self.brands[brand] = self.brands.get(brand, 0) + 1
+                # the model name without garment, colour and number words: shops write "Only kleita Siesta" and
+                # ".../p/only/bikses-siesta-31854682"; brand + model anywhere in the address is enough to read it early
+                mt = tuple(t for t in slug(p.get("name") or "").split("-")
+                           if t and t not in GENERIC and t not in COLOUR_TOKS and not t.isdigit() and t not in brand.split("-"))
+                if mt and len(mt) <= 2 and len("".join(mt)) >= 3:
+                    self.models.setdefault(brand, set()).add(mt)
             for kind, text in (("code", p.get("code") or ""), ("name", p.get("name") or "")):
                 toks = tuple(t for t in slug(text).split("-") if t)
                 if not toks:
@@ -596,6 +604,22 @@ class Targets:
                     bt = tuple(brand.split("-")) + tuple(t for t in slug(text).split("-") if t)
                     self.first.setdefault(bt[0], []).append((bt, 2, ""))
 
+    def brand_weight(self, url, toks=None):
+        """How many products other shops list from the brand named in the address (0 if none; brands with 20+ only)."""
+        if self.big is None:
+            self.big = {}
+            for b, n in self.brands.items():
+                bt = tuple(t for t in b.split("-") if t)
+                if n >= 20 and bt:
+                    self.big.setdefault(bt[0], []).append((bt, n))
+        toks = toks if toks is not None else [t for t in re.sub(r"[^a-z0-9]+", "-", url.lower()).split("-") if t]
+        best = 0
+        for i, t in enumerate(toks):
+            for bt, n in self.big.get(t, ()):
+                if n > best and tuple(toks[i:i + len(bt)]) == bt:
+                    best = n
+        return best
+
     def score(self, url):
         toks = [t for t in re.sub(r"[^a-z0-9]+", "-", url.lower()).split("-") if t]
         best = 0
@@ -605,11 +629,36 @@ class Targets:
                     best = sc
                     if best == 3:
                         return 3
-        if not best:  # an item of a brand other shops sell may well be one of theirs: before brands only this shop has
-            u = "-" + "-".join(toks) + "-"
-            if any(n >= 20 and f"-{b}-" in u for b, n in self.brands.items()):
-                best = 1
+        if not best and self.models:  # brand and model name both in the address
+            ts = set(toks)
+            for b, ms in self._brands_in(toks):
+                for m in ms:
+                    if m[0] in ts and any(tuple(toks[j:j + len(m)]) == m for j in range(len(toks))):
+                        return 2
+        if not best and self.brand_weight(url, toks):  # an item of a brand other shops sell may well be one of theirs
+            best = 1
         return best
+
+    def _brands_in(self, toks):
+        """(brand, models) for every brand of self.models whose address words appear in toks."""
+        if not hasattr(self, "_mfirst"):
+            self._mfirst = {}
+            for b, ms in self.models.items():
+                bt = tuple(t for t in b.split("-") if t)
+                if bt:
+                    self._mfirst.setdefault(bt[0], []).append((bt, b, ms))
+        out = []
+        for i, t in enumerate(toks):
+            for bt, b, ms in self._mfirst.get(t, ()):
+                if tuple(toks[i:i + len(bt)]) == bt:
+                    out.append((b, ms))
+        return out
+
+
+COLOUR_TOKS = {t for c, ws in N.COLOR_WORDS.items() for w in list(ws) + [c] for t in slug(w).split("-") if t} | {
+    "gaisi", "tumsi", "regular", "fit", "slim", "wide", "leg", "straight", "relaxed", "loose", "oversized", "skinny", "high", "waist"}
+WOMEN_RX = re.compile(r"kleit|dress|svark|skirt|bikse|trouser|pants|dzins|jeans|denim|blauz|bluz|blouse|tops?-|topi|jump|kombinez", re.I)
+CAT_RX = re.compile(r"apav|sneaker|shoe|kedas|boot|zabak|jaka|jacket|parka|puffer|hood|dzemper|sweat|fleece|metel|coat|krekl|shirt", re.I)
 
 
 LISTING_PAGES = min(1200, max(160, int(160 * SHOP_BUDGET / (38 * 60))))  # category pages per run (about 70 product links each)
@@ -661,28 +710,34 @@ def discover(shop, cfg, polite, families, seen, targets=None):
             sitemaps = [cfg["base"] + "/sitemap.xml"]
         log(shop, f"sitemaps from robots.txt: {len(sitemaps)}")
     if sitemaps:
+        # Every product address in the sitemaps is looked at (About You lists ~340,000, sorted by brand: stopping
+        # early meant never reaching ONLY, Vero Moda or Tommy Hilfiger). What gets read first:
+        # 1. pages for products other shops already list (a second price is worth most),
+        # 2. brands other shops sell, women's clothing first (dresses, trousers, skirts, jeans: the comparisons
+        #    kaapa lacks), then footwear/jeans/jackets/hoodies, brands with more listings elsewhere first, 3. the rest
+        extra, rank, seen_urls = {}, {}, 0
         for sm in sitemaps[:6]:
-            extra = {}
             for u in sitemap_urls(polite, sm, budget=[0]):
-                if polite.out_of_time() or len(extra) > 60000:
+                if polite.out_of_time():
                     break
-                if pat.match(u) and u not in seen:
-                    fams = wanted(u, families)
-                    if not fams and targets and targets.score(u) >= 2:
-                        extra[u] = []  # always kept: a second price for a listed product
-                        continue
-                    if fams:
-                        found[u] = fams
-                    elif len(extra) <= 20000 and (cfg.get("all_pages") or url_has_brand(u)):
-                        extra[u] = []
-            # pages for kaapa's own models first, then the rest; footwear/jeans/jackets/hoodies before other pages
-            cat_rx = re.compile(r"apav|sneaker|shoe|kedas|boot|zabak|dzins|jeans|denim|jaka|jacket|parka|puffer|hood|dzemper|sweat|fleece", re.I)
-            # 1. pages for products already listed from other shops (a second price is worth most),
-            # 2. footwear/jeans/jackets/hoodies, 3. the rest
-            rank = {u: (targets.score(u) if targets else 0) for u in extra}
-            log(shop, f"pages for products other shops already list: {sum(1 for v in rank.values() if v >= 2)}, of brands they sell: {sum(1 for v in rank.values() if v == 1)}")
-            for u in sorted(extra, key=lambda x: (-rank[x], 0 if cat_rx.search(N.norm_text(x)) else 1)):
-                found.setdefault(u, [])
+                seen_urls += 1
+                if not pat.match(u) or u in seen or u in found or u in extra:
+                    continue
+                fams = wanted(u, families)
+                if fams:
+                    found[u] = fams
+                    continue
+                sc = targets.score(u) if targets else 0
+                if sc >= 2 or (sc == 1 and len(extra) < 250000) or (len(extra) < 20000 and (cfg.get("all_pages") or url_has_brand(u))):
+                    extra[u], rank[u] = [], sc
+        log(shop, f"sitemap addresses: {seen_urls}, pages for products other shops already list: {sum(1 for v in rank.values() if v >= 2)}, "
+                  f"of brands they sell: {sum(1 for v in rank.values() if v == 1)}")
+
+        def order(u):
+            t = N.norm_text(u)
+            return (-rank[u], 0 if WOMEN_RX.search(t) else 1 if CAT_RX.search(t) else 2, -(targets.brand_weight(u) if targets else 0))
+        for u in sorted(extra, key=order):
+            found.setdefault(u, [])
     if cfg.get("listing"):
         found.update({u: [] for u in listing_urls(shop, cfg, polite, pat, seen, targets) if u not in found})
     for tpl in cfg.get("search", []):
