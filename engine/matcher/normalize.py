@@ -119,7 +119,8 @@ STYLE_PATTERNS = {
     "tommy hilfiger": re.compile(r"\b([A-Z]{2}0[A-Z]{2}\d{5})\b[-\s]?([A-Z0-9]{3})?"),
     "calvin klein": re.compile(r"\b([A-Z]\d{2}[A-Z]\d{6}|[A-Z]{2}0[A-Z]{2}\d{5})\b[-\s]?([A-Z0-9]{3})?"),
     # GUESS: W4RI23D4Q00, M4YI10K8FQ4 (colour sold separately)
-    "guess": re.compile(r"\b([MWLJHE][0-9][A-Z]{1,3}[0-9]{2}[A-Z0-9]{4,6})\b()"),
+    # (Modivo writes it in two parts, "W7RR58 Z2329"; Marciano styles start with G; bags HWKB8734180)
+    "guess": re.compile(r"\b([A-Z][0-9][A-Z]{1,3}[0-9]{2}[A-Z0-9]{4,6}|HW[A-Z]{2}[0-9]{7})\b()"),
     "carhartt wip": re.compile(r"\b(I0\d{5})\b()"),
     # Puma: 376128_01 / 376128-01 (style + colour)
     "puma": re.compile(r"\b(\d{6})[-_\s](\d{2})\b"),
@@ -145,6 +146,8 @@ GENERIC_PATTERN = re.compile(r"\b([A-Z0-9]{2,}[-_.]?[A-Z0-9]{3,})\b")
 def parse_style_code(brand: str, *texts: str | None) -> tuple[str | None, str | None]:
     """Find (style_code, color_code) in mpn / title / url. Brand-specific first."""
     blob = " ".join(t for t in texts if t).upper()
+    if brand == "guess":
+        blob = re.sub(r"\b([A-Z][0-9][A-Z]{1,3}[0-9]{2}) ([A-Z0-9]{4,6})\b", r"\1\2", blob)
     pat = STYLE_PATTERNS.get(brand)
     if pat:
         m = pat.search(blob)

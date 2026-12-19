@@ -732,6 +732,31 @@
     "expires": "",
     "terms": ""
    }
+  },
+  {
+   "id": "guess",
+   "name": "GUESS",
+   "type": "web",
+   "url": "https://www.guess.com/en-lv",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "guess",
+   "note": "Zīmola GUESS oficiālais interneta veikals Latvijai. Cenas nolasām no guess.com.",
+   "note_en": "GUESS's official online shop for Latvia. Prices read from guess.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
   }
  ]
 }

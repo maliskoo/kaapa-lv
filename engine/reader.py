@@ -81,6 +81,9 @@ SHOPS = {
     # Levi's own Latvian shop (English): the style + colour number at the end of the address ("/p/A34100168")
     "levis":      dict(base="https://www.levi.com", sitemaps=["https://www.levi.com/LV/en/sitemap.xml"],
                        product=r"^https://www\.levi\.com/LV/en/[^?#]+/p/[A-Z0-9]{6,12}$", render="auto", all_pages=True),
+    # GUESS Latvia (English section): the style number (mpn) and colour in the page, the style-colour code in the address
+    "guess":      dict(base="https://www.guess.com", sitemaps=["https://www.guess.com/sitemap-products_en-lv_1.xml"],
+                       product=r"^https://www\.guess\.com/en-lv/[^?#]+/[A-Z0-9]{6,14}-[A-Z0-9]{2,6}\.html$", render="auto", all_pages=True),
     # Boozt: Latvian-language section only (robots.txt disallows /lv/en/); pages carry size barcodes and Bestseller style numbers
     "boozt":    dict(base="https://www.boozt.com", sitemaps=["https://www.boozt.com/lv/lv/sitemap.xml"],
                      product=r"^https://www\.boozt\.com/lv/lv/[a-z0-9-]+/[a-z0-9-]+_\d+(?:/\d+)?$", render="auto"),
@@ -408,6 +411,8 @@ def parse_page(html, url, cat="shoes"):
         r["brand"] = (b.get("name") if isinstance(b, dict) else b) or ""
         if "levi strauss" in str(r["brand"]).lower():  # Levi's own shop names the company
             r["brand"] = "Levi's"
+        if str(r["brand"]).strip().lower() == "marciano":  # GUESS's own shop; other shops write "Marciano Guess" / "GUESS"
+            r["brand"] = "GUESS"
         r["image"] = _img(prod.get("image"))
         # every size's barcode (About You lists one Product per size, Modivo, Eapavi and Footshop a ProductGroup with hasVariant)
         found = Q.collect_gtins(prod_block if isinstance(prod_block, list) else prod)
