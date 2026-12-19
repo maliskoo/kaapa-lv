@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-18",
-"count": 162,
+"updated": "2026-12-19",
+"count": 243,
 "items": [
 {
 "id": "nike-pegasus-40-women-black",
@@ -583,6 +583,11 @@
 "name": "Kappa Garās WB_AS_KAPPA_008_W_AW26 (3 -Pack) Zils"
 },
 {
+"id": "adidas-sporta-hyperglam-it4665-melns-regular-fit-apparel-bla",
+"why": "price gap 11.18 to 22.99",
+"name": "adidas Sporta Hyperglam it4665 Melns Regular Fit"
+},
+{
 "id": "jdy-maksi-svarki-dalila-15317570-melns-regular-fit-apparel-b",
 "why": "price gap 8.40 to 19.95",
 "name": "JDY Maksi Svārki Dalila 15317570 Melns Regular Fit"
@@ -778,6 +783,16 @@
 "name": "Nike GO"
 },
 {
+"id": "adidas-z-n-e-mid-rise-apparel-black",
+"why": "price gap 45.00 to 89.95",
+"name": "adidas Z.n.e. Mid Rise"
+},
+{
+"id": "adidas-spiritain-2000-shoes-white",
+"why": "price gap 47.94 to 89.99",
+"name": "adidas Spiritain 2000"
+},
+{
 "id": "gino-rossi-isas-gino-rossi-ceo-as-gr-3mb-001s-aw26-3-pack-pe",
 "why": "odd model name",
 "name": "Gino Rossi Īsās Gino Rossi CEO_AS_GR_3MB_001S-AW26 (3-PACK) Pelēks"
@@ -808,9 +823,399 @@
 "name": "Clara Barson Clara Barson Balerīnas WYL3395-7 Melns"
 },
 {
+"id": "tommy-hilfiger-fw0fw08953-melns-shoes-black",
+"why": "price gap 25.99 to 46.79",
+"name": "Tommy Hilfiger FW0FW08953 Melns"
+},
+{
 "id": "nike-snikeri-manoa-ltr-gs-bq5372-700-bruns-shoes-brown",
 "why": "odd model name",
 "name": "Nike Snīkeri Manoa Ltr (Gs) bq5372 700 Brūns"
+},
+{
+"id": "adidas-performance-standarta-sporta-bikses-we-apparel-black",
+"why": "odd model name",
+"name": "adidas WE"
+},
+{
+"id": "adidas-performance-standarta-sporta-bikses-we-apparel-navy",
+"why": "odd model name",
+"name": "adidas WE"
+},
+{
+"id": "adidas-performance-standarta-sporta-bikses-we-apparel-grey",
+"why": "odd model name",
+"name": "adidas WE"
+},
+{
+"id": "adidas-performance-sporta-krekls-cb-apparel-black",
+"why": "odd model name",
+"name": "adidas CB"
+},
+{
+"id": "adidas-performance-sporta-krekls-us-apparel-black",
+"why": "odd model name",
+"name": "adidas US"
+},
+{
+"id": "adidas-performance-sporta-krekls-we-apparel-black",
+"why": "odd model name",
+"name": "adidas WE"
+},
+{
+"id": "adidas-performance-sporta-krekls-we-apparel-white",
+"why": "odd model name",
+"name": "adidas WE"
+},
+{
+"id": "adidas-performance-sporta-krekls-we-apparel-navy",
+"why": "odd model name",
+"name": "adidas WE"
+},
+{
+"id": "adidas-sportswear-platas-staras-sporta-bikses-st-apparel-blu",
+"why": "odd model name",
+"name": "adidas St"
+},
+{
+"id": "reebok-garas-r0258-ss24-3-pack-balts-apparel-white",
+"why": "odd model name",
+"name": "Reebok Garās R0258-SS24 (3-pack) Balts"
+},
+{
+"id": "guess-elvis-ny-hmelny-p4105-melns-apparel-black",
+"why": "odd model name",
+"name": "GUESS Elvis (ny) Hmelny p4105 Melns"
+},
+{
+"id": "lasocki-kids-isie-lasocki-no-pure-01-ii-dz-melns-shoes-black",
+"why": "odd model name",
+"name": "Lasocki Kids Īsie Lasocki NO-PURE-01(II)DZ Melns"
+},
+{
+"id": "lasocki-young-isie-lasocki-young-no-pure-01-iv-dz-melns-shoe",
+"why": "odd model name",
+"name": "Lasocki Young Īsie Lasocki Young NO-PURE-01(IV)DZ Melns"
+},
+{
+"id": "reebok-sniega-ceo-h8-299-dz-gaisi-roza-shoes-pink",
+"why": "odd model name",
+"name": "Reebok Sniega CEO-H8-299(DZ) Gaiši Rozā"
+},
+{
+"id": "reebok-sniega-ceo-cp40-okc-258122-v-gaisi-bruna-shoes-brown",
+"why": "odd model name",
+"name": "Reebok Sniega CEO-CP40-OKC-258122(V) Gaiši Brūna"
+},
+{
+"id": "badura-badura-eo-hy669016s-2-iii-dz-peleks-shoes-grey",
+"why": "odd model name",
+"name": "Badura Badura EO-HY669016S-2 (iii)dz Pelēks"
+},
+{
+"id": "lasocki-kids-sniega-lasocki-ceo-ci12-1797-04-iii-dz-roza-sho",
+"why": "odd model name",
+"name": "Lasocki Kids Sniega Lasocki CEO-CI12-1797-04(III)DZ Rozā"
+},
+{
+"id": "badura-sniega-badura-eo-hy669016s-2-iv-dz-melns-shoes-black",
+"why": "odd model name",
+"name": "Badura Sniega Badura EO-HY669016S-2(IV)DZ Melns"
+},
+{
+"id": "badura-sniega-badura-eo-hy669016s-2-iv-dz-bruns-shoes-brown",
+"why": "odd model name",
+"name": "Badura Sniega Badura EO-HY669016S-2(IV)DZ Brūns"
+},
+{
+"id": "lasocki-kids-sniega-lasocki-ceo-ci12-ully-iii-dz-bruns-shoes",
+"why": "odd model name",
+"name": "Lasocki Kids Sniega Lasocki CEO-CI12-ULLY(III)DZ Brūns"
+},
+{
+"id": "lasocki-kids-sniega-lasocki-ceo-ci12-ully-ii-dz-bruns-shoes-",
+"why": "odd model name",
+"name": "Lasocki Kids Sniega Lasocki CEO-CI12-ULLY(II)DZ Brūns"
+},
+{
+"id": "lasocki-kids-sniega-lasocki-ceo-ci12-1797-04-iii-dz-bess-sho",
+"why": "odd model name",
+"name": "Lasocki Kids Sniega Lasocki CEO-CI12-1797-04(III)DZ Bēšs"
+},
+{
+"id": "badura-badura-eo-hy669016s-2-iii-dz-bess-shoes-beige",
+"why": "odd model name",
+"name": "Badura Badura EO-HY669016S-2 (iii)dz Bēšs"
+},
+{
+"id": "reebok-sniega-ceo-h8-299-dz-roza-shoes-pink",
+"why": "odd model name",
+"name": "Reebok Sniega CEO-H8-299(dz) Rozā"
+},
+{
+"id": "lasocki-kids-sniega-lasocki-ceo-ci12-ully-iii-dz-bruns-shoes-2",
+"why": "odd model name",
+"name": "Lasocki Kids Sniega Lasocki CEO-CI12-ULLY(III)DZ Brūns"
+},
+{
+"id": "lasocki-kids-sniega-lasocki-ci12-flick-20-ii-dz-melns-shoes-",
+"why": "odd model name",
+"name": "Lasocki Kids Sniega Lasocki CI12-FLICK-20(II)DZ Melns"
+},
+{
+"id": "lasocki-young-sniega-lasocki-young-eo-ci12-8387-04a-iv-dz-vi",
+"why": "odd model name",
+"name": "Lasocki Young Sniega Lasocki Young EO-CI12-8387-04A(IV)DZ Violets"
+},
+{
+"id": "lasocki-young-sniega-lasocki-young-ceo-cp91-21916n-iv-dz-mel",
+"why": "odd model name",
+"name": "Lasocki Young Sniega Lasocki Young CEO-CP91-21916N(IV)DZ Melns"
+},
+{
+"id": "reebok-sniega-ceo-cp40-okc-258122-v-melns-shoes-black",
+"why": "odd model name",
+"name": "Reebok Sniega CEO-CP40-OKC-258122(V) Melns"
+},
+{
+"id": "lasocki-kids-sniega-lasocki-ceo-ci12-3005-09-ii-dz-roza-shoe",
+"why": "odd model name",
+"name": "Lasocki Kids Sniega Lasocki CEO-CI12-3005-09(II)DZ Rozā"
+},
+{
+"id": "badura-sniega-badura-eo-hy669016s-2-iv-dz-melns-shoes-black-2",
+"why": "odd model name",
+"name": "Badura Sniega Badura EO-HY669016S-2(IV)DZ Melns"
+},
+{
+"id": "deezee-sniega-deezee-ceo-xt-l4058-iii-dz-roza-shoes-pink",
+"why": "odd model name",
+"name": "DeeZee Sniega DeeZee CEO-XT-L4058(III)DZ Rozā"
+},
+{
+"id": "lasocki-kids-lasocki-ci12-vella-01-iii-dz-violets-shoes-purp",
+"why": "odd model name",
+"name": "Lasocki Kids Lasocki CI12-VELLA-01(III)DZ Violets"
+},
+{
+"id": "lasocki-young-lasocki-young-ci12-musk-02-iv-dz-melns-shoes-b",
+"why": "odd model name",
+"name": "Lasocki Young Lasocki Young CI12-MUSK-02(IV)DZ Melns"
+},
+{
+"id": "lasocki-kids-isi-lasocki-ceo-ci12-3229-02-ii-ch-tumsi-bruna-",
+"why": "odd model name",
+"name": "Lasocki Kids Īsi Lasocki CEO-CI12-3229-02(II)CH Tumši Brūna"
+},
+{
+"id": "lasocki-young-isi-lasocki-young-ceo-ci12-tago-01-iv-ch-tumsi",
+"why": "odd model name",
+"name": "Lasocki Young Īsi Lasocki Young CEO-CI12-TAGO-01(IV)CH Tumši Zils"
+},
+{
+"id": "lasocki-kids-isi-lasocki-ceo-ci12-dubai-26-ii-ch-bruns-shoes",
+"why": "odd model name",
+"name": "Lasocki Kids Īsi Lasocki CEO-CI12-DUBAI-26(II)CH Brūns"
+},
+{
+"id": "lasocki-kids-isi-lasocki-kiabi-ci12-kiabi-04-ii-ch-tumsi-zil",
+"why": "odd model name",
+"name": "Lasocki Kids Īsi Lasocki Kiabi CI12-KIABI-04(II)CH Tumši Zils"
+},
+{
+"id": "g-star-raw-isi-raw-eo-ci12-dixan-02-iii-ch-bess-shoes-beige",
+"why": "odd model name",
+"name": "G-Star RAW Īsi Raw EO-CI12-DIXAN-02(III)CH Bēšs"
+},
+{
+"id": "lasocki-young-sniega-lasocki-young-ceo-ci12-1797-24a-iv-ch-m",
+"why": "odd model name",
+"name": "Lasocki Young Sniega Lasocki Young CEO-CI12-1797-24A(IV)CH Melns"
+},
+{
+"id": "lasocki-young-sniega-lasocki-young-ceo-cp91-21916n-iv-ch-bru",
+"why": "odd model name",
+"name": "Lasocki Young Sniega Lasocki Young CEO-CP91-21916N(IV)CH Brūns"
+},
+{
+"id": "lasocki-kids-sniega-lasocki-ceo-ci12-3005-09-ii-ch-tumsi-zil",
+"why": "odd model name",
+"name": "Lasocki Kids Sniega Lasocki CEO-CI12-3005-09(II)CH Tumši Zils"
+},
+{
+"id": "lasocki-kids-sniega-lasocki-ceo-ci12-1797-24a-iii-ch-melns-s",
+"why": "odd model name",
+"name": "Lasocki Kids Sniega Lasocki CEO-CI12-1797-24A(III)CH Melns"
+},
+{
+"id": "timberland-zidainu-ne-staigasanai-crib-bootie-tb0a6h8gez01-b",
+"why": "odd model name",
+"name": "Timberland Zīdaiņu (ne Staigāšanai) Crib Bootie TB0A6H8GEZ01 Brūns"
+},
+{
+"id": "lasocki-kids-lasocki-star-ci12-1797-03-ii-ch-tumsi-zils-shoe",
+"why": "odd model name",
+"name": "Lasocki Kids Lasocki Star CI12-1797-03(II)CH Tumši Zils"
+},
+{
+"id": "lasocki-kids-isi-lasocki-ceo-ci12-3229-02-ii-dz-bruns-shoes-",
+"why": "odd model name",
+"name": "Lasocki Kids Īsi Lasocki CEO-CI12-3229-02(II)DZ Brūns"
+},
+{
+"id": "lasocki-kids-isi-lasocki-ceo-ci12-dubai-07-iii-dz-roza-shoes",
+"why": "odd model name",
+"name": "Lasocki Kids Īsi Lasocki CEO-CI12-DUBAI-07(III)DZ Rozā"
+},
+{
+"id": "lasocki-kids-isi-lasocki-ceo-ci12-dubai-26-ii-dz-roza-shoes-",
+"why": "odd model name",
+"name": "Lasocki Kids Īsi Lasocki CEO-CI12-DUBAI-26(II)DZ Rozā"
+},
+{
+"id": "lasocki-kids-isi-lasocki-ceo-ci12-3229-02-ii-dz-roza-shoes-p",
+"why": "odd model name",
+"name": "Lasocki Kids Īsi Lasocki CEO-CI12-3229-02(II)DZ Rozā"
+},
+{
+"id": "lasocki-young-isi-lasocki-young-ceo-ci12-tago-01-iv-dz-gaisi",
+"why": "odd model name",
+"name": "Lasocki Young Īsi Lasocki Young CEO-CI12-TAGO-01(IV)DZ Gaiši Rozā"
+},
+{
+"id": "lasocki-kids-isi-lasocki-ceo-ci12-gorky-10c-ii-dz-roza-shoes",
+"why": "odd model name",
+"name": "Lasocki Kids Īsi Lasocki CEO-CI12-GORKY-10C(II)DZ Rozā"
+},
+{
+"id": "lasocki-kids-isi-lasocki-ceo-ci12-dubai-26-ii-dz-roza-shoes--2",
+"why": "odd model name",
+"name": "Lasocki Kids Īsi Lasocki CEO-CI12-DUBAI-26(II)DZ Rozā"
+},
+{
+"id": "lasocki-kids-isi-lasocki-gorky-ci12-gorky-10c-ii-dz-roza-sho",
+"why": "odd model name",
+"name": "Lasocki Kids Īsi Lasocki Gorky CI12-GORKY-10C(II)DZ Rozā"
+},
+{
+"id": "lasocki-kids-snikeri-lasocki-ceo-ci12-dubai-01-ii-dz-roza-sh",
+"why": "odd model name",
+"name": "Lasocki Kids Snīkeri Lasocki CEO-CI12-DUBAI-01(II)DZ Rozā"
+},
+{
+"id": "calvin-klein-zidainu-ne-staigasanai-v0a3-83200-1904-gaisi-be",
+"why": "odd model name",
+"name": "Calvin Klein Zīdaiņu (ne Staigāšanai) V0A3-83200-1904 Gaiši Bēša"
+},
+{
+"id": "reebok-snikeri-ceo-lea-d680l-dz-bruns-shoes-brown",
+"why": "odd model name",
+"name": "Reebok Snīkeri CEO-LEA-D680L(DZ) Brūns"
+},
+{
+"id": "reebok-snikeri-ceo-23kc2330-iv-dz-violets-shoes-purple",
+"why": "odd model name",
+"name": "Reebok Snīkeri CEO-23KC2330(IV)DZ Violets"
+},
+{
+"id": "reebok-snikeri-v9-25193-iv-melns-shoes-black",
+"why": "odd model name",
+"name": "Reebok Snīkeri V9-25193(IV) Melns"
+},
+{
+"id": "reebok-snikeri-ceo-23kc2330-iv-dz-melns-shoes-black",
+"why": "odd model name",
+"name": "Reebok Snīkeri CEO-23KC2330(IV)DZ Melns"
+},
+{
+"id": "reebok-snikeri-23kc2330-iv-ch-melns-shoes-black",
+"why": "odd model name",
+"name": "Reebok Snīkeri 23KC2330(IV)CH Melns"
+},
+{
+"id": "reebok-snikeri-ceo-yg24056-02bi-dz-iv-melns-shoes-black",
+"why": "odd model name",
+"name": "Reebok Snīkeri -CEO-YG24056-02BI(DZ)IV Melns"
+},
+{
+"id": "guess-zidainu-ne-staigasanai-ceo-cm251231-1-gaisi-bruna-shoe",
+"why": "odd model name",
+"name": "GUESS Zīdaiņu (ne Staigāšanai) CEO-CM251231-1 Gaiši Brūna"
+},
+{
+"id": "kappa-snikeri-ceo-cp40-241216yx-ch-tumsi-bruna-shoes-brown",
+"why": "odd model name",
+"name": "Kappa Snīkeri CEO-CP40-241216YX(CH) Tumši Brūna"
+},
+{
+"id": "kappa-snikeri-ceo-cp40-241216yx-ch-melns-shoes-black",
+"why": "odd model name",
+"name": "Kappa Snīkeri CEO-CP40-241216YX(CH) Melns"
+},
+{
+"id": "guess-zidainu-ne-staigasanai-ceo-cm251231-1-tumsi-zils-shoes",
+"why": "odd model name",
+"name": "GUESS Zīdaiņu (ne Staigāšanai) CEO-CM251231-1 Tumši Zils"
+},
+{
+"id": "kappa-snikeri-ceo-cp40-olc-258084n-dz-bruns-shoes-brown",
+"why": "odd model name",
+"name": "Kappa Snīkeri CEO-CP40-OLC-258084N(DZ) Brūns"
+},
+{
+"id": "tommy-hilfiger-zidainu-ne-staigasanai-t0b9-35210-1755800-tum",
+"why": "odd model name",
+"name": "Tommy Hilfiger Zīdaiņu (ne Staigāšanai) T0B9-35210-1755800 Tumši Zils"
+},
+{
+"id": "reebok-snikeri-ceo-h8-552-iv-dz-melns-shoes-black",
+"why": "odd model name",
+"name": "Reebok Snīkeri CEO-H8-552(IV)dz Melns"
+},
+{
+"id": "reebok-snikeri-ceowb-24kc2078-iii-dz-roza-shoes-pink",
+"why": "odd model name",
+"name": "Reebok Snīkeri CEOWB-24KC2078(III)DZ Rozā"
+},
+{
+"id": "reebok-snikeri-ceo-v9-25195-02-iv-ch-balts-shoes-white",
+"why": "odd model name",
+"name": "Reebok Snīkeri CEO-V9-25195-02(IV)CH Balts"
+},
+{
+"id": "reebok-snikeri-ceo-v9-2519502-iii-ch-tumsi-zils-shoes-navy",
+"why": "odd model name",
+"name": "Reebok Snīkeri CEO-V9-2519502(III)CH Tumši Zils"
+},
+{
+"id": "reebok-snikeri-ceo-v9-2519502-iii-dz-roza-shoes-pink",
+"why": "odd model name",
+"name": "Reebok Snīkeri CEO-V9-2519502(III)DZ Rozā"
+},
+{
+"id": "reebok-snikeri-ceowb-v9-2519502-iii-ch-tumsi-zils-shoes-navy",
+"why": "odd model name",
+"name": "Reebok Snīkeri CEOWB-V9-2519502(III)CH Tumši Zils"
+},
+{
+"id": "reebok-snikeri-23kc391-iii-dz-melns-shoes-black",
+"why": "odd model name",
+"name": "Reebok Snīkeri 23KC391(III)DZ Melns"
+},
+{
+"id": "reebok-snikeri-23kc391-iii-ch-tumsi-zils-shoes-navy",
+"why": "odd model name",
+"name": "Reebok Snīkeri 23KC391(III)CH Tumši Zils"
+},
+{
+"id": "reebok-snikeri-v9-25195-02-iii-ch-tumsi-zils-shoes-navy",
+"why": "odd model name",
+"name": "Reebok Snīkeri V9-25195-02(III)CH Tumši Zils"
+},
+{
+"id": "reebok-snikeri-v9-25198-01-iv-ch-melns-shoes-black",
+"why": "odd model name",
+"name": "Reebok Snīkeri V9-25198-01(IV)CH Melns"
 }
 ]
 }
