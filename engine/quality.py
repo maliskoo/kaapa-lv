@@ -63,6 +63,10 @@ def kind_of_texts(texts, cat: str | None = None) -> str | None:
     sub, _ = type_and_style(c, texts)
     if sub == "kedas" and c != "shoes":
         return None
+    if sub == "kleitas":  # dresses and skirts share a browsing type but are different items
+        has_skirt, has_dress = re.search(r"svark|skirt", t), re.search(r"kleit|dress|kombinez|jumpsuit|playsuit", t)
+        if has_skirt and not has_dress:
+            return "skirt"
     return KIND.get(sub)
 
 
