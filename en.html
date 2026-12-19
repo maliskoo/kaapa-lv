@@ -933,16 +933,30 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 // Catalogue: a slim list (cards, filters, search) kept by the browser; later visits download only what changed
 // (data/delta.json); full details of one product load when it is opened (data/d/NN.json, 64 parts).
 let LISTMODE=false;const PARTS={};
-async function loadList(stale){let cache=null;try{cache=await caches.open('kaapa-list-v1')}catch(e){}
- if(stale&&cache){try{const hit=await cache.match('list');const C0=hit&&await hit.json();if(C0&&C0.built&&C0.products&&Date.now()-new Date(C0.built)<2*864e5){LISTMODE=true;return C0}}catch(e){}}
+// the product list comes packed (engine/listpack.py): repeated words sit in tables D, each product is a short row
+function unpackRows(d){if(d.k!==2)return d.products||d.changed||[];const D=d.D,g=(t,i)=>i!=null&&i>=0?D[t][i]:undefined,out=new Array(d.P.length);
+ d.P.forEach((r,n)=>{const p={id:r[0]};const fam=typeof r[1]==='number'?r[0].slice(0,r[1]):r[1];if(fam)p.fam=fam;
+  const set=(k,v)=>{if(v!==undefined&&v!==null&&v!=='')p[k]=v};set('brand',g('brand',r[2]));set('name',r[3]);set('cat',g('cat',r[4]));set('sub',g('sub',r[5]));
+  set('style',g('style',r[6]));set('gender',g('gender',r[7]));set('color',g('color',r[8]));const h=g('hex',r[9]);if(h)p.hex=h.split(',');set('code',r[10]);
+  const b=g('img',r[11]);if(b||r[12])p.image=(b||'')+r[12];
+  p.offers=r[15].map(o=>{const q={shop:g('shop',o[0])};if(o[1]!=null)q.price=o[1];if(o[2]!=null)q.ref=o[2];const rt=g('refType',o[3]);if(rt)q.refType=rt;
+   if(o[4]){q.sizes={};o[4].split(',').forEach(x=>{const neg=x[0]==='-';q.sizes[D.size[parseInt(neg?x.slice(1):x,36)]]=!neg})}if(o[5])q.inStock=o[5]===2;return q});
+  set('t',r[13]);set('v',g('v',r[14]));out[n]=p});return out}
+const listOf=d=>({updated:d.updated,built:d.built,products:unpackRows(d)});
+function withDelta(L,dl){if(!dl||!(dl.built>L.built)||L.built<dl.since)return L;const m=new Map(L.products.map(p=>[p.id,p]));unpackRows(dl).forEach(p=>m.set(p.id,p));
+ Object.keys(dl.removed||{}).forEach(i=>m.delete(i));return{updated:dl.updated||L.updated,built:dl.built,products:[...m.values()]}}
+const rawJSON=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.text()};
+async function kept(cache){const a=await cache.match('list');if(!a)return null;const L=listOf(JSON.parse(await a.text()));const b=await cache.match('delta');
+ return b?withDelta(L,JSON.parse(await b.text())):L}
+async function loadList(stale){let cache=null;try{cache=await caches.open('kaapa-list-v2');caches.delete('kaapa-list-v1').catch(()=>{})}catch(e){}
+ if(stale&&cache){try{const C0=await kept(cache);if(C0&&C0.built&&Date.now()-new Date(C0.built)<2*864e5){LISTMODE=true;return C0}}catch(e){}}
  try{let L=null;const st=await getJSON('data/stats.json').catch(()=>null);
-  if(cache&&st&&st.built){const hit=await cache.match('list').catch(()=>null);if(hit){const C0=await hit.json().catch(()=>null);
+  if(cache&&st&&st.built){const C0=await kept(cache).catch(()=>null);
    if(C0&&C0.built===st.built)L=C0;
-   else if(C0&&C0.built){const dl=await getJSON('data/delta.json').catch(()=>null);
-    if(dl&&dl.built===st.built&&C0.built>=dl.since){const m=new Map(C0.products.map(p=>[p.id,p]));dl.changed.forEach(p=>m.set(p.id,p));Object.keys(dl.removed||{}).forEach(i=>m.delete(i));
-     L={updated:st.updated,built:dl.built,products:[...m.values()]}}}}}
-  if(!L)L=await getJSON('data/list.json');
-  if(cache)cache.put('list',new Response(JSON.stringify(L))).catch(()=>{});LISTMODE=true;return L}
+   else if(C0&&C0.built){const t=await rawJSON('data/delta.json').catch(()=>null),dl=t&&JSON.parse(t);
+    if(dl&&dl.built===st.built&&C0.built>=dl.since){L=withDelta(C0,dl);cache.put('delta',new Response(t)).catch(()=>{})}}}
+  if(!L){const t=await rawJSON('data/list.json');L=listOf(JSON.parse(t));if(cache){cache.put('list',new Response(t)).catch(()=>{});cache.delete('delta').catch(()=>{})}}
+  LISTMODE=true;return L}
  catch(e){LISTMODE=false;return getJSON('data/products.json')}}
 async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].reduce((a,c)=>a+c.charCodeAt(0),0)%64).padStart(2,'0');
  const part=PARTS[k]||(PARTS[k]=getJSON('data/d/'+k+'.json').catch(e=>{delete PARTS[k];throw e}));const f=(await part)[p.id];if(f){p.offers=f.offers;p.eans=f.eans}p._full=true}

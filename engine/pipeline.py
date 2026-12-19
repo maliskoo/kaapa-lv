@@ -36,6 +36,7 @@ from html import escape
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
 from catalog import article_code, canon_brand  # noqa: E402
+import listpack
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
@@ -568,7 +569,7 @@ def shard_of(pid):
 
 def write_lists(live, updated):
     """What the browser downloads.
-    data/list.json   cards, filters and search only (no shop links, dates or match notes), each product with "v",
+    data/list.json   (packed, see listpack.py) cards, filters and search only (no shop links, dates or match notes), each product with "v",
                      the run in which it last changed
     data/d/NN.json   full products in 64 parts: opening a product loads only its own part
     data/delta.json  products changed or removed in the last 3 days, so a browser that kept the list only downloads these"""
@@ -590,7 +591,7 @@ def write_lists(live, updated):
     lp = os.path.join(DATA, "list.json")
     old = {}
     try:
-        old = {p["id"]: p for p in json.load(open(lp, encoding="utf-8"))["products"]}
+        old = {p["id"]: p for p in listpack.unpack(json.load(open(lp, encoding="utf-8")))}
     except Exception:
         pass
     prods = []
@@ -601,7 +602,7 @@ def write_lists(live, updated):
         q["v"] = o["v"] if same and o.get("v") else BUILT
         prods.append(q)
     with open(lp, "w", encoding="utf-8") as f:
-        json.dump({"updated": updated, "built": BUILT, "products": prods}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(listpack.pack(prods, updated=updated, built=BUILT), f, ensure_ascii=False, separators=(",", ":"))
     # changes of the last 3 days
     since = (__import__("datetime").datetime.fromisoformat(BUILT) - timedelta(days=3)).isoformat(timespec="seconds")
     dp = os.path.join(DATA, "delta.json")
@@ -617,7 +618,7 @@ def write_lists(live, updated):
     for i in ids:
         removed.pop(i, None)
     with open(dp, "w", encoding="utf-8") as f:
-        json.dump({"since": since, "built": BUILT, "changed": [q for q in prods if q["v"] >= since], "removed": removed},
+        json.dump(listpack.pack([q for q in prods if q["v"] >= since], since=since, built=BUILT, updated=updated, removed=removed),
                   f, ensure_ascii=False, separators=(",", ":"))
     parts = [{} for _ in range(SHARDS)]
     for p in live:
