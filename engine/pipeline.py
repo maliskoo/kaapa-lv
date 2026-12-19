@@ -37,6 +37,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
 from catalog import article_code, canon_brand  # noqa: E402
 import listpack
+import store  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
@@ -726,7 +727,7 @@ def main(argv=None):
     ap.add_argument("--check-links", action="store_true")
     ap.add_argument("--feed", action="append", default=[], help="shop=format=url")
     a = ap.parse_args(argv)
-    pj = json.load(open(os.path.join(DATA, "products.json"), encoding="utf-8"))
+    pj = store.load(DATA)
     products = pj["products"]
     hist = json.load(open(os.path.join(DATA, "history.json"), encoding="utf-8")) if os.path.exists(os.path.join(DATA, "history.json")) else {}
 
@@ -854,8 +855,7 @@ def main(argv=None):
     pj["built"] = BUILT
     live = {p["id"] for p in products}
     hist = {k: v[-180:] for k, v in hist.items() if k in live}  # half a year per product is enough for "30-day" and trends
-    with open(os.path.join(DATA, "products.json"), "w", encoding="utf-8") as f:
-        json.dump(pj, f, ensure_ascii=False, separators=(",", ":"))
+    store.save(DATA, pj)
     with open(os.path.join(DATA, "history.json"), "w", encoding="utf-8") as f:
         json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
     write_site(products, pj["updated"])

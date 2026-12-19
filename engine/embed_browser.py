@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import store  # noqa: E402
 import sys
 import time
 import urllib.request
@@ -64,7 +65,7 @@ def fetch(url):
 
 def main():
     deadline = time.time() + MINUTES * 60
-    products = json.load(open(os.path.join(DATA, "products.json"), encoding="utf-8"))["products"]
+    products = store.load(DATA)["products"]
     cache = {}
     try:
         old = json.load(open(os.path.join(DATA, "vec.json"), encoding="utf-8"))

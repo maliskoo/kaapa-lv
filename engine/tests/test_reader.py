@@ -151,7 +151,8 @@ def test_auto_catalogue_creates_and_joins(tmp_path, monkeypatch):
         "sa": dict(base="https://a.test", sitemaps=["https://a.test/sitemap.xml"], product=r"^https://a\.test/p/.+$", render="static"),
         "sb": dict(base="https://b.test", sitemaps=["https://b.test/sitemap.xml"], product=r"^https://b\.test/p/.+$", render="static")})
     reader.run(["sa", "sb"], 50)
-    P = json.loads((tmp_path / "products.json").read_text())["products"]
+    import store
+    P = store.load(str(tmp_path))["products"]
     plus = [p for p in P if p["name"] == "Air Max Plus"]
     assert len(plus) == 1 and sorted(o["shop"] for o in plus[0]["offers"]) == ["sa", "sb"]
     assert plus[0]["brand"] == "Nike" and plus[0]["color"] == "black" and plus[0]["cat"] == "shoes"

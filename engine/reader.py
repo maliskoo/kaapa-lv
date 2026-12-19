@@ -42,6 +42,7 @@ from html import unescape
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
 from pipeline import match, variant_conflict, family_only, GENERIC  # noqa: E402
+import store  # noqa: E402
 from catalog import make_product, url_has_brand, model_name, canon_brand, category, slug, family  # noqa: E402
 import quality as Q  # noqa: E402
 
@@ -798,7 +799,7 @@ def discover(shop, cfg, polite, families, seen, targets=None):
 
 # ----------------------------------------------------------------------------- main
 def run(shops, max_pages):
-    pj = json.load(open(os.path.join(DATA, "products.json"), encoding="utf-8"))
+    pj = store.load(DATA)
     products = pj["products"]
     state_path = os.path.join(DATA, "reader-state.json")
     state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
@@ -1055,8 +1056,7 @@ def finish(pj, products, all_results, stats, state, state_path):
             p["image"] = imgs[0]
     pj["updated"] = TODAY
     pj["reader"] = {"date": TODAY, "shops": stats}
-    with open(os.path.join(DATA, "products.json"), "w", encoding="utf-8") as f:
-        json.dump(pj, f, ensure_ascii=False, separators=(",", ":"))
+    store.save(DATA, pj)
     with open(state_path, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, separators=(",", ":"))
     print(json.dumps(stats, indent=1))
@@ -1081,7 +1081,7 @@ def dump_results(path, results, stats, state_part):
 
 def apply_files(folder):
     """The merge job: applies every shop job's results to the latest catalogue in one go."""
-    pj = json.load(open(os.path.join(DATA, "products.json"), encoding="utf-8"))
+    pj = store.load(DATA)
     products = pj["products"]
     state_path = os.path.join(DATA, "reader-state.json")
     state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
