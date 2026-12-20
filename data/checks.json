@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-20",
-"count": 498,
+"count": 628,
 "items": [
 {
 "id": "saik",
@@ -99,8 +99,23 @@
 },
 {
 "id": "jack-jones-dzinsa-glenn-apparel-black",
-"why": "price gap 26.90 to 59.99",
-"name": "Jack & Jones Glenn"
+"why": "price gap 25.40 to 59.99",
+"name": "Jack & Jones Iglenn JJFELIX GE 046 50sps NOOS Slim Fit"
+},
+{
+"id": "jack-jones-pavasara-rudens-jacket-navy",
+"why": "price gap 18.80 to 34.99",
+"name": "Jack & Jones Hibrīda"
+},
+{
+"id": "jack-jones-bale-shoes-black",
+"why": "price gap 31.00 to 59.99",
+"name": "Jack & Jones Pasniedzējiem"
+},
+{
+"id": "jack-jones-aspire-shoes-black",
+"why": "price gap 20.50 to 39.99",
+"name": "Jack & Jones Pasniedzējiem"
 },
 {
 "id": "guess-4g-hoodie-beige",
@@ -111,6 +126,26 @@
 "id": "asics-skriesanai-patriot-14-shoes-white",
 "why": "price gap 33.50 to 64.99",
 "name": "ASICS Patriot 14 1012B836 Balts"
+},
+{
+"id": "jack-jones-bosley-shoes-white",
+"why": "price gap 26.00 to 49.99",
+"name": "Jack & Jones Pasniedzējiem"
+},
+{
+"id": "jack-jones-paul-apparel-navy",
+"why": "price gap 26.00 to 49.99",
+"name": "Jack & Jones Kravas"
+},
+{
+"id": "jack-jones-tpaul-apparel-navy",
+"why": "price gap 24.80 to 59.99",
+"name": "Jack & Jones Slim Fit Kravas"
+},
+{
+"id": "jack-jones-paul-apparel-green",
+"why": "price gap 26.00 to 49.99",
+"name": "Jack & Jones Kravas"
 },
 {
 "id": "jack-jones-marco-apparel-beige",
@@ -128,9 +163,39 @@
 "name": "adidas Handball Spezial"
 },
 {
+"id": "jack-jones-uzvalks-solar-apparel-navy",
+"why": "price gap 45.60 to 109.99",
+"name": "Jack & Jones Jprsolar Atbilstu"
+},
+{
+"id": "jack-jones-organic-apparel-blue",
+"why": "price gap 7.50 to 13.59",
+"name": "Jack & Jones Vienkrāsains"
+},
+{
+"id": "jack-jones-bradley-jacket-black",
+"why": "price gap 31.00 to 59.99",
+"name": "Jack & Jones Puffer Gilet"
+},
+{
 "id": "jack-jones-go-apparel-black",
 "why": "odd model name",
 "name": "Jack & Jones Go"
+},
+{
+"id": "guess-bluze-alexandra-apparel-pink",
+"why": "price gap 46.50 to 89.99",
+"name": "GUESS w4yh47 wf1t2 Gaiši Rozā Regular Fit"
+},
+{
+"id": "jack-jones-kane-apparel-navy",
+"why": "price gap 16.40 to 39.99",
+"name": "Jack & Jones Klasiskas"
+},
+{
+"id": "jack-jones-split-apparel-black",
+"why": "price gap 9.50 to 17.99",
+"name": "Jack & Jones Logotips"
 },
 {
 "id": "guess-ls-apparel-green",
@@ -158,11 +223,6 @@
 "name": "ASICS Novablast 6 1012C008 Rozā"
 },
 {
-"id": "nike-lightweight-no-show-3-pair-socks-apparel-black",
-"why": "odd model name",
-"name": "Nike Lightweight No-Show (3 Pair) Socks"
-},
-{
 "id": "new-balance-we-hoodie-black",
 "why": "odd model name",
 "name": "New Balance WE"
@@ -173,6 +233,26 @@
 "name": "adidas Breaknet Sleek"
 },
 {
+"id": "jjxx-kleita-kelly-apparel-pink",
+"why": "price gap 16.80 to 39.99",
+"name": "JJXX Kelly Kleita"
+},
+{
+"id": "only-tokyo-apparel-beige",
+"why": "price gap 16.40 to 39.99",
+"name": "ONLY Bruxelles Taisni Piemērots Veļa"
+},
+{
+"id": "only-dzinsa-svarki-siri-jeans-blue",
+"why": "price gap 19.00 to 36.99",
+"name": "ONLY Siri Garie Svārki"
+},
+{
+"id": "only-svarki-jenny-apparel-blue",
+"why": "price gap 12.80 to 29.99",
+"name": "ONLY Jenny Īsie Svārki"
+},
+{
 "id": "only-kleita-bea-apparel-blue",
 "why": "price gap 14.95 to 39.99",
 "name": "ONLY Onlevida-Bea"
@@ -181,6 +261,11 @@
 "id": "pieces-svarki-franan-apparel-blue",
 "why": "price gap 14.40 to 29.95",
 "name": "Pieces Midi Svārki Franan 17116541 Gaiši Zils Regular Fit"
+},
+{
+"id": "vero-moda-svarki-nelly-apparel-blue",
+"why": "price gap 10.80 to 26.99",
+"name": "VERO MODA Nelly Augsts Viduklis Īsie Svārki"
 },
 {
 "id": "only-kleita-cali-life-apparel-black",
@@ -203,9 +288,24 @@
 "name": "ONLY Ivy Īsa Kleita"
 },
 {
+"id": "vero-moda-kleita-avilda-apparel-beige",
+"why": "price gap 32.40 to 69.99",
+"name": "VERO MODA Awavilda Garā Kleita"
+},
+{
+"id": "jjxx-svarki-monroe-apparel-blue",
+"why": "price gap 13.95 to 39.99",
+"name": "JJXX Monroe Taisni Svārki"
+},
+{
 "id": "only-blush-jeans-blue",
 "why": "price gap 15.45 to 39.99",
 "name": "ONLY Blush 15293282 Zils Skinny Fit"
+},
+{
+"id": "only-sons-isa-mike-jacket-black",
+"why": "price gap 26.50 to 49.99",
+"name": "Only & Sons Mike PU"
 },
 {
 "id": "only-sons-bikses-ply-apparel-blue",
@@ -213,9 +313,49 @@
 "name": "Only & Sons Ply"
 },
 {
+"id": "only-isa-freya-life-jacket-black",
+"why": "price gap 20.50 to 39.99",
+"name": "ONLY Freya Biker"
+},
+{
+"id": "only-dzinsa-power-apparel-grey",
+"why": "price gap 16.40 to 45.99",
+"name": "ONLY Power Vidukļa Vidusdaļa Izdilis Fit"
+},
+{
+"id": "only-dzinsa-wauw-apparel-navy",
+"why": "price gap 14.40 to 34.99",
+"name": "ONLY Wauw Vidukļa Vidusdaļa Izdilis Fit"
+},
+{
+"id": "only-sons-dzinsa-weft-apparel-navy",
+"why": "price gap 20.50 to 39.99",
+"name": "Only & Sons Weft Vidukļa Vidusdaļa Regulāra Piemērotība"
+},
+{
+"id": "only-sons-pavasara-rudens-mark-jacket-black",
+"why": "price gap 24.80 to 59.99",
+"name": "Only & Sons Mark"
+},
+{
 "id": "only-dzinsa-madison-apparel-grey",
 "why": "price gap 16.45 to 39.99",
 "name": "ONLY Džinsa Madison"
+},
+{
+"id": "only-dzinsa-juicy-apparel-navy",
+"why": "price gap 17.00 to 32.99",
+"name": "ONLY Juicy Vidukļa Vidusdaļa Plaša Kāju Piegulšana"
+},
+{
+"id": "jjxx-dzinsa-fuji-apparel-blue",
+"why": "price gap 31.00 to 59.99",
+"name": "JJXX Fuji Barrel Mw r251 Dnm Noos"
+},
+{
+"id": "only-scarlett-hoodie-white",
+"why": "price gap 20.50 to 39.99",
+"name": "ONLY Scarlett Sporta"
 },
 {
 "id": "tommy-hilfiger-ar-nagu-heritage-core-apparel-white",
@@ -223,9 +363,34 @@
 "name": "Tommy Hilfiger Ar Nagu Tjw Heritage Core 5 Panel Cap AW0AW16991 Balts"
 },
 {
+"id": "only-philea-life-hoodie-blue",
+"why": "price gap 14.40 to 29.99",
+"name": "ONLY Philea Sporta"
+},
+{
 "id": "vero-moda-curve-dzinsa-tanna-apparel-blue",
-"why": "price gap 31.43 to 59.99",
+"why": "price gap 31.00 to 59.99",
 "name": "VERO MODA Ctanna Augstceltne Uzliesmojis Fit"
+},
+{
+"id": "vero-moda-pavasara-rudens-annika-jacket-green",
+"why": "price gap 27.90 to 59.99",
+"name": "VERO MODA Annika"
+},
+{
+"id": "only-sons-dzinsa-fade-apparel-blue",
+"why": "price gap 16.00 to 29.99",
+"name": "Only & Sons Osjfade Brīvs Fit"
+},
+{
+"id": "only-dzinsa-ella-apparel-white",
+"why": "price gap 16.40 to 39.99",
+"name": "ONLY Ella Vidukļa Vidusdaļa Plaša Kāju Piegulšana"
+},
+{
+"id": "only-isbikses-phine-apparel-blue",
+"why": "price gap 10.80 to 24.99",
+"name": "ONLY Phine Regulāra Piemērotība"
 },
 {
 "id": "only-sons-dzinsa-ply-apparel-black",
@@ -233,9 +398,34 @@
 "name": "Only & Sons Džinsa Ply"
 },
 {
+"id": "only-phine-apparel-blue",
+"why": "price gap 13.50 to 24.99",
+"name": "ONLY Phine Regulāra Jostasvieta Regulāra Piemērotība"
+},
+{
+"id": "vero-moda-bikses-eva-apparel-green",
+"why": "price gap 12.30 to 23.99",
+"name": "VERO MODA Eva Vidukļa Vidusdaļa"
+},
+{
+"id": "only-zakete-elly-apparel-black",
+"why": "price gap 23.50 to 44.99",
+"name": "ONLY Bleizers Elly 15197451 Melns Regular Fit"
+},
+{
 "id": "only-poptrash-apparel-black",
 "why": "price gap 16.45 to 44.99",
 "name": "ONLY Poptrash"
+},
+{
+"id": "only-tops-apparel-black",
+"why": "price gap 9.45 to 19.99",
+"name": "ONLY Onlea Tvertnes Augšdaļa"
+},
+{
+"id": "vero-moda-filli-apparel-green",
+"why": "price gap 8.60 to 22.99",
+"name": "VERO MODA Filli 10247666 Zaļš Relaxed Fit"
 },
 {
 "id": "noisy-may-bikses-be-apparel-blue",
@@ -246,6 +436,11 @@
 "id": "jjxx-hayden-apparel-white",
 "why": "price gap 8.60 to 19.95",
 "name": "JJXX Hayden 12249361 Balts Slim Fit"
+},
+{
+"id": "only-sons-bluze-bane-apparel-blue",
+"why": "price gap 20.50 to 39.99",
+"name": "Only & Sons Bane"
 },
 {
 "id": "vero-moda-t-krekls-va-apparel-green",
@@ -263,19 +458,44 @@
 "name": "ONLY My"
 },
 {
+"id": "only-maiken-apparel-white",
+"why": "price gap 5.20 to 11.99",
+"name": "ONLY Maiken Augša"
+},
+{
+"id": "only-comet-apparel-blue",
+"why": "price gap 14.50 to 26.99",
+"name": "ONLY Comet Augsts Viduklis Negabarīta Fit"
+},
+{
+"id": "only-sons-bikses-ply-apparel-black",
+"why": "price gap 20.50 to 39.99",
+"name": "Only & Sons Ply Vidukļa Vidusdaļa Regulāra Piemērotība"
+},
+{
 "id": "pieces-skylar-apparel-pink",
 "why": "price gap 10.50 to 19.95",
 "name": "Pieces Skylar 17155376 Rozā Regular Fit"
 },
 {
 "id": "vero-moda-bluze-trine-apparel-white",
-"why": "price gap 13.99 to 26.99",
+"why": "price gap 11.60 to 26.99",
 "name": "VERO MODA Blūze Trine 10301205 Balts Standard Fit"
 },
 {
 "id": "vero-moda-bluze-bumpy-apparel-white",
-"why": "price gap 11.60 to 26.99",
-"name": "VERO MODA Blūze Bumpy"
+"why": "price gap 13.99 to 26.99",
+"name": "VERO MODA Bumpy 10310139 Balts Regular Fit"
+},
+{
+"id": "vero-moda-maya-apparel-grey",
+"why": "price gap 16.20 to 34.99",
+"name": "VERO MODA Maya"
+},
+{
+"id": "vero-moda-pusgaras-elly-apparel-blue",
+"why": "price gap 14.50 to 29.99",
+"name": "VERO MODA Elly Vidējais Kāpums Slim Fit"
 },
 {
 "id": "noisy-may-t-krekls-apparel-black",
@@ -288,13 +508,28 @@
 "name": "Noisy May T"
 },
 {
+"id": "only-poptrash-aiden-apparel-beige",
+"why": "price gap 16.40 to 39.99",
+"name": "ONLY Poptrash-AIDEN Regulāra Piemērotība"
+},
+{
+"id": "only-sons-road-apparel-grey",
+"why": "price gap 20.50 to 39.99",
+"name": "Only & Sons Road"
+},
+{
+"id": "only-sons-alvaro-apparel-blue",
+"why": "price gap 14.50 to 26.99",
+"name": "Only & Sons Osjalvaro"
+},
+{
 "id": "only-royal-apparel-black",
 "why": "price gap 13.52 to 39.99",
 "name": "ONLY Royal"
 },
 {
 "id": "only-bluze-rich-apparel-grey",
-"why": "price gap 14.99 to 26.99",
+"why": "price gap 14.50 to 26.99",
 "name": "ONLY Blūze Rich 15360265 Pelēks Regular Fit"
 },
 {
@@ -303,9 +538,34 @@
 "name": "ONLY Siesta"
 },
 {
+"id": "only-vivvi-lovely-apparel-red",
+"why": "price gap 10.50 to 19.99",
+"name": "ONLY Vivvi Augša"
+},
+{
+"id": "only-helen-life-apparel-green",
+"why": "price gap 10.50 to 19.99",
+"name": "ONLY Helen"
+},
+{
 "id": "only-zakete-goa-apparel-beige",
 "why": "price gap 17.99 to 39.99",
 "name": "ONLY Bleizers Goa 15363727 Bēšs Regular Fit"
+},
+{
+"id": "vero-moda-vannah-jacket-beige",
+"why": "price gap 33.50 to 64.99",
+"name": "VERO MODA Awvannah Pielāgots Viduklis"
+},
+{
+"id": "vero-moda-kluda-jacket-grey",
+"why": "price gap 31.00 to 59.99",
+"name": "VERO MODA Awviga Pielāgots Viduklis"
+},
+{
+"id": "vero-moda-bluze-katie-apparel-black",
+"why": "price gap 20.50 to 39.99",
+"name": "VERO MODA Katie"
 },
 {
 "id": "only-carmakoma-davina-soft-apparel-white",
@@ -316,6 +576,11 @@
 "id": "only-sons-mark-apparel-grey-2",
 "why": "price gap 11.95 to 25.19",
 "name": "Only & Sons Mark"
+},
+{
+"id": "jjxx-star-apparel-black",
+"why": "price gap 10.50 to 19.99",
+"name": "JJXX Star T-Krakls Ar Garom Pīdurknem"
 },
 {
 "id": "adidas-rapid-court-mid-winterized-shoes-green",
@@ -333,14 +598,19 @@
 "name": "New Balance Furon Pro v7+ FG (2e Width) Soccer Cleats SF3FZ75 Dzeltens"
 },
 {
-"id": "alpha-industries-ma-1-jacket-brown",
-"why": "price gap 97.30 to 180.49",
-"name": "Alpha Industries ma-1"
-},
-{
 "id": "new-balance-80-sneakers-briva-laika-apavi-shoes-beige",
 "why": "odd model name",
 "name": "New Balance 80"
+},
+{
+"id": "tommy-hilfiger-bikini-augsdala-uw0uw05098-sarkans-apparel-re",
+"why": "price gap 23.03 to 44.90",
+"name": "Tommy Hilfiger Bikini Augšdaļa UW0UW05098 Sarkans"
+},
+{
+"id": "tommy-hilfiger-bikini-apaksdala-uw0uw05293-sarkans-apparel-r",
+"why": "price gap 23.75 to 44.90",
+"name": "Tommy Hilfiger Bikini Biksītes"
 },
 {
 "id": "kappa-garas-wb-as-kappa-008-w-aw26-3-pack-melns-apparel-blac",
@@ -383,11 +653,6 @@
 "name": "Nike Snīkeri Air Force 1 LV8 1 (GS) hq1907 001 Melns"
 },
 {
-"id": "asics-gel-dedicate-9-shoes-white-2",
-"why": "price gap 38.43 to 74.99",
-"name": "ASICS Gel-Dedicate 9"
-},
-{
 "id": "salomon-xa-cepure-apparel-black",
 "why": "odd model name",
 "name": "Salomon XA"
@@ -408,29 +673,9 @@
 "name": "Jack & Jones Jjglenn Cooper"
 },
 {
-"id": "jack-jones-royal-jeans-blue",
-"why": "price gap 54.50 to 119.99",
-"name": "Jack & Jones Royal"
-},
-{
-"id": "jdy-freyflotte-winter-jacket-black",
-"why": "price gap 31.74 to 59.99",
-"name": "JDY Freyflotte Winter"
-},
-{
 "id": "jdy-new-erica-winter-jacket-black",
 "why": "price gap 28.25 to 54.99",
 "name": "JDY New Erica Winter"
-},
-{
-"id": "juicy-couture-halan-jacket-black",
-"why": "price gap 47.99 to 89.91",
-"name": "Juicy Couture Halan"
-},
-{
-"id": "juicy-couture-robertson-jacket-grey",
-"why": "price gap 46.99 to 85.41",
-"name": "Juicy Couture Robertson"
 },
 {
 "id": "nike-air-jordan-5-retro-gs-dq3734-003-peleks-shoes-grey",
@@ -603,9 +848,19 @@
 "name": "PUMA Trapeces Svārki Dare To 629830 Balts Regular Fit"
 },
 {
+"id": "boss-midi-svarki-feliora-50542878-tumsi-zils-regular-fit-app",
+"why": "price gap 79.90 to 153.99",
+"name": "BOSS Midi Svārki Feliora 50542878 Tumši Zils Regular Fit"
+},
+{
 "id": "vero-moda-midi-svarki-melaney-10304134-bess-regular-fit-appa",
 "why": "price gap 20.93 to 39.99",
 "name": "VERO MODA Midi Svārki Melaney 10304134 Bēšs Regular Fit"
+},
+{
+"id": "morgan-maksi-svarki-261-jovita-bess-regular-fit-apparel-beig",
+"why": "price gap 20.90 to 44.99",
+"name": "Morgan Maksi Svārki 261-JOVITA Bēšs Regular Fit"
 },
 {
 "id": "jdy-maksi-svarki-dalila-15317570-melns-regular-fit-apparel-b",
@@ -631,6 +886,11 @@
 "id": "jdy-maksi-svarki-dalila-15317570-roza-regular-fit-apparel-pi",
 "why": "price gap 8.40 to 19.95",
 "name": "JDY Svārki Dalila"
+},
+{
+"id": "vila-midi-svarki-lisa-14104074-peleks-slim-fit-apparel-grey",
+"why": "price gap 16.45 to 29.99",
+"name": "VILA Midi Svārki Lisa 14104074 Pelēks Slim Fit"
 },
 {
 "id": "only-midi-svarki-faraya-15380116-melns-regular-fit-apparel-b",
@@ -685,12 +945,12 @@
 {
 "id": "adidas-handball-spezial-shoes-blue",
 "why": "price gap 42.99 to 108.49",
-"name": "adidas Handball Spezial"
+"name": "adidas Snīkeri Handball Spezial jq6381 Zils"
 },
 {
-"id": "adidas-firebird-adicolor-denim-jorts-mid-rise-straight-leg-1",
-"why": "price gap 40.94 to 75.00",
-"name": "adidas Firebird Adicolor Denim Jorts Mid-Rise Straight Leg 10\""
+"id": "only-dzinsa-madison-apparel-blue",
+"why": "price gap 20.80 to 49.99",
+"name": "ONLY Madison 15282975 Zils Wide Leg"
 },
 {
 "id": "vero-moda-kleita-sage-apparel-black",
@@ -698,9 +958,34 @@
 "name": "VERO MODA Kleita Sage"
 },
 {
+"id": "vero-moda-curve-kleita-tippe-apparel-red",
+"why": "price gap 28.50 to 54.99",
+"name": "VERO MODA Ctippe Īsa Kleita"
+},
+{
+"id": "only-carmakoma-kleita-pema-hannover-apparel-blue",
+"why": "price gap 26.00 to 49.99",
+"name": "ONLY Pema Midi Kleita"
+},
+{
 "id": "guess-bikses-4g-apparel-beige",
 "why": "odd model name",
 "name": "GUESS 4g"
+},
+{
+"id": "only-dzinsa-hella-apparel-black",
+"why": "price gap 17.00 to 39.99",
+"name": "ONLY Hella Augsts Viduklis Uzliesmojis Fit"
+},
+{
+"id": "only-dzinsa-power-apparel-blue",
+"why": "price gap 21.15 to 44.99",
+"name": "ONLY Power Vidukļa Vidusdaļa Izdilis Fit"
+},
+{
+"id": "jack-jones-dzinsa-eddie-apparel-blue",
+"why": "price gap 16.00 to 29.99",
+"name": "Jack & Jones Ieddie JJBASIC SQ 061 NOOS Brīvi Pieguļoši"
 },
 {
 "id": "only-dzinsa-hope-apparel-blue",
@@ -711,6 +996,21 @@
 "id": "noisy-may-t-krekls-apparel-white-2",
 "why": "odd model name",
 "name": "Noisy May T"
+},
+{
+"id": "only-bluze-confidence-apparel-black",
+"why": "price gap 20.50 to 39.99",
+"name": "ONLY Confidence Augša"
+},
+{
+"id": "only-carmakoma-tops-jana-apparel-white",
+"why": "price gap 14.50 to 26.99",
+"name": "ONLY Jana"
+},
+{
+"id": "mamalicious-standarta-dzinsa-legingi-amy-jeans-black",
+"why": "price gap 9.68 to 26.99",
+"name": "Mamalicious Amy"
 },
 {
 "id": "nike-snikeri-air-safari-hm3818-melns-shoes-black",
@@ -808,9 +1108,29 @@
 "name": "VERO MODA Bleizers Julia 10154123 Pelēks Regular Fit"
 },
 {
-"id": "only-kazoks-manny-15322406-bess-regular-fit-apparel-beige",
-"why": "price gap 39.99 to 79.99",
-"name": "ONLY Kažoks Manny 15322406 Bēšs Regular Fit"
+"id": "ralph-lauren-lauren-pidzamas-iln11794-zils-apparel-blue",
+"why": "price gap 35.99 to 64.90",
+"name": "Ralph Lauren Lauren Pidžamas"
+},
+{
+"id": "ralph-lauren-lauren-halats-i8141226-gaisi-zila-apparel-blue",
+"why": "price gap 53.99 to 109.00",
+"name": "Ralph Lauren Lauren Rīta Svārki"
+},
+{
+"id": "ralph-lauren-lauren-naktskrekls-iln31684-melns-regular-fit-a",
+"why": "price gap 48.99 to 89.90",
+"name": "Ralph Lauren Lauren Naktskrekls ILN31684 Melns Regular Fit"
+},
+{
+"id": "calvin-klein-lv047c200g-balts-slim-fit-apparel-white",
+"why": "price gap 20.94 to 39.99",
+"name": "Calvin Klein Woven Label Baby"
+},
+{
+"id": "calvin-klein-lv047c200g-melns-slim-fit-apparel-black",
+"why": "price gap 19.74 to 39.99",
+"name": "Calvin Klein Woven Label Baby"
 },
 {
 "id": "the-north-face-never-stop-cush-slides-apparel-pink",
@@ -821,6 +1141,11 @@
 "id": "the-north-face-mudder-trucker-cap-cepures-apparel-black",
 "why": "price gap 17.95 to 33.00",
 "name": "The North Face Ar Nagu Mudder NF0A5FXA6D81 Melns"
+},
+{
+"id": "nike-everyday-lightweight-footie-socks-3-pairs-apparel-black",
+"why": "price gap 8.98 to 19.99",
+"name": "Nike 3 Pāri"
 },
 {
 "id": "salomon-xc-rs8-and-prolink-pro-ski-set-slepes-apparel-blue",
@@ -836,6 +1161,11 @@
 "id": "adidas-spiritain-2000-shoes-white",
 "why": "price gap 47.94 to 89.99",
 "name": "adidas Spiritain 2000"
+},
+{
+"id": "only-dzinsa-yasmin-apparel-blue",
+"why": "price gap 20.50 to 39.99",
+"name": "ONLY Yasmin Vidukļa Vidusdaļa Plaša Kāju Piegulšana"
 },
 {
 "id": "gino-rossi-isas-gino-rossi-ceo-as-gr-3mb-001s-aw26-3-pack-pe",
@@ -863,11 +1193,6 @@
 "name": "Nike Snīkeri Dunk High (GS) db2179 008 Gaiši Zila"
 },
 {
-"id": "clara-barson-clara-barson-balerinas-wyl3395-7-melns-shoes-bl",
-"why": "price gap 15.99 to 29.99",
-"name": "Clara Barson Clara Barson Balerīnas WYL3395-7 Melns"
-},
-{
 "id": "tommy-hilfiger-fw0fw08953-melns-shoes-black",
 "why": "price gap 25.99 to 46.79",
 "name": "Tommy Hilfiger FW0FW08953 Melns"
@@ -876,6 +1201,11 @@
 "id": "nike-snikeri-manoa-ltr-gs-bq5372-700-bruns-shoes-brown",
 "why": "odd model name",
 "name": "Nike Snīkeri Manoa Ltr (Gs) bq5372 700 Brūns"
+},
+{
+"id": "only-bluze-new-apparel-blue",
+"why": "price gap 16.00 to 29.99",
+"name": "ONLY Newlinagrace"
 },
 {
 "id": "adidas-performance-standarta-sporta-bikses-we-apparel-black",
@@ -1303,6 +1633,11 @@
 "name": "ONLY Sporta 15203946 Bēšs Regular Fit"
 },
 {
+"id": "jjxx-auduma-ellis-12268837-bess-wide-leg-apparel-beige",
+"why": "price gap 17.90 to 35.99",
+"name": "JJXX Auduma Ellis 12268837 Bēšs Wide Leg"
+},
+{
 "id": "vero-moda-sanne-10317194-bess-oversize-apparel-beige",
 "why": "price gap 20.99 to 39.99",
 "name": "VERO MODA Sanne 10317194 Bēšs Oversize"
@@ -1553,6 +1888,11 @@
 "name": "ONLY Blush 15363265 Zils Slim Fit"
 },
 {
+"id": "hugo-geredith-50553175-zils-wide-leg-jeans-blue",
+"why": "price gap 64.99 to 129.00",
+"name": "HUGO Geredith 50553175 Zils Wide Leg"
+},
+{
 "id": "only-15233288-zils-skinny-fit-jeans-blue",
 "why": "price gap 18.99 to 34.99",
 "name": "ONLY 15233288 Zils Skinny Fit"
@@ -1753,9 +2093,19 @@
 "name": "Reebok Classics Reverse Fleece Layer (Plus Size) ib4449 Brūns"
 },
 {
+"id": "adidas-topins-fluffy-jw6002-roza-slim-fit-apparel-pink",
+"why": "price gap 17.90 to 36.95",
+"name": "adidas Topiņš Fluffy jw6002 Rozā Slim Fit"
+},
+{
 "id": "vero-moda-abby-10304716-balts-regular-fit-apparel-white",
 "why": "price gap 11.99 to 22.99",
 "name": "VERO MODA Abby 10304716 Balts Regular Fit"
+},
+{
+"id": "hugo-topins-baby-50511450-balts-slim-fit-apparel-white",
+"why": "price gap 14.93 to 26.99",
+"name": "HUGO Topiņš Baby 50511450 Balts Slim Fit"
 },
 {
 "id": "vero-moda-topins-bumpy-10325830-sarkans-standard-fit-apparel",
@@ -1763,14 +2113,24 @@
 "name": "VERO MODA Topiņš Bumpy 10325830 Sarkans Standard Fit"
 },
 {
-"id": "nike-pro-older-shorts-apparel-black-white",
-"why": "odd model name",
-"name": "Nike Pro Older ( ) Shorts"
-},
-{
 "id": "nike-flex-runner-4-shoes-black",
 "why": "price gap 22.50 to 42.99",
 "name": "Nike Flex Runner 4"
+},
+{
+"id": "only-puszabaki-shoes-black",
+"why": "price gap 31.00 to 59.99",
+"name": "ONLY tola-1"
+},
+{
+"id": "vero-moda-pavasara-rudens-jose-jacket-brown",
+"why": "price gap 26.00 to 49.99",
+"name": "VERO MODA Jose"
+},
+{
+"id": "only-onlmette-apparel-black",
+"why": "price gap 17.50 to 34.90",
+"name": "ONLY ONLMette"
 },
 {
 "id": "adidas-sportswear-valigs-piegriezums-sporta-bikses-ak-appare",
@@ -1801,6 +2161,11 @@
 "id": "nike-valigs-piegriezums-sporta-bikses-np-apparel-black",
 "why": "odd model name",
 "name": "Nike NP"
+},
+{
+"id": "only-augusta-jeans-black-2",
+"why": "price gap 13.95 to 34.99",
+"name": "ONLY Augusta"
 },
 {
 "id": "only-carvilma-apparel-brown",
@@ -1863,6 +2228,11 @@
 "name": "ONLY Poptrash"
 },
 {
+"id": "only-rain-jeans-black",
+"why": "price gap 10.45 to 29.99",
+"name": "ONLY Rain"
+},
+{
 "id": "only-kogbea-apparel-blue",
 "why": "price gap 14.45 to 34.99",
 "name": "ONLY Kogbea"
@@ -1888,9 +2258,24 @@
 "name": "ONLY OLMMary"
 },
 {
-"id": "only-sons-onskyle-apparel-navy",
-"why": "price gap 26.18 to 52.49",
-"name": "Only & Sons Onskyle"
+"id": "only-sons-ply-life-jeans-grey",
+"why": "price gap 13.95 to 34.99",
+"name": "Only & Sons Ply Life"
+},
+{
+"id": "only-sons-cam-stage-apparel-beige",
+"why": "price gap 16.45 to 39.99",
+"name": "Only & Sons Cam Stage"
+},
+{
+"id": "only-sons-onsleo-apparel-blue",
+"why": "price gap 13.95 to 39.99",
+"name": "Only & Sons ONSLeo"
+},
+{
+"id": "only-sons-onswill-apparel-black",
+"why": "price gap 15.92 to 39.99",
+"name": "Only & Sons ONSWill"
 },
 {
 "id": "only-onlamalio-apparel-grey",
@@ -1916,6 +2301,11 @@
 "id": "only-mila-jeans-blue",
 "why": "price gap 19.95 to 44.99",
 "name": "ONLY Mila"
+},
+{
+"id": "only-sonny-jeans-beige",
+"why": "price gap 10.45 to 26.39",
+"name": "ONLY Sonny"
 },
 {
 "id": "only-texas-jeans-blue",
@@ -2018,6 +2408,11 @@
 "name": "ONLY ONLCastel"
 },
 {
+"id": "only-svarki-apparel-blue-2",
+"why": "price gap 16.92 to 49.99",
+"name": "ONLY Svārki"
+},
+{
 "id": "only-svarki-apparel-navy",
 "why": "price gap 16.73 to 39.99",
 "name": "ONLY Svārki"
@@ -2106,391 +2501,6 @@
 "id": "new-balance-saurs-sporta-bikses-ac-apparel-green",
 "why": "odd model name",
 "name": "New Balance AC"
-},
-{
-"id": "vero-moda-vmbumpy-apparel-green",
-"why": "price gap 15.54 to 34.99",
-"name": "VERO MODA VMBumpy"
-},
-{
-"id": "vero-moda-curve-saurs-jeans-blue",
-"why": "price gap 19.95 to 39.99",
-"name": "VERO MODA Curve Šaurs"
-},
-{
-"id": "vero-moda-vmckamaya-apparel-black",
-"why": "price gap 19.95 to 44.99",
-"name": "VERO MODA VMCKamaya"
-},
-{
-"id": "vero-moda-vmcrosa-apparel-black-2",
-"why": "price gap 15.54 to 34.99",
-"name": "VERO MODA Vmcrosa"
-},
-{
-"id": "vero-moda-vmsydney-apparel-brown",
-"why": "price gap 14.63 to 34.99",
-"name": "VERO MODA VMSydney"
-},
-{
-"id": "vero-moda-kleita-apparel-yellow",
-"why": "price gap 28.95 to 69.99",
-"name": "VERO MODA Kleita"
-},
-{
-"id": "vero-moda-awalisa-apparel-black",
-"why": "price gap 23.92 to 59.99",
-"name": "VERO MODA AWAlisa"
-},
-{
-"id": "vero-moda-dorit-apparel-black",
-"why": "price gap 20.90 to 41.99",
-"name": "VERO MODA Dorit"
-},
-{
-"id": "vero-moda-vm-filli-apparel-green",
-"why": "price gap 14.95 to 39.99",
-"name": "VERO MODA VM Filli"
-},
-{
-"id": "vero-moda-vmhanzo-apparel-black",
-"why": "price gap 13.95 to 39.99",
-"name": "VERO MODA Vmhanzo"
-},
-{
-"id": "vero-moda-vmholly-apparel-black",
-"why": "price gap 24.95 to 49.99",
-"name": "VERO MODA VMHolly"
-},
-{
-"id": "vero-moda-vmjulie-apparel-brown",
-"why": "price gap 27.93 to 59.99",
-"name": "VERO MODA Vmjulie"
-},
-{
-"id": "vero-moda-vmkaya-apparel-black",
-"why": "price gap 20.93 to 49.99",
-"name": "VERO MODA VMKaya"
-},
-{
-"id": "vero-moda-vmlucis-apparel-white",
-"why": "price gap 22.45 to 49.99",
-"name": "VERO MODA VMLucis"
-},
-{
-"id": "vero-moda-vmmelaney-apparel-beige",
-"why": "price gap 19.95 to 49.99",
-"name": "VERO MODA VMMelaney"
-},
-{
-"id": "vero-moda-vmmolly-apparel-black",
-"why": "price gap 16.00 to 29.99",
-"name": "VERO MODA VMMolly"
-},
-{
-"id": "vero-moda-vmmymilo-apparel-grey",
-"why": "price gap 14.93 to 39.99",
-"name": "VERO MODA Vmmymilo"
-},
-{
-"id": "vero-moda-vmnellie-apparel-navy",
-"why": "price gap 19.95 to 49.99",
-"name": "VERO MODA VMNellie"
-},
-{
-"id": "vero-moda-vmrita-apparel-green",
-"why": "price gap 38.94 to 79.99",
-"name": "VERO MODA VMRita"
-},
-{
-"id": "vero-moda-vmsummer-apparel-white",
-"why": "price gap 15.90 to 39.99",
-"name": "VERO MODA VMSummer"
-},
-{
-"id": "vero-moda-vmtinna-apparel-white",
-"why": "price gap 14.37 to 34.99",
-"name": "VERO MODA VMTinna"
-},
-{
-"id": "vero-moda-vmtrine-apparel-black",
-"why": "price gap 11.90 to 27.99",
-"name": "VERO MODA VMTrine"
-},
-{
-"id": "vero-moda-natalie-apparel-blue",
-"why": "price gap 14.45 to 34.99",
-"name": "VERO MODA Natalie"
-},
-{
-"id": "vero-moda-vmbirkley-apparel-blue",
-"why": "price gap 24.43 to 49.99",
-"name": "VERO MODA Vmbirkley"
-},
-{
-"id": "vero-moda-vmdicthe-apparel-green",
-"why": "price gap 18.83 to 44.99",
-"name": "VERO MODA Vmdicthe"
-},
-{
-"id": "vero-moda-vmlina-apparel-white",
-"why": "price gap 18.95 to 54.99",
-"name": "VERO MODA VMLina"
-},
-{
-"id": "vero-moda-vmsaba-apparel-grey",
-"why": "price gap 15.33 to 29.99",
-"name": "VERO MODA VMSaba"
-},
-{
-"id": "vero-moda-vmcarol-apparel-yellow",
-"why": "price gap 27.45 to 69.99",
-"name": "VERO MODA VMCarol"
-},
-{
-"id": "vero-moda-vmline-apparel-black",
-"why": "price gap 14.63 to 34.99",
-"name": "VERO MODA VMLine"
-},
-{
-"id": "vero-moda-vmmarjorie-apparel-yellow",
-"why": "price gap 27.45 to 79.99",
-"name": "VERO MODA VMMarjorie"
-},
-{
-"id": "jack-jones-iliam-jjoriginal-cb-005-noos-izdilis-jeans-blue",
-"why": "price gap 17.00 to 39.99",
-"name": "Jack & Jones Iliam JJORIGINAL CB 005 NOOS Izdilis"
-},
-{
-"id": "jack-jones-slim-fit-apparel-blue",
-"why": "price gap 16.00 to 29.99",
-"name": "Jack & Jones Slim Fit"
-},
-{
-"id": "jack-jones-slim-fit-chino-apparel-navy-2",
-"why": "price gap 14.80 to 29.99",
-"name": "Jack & Jones Slim Fit Chino"
-},
-{
-"id": "only-sons-osjceres-plasa-kaju-piegulsana-sporta-apparel-blac",
-"why": "price gap 14.50 to 26.99",
-"name": "Only & Sons OSJCERES Plaša Kāju Piegulšana Sporta"
-},
-{
-"id": "only-tizana-garie-svarki-apparel-grey",
-"why": "price gap 16.99 to 32.99",
-"name": "ONLY Tizana Garie Svārki"
-},
-{
-"id": "only-ada-may-isa-kleita-apparel-navy",
-"why": "price gap 13.50 to 24.99",
-"name": "ONLY Ada-MAY Īsa Kleita"
-},
-{
-"id": "only-kmgrain-izdilis-fit-jeans-blue",
-"why": "price gap 10.50 to 19.99",
-"name": "ONLY Kmgrain Izdilis Fit"
-},
-{
-"id": "only-madison-augsts-viduklis-plasa-kaju-piegulsana-jeans-blu-12",
-"why": "price gap 26.00 to 49.99",
-"name": "ONLY Madison Augsts Viduklis Plaša Kāju Piegulšana"
-},
-{
-"id": "only-sons-loom-vidukla-vidusdala-slim-fit-jeans-navy",
-"why": "price gap 20.50 to 39.99",
-"name": "Only & Sons Loom Vidukļa Vidusdaļa Slim Fit"
-},
-{
-"id": "only-kmgroyal-vidukla-vidusdala-uzliesmojis-fit-jeans-blue",
-"why": "price gap 12.80 to 29.99",
-"name": "ONLY KMGROYAL Vidukļa Vidusdaļa Uzliesmojis Fit"
-},
-{
-"id": "only-madison-augsts-viduklis-uzliesmojis-fit-jeans-blue-2",
-"why": "price gap 26.00 to 49.99",
-"name": "ONLY Madison Augsts Viduklis Uzliesmojis Fit"
-},
-{
-"id": "beverly-hills-polo-club-sniega-beverly-hills-polo-club-ceo-c",
-"why": "odd model name",
-"name": "Beverly Hills Polo Club Sniega Beverly Hills Polo Club CEO-CM240118 IV (DZ) Melns"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-3229-01-ii-dz-gaisi-",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-3229-01(II)DZ Gaiši Rozā"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-pluto-01a-ii-dz-roza",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-PLUTO-01A(II)DZ Rozā"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-tyson-ci12-tyson-03-iii-dz-ro",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki Tyson CI12-TYSON-03(III)DZ Rozā"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-volga-01-iii-dz-tums",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-VOLGA-01(III)DZ Tumši Rozā"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-tyson-08-iii-dz-gais",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-TYSON-08(III)DZ Gaiši Rozā"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-tyson-12-ii-dz-gaisi",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-TYSON-12(II)DZ Gaiši Rozā"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-cruise-ci12-cruise-01-ii-dz-r",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki Cruise CI12-CRUISE-01(II)DZ Rozā"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-tyson-08-iii-dz-meln",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-TYSON-08(III)DZ Melns"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-baku-05-ii-dz-bess-s",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-BAKU-05(II)DZ Bēšs"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-baku-05-ii-dz-bess-s-2",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-BAKU-05(II)DZ Bēšs"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ci12-lemon-01-ii-dz-violets-s",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CI12-LEMON-01(II)DZ Violets"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-c-019-6-ii-dz-bess-shoes-",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-C-019-6(II)DZ Bēšs"
-},
-{
-"id": "lasocki-kids-isi-lasocki-ceo-ci12-cruise-22-ii-ch-tumsi-zils",
-"why": "odd model name",
-"name": "Lasocki Kids Īsi Lasocki CEO-CI12-CRUISE-22(II)CH Tumši Zils"
-},
-{
-"id": "beverly-hills-polo-club-sniega-beverly-hills-polo-club-ceo-c-2",
-"why": "odd model name",
-"name": "Beverly Hills Polo Club Sniega Beverly Hills Polo Club CEO-CM240118 IV (CH) Zaļš"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-1797-24a-iii-ch-meln",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-1797-24A(III)CH Melns"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-3229-01-ii-ch-tumsi-",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-3229-01(II)CH Tumši Brūna"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-volga-02-iii-ch-bess",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-VOLGA-02(III)CH Bēšs"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-pluto-01a-ii-ch-tums",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO- CI12-PLUTO-01A(II)CH Tumši Zils"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-pluto-01a-ii-ch-tums-2",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-PLUTO-01A(II)CH Tumši Zils"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-tyson-03a-iii-ch-bru",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-TYSON-03A(III)CH Brūns"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-volga-01-iii-ch-tums",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-VOLGA-01(III)CH Tumši Brūna"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-dubai-05-iii-ch-tums",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-DUBAI-05(III)CH Tumši Zils"
-},
-{
-"id": "lasocki-kids-isi-lasocki-cruise-ci12-cruise-01-ii-ch-tumsi-b",
-"why": "odd model name",
-"name": "Lasocki Kids Īsi Lasocki CRUISE CI12-CRUISE-01(II)CH Tumši Brūna"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ci12-pluto-01-ii-ch-tumsi-zil",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CI12-PLUTO-01(II)CH Tumši Zils"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-c-019-6-ii-ch-gaisi-bruna",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-C-019-6(II)CH Gaiši Brūna"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-vento-ci12-vento-01-iii-ch-tu",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki VENTO CI12-VENTO-01(III)CH Tumši Zils"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-dubai-05-iii-dz-gais",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-DUBAI-05(III)DZ Gaiši Rozā"
-},
-{
-"id": "lasocki-kids-isi-lasocki-ceo-ci12-cruise-22-ii-dz-roza-shoes",
-"why": "odd model name",
-"name": "Lasocki Kids Īsi Lasocki Ceo- CI12-CRUISE-22(II)DZ Rozā"
-},
-{
-"id": "lasocki-kids-isi-lasocki-cruise-ci12-cruise-17-ii-dz-oranzs-",
-"why": "odd model name",
-"name": "Lasocki Kids Īsi Lasocki Cruise CI12-CRUISE-17(II)DZ Oranžs"
-},
-{
-"id": "reebok-ceowb-cp50-26023-iv-dz-gaisi-roza-apparel-pink",
-"why": "odd model name",
-"name": "Reebok CEOWB-CP50-26023(IV)dz Gaiši Rozā"
-},
-{
-"id": "herskind-herskind-5533519-g-balts-regular-fit-jacket-white",
-"why": "odd model name",
-"name": "Herskind Herskind 5533519(G) Balts Regular Fit"
-},
-{
-"id": "nike-go-women-apparel-blue",
-"why": "odd model name",
-"name": "Nike GO"
-},
-{
-"id": "nike-go-women-apparel-green",
-"why": "odd model name",
-"name": "Nike GO"
-},
-{
-"id": "nike-go-women-apparel-black",
-"why": "odd model name",
-"name": "Nike GO"
-},
-{
-"id": "salomon-xc-rs-and-prolink-race-ski-set-slepes-apparel-black",
-"why": "odd model name",
-"name": "Salomon XC RS (and Prolink Race) Ski Set Slēpes"
 }
 ]
 }
