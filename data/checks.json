@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-20",
-"count": 685,
+"count": 750,
 "items": [
 {
 "id": "saik",
@@ -228,6 +228,11 @@
 "name": "ASICS Novablast 6 1012C008 Rozā"
 },
 {
+"id": "nike-skriesanai-revolution-6-shoes-red",
+"why": "odd model name",
+"name": "Nike Snīkeri Revolution 6 NN (TDV) dd1094 607 Sarkans"
+},
+{
 "id": "nike-victori-one-slides-apparel-black",
 "why": "price gap 17.47 to 39.99",
 "name": "Nike Victori One Slides"
@@ -301,6 +306,11 @@
 "id": "vero-moda-kleita-avilda-apparel-beige",
 "why": "price gap 32.40 to 69.99",
 "name": "VERO MODA Awavilda Garā Kleita"
+},
+{
+"id": "vero-moda-kleita-billie-apparel-white",
+"why": "price gap 27.92 to 69.99",
+"name": "VERO MODA Awbillie Garā Kleita"
 },
 {
 "id": "jjxx-svarki-monroe-apparel-blue",
@@ -618,11 +628,6 @@
 "name": "New Balance 80"
 },
 {
-"id": "tommy-hilfiger-bikini-augsdala-uw0uw05098-sarkans-apparel-re",
-"why": "price gap 23.03 to 44.90",
-"name": "Tommy Hilfiger Bikini Augšdaļa UW0UW05098 Sarkans"
-},
-{
 "id": "tommy-hilfiger-bikini-apaksdala-uw0uw05293-sarkans-apparel-r",
 "why": "price gap 23.75 to 44.90",
 "name": "Tommy Hilfiger Bikini Biksītes"
@@ -706,11 +711,6 @@
 "id": "adidas-predator-club-fxg-if6344-tumsi-zils-shoes-navy",
 "why": "price gap 24.00 to 44.99",
 "name": "adidas Predator Club"
-},
-{
-"id": "adidas-adilette-aqua-k-f35555-balts-shoes-white",
-"why": "price gap 8.98 to 16.99",
-"name": "adidas Adilette Aqua K f35555 Balts"
 },
 {
 "id": "nike-revolution-7-tdv-fb7691-400-tumsi-zils-shoes-navy",
@@ -801,11 +801,6 @@
 "id": "g-star-raw-puszabaki-ceo-ci12-kosta-02-iii-ch-tumsi-peleka-s",
 "why": "odd model name",
 "name": "G-Star RAW Puszābaki CEO-CI12-KOSTA-02(III)CH Tumši Pelēka"
-},
-{
-"id": "guess-mini-svarki-w6bd08-w4057-melns-regular-fit-apparel-bla",
-"why": "price gap 56.94 to 109.99",
-"name": "GUESS Mini Svārki w6bd08 w4057 Melns Regular Fit"
 },
 {
 "id": "kappa-garas-wb-as-kappa-009-z-aw26-3-pack-violets-apparel-pu",
@@ -2148,6 +2143,11 @@
 "name": "VERO MODA Topiņš Bumpy 10325830 Sarkans Standard Fit"
 },
 {
+"id": "nike-flex-runner-4-shoes-black",
+"why": "price gap 22.50 to 42.99",
+"name": "Nike Skriešanai Flex Runner 4 TD"
+},
+{
 "id": "only-puszabaki-shoes-black",
 "why": "price gap 31.00 to 59.99",
 "name": "ONLY tola-1"
@@ -2348,6 +2348,11 @@
 "name": "ONLY Texas"
 },
 {
+"id": "only-klasiskas-apparel-black",
+"why": "price gap 21.99 to 39.99",
+"name": "ONLY Klasiskas"
+},
+{
 "id": "only-kleita-apparel-white",
 "why": "price gap 22.50 to 44.99",
 "name": "ONLY Kleita"
@@ -2496,11 +2501,6 @@
 "id": "only-onlgretchen-apparel-black",
 "why": "price gap 16.45 to 39.99",
 "name": "ONLY ONLGretchen"
-},
-{
-"id": "only-onlhimi-apparel-yellow",
-"why": "price gap 16.45 to 33.74",
-"name": "ONLY ONLHimi"
 }
 ]
 }
