@@ -417,7 +417,7 @@ def write_site(products, updated):
     write_stats(live, updated)
     write_lists(live, updated)
     write_checks(live, updated)
-    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/cenu-kritumi.html"] + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
+    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/cenu-kritumi.html", f"{SITE}/elektronika.html"] + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         f.writelines(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n" for u in urls)

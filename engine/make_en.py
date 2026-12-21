@@ -10,6 +10,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 PAIRS=[
+('<nav class="secsw" aria-label="Section"><a aria-current="page" href="en.html">Clothing and shoes</a><a href="elektronika.html">Electronics</a></nav>','<nav class="secsw" aria-label="Sadaļa"><a aria-current="page" href="./">Apģērbi un apavi</a><a href="elektronika.html">Elektronika</a></nav>'),
 ('<html lang="en">','<html lang="lv">'),
 ('<title>Kaapa clothing price comparison</title>','<title>kaapa: apģērbu un apavu cenu salīdzināšana</title>'),
 ('<meta name="description" content="kaapa.lv compares clothing prices across shops that deliver to Latvia or have a store in Riga, and finds the exact same item.">','<meta name="description" content="kaapa.lv salīdzina apģērbu un apavu cenas veikalos, kas piegādā uz Latviju vai kam ir veikals Rīgā, un atrod tieši to pašu preci.">'),
