@@ -54,7 +54,8 @@ jobs:
           - { name: mysport, shops: mysport, minutes: 285 }
           - { name: ballzy, shops: ballzy, minutes: 285 }
           - { name: footshop, shops: footshop, minutes: 285 }
-          - { name: bestseller, shops: 'only,veromoda,jackjones', minutes: 285 }
+          - { name: bestseller, shops: 'only,veromoda,jackjones,onlyandsons,selected', minutes: 285 }
+          - { name: electronics, shops: '', minutes: 285 }
           - { name: brands, shops: 'tommy,calvinklein,levis,guess', minutes: 285 }
           - { name: zalando, shops: zalando, minutes: 60 }
           - { name: other, shops: "eiropasapavi,answear,sinsay,house,pigu220,varuste,aio", minutes: 45 }
@@ -71,12 +72,17 @@ jobs:
         timeout-minutes: 310     # safety net: the reader itself stops after READ_MINUTES
         env:
           READ_MINUTES: ${{ matrix.minutes }}
-        run: python engine/reader.py --shops "${{ matrix.shops }}" --max 15000 --out "reads/${{ matrix.name }}.json"
+        run: |
+          if [ "${{ matrix.name }}" = "electronics" ]; then
+            python engine/electronics.py --read --out reads/electronics.ejson
+          else
+            python engine/reader.py --shops "${{ matrix.shops }}" --max 15000 --out "reads/${{ matrix.name }}.json"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()             # also after a time-out: the last 10-minute save is kept
         with:
           name: read-${{ matrix.name }}
-          path: reads/${{ matrix.name }}.json
+          path: reads/${{ matrix.name }}.*
           retention-days: 3
           if-no-files-found: warn
   update:
@@ -99,7 +105,9 @@ jobs:
           path: reads
           merge-multiple: true
       - name: Merge what the stores' jobs read
-        run: python engine/reader.py --apply reads
+        run: |
+          python engine/reader.py --apply reads
+          python engine/electronics.py --apply reads || echo "electronics merge failed; clothing goes on"
       - name: Feeds, history, pages
         env:
           FEEDS_JSON: ${{ secrets.FEEDS_JSON }}   # optional: private affiliate feed URLs
