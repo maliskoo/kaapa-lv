@@ -757,6 +757,56 @@
     "expires": "",
     "terms": ""
    }
+  },
+  {
+   "id": "onlyandsons",
+   "name": "ONLY & SONS",
+   "type": "web",
+   "url": "https://www.onlyandsons.com/lv-lv",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "bestseller",
+   "note": "Zīmola ONLY & SONS oficiālais interneta veikals Latvijai. Cenas nolasām no onlyandsons.com.",
+   "note_en": "ONLY & SONS's official online shop for Latvia. Prices read from onlyandsons.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "selected",
+   "name": "SELECTED",
+   "type": "web",
+   "url": "https://www.selected.com/en-lv",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "bestseller",
+   "note": "Zīmola SELECTED oficiālais interneta veikals Latvijai. Cenas nolasām no selected.com.",
+   "note_en": "SELECTED's official online shop for Latvia. Prices read from selected.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
   }
  ]
 }

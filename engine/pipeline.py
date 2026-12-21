@@ -103,6 +103,8 @@ def parse(raw: bytes, fmt: str) -> list[dict]:
 
 
 # ----------------------------------------------------------------------------- matching
+BS_BRANDS = {N.norm_brand(b) for b in ("ONLY", "ONLY & SONS", "VERO MODA", "JACK & JONES", "JJXX", "VILA", "PIECES", "NOISY MAY",
+                                         "JDY", "OBJECT", "SELECTED FEMME", "SELECTED HOMME", "Y.A.S", "YAS", "ONLY PLAY", "MAMALICIOUS")}
 GENERIC = {"hoodie", "hooded", "hood", "hoody", "sweat", "sweatshirt", "jacket", "jeans", "shoes", "shoe", "sneaker", "sneakers",
            "trainers", "mens", "men", "womens", "women", "unisex", "the", "and", "with",
            # garment and shop words that one shop writes and another does not ("Guess kreklkleita Active" = "GUESS Kleita 'Active'")
@@ -491,6 +493,7 @@ def write_pages(live, updated):
         return ".".join(reversed(str(d or updated).split("-"))) + "."
     def nshops_lv(n):
         return f'{n} {"veikalā" if n % 10 == 1 and n % 100 != 11 else "veikalos"}'
+    rel_cache = {}
     for p in live:
         best = {}
         for o in p["offers"]:
@@ -525,13 +528,16 @@ def write_pages(live, updated):
         save = f'<span class="save">Starpība starp veikaliem: {eur(hi - lo)}</span>' if len(offs) > 1 and hi - lo >= 1 else ""
         others = [x for x in fams.get((p["fam"], p["cat"]), []) if x["id"] != p["id"]]
         cols = "".join(f'<a href="{x["id"]}.html">{escape(colour_lv(x["color"]))}, no {eur(lowest(x))}</a>' for x in others[:12])
-        rel = sorted((x for x in by_brand.get(p["brand"], []) if x["cat"] == p["cat"] and x["id"] != p["id"] and (x["fam"], x["cat"]) != (p["fam"], p["cat"])),
-                     key=lambda x: (-shops_of(x), lowest(x)))[:24]
-        seen_f, uniq = set(), []
-        for x in rel:
-            if x["fam"] not in seen_f:
-                seen_f.add(x["fam"]); uniq.append(x)
-        rel = uniq[:8]
+        key = (p["brand"], p["cat"])
+        if key not in rel_cache:  # sorted once per brand and category (was once per product: hours for ONLY's 10,000 items)
+            ranked, seen_f = [], set()
+            for x in sorted((x for x in by_brand.get(p["brand"], []) if x["cat"] == p["cat"]), key=lambda x: (-shops_of(x), lowest(x))):
+                if x["fam"] not in seen_f:
+                    seen_f.add(x["fam"]); ranked.append(x)
+                if len(ranked) >= 10:
+                    break
+            rel_cache[key] = ranked
+        rel = [x for x in rel_cache[key] if x["fam"] != p["fam"]][:8]
         rels = "".join(f'<a href="{x["id"]}.html">{escape(x["name"])} <b>{eur(lowest(x))}</b></a>' for x in rel)
         body = f"""<div class="crumb"><a href="../">kaapa</a> / <a href="../b/{brand_slug(p["brand"])}.html">{escape(p["brand"])}</a> / {escape(CAT_LV.get(p["cat"], p["cat"]))}</div>
 <div class="top"><div class="fig">{f'<img src="{escape(img)}" alt="{escape(full)}, {escape(cl)}" referrerpolicy="no-referrer">' if img else ''}</div><div>
@@ -817,6 +823,12 @@ def main(argv=None):
                 p["code"] = c
                 filled += 1
     print(f"filled in {filled} article numbers")
+    bs_rx = re.compile(r"^(ONL|ONS|VM|JJE|JJ|JPST|JOR|JCO|JX|VI|PC|NM|JDY|OBJ|SLF|SLH|YAS|KOG|CAR|ONP|MLL)([A-Z][a-z]{2,}|[A-Z]{3,})\b")
+    for p in products:  # "VMLuca", "ONLEmmia" (Bestseller's prefixes, as About You writes them) -> "Luca", "Emmia"
+        if p.get("name") and N.norm_brand(p.get("brand", "")) in BS_BRANDS:
+            m = bs_rx.match(p["name"])
+            if m:
+                p["name"] = m.group(2).capitalize() + p["name"][m.end():]
     ACTIONS["codesFilled"] = filled
     other_code = 0
     for p in products:  # a name match whose own maker's number differs ("Only kleita Nova 15222214" vs "Midi svārki Nova 15222223")

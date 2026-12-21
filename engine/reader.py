@@ -72,6 +72,10 @@ SHOPS = {
                        product=r"^https://www\.only\.com/lv-lv/product/\d{8}_[0-9_]+/[a-z0-9-]+$", render="auto", all_pages=True),
     "veromoda":   dict(base="https://www.veromoda.com", sitemaps=["https://www.veromoda.com/feeds/lv-lv/sitemap_index.xml"],
                        product=r"^https://www\.veromoda\.com/lv-lv/product/\d{8}_[0-9_]+/[a-z0-9-]+$", render="auto", all_pages=True),
+    "onlyandsons": dict(base="https://www.onlyandsons.com", sitemaps=["https://www.onlyandsons.com/feeds/lv-lv/sitemap_index.xml"],
+                        product=r"^https://www\.onlyandsons\.com/lv-lv/product/\d{8}_[0-9_]+/[a-z0-9-]+$", render="auto", all_pages=True),
+    "selected":   dict(base="https://www.selected.com", sitemaps=["https://www.selected.com/en-lv/sitemap/pdp"],
+                       product=r"^https://www\.selected\.com/en-lv/p/[a-z0-9-]+/\d{8}_[A-Za-z0-9]+$", render="auto", all_pages=True),
     "jackjones":  dict(base="https://www.jackjones.com", sitemaps=["https://www.jackjones.com/feeds/lv-lv/sitemap_index.xml"],
                        product=r"^https://www\.jackjones\.com/lv-lv/product/\d{8}_[0-9_]+/[a-z0-9-]+$", render="auto", all_pages=True),
     # PVH's own Latvian shops: style + colour code in the address and the data, each size's barcode as the offer's sku
@@ -412,6 +416,8 @@ def parse_page(html, url, cat="shoes"):
         r["brand"] = (b.get("name") if isinstance(b, dict) else b) or ""
         if "levi strauss" in str(r["brand"]).lower():  # Levi's own shop names the company
             r["brand"] = "Levi's"
+        if str(r["brand"]).strip().lower() == "selected":  # SELECTED's own shop; other shops write SELECTED FEMME / HOMME
+            r["brand"] = "SELECTED FEMME"
         if str(r["brand"]).strip().lower() == "marciano":  # GUESS's own shop; other shops write "Marciano Guess" / "GUESS"
             r["brand"] = "GUESS"
         r["image"] = _img(prod.get("image"))

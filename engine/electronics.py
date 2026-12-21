@@ -1,0 +1,382 @@
+"""kaapa elektronika: computer components and accessories, compared by the maker's part number.
+
+A separate catalogue from clothing (data/elektronika/), so nothing in the fashion matching touches it and the
+clothing page stays as fast as it is. The same polite reader is used (robots.txt, 2 s between pages, a shop that
+answers 403/429 twice is left alone for the day).
+
+Identity: an item is (brand, maker's part number), e.g. Samsung MZ-V9P2T0BW. A shop's offer joins an item only by
+the same part number or the same barcode (EAN), never by name, so every comparison is the exact same part.
+
+  python engine/electronics.py --read --out reads/electronics.ejson     one reading job (all electronics shops, side by side)
+  python engine/electronics.py --apply reads                            the merge job: apply results, write the list
+  python engine/electronics.py --build                                  rewrite data/elektronika/list.json only
+"""
+import argparse
+import glob
+import json
+import os
+import re
+import sys
+import threading
+import time
+from datetime import date, datetime, timedelta, timezone
+from html import unescape
+
+sys.path.insert(0, os.path.dirname(__file__))
+import reader as R  # noqa: E402
+import store  # noqa: E402
+import quality as Q  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+EDATA = os.path.join(ROOT, "data", "elektronika")
+TODAY = date.today().isoformat()
+STALE_DAYS = 14
+REFRESH_SHARE = 0.4
+
+# What the section covers. Order matters: the first match wins ("SSD dzesētājs" is a cooler, not an SSD).
+SUBS = [
+    ("dzesetaji", "Dzesētāji", r"dzes[eē]t|cooler|heatsink(?! ssd)|aio |liquid|ventilator|\bfan\b|termopast|thermal paste"),
+    ("ssd", "SSD diski", r"\bssd\b|nvme|m\.2 .*tb|cietvielu"),
+    ("hdd", "Cietie diski (HDD)", r"\bhdd\b|cietais disks|hard dis[ck]|3\.5\" .*tb"),
+    ("ram", "Operatīvā atmiņa", r"\bddr[345]\b|operat[iī]v[aā] atmi|\bram\b|dimm|so-dimm|sodimm"),
+    ("gpu", "Videokartes", r"videokart|graphics card|\bgeforce\b|\brtx ?\d{4}|\bgtx ?\d{3,4}|\bradeon\b|\brx ?\d{4}\b|\barc a\d{3}"),
+    ("cpu", "Procesori", r"procesor|\bcpu\b|ryzen [3579]|core i[3579]|core ultra|\bxeon\b|threadripper"),
+    ("matesplates", "Mātesplates", r"m[aā]tesplat|motherboard|mainboard|\b[abxz]\d{3}[em]?\b.*(atx|itx)"),
+    ("barosana", "Barošanas bloki", r"baro[sš]anas bloks|power supply|\bpsu\b|\b\d{3,4} ?w\b.*(80 ?plus|gold|bronze|platinum|modular)"),
+    ("korpusi", "Datoru korpusi", r"korpus|computer case|\bpc case\b|tower case|midi tower|mid tower"),
+    ("monitori", "Monitori", r"monitor|displejs"),
+    ("peles", "Peles", r"\bpele\b|\bpeles\b|\bmouse\b|gaming mouse"),
+    ("tastaturas", "Tastatūras", r"tastat[uū]r|keyboard"),
+    ("austinas", "Austiņas", r"austi[nņ]|headset|headphone|earbuds|earphone"),
+    ("ladetaji", "Lādētāji", r"l[aā]d[eē]t[aā]j|charger|adapteris .*w\b|gan .*w\b"),
+    ("kabeli", "Kabeļi", r"kabel|cable|vads"),
+    ("akumulatori", "Ārējie akumulatori", r"power ?bank|[aā]r[eē]jais akumulator|portable battery"),
+    ("atminas", "Atmiņas kartes un USB", r"atmi[nņ]as karte|micro ?sd|\bsdxc\b|\bsdhc\b|usb (zibatmi|flash)|zibatmi|flash drive|pendrive"),
+    ("kameras", "Web kameras", r"web ?kamer|webcam"),
+]
+SUB_RX = [(k, n, re.compile(rx, re.I)) for k, n, rx in SUBS]
+SUB_NAMES = {k: n for k, n, _ in SUBS}
+
+BRANDS = {b.lower(): b for b in (
+    "AMD", "Intel", "NVIDIA", "ASUS", "MSI", "Gigabyte", "ASRock", "Biostar", "EVGA", "Zotac", "Palit", "Gainward", "PNY",
+    "Sapphire", "PowerColor", "XFX", "INNO3D", "Corsair", "Kingston", "Crucial", "G.Skill", "TeamGroup", "Patriot", "ADATA",
+    "Lexar", "Samsung", "WD", "Western Digital", "Seagate", "Toshiba", "SanDisk", "Transcend", "Verbatim", "Silicon Power",
+    "Noctua", "be quiet!", "Arctic", "Cooler Master", "DeepCool", "Thermalright", "NZXT", "Lian Li", "Fractal Design", "Phanteks",
+    "Seasonic", "Chieftec", "Zalman", "SilverStone", "Thermaltake", "Endorfy", "Logitech", "Razer", "SteelSeries", "HyperX",
+    "Glorious", "Trust", "Genius", "A4Tech", "Microsoft", "Apple", "Anker", "Baseus", "Belkin", "UGREEN", "Xiaomi", "Huawei",
+    "Sony", "JBL", "Sennheiser", "Jabra", "Bose", "Audio-Technica", "Dell", "LG", "AOC", "BenQ", "Philips", "iiyama", "ViewSonic",
+    "HP", "Lenovo", "Acer", "Gembird", "Goobay", "Hama", "Sandberg", "TP-Link", "Elgato", "Creative", "Turtle Beach", "Redragon",
+    "Keychron", "Ducky", "Cherry", "Rapoo", "Marvo", "Defender", "Canyon", "Natec", "Genesis", "Kensington", "Targus",
+)}
+BRANDS["western digital"] = "WD"
+BRANDS["wd"] = "WD"
+BRANDS["hyper x"] = "HyperX"
+BRANDS["be quiet"] = "be quiet!"
+BRANDS["gskill"] = "G.Skill"
+BRANDS["g skill"] = "G.Skill"
+BRANDS["team group"] = "TeamGroup"
+BRANDS["coolermaster"] = "Cooler Master"
+
+# The electronics shops. Product addresses come from the shop's sitemap where it has one; otherwise from its category
+# pages (seeds: category links on the home page whose address names a part we cover).
+ESHOPS = {
+    "m79":      dict(base="https://www.m79.lv", sitemaps=["https://www.m79.lv/sitemap.xml"], child=r"products",
+                     product=r"^https://www\.m79\.lv/[^?#]+$"),
+    "euronics": dict(base="https://www.euronics.lv", sitemaps=["https://www.euronics.lv/sitemap.xml"], child=r"type=Product",
+                     product=r"^https://www\.euronics\.lv/[^?#]+$"),
+    "dateks":   dict(base="https://www.dateks.lv", product=r"^https://www\.dateks\.lv/cenas/[a-z0-9-]+/\d+-[a-z0-9-]+$",
+                     seeds=r"^/cenas/[a-z0-9-]+/?$"),
+    "1a":       dict(base="https://www.1a.lv", product=r"^https://www\.1a\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
+                     seeds=r"^/c/[a-z0-9-]+(/[a-z0-9-]+)*/?$"),
+    "rdveikals": dict(base="https://www.rdveikals.lv", product=r"^https://www\.rdveikals\.lv/products/lv/\d+/\d+/[^?#]+$",
+                      seeds=r"^/categories/lv/\d+/[^?#]+$"),
+    "aio":      dict(base="https://aio.lv", product=r"^https://aio\.lv/(lv|en)/product--[a-z0-9-]+--\d+$",
+                     seeds=r"^/(lv|en)/category--[a-z0-9-]+--\d+$"),
+}
+WANT = re.compile(r"ssd|nvme|hdd|disk|atmi|ram|ddr|video|grafik|gpu|procesor|cpu|m[aā]tesplat|motherboard|baro|psu|korpus|"
+                  r"dzes|cool|monitor|pele|mouse|tastat|keyboard|austi|headset|l[aā]d[eē]t|charger|kabel|cable|power-?bank|"
+                  r"akumulator|karte|usb|kamera|webcam|komponent|component|perif|aksesu|accessor|dator", re.I)
+
+
+def norm_mpn(s):
+    s = re.sub(r"[^A-Z0-9]", "", str(s or "").upper())
+    return s if 5 <= len(s) <= 30 and re.search(r"\d", s) and re.search(r"[A-Z]", s) else ""
+
+
+def canon(brand, name=""):
+    for cand in (brand, name):
+        t = re.sub(r"\s+", " ", str(cand or "")).strip().lower()
+        if not t:
+            continue
+        if t in BRANDS:
+            return BRANDS[t]
+        for k in sorted(BRANDS, key=len, reverse=True):  # the brand at the start of a title ("Samsung 990 PRO 2TB")
+            if t == k or t.startswith(k + " "):
+                return BRANDS[k]
+    return None
+
+
+def sub_of(*texts):
+    t = " ".join(x for x in texts if x)
+    for k, _, rx in SUB_RX:
+        if rx.search(t):
+            return k
+    return None
+
+
+MPN_RXS = [re.compile(p, re.I) for p in (
+    r'"mpn"\s*:\s*"([^"]{4,40})"',
+    r"BrandPartCode\s*[-:]\s*([A-Z0-9][A-Z0-9./_-]{3,39})",
+    r"(?:Ražotāja kods|Ražotāja preces kods|Ražotāja numurs|Manufacturer (?:part )?(?:code|number)|Part number|MPN|Product code|Preces kods|Kods)"
+    r"\s*[:\-]?\s*(?:</[^>]+>\s*<[^>]+>\s*)?([A-Z0-9][A-Z0-9./_-]{3,39})",
+)]
+
+
+def page_mpn(html, r):
+    for v in (r.get("mpn"),):
+        if norm_mpn(v):
+            return str(v).strip()
+    if isinstance(html, str):
+        for rx in MPN_RXS:
+            for m in rx.finditer(html):
+                if norm_mpn(m.group(1)):
+                    return m.group(1).strip()
+    return ""
+
+
+def describe(html, r, url):
+    """A shop page -> (key, item fields) or (None, reason)."""
+    brand = canon(r.get("brand"), r.get("name"))
+    if not brand:
+        return None, "brand not covered"
+    sub = sub_of(r.get("name"), r.get("crumbs"), url.replace("-", " "))
+    if not sub:
+        return None, "not a part we cover"
+    mpn = page_mpn(html, r)
+    eans = [e for e in (r.get("gtins") or ([r["gtin"]] if r.get("gtin") else [])) if e]
+    if not norm_mpn(mpn) and not eans:
+        return None, "no part number or barcode"
+    key = f"{brand.lower()}:{norm_mpn(mpn)}" if norm_mpn(mpn) else f"ean:{eans[0]}"
+    name = re.sub(r"\s+", " ", unescape(r.get("name") or "")).strip()[:120]
+    return key, dict(brand=brand, name=name, sub=sub, mpn=mpn, eans=eans, image=r.get("image") or "")
+
+
+# ---------------------------------------------------------------- reading
+
+def product_urls(shop, cfg, polite, seen):
+    pat = re.compile(cfg["product"])
+    out = {}
+    for sm in cfg.get("sitemaps", []):
+        raw = polite.get(sm, binary=True)
+        if not isinstance(raw, (bytes, bytearray)):
+            continue
+        text = raw.decode("utf-8", errors="replace")
+        locs = [unescape(x) for x in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)]
+        children = [l for l in locs if re.search(cfg.get("child", "product"), l, re.I)] if "<sitemapindex" in text else []
+        for child in children if children else [sm]:
+            if polite.out_of_time() or polite.blocks >= 2:
+                break
+            for u in (R.sitemap_urls(polite, child, depth=1, budget=[0]) if children else locs):
+                if pat.match(u) and u not in seen:
+                    out[u] = 1 if WANT.search(u) else 0
+    if cfg.get("seeds"):
+        home = polite.get(cfg["base"] + "/")
+        cats = []
+        if isinstance(home, str):
+            rx = re.compile(cfg["seeds"])
+            cats = [h for h in dict.fromkeys(re.findall(r'href="(?:' + re.escape(cfg["base"]) + r')?(/[^"#?]+)"', home)) if rx.match(h) and WANT.search(h)]
+        pages, queue, done = 0, list(cats), set()
+        while queue and pages < 1500 and polite.blocks < 2 and not polite.out_of_time():
+            c = queue.pop(0)
+            if c in done:
+                continue
+            done.add(c)
+            for n in range(1, 60):
+                html = polite.get(cfg["base"] + c + (f"?page={n}" if n > 1 else ""))
+                pages += 1
+                if not isinstance(html, str):
+                    break
+                new = 0
+                for h in re.findall(r'href="([^"#]+)"', html):
+                    u = h if h.startswith("http") else cfg["base"] + h
+                    u = u.split("?")[0]
+                    if pat.match(u) and u not in seen and u not in out:
+                        out[u] = 1
+                        new += 1
+                    elif not h.startswith("http") and re.match(cfg["seeds"], h.split("?")[0]) and WANT.search(h) and h.split("?")[0] not in done:
+                        queue.append(h.split("?")[0])  # sub-categories
+                if not new:
+                    break
+        R.log(shop, f"category pages read: {pages}")
+    R.log(shop, f"product addresses: {len(out)}, of parts we cover (by address): {sum(out.values())}")
+    return sorted(out, key=lambda u: -out[u])
+
+
+def read_shop(shop, items, state, results, stats):
+    cfg = ESHOPS[shop]
+    polite = R.Polite(shop, cfg)
+    s = dict(refreshed=0, gone=0, failed=0, new=0, created=0, skipped=0, robots_ok=polite.ok)
+    stats[shop] = s
+    if not polite.ok:
+        return
+    st = state.setdefault(shop, {"no": {}})
+    cutoff = (date.today() - timedelta(days=30)).isoformat()
+    st["no"] = {u: d for u, d in st["no"].items() if d >= cutoff}
+    known = sorted(((k, o) for k, it in items.items() for o in it["offers"] if o["shop"] == shop), key=lambda x: x[1].get("checked") or "")
+    budget_refresh = time.time() + R.SHOP_BUDGET * REFRESH_SHARE
+    for k, o in known:  # 1. re-check prices, oldest first
+        if o.get("checked") == TODAY or time.time() > budget_refresh or polite.blocks >= 2 or polite.out_of_time():
+            continue
+        html = polite.get(o["url"])
+        if isinstance(html, dict) and html.get("gone"):
+            results.append(dict(k="gone", key=k, shop=shop, url=o["url"]))
+            s["gone"] += 1
+            continue
+        r = R.parse_page(html, o["url"], "electronics")
+        if not r:
+            s["failed"] += 1
+            continue
+        results.append(dict(k="price", key=k, shop=shop, url=o["url"], price=r["price"], stock=r.get("in_stock")))
+        s["refreshed"] += 1
+    seen = {o["url"] for _, o in known} | set(st["no"])
+    for u in product_urls(shop, cfg, polite, seen):  # 2. new offers
+        if polite.blocks >= 2 or polite.out_of_time():
+            break
+        html = polite.get(u)
+        r = R.parse_page(html, u, "electronics")
+        if not r:
+            s["failed"] += 1
+            if s["failed"] <= 3:
+                R.log(shop, f"no price data on {u[:90]}")
+            if isinstance(html, str):
+                st["no"][u] = TODAY
+            continue
+        key, it = describe(html, r, u)
+        if key is None:
+            s["skipped"] += 1
+            if s["skipped"] <= 3:
+                R.log(shop, f"skipped ({it}): {r.get('brand')!r} {r.get('name', '')[:60]!r}")
+            st["no"][u] = TODAY
+            continue
+        results.append(dict(k="offer", key=key, item=it, shop=shop, url=u, title=r["name"][:160], price=r["price"], stock=r.get("in_stock")))
+        s["new"] += 1
+    s["pages"] = polite.count
+
+
+def load():
+    if store.exists(EDATA):
+        return store.load(EDATA)
+    return {"updated": "", "products": []}
+
+
+def items_of(pj):
+    return {p["key"]: p for p in pj["products"]}
+
+
+def read(out):
+    pj = load()
+    items = items_of(pj)
+    state_path = os.path.join(EDATA, "reader-state.json")
+    state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
+    results, stats = [], {}
+    threads = [threading.Thread(target=read_shop, args=(sh, items, state, results, stats)) for sh in ESHOPS]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump({"results": results, "stats": stats, "state": state}, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"electronics: {len(results)} results; {json.dumps(stats)}")
+
+
+def apply(folder):
+    pj = load()
+    items = items_of(pj)
+    ean_key = {e: k for k, it in items.items() for e in it.get("eans") or []}
+    stats, state = {}, {}
+    for path in sorted(glob.glob(os.path.join(folder, "**", "*.ejson"), recursive=True)):
+        d = json.load(open(path, encoding="utf-8"))
+        stats.update(d.get("stats", {}))
+        state.update(d.get("state", {}))
+        for x in d["results"]:
+            key = x["key"]
+            if x["k"] == "offer":
+                it = x["item"]
+                key = key if key in items else next((ean_key[e] for e in it["eans"] if e in ean_key), key)  # same barcode, other part-number spelling
+                p = items.get(key)
+                if p is None:
+                    p = items[key] = dict(key=key, id=R.slug(f"{it['brand']} {it['mpn'] or it['name']}")[:70], brand=it["brand"], name=it["name"],
+                                          sub=it["sub"], mpn=it["mpn"], eans=[], image=it["image"], offers=[], since=TODAY)
+                for e in it["eans"]:
+                    if e not in p["eans"]:
+                        p["eans"].append(e)
+                    ean_key.setdefault(e, key)
+                if not p.get("image") and it.get("image"):
+                    p["image"] = it["image"]
+                o = next((o for o in p["offers"] if o["shop"] == x["shop"] and o["url"] == x["url"]), None)
+                if o is None:
+                    o = dict(shop=x["shop"], url=x["url"], title=x.get("title", ""), match="A" if any(e in ean_key for e in it["eans"]) and key.startswith("ean:") else "B")
+                    p["offers"].append(o)
+                o.update(price=x["price"], stock=x.get("stock"), checked=TODAY)
+            elif key in items:
+                p = items[key]
+                for o in p["offers"]:
+                    if o["shop"] == x["shop"] and o["url"] == x["url"]:
+                        if x["k"] == "gone":
+                            o["gone"] = True
+                        else:
+                            o.update(price=x["price"], stock=x.get("stock"), checked=TODAY)
+    cutoff = (date.today() - timedelta(days=STALE_DAYS)).isoformat()
+    for p in items.values():
+        p["offers"] = [o for o in p["offers"] if not o.get("gone") and (o.get("checked") or "") >= cutoff and o.get("price")]
+    pj["products"] = [p for p in items.values() if p["offers"]]
+    pj["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    pj["reader"] = stats
+    os.makedirs(EDATA, exist_ok=True)
+    store.save(EDATA, pj)
+    with open(os.path.join(EDATA, "reader-state.json"), "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, separators=(",", ":"))
+    build(pj)
+
+
+def build(pj=None):
+    """data/elektronika/list.json: what the page shows (one row per part, cheapest first within it)."""
+    pj = pj or load()
+    rows = []
+    for p in pj["products"]:
+        offers = sorted(p["offers"], key=lambda o: o["price"])
+        rows.append(dict(id=p["id"], brand=p["brand"], name=p["name"], sub=p["sub"], mpn=p["mpn"], image=p.get("image", ""),
+                         offers=[dict(shop=o["shop"], price=o["price"], url=o["url"], stock=o.get("stock"), m=o.get("match", "B")) for o in offers]))
+    owners = lambda r: len({Q.owner(o["shop"]) for o in r["offers"]})
+    rows.sort(key=lambda r: (-owners(r), r["sub"], r["brand"], r["name"]))
+    compared = sum(1 for r in rows if owners(r) > 1)
+    per_sub = {}
+    for r in rows:
+        c = per_sub.setdefault(r["sub"], [0, 0])
+        c[0] += owners(r) > 1
+        c[1] += 1
+    out = dict(updated=pj.get("updated", ""), subs=SUB_NAMES, products=rows)
+    with open(os.path.join(EDATA, "list.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(EDATA, "stats.json"), "w", encoding="utf-8") as f:
+        json.dump(dict(updated=out["updated"], products=len(rows), compared=compared, perSub=per_sub, reader=pj.get("reader", {})), f,
+                  ensure_ascii=False, separators=(",", ":"))
+    print(f"electronics list: {len(rows)} parts, {compared} compared across shops; " +
+          ", ".join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(per_sub.items())))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--read", action="store_true")
+    ap.add_argument("--out", default="reads/electronics.ejson")
+    ap.add_argument("--apply")
+    ap.add_argument("--build", action="store_true")
+    a = ap.parse_args()
+    if a.read:
+        read(a.out)
+        os._exit(0)
+    elif a.apply:
+        apply(a.apply)
+    elif a.build:
+        build()
