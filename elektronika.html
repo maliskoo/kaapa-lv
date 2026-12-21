@@ -11,7 +11,8 @@ body{margin:0;font:16px/1.6 "Inter Tight",system-ui,sans-serif}.ph{min-height:au
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
 .tools input[type=search]{flex:1 1 260px;font:inherit;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .tools select{font:inherit;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.tools label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.tools label{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);cursor:pointer}
+.tgl input{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .25s}.tgl input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .32s cubic-bezier(.32,.72,0,1)}.tgl input:checked{background:var(--car)}.tgl input:checked::after{transform:translateX(18px)}.tgl input:focus-visible{outline:2px solid var(--car);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.chips button{font:600 14px/1 "Inter Tight",sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--car);border-color:var(--car);color:#fff}.chips small{opacity:.7;margin-left:4px;font-weight:400}
 .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
@@ -33,7 +34,7 @@ body{margin:0;font:16px/1.6 "Inter Tight",system-ui,sans-serif}.ph{min-height:au
 <div class="tools"><input type="search" id="eq" placeholder="piem. 990 PRO 2TB, DDR5 32GB, RTX 4070" aria-label="Meklēt elektroniku" autocomplete="off">
 <select id="ebrand" aria-label="Zīmols"><option value="">Visi zīmoli</option></select>
 <select id="esort" aria-label="Kārtot"><option value="cmp">Vispirms salīdzināmās</option><option value="cheap">Lētākās vispirms</option><option value="diff">Lielākā cenu starpība</option></select>
-<label><input type="checkbox" id="eonly"> Tikai vairākos veikalos</label></div>
+<label class="tgl">Tikai vairākos veikalos<input type="checkbox" id="eonly"></label></div>
 <div class="chips" id="echips" role="group" aria-label="Preču veids"></div>
 <div id="estamp" class="diff" aria-live="polite"></div>
 <div class="egrid" id="egrid"></div><button class="more" id="emore" hidden>Rādīt vairāk</button>
