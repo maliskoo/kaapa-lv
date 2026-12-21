@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20",
+"updated": "2026-12-21",
 "count": 750,
 "items": [
 {
@@ -41,6 +41,11 @@
 "id": "vans-old-skool-grey",
 "why": "price gap 36.00 to 75.92",
 "name": "Vans Old Skool"
+},
+{
+"id": "adidas-tensaur-i-blue",
+"why": "price gap 14.20 to 28.99",
+"name": "adidas Tensaur Sport 2.0 C"
 },
 {
 "id": "adidas-runfalcon-5-black",
@@ -226,6 +231,11 @@
 "id": "asics-novablast-6-1012c008-roza-shoes-pink",
 "why": "price gap 76.30 to 160.00",
 "name": "ASICS Novablast 6 1012C008 Rozā"
+},
+{
+"id": "nike-skriesanai-revolution-6-shoes-red",
+"why": "price gap 18.80 to 38.99",
+"name": "Nike Snīkeri Revolution 6 NN (TDV) dd1094 607 Sarkans"
 },
 {
 "id": "nike-skriesanai-revolution-6-shoes-red",
@@ -713,6 +723,11 @@
 "name": "adidas Predator Club"
 },
 {
+"id": "adidas-adilette-aqua-k-f35555-balts-shoes-white",
+"why": "price gap 8.98 to 16.99",
+"name": "adidas Adilette Aqua Slides"
+},
+{
 "id": "nike-revolution-7-tdv-fb7691-400-tumsi-zils-shoes-navy",
 "why": "odd model name",
 "name": "Nike Revolution 7 (TDV) fb7691 400 Tumši Zils"
@@ -803,6 +818,11 @@
 "name": "G-Star RAW Puszābaki CEO-CI12-KOSTA-02(III)CH Tumši Pelēka"
 },
 {
+"id": "guess-mini-svarki-w6bd08-w4057-melns-regular-fit-apparel-bla",
+"why": "price gap 56.94 to 109.99",
+"name": "GUESS Brynelle"
+},
+{
 "id": "kappa-garas-wb-as-kappa-009-z-aw26-3-pack-violets-apparel-pu",
 "why": "odd model name",
 "name": "Kappa Garās WB_AS_KAPPA_009_Z_AW26(3 -Pack) Violets"
@@ -848,34 +868,9 @@
 "name": "adidas Hyglm"
 },
 {
-"id": "vero-moda-maksi-svarki-elena-10351018-gaisi-besa-regular-fit",
-"why": "price gap 24.99 to 49.99",
-"name": "VERO MODA Maksi Svārki Elena 10351018 Gaiši Bēša Regular Fit"
-},
-{
-"id": "vero-moda-mini-svarki-trine-10342736-balts-regular-fit-appar",
-"why": "price gap 14.99 to 29.99",
-"name": "VERO MODA Mini Svārki Trine 10342736 Balts Regular Fit"
-},
-{
-"id": "puma-trapeces-svarki-dare-to-629830-balts-regular-fit-appare",
-"why": "price gap 16.49 to 29.99",
-"name": "PUMA Trapeces Svārki Dare To 629830 Balts Regular Fit"
-},
-{
-"id": "boss-midi-svarki-feliora-50542878-tumsi-zils-regular-fit-app",
-"why": "price gap 79.90 to 153.99",
-"name": "BOSS Midi Svārki Feliora 50542878 Tumši Zils Regular Fit"
-},
-{
 "id": "vero-moda-midi-svarki-melaney-10304134-bess-regular-fit-appa",
 "why": "price gap 20.93 to 39.99",
-"name": "VERO MODA Midi Svārki Melaney 10304134 Bēšs Regular Fit"
-},
-{
-"id": "morgan-maksi-svarki-261-jovita-bess-regular-fit-apparel-beig",
-"why": "price gap 20.90 to 44.99",
-"name": "Morgan Maksi Svārki 261-JOVITA Bēšs Regular Fit"
+"name": "VERO MODA VMMelaney"
 },
 {
 "id": "jdy-maksi-svarki-dalila-15317570-melns-regular-fit-apparel-b",
@@ -885,42 +880,12 @@
 {
 "id": "only-dzinsa-svarki-stella-15339630-tumsi-zils-regular-fit-je",
 "why": "price gap 14.95 to 29.99",
-"name": "ONLY Džinsa Svārki Stella 15339630 Tumši Zils Regular Fit"
-},
-{
-"id": "vero-moda-midi-svarki-vmtrine-10343485-balts-regular-fit-app",
-"why": "price gap 18.99 to 39.99",
-"name": "VERO MODA Midi Svārki Vmtrine 10343485 Balts Regular Fit"
-},
-{
-"id": "vero-moda-mini-svarki-luna-10309768-bess-regular-fit-apparel",
-"why": "price gap 15.99 to 39.99",
-"name": "VERO MODA Mini Svārki Luna 10309768 Bēšs Regular Fit"
-},
-{
-"id": "pinko-mini-svarki-cadric-105183-a2ld-sarkans-regular-fit-app",
-"why": "price gap 74.99 to 189.00",
-"name": "Pinko Mini Svārki Cadric 105183 a2ld Sarkans Regular Fit"
+"name": "ONLY ONLStella"
 },
 {
 "id": "jdy-maksi-svarki-dalila-15317570-roza-regular-fit-apparel-pi",
 "why": "price gap 8.40 to 19.95",
 "name": "JDY Svārki Dalila"
-},
-{
-"id": "vila-midi-svarki-lisa-14104074-peleks-slim-fit-apparel-grey",
-"why": "price gap 16.45 to 29.99",
-"name": "VILA Midi Svārki Lisa 14104074 Pelēks Slim Fit"
-},
-{
-"id": "only-midi-svarki-faraya-15380116-melns-regular-fit-apparel-b",
-"why": "price gap 17.99 to 34.99",
-"name": "ONLY Midi Svārki Faraya 15380116 Melns Regular Fit"
-},
-{
-"id": "only-maksi-svarki-mikka-15324808-zals-regular-fit-apparel-gr",
-"why": "price gap 17.99 to 32.99",
-"name": "ONLY Maksi Svārki Mikka 15324808 Zaļš Regular Fit"
 },
 {
 "id": "adidas-essentials-3-stripes-jd5434-melns-regular-fit-apparel",
@@ -969,8 +934,8 @@
 },
 {
 "id": "adidas-handball-spezial-shoes-blue",
-"why": "price gap 42.99 to 108.49",
-"name": "adidas Snīkeri Handball Spezial jq6381 Zils"
+"why": "price gap 48.00 to 108.49",
+"name": "adidas Handball Spezial"
 },
 {
 "id": "adidas-firebird-adicolor-denim-jorts-mid-rise-straight-leg-1",
@@ -1041,11 +1006,6 @@
 "id": "only-carmakoma-tops-jana-apparel-white",
 "why": "price gap 14.50 to 26.99",
 "name": "ONLY Jana"
-},
-{
-"id": "nike-snikeri-air-safari-hm3818-melns-shoes-black",
-"why": "price gap 49.49 to 99.99",
-"name": "Nike Snīkeri Air Safari hm3818 Melns"
 },
 {
 "id": "gino-rossi-isas-gino-rossi-ceo-as-gr-3mb-001s-aw26-3-pack-me",
@@ -1656,6 +1616,11 @@
 "id": "vero-moda-parejas-fortuneaya-10278330-melns-regular-fit-jack",
 "why": "price gap 29.99 to 59.99",
 "name": "VERO MODA Pārejas Fortuneaya 10278330 Melns Regular Fit"
+},
+{
+"id": "element-element-auduma-eljnp00124-zils-regular-fit-apparel-b",
+"why": "price gap 39.99 to 74.90",
+"name": "Element Element Auduma ELJNP00124 Zils Regular Fit"
 },
 {
 "id": "juicy-couture-juicy-couture-sporta-layla-jcsebj001-roza-flar",
@@ -2501,6 +2466,41 @@
 "id": "only-onlgretchen-apparel-black",
 "why": "price gap 16.45 to 39.99",
 "name": "ONLY ONLGretchen"
+},
+{
+"id": "only-onlhimi-apparel-yellow",
+"why": "price gap 16.45 to 33.74",
+"name": "ONLY ONLHimi"
+},
+{
+"id": "only-onlines-elanor-apparel-brown",
+"why": "price gap 17.45 to 37.49",
+"name": "ONLY Onlines Elanor"
+},
+{
+"id": "only-onlmai-apparel-black",
+"why": "price gap 14.95 to 29.99",
+"name": "ONLY ONLMai"
+},
+{
+"id": "only-onlmatea-apparel-navy",
+"why": "price gap 17.45 to 35.99",
+"name": "ONLY Onlmatea"
+},
+{
+"id": "only-onlvalentina-apparel-navy",
+"why": "price gap 17.50 to 34.99",
+"name": "ONLY ONLValentina"
+},
+{
+"id": "ralph-lauren-lauren-kleita-apparel-navy-4",
+"why": "price gap 86.25 to 161.99",
+"name": "Ralph Lauren Lauren Kleita"
+},
+{
+"id": "puma-standarta-sporta-bikses-t7-apparel-black",
+"why": "odd model name",
+"name": "PUMA t7"
 }
 ]
 }
