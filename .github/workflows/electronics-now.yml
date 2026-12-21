@@ -1,0 +1,39 @@
+# One quick electronics pass (about 70 minutes of reading), published straight away.
+# Runs next to the daily price job (its own queue), so the first electronics prices
+# do not wait for the long 5-hour read. Same polite pace and robots.txt rules.
+name: kaapa electronics (quick pass)
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/electronics-now.yml"]
+permissions:
+  contents: write
+concurrency: kaapa-electronics-quick
+jobs:
+  electronics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read electronics shops
+        timeout-minutes: 85
+        env:
+          READ_MINUTES: "70"
+        run: python engine/electronics.py --read --out reads/electronics.ejson
+      - name: Merge and build the electronics list
+        run: python engine/electronics.py --apply reads
+      - name: Save
+        run: |
+          git config user.name "kaapa-bot"
+          git config user.email "kaapa-bot@users.noreply.github.com"
+          git add data/elektronika
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "Electronics prices (quick pass) $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs && git push && exit 0
+            echo "save raced with another change, trying again ($i)"; sleep $((i * 10))
+          done
+          exit 1
