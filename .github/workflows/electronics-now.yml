@@ -1,11 +1,17 @@
 # One quick electronics pass (about 70 minutes of reading), published straight away.
 # Runs next to the daily price job (its own queue), so the first electronics prices
 # do not wait for the long 5-hour read. Same polite pace and robots.txt rules.
+# Start it from the Actions tab ("Run workflow"); minutes and shops can be narrowed for a test.
 name: kaapa electronics (quick pass)
 on:
   workflow_dispatch:
-  push:
-    paths: [".github/workflows/electronics-now.yml"]
+    inputs:
+      minutes:
+        description: "Reading minutes per shop"
+        default: "70"
+      shops:
+        description: "Only these shops, comma separated (empty = all)"
+        default: ""
 permissions:
   contents: write
 concurrency: kaapa-electronics-quick
@@ -21,7 +27,8 @@ jobs:
       - name: Read electronics shops
         timeout-minutes: 85
         env:
-          READ_MINUTES: "70"
+          READ_MINUTES: ${{ github.event.inputs.minutes || '70' }}
+          ELEC_SHOPS: ${{ github.event.inputs.shops }}
         run: python engine/electronics.py --read --out reads/electronics.ejson
       - name: Merge and build the electronics list
         run: python engine/electronics.py --apply reads
