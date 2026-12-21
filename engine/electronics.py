@@ -83,7 +83,7 @@ ESHOPS = {
     "m79":      dict(base="https://www.m79.lv", sitemaps=["https://www.m79.lv/sitemap.xml"], child=r"products",
                      product=r"^https://www\.m79\.lv/[^?#]+$"),
     "euronics": dict(base="https://www.euronics.lv", sitemaps=["https://www.euronics.lv/sitemap.xml"], child=r"type=Product",
-                     product=r"^https://www\.euronics\.lv/[^?#]+$"),
+                     product=r"^https://www\.euronics\.lv/(?!en/|ru/)[^?#]+$"),
     "dateks":   dict(base="https://www.dateks.lv", product=r"^https://www\.dateks\.lv/cenas/[a-z0-9-]+/\d+-[a-z0-9-]+$",
                      seeds=r"^/cenas/[a-z0-9-]+/?$"),
     "1a":       dict(base="https://www.1a.lv", product=r"^https://www\.1a\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
@@ -91,7 +91,12 @@ ESHOPS = {
     "rdveikals": dict(base="https://www.rdveikals.lv", product=r"^https://www\.rdveikals\.lv/products/lv/\d+/\d+/[^?#]+$",
                       seeds=r"^/categories/lv/\d+/[^?#]+$"),
     "aio":      dict(base="https://aio.lv", product=r"^https://aio\.lv/(lv|en)/product--[a-z0-9-]+--\d+$",
-                     seeds=r"^/(lv|en)/category--[a-z0-9-]+--\d+$"),
+                     seeds=r"^/(lv|en)/category--[a-z0-9-]+--\d+$"),    "itworkshop": dict(base="https://itworkshop.lv", sitemaps=["https://itworkshop.lv/sitemap.xml"], child=r"products",
+                       product=r"^https://itworkshop\.lv/[a-z0-9-]+$"),
+    # Ksenukai: no sitemap; computer categories list 48 parts a page (?page=2...). Part number in the spec table ("Modelis"),
+    # trusted only when the same code is also in the product name (elsewhere "Modelis" can be a model family, e.g. "990 PRO").
+    "ksenukai": dict(base="https://www.ksenukai.lv", product=r"^https://www\.ksenukai\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
+                     seeds=r"^/c/datortehnika-preces-birojam(/[a-z0-9-]+)+$", mpn_label="Modelis"),
 }
 WANT = re.compile(r"ssd|nvme|hdd|disk|atmi|ram|ddr|video|grafik|gpu|procesor|cpu|m[aā]tesplat|motherboard|baro|psu|korpus|"
                   r"dzes|cool|monitor|pele|mouse|tastat|keyboard|austi|headset|l[aā]d[eē]t|charger|kabel|cable|power-?bank|"
@@ -144,7 +149,7 @@ def page_mpn(html, r):
     return ""
 
 
-def describe(html, r, url):
+def describe(html, r, url, shop=""):
     """A shop page -> (key, item fields) or (None, reason)."""
     brand = canon(r.get("brand"), r.get("name"))
     if not brand:
@@ -153,12 +158,56 @@ def describe(html, r, url):
     if not sub:
         return None, "not a part we cover"
     mpn = page_mpn(html, r)
+    label = ESHOPS.get(shop, {}).get("mpn_label")
+    if label and isinstance(html, str):
+        m = re.search(re.escape(label) + r"\s*</t[hd]>\s*<td[^>]*>\s*([A-Za-z0-9][A-Za-z0-9./_-]{3,39})\s*<", html)
+        v = m.group(1) if m else ""
+        named = re.sub(r"[^A-Z0-9]", "", (str(r.get("name") or "") + " " + url).upper())
+        mpn = v if norm_mpn(v) and norm_mpn(v) in named else ""
     eans = [e for e in (r.get("gtins") or ([r["gtin"]] if r.get("gtin") else [])) if e]
     if not norm_mpn(mpn) and not eans:
         return None, "no part number or barcode"
     key = f"{brand.lower()}:{norm_mpn(mpn)}" if norm_mpn(mpn) else f"ean:{eans[0]}"
     name = re.sub(r"\s+", " ", unescape(r.get("name") or "")).strip()[:120]
     return key, dict(brand=brand, name=name, sub=sub, mpn=mpn, eans=eans, image=r.get("image") or "")
+
+
+def _inline_refs(html):
+    """Some shops (Euronics) keep the price in a separate JSON-LD node that the product only points to
+    ("offers": {"@id": "...#offer"}): put the pointed-to node in place so the normal page reader finds the price."""
+    def fix(m):
+        try:
+            d = json.loads(m.group(2))
+        except ValueError:
+            return m.group(0)
+        nodes = {}
+        def collect(x):
+            if isinstance(x, list):
+                for i in x:
+                    collect(i)
+            elif isinstance(x, dict):
+                if x.get("@id") and len(x) > 1:
+                    nodes[x["@id"]] = x
+                for v in x.values():
+                    collect(v)
+        collect(d)
+        def sub(x, depth=0):
+            if isinstance(x, list):
+                return [sub(i, depth) for i in x]
+            if isinstance(x, dict):
+                if set(x) == {"@id"} and x["@id"] in nodes and depth < 4:
+                    return sub(nodes[x["@id"]], depth + 1)
+                return {k: sub(v, depth) for k, v in x.items()}
+            return x
+        return m.group(1) + json.dumps(sub(d), ensure_ascii=False) + m.group(3)
+    return re.sub(r'(<script[^>]+application/ld\+json[^>]*>)(.*?)(</script>)', fix, html, flags=re.S | re.I)
+
+
+def parse(html, url):
+    r = R.parse_page(html, url, "electronics")
+    if not r and isinstance(html, str) and '"@id"' in html and "ld+json" in html:
+        r = R.parse_page(_inline_refs(html), url, "electronics")
+    return r
 
 
 # ---------------------------------------------------------------- reading
@@ -232,7 +281,7 @@ def read_shop(shop, items, state, results, stats):
             results.append(dict(k="gone", key=k, shop=shop, url=o["url"]))
             s["gone"] += 1
             continue
-        r = R.parse_page(html, o["url"], "electronics")
+        r = parse(html, o["url"])
         if not r:
             s["failed"] += 1
             continue
@@ -243,7 +292,7 @@ def read_shop(shop, items, state, results, stats):
         if polite.blocks >= 2 or polite.out_of_time():
             break
         html = polite.get(u)
-        r = R.parse_page(html, u, "electronics")
+        r = parse(html, u)
         if not r:
             s["failed"] += 1
             if s["failed"] <= 3:
@@ -251,7 +300,7 @@ def read_shop(shop, items, state, results, stats):
             if isinstance(html, str):
                 st["no"][u] = TODAY
             continue
-        key, it = describe(html, r, u)
+        key, it = describe(html, r, u, shop)
         if key is None:
             s["skipped"] += 1
             if s["skipped"] <= 3:
