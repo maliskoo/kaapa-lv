@@ -16,6 +16,7 @@ import glob
 import json
 import os
 import re
+import urllib.parse
 import sys
 import threading
 import time
@@ -203,6 +204,10 @@ def _inline_refs(html):
     return re.sub(r'(<script[^>]+application/ld\+json[^>]*>)(.*?)(</script>)', fix, html, flags=re.S | re.I)
 
 
+def _q(u):
+    return urllib.parse.quote(u, safe=":/?&=%+#~;,@!$'()*[]")
+
+
 def parse(html, url):
     r = R.parse_page(html, url, "electronics")
     if not r and isinstance(html, str) and '"@id"' in html and "ld+json" in html:
@@ -276,7 +281,7 @@ def read_shop(shop, items, state, results, stats):
     for k, o in known:  # 1. re-check prices, oldest first
         if o.get("checked") == TODAY or time.time() > budget_refresh or polite.blocks >= 2 or polite.out_of_time():
             continue
-        html = polite.get(o["url"])
+        html = polite.get(_q(o["url"]))
         if isinstance(html, dict) and html.get("gone"):
             results.append(dict(k="gone", key=k, shop=shop, url=o["url"]))
             s["gone"] += 1
@@ -291,12 +296,16 @@ def read_shop(shop, items, state, results, stats):
     for u in product_urls(shop, cfg, polite, seen):  # 2. new offers
         if polite.blocks >= 2 or polite.out_of_time():
             break
-        html = polite.get(u)
+        html = polite.get(_q(u))
         r = parse(html, u)
         if not r:
             s["failed"] += 1
             if s["failed"] <= 3:
                 R.log(shop, f"no price data on {u[:90]}")
+                if isinstance(html, str):
+                    t = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
+                    R.log(shop, f"  page: {len(html)} chars, title {(t.group(1).strip()[:70] if t else '-')!r}, "
+                                f"ld+json {html.count('ld+json')}, Product {html.count('Product')}, price {html.count('price')}")
             if isinstance(html, str):
                 st["no"][u] = TODAY
             continue
@@ -328,7 +337,8 @@ def read(out):
     state_path = os.path.join(EDATA, "reader-state.json")
     state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
     results, stats = [], {}
-    threads = [threading.Thread(target=read_shop, args=(sh, items, state, results, stats)) for sh in ESHOPS]
+    only = [x for x in os.environ.get("ELEC_SHOPS", "").replace(" ", "").split(",") if x]
+    threads = [threading.Thread(target=read_shop, args=(sh, items, state, results, stats)) for sh in ESHOPS if not only or sh in only]
     for t in threads:
         t.start()
     for t in threads:
