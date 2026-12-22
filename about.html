@@ -102,7 +102,7 @@ p,li{color:var(--ink)}.mute{color:var(--mute)}.blank{background:var(--card);bord
 (()=>{const W=document.getElementById("worlds"),sw=W.querySelector(".wsw"),B=[...sw.querySelectorAll("button")],RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const put=b=>{sw.style.setProperty("--x",b.offsetLeft+"px");sw.style.setProperty("--w",b.offsetWidth+"px")};
 put(B[0]);addEventListener("resize",()=>put(sw.querySelector("[aria-pressed=true]")));document.fonts&&document.fonts.ready.then(()=>put(sw.querySelector("[aria-pressed=true]")));
-const SH={m79:"M79",euronics:"Euronics",dateks:"Dateks.lv","1a":"1a.lv",rdveikals:"RD Electronics",aio:"AIO.lv",itworkshop:"ITworkshop.lv",ksenukai:"Ksenukai"};
+const SH={m79:"M79",euronics:"Euronics",dateks:"Dateks.lv","1a":"1a.lv",rdveikals:"RD Electronics",aio:"AIO.lv",itworkshop:"ITworkshop.lv",ksenukai:"Ksenukai",electrobase:"Electro Base"};
 const eur=v=>v.toLocaleString("lv-LV",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
 let loaded=false;
 function load(){if(loaded)return;loaded=true;

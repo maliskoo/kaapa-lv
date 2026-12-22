@@ -114,6 +114,9 @@ ESHOPS = {
                        product=r"^https://itworkshop\.lv/[a-z0-9-]+$"),
     # Ksenukai: no sitemap; computer categories list 48 parts a page (?page=2...). Part number in the spec table ("Modelis"),
     # trusted only when the same code is also in the product name (elsewhere "Modelis" can be a model family, e.g. "990 PRO").
+    # Electro Base: JSON-LD Product with the maker part number (mpn); sitemap index of ?page=N parts, 10,000 addresses each
+    "electrobase": dict(base="https://electrobase.lv", sitemaps=["https://electrobase.lv/sitemap.xml"], child=r"sitemap\.xml\?page=",
+                        product=r"^https://electrobase\.lv/katalogs/[a-z0-9-]+/[a-z0-9-]+$", cache_urls=True),
     "ksenukai": dict(base="https://www.ksenukai.lv", product=r"^https://www\.ksenukai\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
                      seeds=r"^/c/datortehnika-preces-birojam(/[a-z0-9-]+)+$", mpn_label="Modelis"),
 }
