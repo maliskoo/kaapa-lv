@@ -130,6 +130,7 @@ dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 .btot span{display:block;font-size:12px;color:var(--mute)}.btot strong{font:800 20px/1.2 Unbounded,sans-serif}.btot .g{color:#178a4f}
 @media(max-width:600px){.tools select{flex:1 1 40%;width:auto!important;min-width:0}.tgl{flex:1 1 100%}.etray b{display:none}}
 .emoreb{text-align:center;margin:22px 0 6px}#emore{font:700 15px/1 "Inter Tight",sans-serif;border:0;background:var(--mid);color:#fff;border-radius:999px;padding:15px 24px;cursor:pointer;box-shadow:0 10px 26px rgba(11,18,32,.25);transition:transform .2s}#emore:hover{transform:translateY(-2px)}
+.bact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.bpdf{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--mid);color:#fff;font:700 14px/1 "Inter Tight",sans-serif;padding:13px 18px;border-radius:999px;box-shadow:0 8px 20px rgba(11,18,32,.25);transition:transform .2s}.bpdf:hover{transform:translateY(-2px)}.bpdf:disabled{opacity:.7;cursor:wait}.bpdf svg{width:18px;height:18px;stroke:#7fb2ff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style></head>
 <body data-nochips="1"><header class="ph"><div class="escan" aria-hidden="true"></div><div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="./">Sākums</a><a href="elektronika.html" aria-current="page">Elektronika</a><a href="about.html">Par kaapa</a></nav></div>
 <div class="hd"><div class="secsw" role="navigation" aria-label="Sadaļa"><a href="./">Apģērbi un apavi</a><a href="elektronika.html" aria-current="page">Elektronika</a></div><script>(()=>{const s=document.querySelector(".secsw");if(!s)return;const L=[...s.querySelectorAll("a")];const put=a=>{s.style.setProperty("--x",a.offsetLeft+"px");s.style.setProperty("--w",a.offsetWidth+"px")};const cur=()=>s.querySelector("a[aria-current]")||L[0];s.classList.add("noanim");put(cur());s.classList.add("ready");requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove("noanim")));const re=()=>{s.classList.add("noanim");put(cur());requestAnimationFrame(()=>s.classList.remove("noanim"))};addEventListener("resize",re);document.fonts&&document.fonts.ready.then(re);L.forEach(a=>a.addEventListener("click",e=>{if(a.hasAttribute("aria-current")||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();L.forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","page");put(a);const go=matchMedia("(prefers-reduced-motion:reduce)").matches?0:300;setTimeout(()=>location.href=a.href,go)}))})()</script>
@@ -245,8 +246,77 @@ function buildSheet(){const it=[...B].map(id=>byId.get(id)).filter(Boolean);if(!
  ${it.map(p=>`<div class="orow"><span class="sn" style="font-weight:600">${esc(p.name)}</span><em>${eur(lo(p))}</em><button class="go" data-rm="${esc(p.id)}" style="border:0;cursor:pointer;background:#e9eef7;color:var(--tink)">Noņemt</button><span class="st">${esc(SH[p.offers[0].shop]||p.offers[0].shop)}${p.mpn?", kods "+esc(p.mpn):""}</span></div>`).join("")}
  <div class="btot"><div><span>Lētākais mikss</span><strong>${eur(mix)}</strong></div>${dear-mix>=1?`<div><span>Ietaupi pret dārgāko variantu</span><strong class="g">${eur(dear-mix)}</strong></div>`:""}</div>
  ${shopsAll.length?`<h3>Viss vienā veikalā</h3>${shopsAll.map(([sh,t])=>`<div class="orow"><span class="sn">${esc(SH[sh]||sh)}</span><em>${eur(t)}</em><span class="go" style="background:#e9eef7;color:var(--tink)">${t-mix<0.5?"tikpat lēti":"+"+eur(t-mix)}</span></div>`).join("")}`:`<p class="esnote">Neviens veikals netirgo visas izvēlētās preces, tāpēc lētākais ceļš ir pirkt pa daļām.</p>`}
- <p class="esnote"><button class="ecode" id="bclr" style="cursor:pointer">Notīrīt komplektu</button></p></div>`;
+ <div class="bact"><button class="bpdf" id="bpdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M5 21h14"/></svg>Lejupielādēt PDF</button><button class="ecode" id="bclr" style="cursor:pointer">Notīrīt komplektu</button></div></div>`;
  const d=$("#esh");d.showModal?d.showModal():d.setAttribute("open","")}
+/* "Mans komplekts" as a branded A4 PDF (jsPDF and the fonts load only when asked) */
+async function pdfBuild(btn){
+ const it=[...B].map(id=>byId.get(id)).filter(Boolean);if(!it.length)return;
+ const label=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="Gatavo PDF…"}
+ try{
+ const load=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ if(!window.jspdf)await load("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+ const b64=async u=>{const a=new Uint8Array(await (await fetch(u)).arrayBuffer());let s="";for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
+ const [rg,bd,ds,lg]=await Promise.all(["pdf/kaapa-pdf-regular.ttf","pdf/kaapa-pdf-bold.ttf","pdf/kaapa-pdf-display.ttf","pdf/logo-white.png"].map(b64));
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4",compress:true});
+ doc.addFileToVFS("r.ttf",rg);doc.addFont("r.ttf","IT","normal");doc.addFileToVFS("b.ttf",bd);doc.addFont("b.ttf","IT","bold");doc.addFileToVFS("d.ttf",ds);doc.addFont("d.ttf","UB","normal");
+ const logo="data:image/png;base64,"+lg,lr=await new Promise(r=>{const im=new Image();im.onload=()=>r(im.width/im.height);im.src=logo});
+ const W=210,H=297,M=16,R=W-M,now=new Date(),pad=n=>String(n).padStart(2,"0");
+ const dstr=`${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()}.`,tstr=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+ const upd=window.__upd?new Date(window.__upd):null,ustr=upd?`${pad(upd.getDate())}.${pad(upd.getMonth()+1)}.${upd.getFullYear()}. plkst. ${pad(upd.getHours())}:${pad(upd.getMinutes())}`:"";
+ const money=v=>v.toLocaleString("lv-LV",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+ const ink=[11,18,32],mute=[107,118,144],line=[227,232,241],blue=[31,107,219];
+ const tx=(t,x,y,o)=>doc.text(String(t),x,y,o||{});
+ function band(big){const h=big?46:18;doc.setFillColor(...ink);doc.rect(0,0,W,h,"F");
+  for(let i=14;i>0;i--){doc.setGState(new doc.GState({opacity:.035}));doc.setFillColor(47,128,255);doc.circle(W-28,big?4:2,i*(big?5.2:2.6),"F")}
+  doc.setGState(new doc.GState({opacity:1}));doc.setFillColor(...blue);doc.rect(0,h,W,1.2,"F");
+  const lh=big?9:5.5;doc.addImage(logo,"PNG",M,big?12:6.2,lh*lr,lh);
+  if(big){doc.setFont("UB","normal");doc.setFontSize(17);doc.setTextColor(255,255,255);tx("Datora komplekts",R,21,{align:"right"});
+   doc.setFont("IT","normal");doc.setFontSize(8.5);doc.setTextColor(169,196,245);tx(`Sagatavots ${dstr} plkst. ${tstr}`,R,28,{align:"right"});tx("kaapa.lv/elektronika",R,33,{align:"right"});
+   doc.setFontSize(8.5);doc.setTextColor(169,196,245);tx("Tā pati detaļa pēc ražotāja koda, lētākā cena pirmā.",M,33)}
+  else{doc.setFont("IT","bold");doc.setFontSize(9);doc.setTextColor(255,255,255);tx("Datora komplekts",R,11.5,{align:"right"})}
+  return h+(big?12:10)}
+ const cols={nr:M,name:M+9,shop:M+120,price:R};
+ function thead(y){doc.setFillColor(238,242,248);doc.roundedRect(M,y-5,R-M,8,2,2,"F");doc.setFont("IT","bold");doc.setFontSize(7.5);doc.setTextColor(...mute);
+  tx("NR.",cols.nr+1.5,y,{charSpace:.3});tx("PRECE",cols.name,y,{charSpace:.3});tx("LĒTĀKAIS VEIKALS",cols.shop,y,{charSpace:.3});tx("CENA",cols.price-1.5,y,{align:"right",charSpace:.3});return y+8}
+ let pages=1,y=band(true);
+ doc.setFont("IT","bold");doc.setFontSize(12);doc.setTextColor(...ink);tx(`Preču saraksts (${it.length})`,M,y);
+ doc.setFont("IT","normal");doc.setFontSize(8.5);doc.setTextColor(...mute);tx("Katrai precei norādīts lētākais veikals kaapa.lv salīdzinājumā. Veikala nosaukums ir saite uz preci.",M,y+5);
+ y=thead(y+14);
+ it.forEach((p,i)=>{doc.setFont("IT","bold");doc.setFontSize(9.5);const nm=doc.splitTextToSize(`${p.name}`,cols.shop-cols.name-6).slice(0,2);
+  const others=p.offers.length>1?`vēl ${new Set(p.offers.map(o=>o.shop)).size-1} ${new Set(p.offers.map(o=>o.shop)).size-1===1?"veikalā":"veikalos"}, līdz ${money(hi(p))}`:"";
+  const h=Math.max(nm.length*4.3+(p.mpn?4.6:0)+3.5,others?13:11);
+  if(y+h>H-24){doc.addPage();pages++;y=thead(band(false)+4)}
+  doc.setFont("IT","bold");doc.setFontSize(9);doc.setTextColor(...mute);tx(String(i+1).padStart(2,"0"),cols.nr+1.5,y+1);
+  doc.setFont("IT","bold");doc.setFontSize(9.5);doc.setTextColor(...ink);nm.forEach((l,k)=>tx(l,cols.name,y+1+k*4.3));
+  if(p.mpn){doc.setFont("IT","normal");doc.setFontSize(7.8);doc.setTextColor(...mute);tx(`${p.brand}, ražotāja kods ${p.mpn}`,cols.name,y+1+nm.length*4.3+0.6)}
+  const o=p.offers[0];doc.setFont("IT","bold");doc.setFontSize(9.5);doc.setTextColor(...blue);doc.textWithLink(SH[o.shop]||o.shop,cols.shop,y+1,{url:o.url});
+  if(others){doc.setFont("IT","normal");doc.setFontSize(7.6);doc.setTextColor(...mute);doc.splitTextToSize(others,cols.price-cols.shop-22).slice(0,2).forEach((l,k)=>tx(l,cols.shop,y+5.4+k*3.6))}
+  doc.setFont("IT","bold");doc.setFontSize(10.5);doc.setTextColor(...ink);tx(money(lo(p)),cols.price-1.5,y+1.2,{align:"right"});
+  y+=h;doc.setDrawColor(...line);doc.setLineWidth(.25);doc.line(M,y-3,R,y-3)});
+ const mix=it.reduce((a,p)=>a+lo(p),0),dear=it.reduce((a,p)=>a+hi(p),0);
+ const shopsAll=[...new Set(it.flatMap(p=>p.offers.map(o=>o.shop)))].map(sh=>{const ps=it.map(p=>p.offers.find(o=>o.shop===sh));return ps.every(Boolean)?[sh,ps.reduce((a,o)=>a+o.price,0)]:null}).filter(Boolean).sort((a,b)=>a[1]-b[1]);
+ const need=30+(shopsAll.length?12+shopsAll.length*7:10);if(y+need>H-24){doc.addPage();pages++;y=band(false)+6}
+ y+=4;const bw=(R-M-6)/2;
+ doc.setFillColor(...ink);doc.roundedRect(M,y,bw,22,3,3,"F");doc.setFont("IT","normal");doc.setFontSize(8.5);doc.setTextColor(169,196,245);tx("Kopā, pērkot katru preci lētākajā veikalā",M+5,y+7);
+ doc.setFont("UB","normal");doc.setFontSize(17);doc.setTextColor(255,255,255);tx(money(mix),M+5,y+16.5);
+ if(dear-mix>=1){doc.setFillColor(232,246,238);doc.roundedRect(M+bw+6,y,bw,22,3,3,"F");doc.setFont("IT","normal");doc.setFontSize(8.5);doc.setTextColor(23,107,64);tx("Ietaupījums pret dārgāko veikalu",M+bw+11,y+7);
+  doc.setFont("UB","normal");doc.setFontSize(17);doc.setTextColor(23,138,79);tx(money(dear-mix),M+bw+11,y+16.5)}
+ y+=32;
+ doc.setFont("IT","bold");doc.setFontSize(11);doc.setTextColor(...ink);tx("Viss vienā veikalā",M,y);y+=6;
+ if(shopsAll.length){shopsAll.forEach(([sh,t])=>{doc.setFont("IT","bold");doc.setFontSize(9.5);doc.setTextColor(...ink);tx(SH[sh]||sh,M,y);
+   doc.setFont("IT","normal");doc.setFontSize(8.5);doc.setTextColor(...mute);tx(t-mix<0.5?"tikpat lēti kā lētākais mikss":`+${money(t-mix)} pret lētāko miksu`,M+60,y);
+   doc.setFont("IT","bold");doc.setFontSize(9.5);doc.setTextColor(...ink);tx(money(t),cols.price-1.5,y,{align:"right"});doc.setDrawColor(...line);doc.line(M,y+2.6,R,y+2.6);y+=7})}
+ else{doc.setFont("IT","normal");doc.setFontSize(8.8);doc.setTextColor(...mute);doc.splitTextToSize("Neviens veikals netirgo visas izvēlētās preces, tāpēc lētākais ceļš ir pirkt pa daļām.",R-M).forEach((l,k)=>tx(l,M,y+k*4.2));y+=8}
+ for(let n=1;n<=pages;n++){doc.setPage(n);doc.setDrawColor(...line);doc.setLineWidth(.3);doc.line(M,H-17,R,H-17);
+  doc.setFont("IT","normal");doc.setFontSize(7.2);doc.setTextColor(...mute);
+  doc.splitTextToSize(`Cenas no kaapa.lv salīdzinājuma${ustr?", atjaunotas "+ustr:""}. Cena veikalā pirkuma brīdī var atšķirties. Preces salīdzinātas pēc ražotāja koda vai svītrkoda, nekad tikai pēc nosaukuma.`,R-M-34).forEach((l,k)=>tx(l,M,H-12.5+k*3.3));
+  doc.setFont("IT","bold");doc.setTextColor(...ink);tx("kaapa.lv",R,H-12.5,{align:"right"});doc.setFont("IT","normal");doc.setTextColor(...mute);tx(`${n}. lpp. no ${pages}`,R,H-9.2,{align:"right"})}
+ doc.setProperties({title:"Datora komplekts, kaapa.lv",subject:"Cenu salīdzinājums",creator:"kaapa.lv",author:"kaapa.lv"});
+ doc.save(`kaapa-komplekts-${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}.pdf`);
+ if(typeof toast==="function")toast("PDF lejupielādēts")
+ }catch(e){console.error(e);if(typeof toast==="function")toast("PDF neizdevās, mēģini vēlreiz")}
+ finally{if(btn){btn.disabled=false;btn.textContent=label}}}
+
 let P=[],L=[],F={q:"",sub:"",brand:"",only:false,sort:"cmp"},shown=0,PAGE=36;
 const shops=p=>new Set(p.offers.map(o=>o.shop)).size;
 const lo=p=>p.offers[0].price,hi=p=>p.offers[p.offers.length-1].price,gap=p=>hi(p)-lo(p);
@@ -308,6 +378,7 @@ let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add(
 document.addEventListener("click",e=>{const ad=e.target.closest("[data-add]");if(ad){e.stopPropagation();const id=ad.dataset.add,on=!B.has(id);on?B.add(id):B.delete(id);saveB();
   document.querySelectorAll(`[data-add="${CSS.escape(id)}"]`).forEach(x=>{x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.textContent=on?"✓":"+"});tray();if(on)toast("Pievienots tavam komplektam");return}
  const rm=e.target.closest("[data-rm]");if(rm){B.delete(rm.dataset.rm);saveB();tray();document.querySelectorAll(`[data-add="${CSS.escape(rm.dataset.rm)}"]`).forEach(x=>{x.classList.remove("on");x.textContent="+"});B.size?buildSheet():$("#esh").close();return}
+ if(e.target.closest("#bpdf")){pdfBuild(e.target.closest("#bpdf"));return}
  if(e.target.closest("#bclr")){B.clear();saveB();tray();document.querySelectorAll(".eadd.on").forEach(x=>{x.classList.remove("on");x.textContent="+"});$("#esh").close();return}
  if(e.target.closest("#etray")){buildSheet();return}
  const c=e.target.closest(".ecode");if(c){e.stopPropagation();const v=c.dataset.code;
