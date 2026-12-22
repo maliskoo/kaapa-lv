@@ -36,6 +36,18 @@ REFRESH_SHARE = 0.4
 
 # What the section covers. Order matters: the first match wins ("SSD dzesētājs" is a cooler, not an SSD).
 SUBS = [
+    # Whole devices first: a laptop's name lists its SSD and RAM, a phone's its storage. Device types are only given
+    # when the name has no accessory words (a "case for iPhone 16" or a "laptop bag" is not a phone or a laptop).
+    ("klepjdatori", "Klēpjdatori", r"kl[eē]pjdator|portat[iī]v(ais|ie) dator|\blaptop|\bnotebook\b|macbook|chromebook|thinkpad|vivobook|zenbook|ideapad|\bomen \d|\brog (strix|zephyrus|flow)\b.*\d{2}[\"'”]"),
+    ("datori", "Stacionārie datori", r"stacion[aā]r(ais|ie) dator|galda dator|desktop (pc|computer)|\bmini ?pc\b|datorkomplekt|\bimac\b|mac mini|all[- ]in[- ]one (pc|dators)"),
+    ("telefoni", "Viedtālruņi", r"viedt[aā]lru|smartphone|mobil(ais|ie) telefon|\biphone \d|galaxy [sazm]\d|\bpixel \d|redmi note|xiaomi \d{2}|poco [fxm]\d"),
+    ("plansetes", "Planšetdatori", r"plan[sš]et|\btablet\b|\bipad\b|galaxy tab"),
+    ("televizori", "Televizori", r"televizor|smart tv|\b(oled|qled|mini ?led|led) tv\b|\b\d{2}[\"”] .*\btv\b|\btv \d{2}[\"”]"),
+    ("konsoles", "Spēļu konsoles", r"sp[eē][lļ]u konsol|playstation 5|\bps5\b(?! (kontrol|controller|pult))|xbox series|nintendo switch(?! (kontrol|controller|pro controller))|steam deck"),
+    ("viedpulksteni", "Viedpulksteņi", r"viedpulkste|smart ?watch|apple watch|galaxy watch|fitnesa aproc|fitness tracker|\bgarmin (forerunner|fenix|venu|vivoactive)"),
+    ("tikls", "Rūteri un tīkls", r"r[uū]ter|\brouter\b|mesh wi-?fi|wi-?fi (sist[eē]ma|system)|access point|piek[lļ]uves punkt|t[iī]kla komutator|network switch|\b\d+-port.*switch"),
+    ("printeri", "Printeri", r"printer|daudzfunkcij|multifunction|\bmfp\b|l[aā]zerprinter"),
+    ("skalruni", "Skaļruņi", r"ska[lļ]ru[nņ]|\bspeaker\b|soundbar|ska[nņ]as josla"),
     ("dzesetaji", "Dzesētāji", r"dzes[eē]t|cooler|heatsink(?! ssd)|aio |liquid|ventilator|\bfan\b|termopast|thermal paste"),
     ("ssd", "SSD diski", r"\bssd\b|nvme|m\.2 .*tb|cietvielu"),
     ("hdd", "Cietie diski (HDD)", r"\bhdd\b|cietais disks|hard dis[ck]|3\.5\" .*tb"),
@@ -68,6 +80,10 @@ BRANDS = {b.lower(): b for b in (
     "Sony", "JBL", "Sennheiser", "Jabra", "Bose", "Audio-Technica", "Dell", "LG", "AOC", "BenQ", "Philips", "iiyama", "ViewSonic",
     "HP", "Lenovo", "Acer", "Gembird", "Goobay", "Hama", "Sandberg", "TP-Link", "Elgato", "Creative", "Turtle Beach", "Redragon",
     "Keychron", "Ducky", "Cherry", "Rapoo", "Marvo", "Defender", "Canyon", "Natec", "Genesis", "Kensington", "Targus",
+    "Google", "OnePlus", "Motorola", "Nokia", "Honor", "Realme", "OPPO", "vivo", "Nothing", "POCO", "Redmi", "TCL", "Hisense",
+    "Panasonic", "Sharp", "Nintendo", "Garmin", "Amazfit", "Fitbit", "Polar", "Suunto", "Canon", "Epson", "Brother", "Kyocera",
+    "Ubiquiti", "MikroTik", "Netgear", "Zyxel", "D-Link", "Tenda", "Teltonika", "Marshall", "Sonos", "Bang & Olufsen", "Fujitsu",
+    "Medion", "Valve", "Xbox", "PlayStation", "Mercusys", "Cudy", "Edifier", "Ultimate Ears", "Harman Kardon",
 )}
 BRANDS["western digital"] = "WD"
 BRANDS["wd"] = "WD"
@@ -101,7 +117,9 @@ ESHOPS = {
 }
 WANT = re.compile(r"ssd|nvme|hdd|disk|atmi|ram|ddr|video|grafik|gpu|procesor|cpu|m[aā]tesplat|motherboard|baro|psu|korpus|"
                   r"dzes|cool|monitor|pele|mouse|tastat|keyboard|austi|headset|l[aā]d[eē]t|charger|kabel|cable|power-?bank|"
-                  r"akumulator|karte|usb|kamera|webcam|komponent|component|perif|aksesu|accessor|dator", re.I)
+                  r"akumulator|karte|usb|kamera|webcam|komponent|component|perif|aksesu|accessor|dator|laptop|notebook|telefon|"
+                  r"smartphone|plan[sš]et|tablet|televiz|\btv\b|konsol|playstation|xbox|nintendo|pulkst|watch|r[uū]ter|router|"
+                  r"t[iī]kl|printer|ska[lļ]ru|speaker|soundbar", re.I)
 
 
 def norm_mpn(s):
@@ -122,9 +140,20 @@ def canon(brand, name=""):
     return None
 
 
+DEVICES = {"klepjdatori", "datori", "telefoni", "plansetes", "televizori", "konsoles", "viedpulksteni", "printeri"}
+ACCESSORY = re.compile(r"v[aā]ci[nņ]|maci[nņ]|\bcase\b|\bcover\b|aizsargstikl|aizsargpl[eē]v|screen protector|tempered glass|stilus|\bstylus\b|"
+                       r"siksni|\bstrap\b|\bband\b|\bsoma\b|\bbag\b|mugursom|backpack|stat[iī]v|\bstand\b|turet[aā]j|holder|dokstacij|"
+                       r"docking|l[aā]d[eē]t[aā]j|charger|adapter|kabel|cable|\bdock\b|kontrolier|controller|pult|toneris|toner|"
+                       r"kasetne|cartridge|tinte|\bink\b|papīrs|paper|sienas kronšt|wall mount|kronšteins|tālvadības|remote", re.I)
+
+
 def sub_of(*texts):
     t = " ".join(x for x in texts if x)
+    name = texts[0] if texts else ""
+    acc = bool(ACCESSORY.search(name or t))
     for k, _, rx in SUB_RX:
+        if k in DEVICES and acc:
+            continue
         if rx.search(t):
             return k
     return None
