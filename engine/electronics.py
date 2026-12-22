@@ -500,6 +500,30 @@ def apply(folder):
     build(pj)
 
 
+def history(rows, day):
+    """data/elektronika/history.json: {id: [[date, lowest price], ...]}, a new point only when the lowest price changes.
+    Kept for parts still listed, at most 120 changes each; the page draws it as steps up to today."""
+    path = os.path.join(EDATA, "history.json")
+    try:
+        hist = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        hist = {}
+    live = {}
+    for r in rows:
+        lo = round(min(o["price"] for o in r["offers"]), 2)
+        h = hist.get(r["id"]) or []
+        if h and h[-1][0] == day:
+            h[-1][1] = lo  # the day's latest reading wins
+            if len(h) > 1 and h[-2][1] == lo:
+                h.pop()
+        elif not h or h[-1][1] != lo:
+            h.append([day, lo])
+        live[r["id"]] = h[-120:]
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(live, f, ensure_ascii=False, separators=(",", ":"))
+    return live
+
+
 def build(pj=None):
     """data/elektronika/list.json: what the page shows (one row per part, cheapest first within it)."""
     pj = pj or load()
@@ -513,6 +537,7 @@ def build(pj=None):
         if p["sub"] == "televizori" and re.search(r"soundbar|ska[nņ]as josla|ska[lļ]ru", p["name"], re.I):
             p["sub"] = "skalruni"
         rows.append(dict(id=p["id"], brand=p["brand"], name=p["name"], sub=p["sub"], mpn=p["mpn"], image=p.get("image", ""),
+                         **({"ean": p["eans"][0]} if p.get("eans") else {}),
                          offers=[dict(shop=o["shop"], price=o["price"], url=o["url"], stock=o.get("stock"), m=o.get("match", "B")) for o in offers]))
     owners = lambda r: len({Q.owner(o["shop"]) for o in r["offers"]})
     rows.sort(key=lambda r: (-owners(r), r["sub"], r["brand"], r["name"]))
@@ -522,6 +547,7 @@ def build(pj=None):
         c = per_sub.setdefault(r["sub"], [0, 0])
         c[0] += owners(r) > 1
         c[1] += 1
+    history(rows, (pj.get("updated") or TODAY)[:10])
     out = dict(updated=pj.get("updated", ""), subs=SUB_NAMES, products=rows)
     with open(os.path.join(EDATA, "list.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
