@@ -520,7 +520,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-lang]');if
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
 // ---------- data
-let P=[],SHOPS={},SHOPLIST=[],HIST={},META={updated:''},DEMO=false,DRAFT=false;
+let P=[],SHOPS={},SHOPLIST=[],HIST={},META={updated:''},DEMO=false,DRAFT=false,PARTIAL=false;
 let IDX={P:null,m:null};const byId=id=>{if(IDX.P!==P||IDX.n!==P.length)IDX={P,n:P.length,m:new Map(P.map(p=>[p.id,p]))};return IDX.m.get(id)};
 const shopOf=o=>SHOPS[o.shop]||{name:o.shop,delivery:{},affiliate:{},promo:{}};
 function promoOf(shop){const pr=shop.promo||{};if(!pr.code)return null;if(pr.expires&&pr.expires<today)return null;return pr}
@@ -978,13 +978,20 @@ async function loadList(stale){let cache=null;try{cache=await caches.open('kaapa
 async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].reduce((a,c)=>a+c.charCodeAt(0),0)%64).padStart(2,'0');
  const part=PARTS[k]||(PARTS[k]=getJSON('data/d/'+k+'.json').catch(e=>{delete PARTS[k];throw e}));const f=(await part)[p.id];if(f){p.offers=f.offers;p.eans=f.eans}p._full=true}
 (async()=>{
- try{const [pj,sj]=await Promise.all([loadList(true),getJSON('data/shops.json')]);
+ // a small first screen (data/first.json, the most compared items) shows at once while the full list loads or unpacks
+ let FULL=null;
+ try{const fullP=loadList(true),shopsP=getJSON('data/shops.json');
+  const firstP=(async()=>{try{const d=await getJSON('data/first.json');return d&&d.k===2?listOf(d):null}catch(e){return null}})();
+  const won=await Promise.race([fullP.then(x=>({x,full:1})),firstP.then(x=>x?{x}:fullP.then(y=>({x:y,full:1})))]);
+  const sj=await shopsP;if(!won.full){PARTIAL=true;FULL=fullP}const pj=won.x;
   P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;SHOPLIST=sj.shops;SHOPLIST.forEach(s=>SHOPS[s.id]=s);
  }catch(e){$('#stamp').textContent='Cenas neizdevās ielādēt. Lūdzu, pārlādē lapu.';$('#grid').innerHTML='<div class="empty"><b>Cenas neizdevās ielādēt</b>Lūdzu, pārlādē lapu.</div>';return}
  const draft=LS.get('kaapa-promo-draft');if(draft&&draft.shops){DRAFT=true;draft.shops.forEach(d=>{if(SHOPS[d.id])SHOPS[d.id]=Object.assign({},SHOPS[d.id],{promo:d.promo,affiliate:d.affiliate,delivery:d.delivery})})}
  if(location.hash==='#promo-demo')applyDemo();
- if(C&&C.pref){const s=LS.get('kaapa-data');if(s){D.fav=(s.fav||[]).filter(byId);D.alerts=(s.alerts||[]).filter(a=>byId(a.id));if(s.hist)D.hist={q:(s.hist.q||[]).slice(-20),v:(s.hist.v||[]).filter(byId).slice(-40)}}}
+ const loadSaved=()=>{if(C&&C.pref){const s=LS.get('kaapa-data');if(s){D.fav=(s.fav||[]).filter(byId);D.alerts=(s.alerts||[]).filter(a=>byId(a.id));if(s.hist)D.hist={q:(s.hist.q||[]).slice(-20),v:(s.hist.v||[]).filter(byId).slice(-40)}}}};
+ if(!PARTIAL)loadSaved();/* with the first screen only, saved items outside it would look gone: wait for the full list */
  window.setStamp=()=>{
+ if(PARTIAL){$('#stamp').textContent=LANG==='lv'?'Ielādējam visas preces un cenas…':'Loading all products and prices…';return[P.length,0]}
  const nShops=new Set(P.flatMap(p=>p.offers.map(o=>o.shop))).size,nOff=P.reduce((n,p)=>n+p.offers.length,0);
  const bt=META.built?new Date(META.built):null,hm=bt&&!isNaN(bt)?' '+bt.toLocaleTimeString('lv-LV',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Riga'}):'';
  const upd=META.updated?fmtD(pd(META.updated))+hm:'';
@@ -1011,9 +1018,11 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
  {const shopNames=SHOPLIST.filter(s=>P.some(p=>p.offers.some(o=>o.shop===s.id))).map(x=>x.name),brands=count(P,p=>p.brand).slice(0,18).map(x=>x[0]);const items=[];const n=Math.max(shopNames.length,brands.length);for(let i=0;i<n;i++){if(shopNames[i])items.push(`<span class="it s">${esc(shopNames[i])}</span>`);if(brands[i])items.push(`<span class="it">${esc(brands[i])}</span>`)}
   const set=`<div class="set">${items.join('')}</div>`;$('#ticker').innerHTML=set+set;$('#ticker').style.setProperty('--dur',Math.max(40,items.length*2.4)+'s')}
  {const el=$('#stamp'),txt=el.textContent,m=txt.match(/^[\d\s\u00a0.,]*\d/);if(m&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const N=P.length,t0=performance.now(),rest=txt.slice(m[0].length);const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString(LANG==='lv'?'lv-LV':'en-GB')+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
+ const renderShops=()=>{
  const LIVE=SHOPLIST.filter(s=>P.some(p=>p.offers.some(o=>o.shop===s.id))),nOf=id=>P.filter(p=>p.offers.some(o=>o.shop===id)).length;
  {const n=LIVE.length;$('#shopsh').textContent=LANG==='lv'?`${n} ${n%10===1&&n%100!==11?'veikals':'veikali'} ar aktuālām cenām`:`${n} shop${n===1?'':'s'} with live prices`}
  $('#sgrid').innerHTML=LIVE.sort((a,b)=>nOf(b.id)-nOf(a.id)).map(s=>{const k=nOf(s.id);return`<div><b>${esc(s.name)}</b><span class="st live">${LANG==='lv'?`${k.toLocaleString('lv-LV')} ${k%10===1&&k%100!==11?'prece':'preces'}`:`${k.toLocaleString('en-GB')} product${k===1?'':'s'}`}</span><p>${esc(s.note)}</p>${s.where?`<small>${esc(s.where)}</small>`:''}</div>`}).join('');
+ };if(!PARTIAL)renderShops();
  SUGG=shuffle(POOL);renderQuick();
  renderDeals();all();route();setTimeout(renderForYou,50);
  if(!C)renderConsent(false);
@@ -1022,6 +1031,8 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
    if(todo.length)later(step);else if(ok.length>=5){SUGG=ok;renderQuick()}};later(step)}
  getJSON('data/history.json').then(h=>{HIST=h||{};if($('#pd').open&&byId(cur))openProduct(cur)}).catch(()=>{});
  setTimeout(()=>liveCheck(true),1200);
+ if(FULL)FULL.then(pj=>{P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;PARTIAL=false;FULL=null;loadSaved();counts();setStamp();renderShops();renderDeals();all(true);
+   if($('#pd').open&&byId(cur))openProduct(cur)}).catch(()=>{$('#stamp').textContent=LANG==='lv'?'Visas cenas neizdevās ielādēt. Lūdzu, pārlādē lapu.':'Could not load all prices. Please reload the page.'});
  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/kaapa\.lv$|github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 })();
 }

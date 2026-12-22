@@ -400,6 +400,15 @@ def eur(v):
     return f"{v:.2f}".replace(".", ",") + "\u00a0€"
 
 
+def first_screen(prods, n=600, women=220):
+    """The most compared products (most shops first), with women's clothing given its own share."""
+    rank = sorted((q for q in prods if q.get("image")), key=lambda q: (-len({o.get("shop") for o in q.get("offers", [])}), -len(q.get("offers", [])), q["id"]))
+    wom = [q for q in rank if q.get("gender") == "women" and q.get("cat") in ("apparel", "jacket", "jeans")][:women]
+    seen = {q["id"] for q in wom}
+    rest = [q for q in rank if q["id"] not in seen][:n - len(wom)]
+    return rest + wom
+
+
 def write_site(products, updated):
     """Everything built from the data: product and brand pages, live numbers (stats.json), checks, sitemap, RSS, price drops."""
     os.makedirs(os.path.join(ROOT, "p"), exist_ok=True)
@@ -613,6 +622,10 @@ def write_lists(live, updated):
         prods.append(q)
     with open(lp, "w", encoding="utf-8") as f:
         json.dump(listpack.pack(prods, updated=updated, built=BUILT), f, ensure_ascii=False, separators=(",", ":"))
+    # first screen for first-time visitors: the most compared products, small enough to arrive in a second (data/first.json)
+    first = first_screen(prods)
+    with open(os.path.join(DATA, "first.json"), "w", encoding="utf-8") as f:
+        json.dump(listpack.pack(first, updated=updated, built=BUILT, first=True), f, ensure_ascii=False, separators=(",", ":"))
     # changes of the last 3 days
     since = (__import__("datetime").datetime.fromisoformat(BUILT) - timedelta(days=3)).isoformat(timespec="seconds")
     dp = os.path.join(DATA, "delta.json")
