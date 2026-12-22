@@ -32,6 +32,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 EDATA = os.path.join(ROOT, "data", "elektronika")
 TODAY = date.today().isoformat()
 STALE_DAYS = 14
+NO_RESET = {"euronics": "2026-12-22"}  # forget "no price" marks made before Euronics pages could be read
 DISCOVERY_SHARE = 0.35  # at most this part of a run on a cached shop sitemap
 REFRESH_SHARE = 0.4
 
@@ -341,6 +342,8 @@ def read_shop(shop, items, state, results, stats):
     if not polite.ok:
         return
     st = state.setdefault(shop, {"no": {}})
+    if shop in NO_RESET and st.get("no_reset") != NO_RESET[shop]:  # pages marked "no price" by a reader bug since fixed
+        st["no"], st["no_reset"] = {}, NO_RESET[shop]
     cutoff = (date.today() - timedelta(days=30)).isoformat()
     st["no"] = {u: d for u, d in st["no"].items() if d >= cutoff}
     known = sorted(((k, o) for k, it in items.items() for o in it["offers"] if o["shop"] == shop), key=lambda x: x[1].get("checked") or "")
@@ -420,11 +423,17 @@ def apply(folder):
     pj = load()
     items = items_of(pj)
     ean_key = {e: k for k, it in items.items() for e in it.get("eans") or []}
-    stats, state = {}, {}
+    # Two workflows read electronics (the daily job and the quick pass) and may save in either order: keep every shop's
+    # last numbers and memory, and take a shop's from a read only if that read actually read the shop.
+    stats = dict(pj.get("reader") or {})
+    sp = os.path.join(EDATA, "reader-state.json")
+    state = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
     for path in sorted(glob.glob(os.path.join(folder, "**", "*.ejson"), recursive=True)):
         d = json.load(open(path, encoding="utf-8"))
-        stats.update(d.get("stats", {}))
-        state.update(d.get("state", {}))
+        for shop, sv in d.get("stats", {}).items():
+            stats[shop] = sv
+            if shop in d.get("state", {}):
+                state[shop] = d["state"][shop]
         for x in d["results"]:
             key = x["key"]
             if x["k"] == "offer":
