@@ -99,7 +99,7 @@ BRANDS["coolermaster"] = "Cooler Master"
 # The electronics shops. Product addresses come from the shop's sitemap where it has one; otherwise from its category
 # pages (seeds: category links on the home page whose address names a part we cover).
 ESHOPS = {
-    "m79":      dict(base="https://www.m79.lv", sitemaps=["https://www.m79.lv/sitemap.xml"], child=r"products",
+    "m79":      dict(base="https://www.m79.lv", sitemaps=["https://www.m79.lv/sitemap.xml"], child=r"products", mpn_url=r"/p/products/\d+/[^/]+/[^/]+/([^/?#]+)$",
                      product=r"^https://www\.m79\.lv/[^?#]+$"),
     "euronics": dict(base="https://www.euronics.lv", sitemaps=["https://www.euronics.lv/sitemap.xml"], child=r"type=Product",
                      product=r"^https://www\.euronics\.lv/(?!en/|ru/)[^?#]+$", cache_urls=True),
@@ -164,15 +164,23 @@ def sub_of(*texts):
 MPN_RXS = [re.compile(p, re.I) for p in (
     r'"mpn"\s*:\s*"([^"]{4,40})"',
     r"BrandPartCode\s*[-:]\s*([A-Z0-9][A-Z0-9./_-]{3,39})",
-    r"(?:Ražotāja kods|Ražotāja preces kods|Ražotāja numurs|Manufacturer (?:part )?(?:code|number)|Part number|MPN|Product code|Preces kods|Kods)"
+    # Only labels that name the maker's code. Plain "Kods"/"Preces kods" on shop pages are promo or shop codes
+    # (M79 shows "Kods: HABALV22" on every page, which once glued 100+ different products together).
+    r"(?:Ražotāja kods|Ražotāja preces kods|Ražotāja numurs|Manufacturer (?:part )?(?:code|number)|Part number|MPN)"
     r"\s*[:\-]?\s*(?:</[^>]+>\s*<[^>]+>\s*)?([A-Z0-9][A-Z0-9./_-]{3,39})",
 )]
 
 
-def page_mpn(html, r):
+def page_mpn(html, r, url="", shop=""):
     for v in (r.get("mpn"),):
         if norm_mpn(v):
             return str(v).strip()
+    rx = ESHOPS.get(shop, {}).get("mpn_url")
+    if rx and url:
+        m = re.search(rx, url)
+        v = urllib.parse.unquote_plus(m.group(1)) if m else ""
+        if norm_mpn(v):
+            return v.strip()
     if isinstance(html, str):
         for rx in MPN_RXS:
             for m in rx.finditer(html):
@@ -189,7 +197,7 @@ def describe(html, r, url, shop=""):
     sub = sub_of(r.get("name"), r.get("crumbs"), url.replace("-", " "))
     if not sub:
         return None, "not a part we cover"
-    mpn = page_mpn(html, r)
+    mpn = page_mpn(html, r, url, shop)
     label = ESHOPS.get(shop, {}).get("mpn_label")
     if label and isinstance(html, str):
         m = re.search(re.escape(label) + r"\s*</t[hd]>\s*<td[^>]*>\s*([A-Za-z0-9][A-Za-z0-9./_-]{3,39})\s*<", html)
@@ -419,6 +427,16 @@ def read(out):
     print(f"electronics: {len(results)} results; {json.dumps(stats)}")
 
 
+def junk_mpns(products):
+    """Codes that several brands share are shop or promo codes, not maker part numbers."""
+    brands = {}
+    for p in products:
+        n = norm_mpn(p.get("mpn"))
+        if n:
+            brands.setdefault(n, set()).add(p.get("brand"))
+    return {n for n, b in brands.items() if len(b) >= 3}
+
+
 def apply(folder):
     pj = load()
     items = items_of(pj)
@@ -462,6 +480,10 @@ def apply(folder):
                             o["gone"] = True
                         else:
                             o.update(price=x["price"], stock=x.get("stock"), checked=TODAY)
+    junk = junk_mpns(items.values())
+    for k in [k for k, p in items.items() if norm_mpn(p.get("mpn")) in junk or len(p["offers"]) > 3 * len({o["shop"] for o in p["offers"]})]:
+        R.log("electronics", f"dropped glued-together part {k} ({len(items[k]['offers'])} offers); its pages are read again")
+        del items[k]
     cutoff = (date.today() - timedelta(days=STALE_DAYS)).isoformat()
     for p in items.values():
         p["offers"] = [o for o in p["offers"] if not o.get("gone") and (o.get("checked") or "") >= cutoff and o.get("price")]
