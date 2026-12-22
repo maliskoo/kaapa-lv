@@ -97,6 +97,33 @@ dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 .orow .st{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:-2px}
 .eshx{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:38px;height:38px;border-radius:50%;border:0;background:#eef2f8;font-size:20px;cursor:pointer;z-index:2}
 .esnote{font-size:12px;color:var(--mute);margin:14px 0 0}
+.eproof{margin:16px 0 0;border-radius:20px;background:linear-gradient(135deg,#0B1220,#14284f);color:#dbe7ff;padding:14px 16px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px;align-items:center}
+.eproof .ok{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:#46e39a;color:#0B1220;display:grid;place-items:center;font-weight:900;font-size:17px}
+.eproof b{color:#fff;font-size:14px}
+.eproof span{font-size:12.5px;line-height:1.45}
+.eproof code{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:#9cc4ff}
+.orow .mt{font-size:11px;font-weight:700;color:#1d8a5a;background:#e6f7ef;border-radius:999px;padding:3px 8px;justify-self:start;grid-column:1/-1;margin-top:-2px}
+.ehist{margin:16px 0 0;border-radius:20px;background:#f3f6fc;padding:14px 16px}
+.ehist p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.ehist svg{display:block;width:calc(100% - 6px);height:96px;overflow:visible}
+.ehist .ax{display:flex;justify-content:space-between;font-size:11px;color:#7a8396;margin-top:4px}
+.ealert{margin:16px 0 0;border-radius:20px;border:1.5px solid #d6e3fb;padding:14px 16px}
+.ealert label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.ealert .row{display:flex;gap:8px}
+.ealert input{flex:1;min-width:0;font:600 16px "Inter Tight",sans-serif;border:1.5px solid #d6e3fb;border-radius:999px;padding:10px 14px}
+.ealert button{border:0;border-radius:999px;background:var(--car);color:#fff;font:700 14px "Inter Tight",sans-serif;padding:10px 16px;cursor:pointer}
+.ealert button.off{background:#e9eef7;color:var(--tink)}
+.ealert small{display:block;margin-top:8px;font-size:12px;color:var(--mute)}
+.ebell{border:1.5px solid #d6e3fb;background:#fff;border-radius:999px;padding:9px 14px;font:700 14px "Inter Tight",sans-serif;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ebell i{font-style:normal;min-width:20px;height:20px;border-radius:10px;background:var(--car);color:#fff;font-size:11px;display:inline-grid;place-items:center;padding:0 5px}
+.ebell i:empty{display:none}
+.ebell i.hit{background:#1d8a5a}
+.alrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px;border-radius:16px;background:#f3f6fc;margin-bottom:8px}
+.alrow button.op{all:unset;cursor:pointer;font-weight:700;font-size:14px;line-height:1.3}
+.alrow small{grid-column:1;font-size:12px;color:var(--mute)}
+.alrow .pl{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:#e9eef7;color:var(--tink);justify-self:start}
+.alrow .pl.ok{background:#e6f7ef;color:#1d8a5a}
+.alrow .rm{grid-column:2;grid-row:1/span 3;border:0;background:#fff;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;color:var(--tink)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--mid);color:#fff;font-weight:600;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(11,18,32,.35);transition:.35s cubic-bezier(.32,.72,0,1);z-index:50;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){.esave{font-size:11px;padding:6px 8px;left:8px;top:8px}.ec{border-radius:20px}.egrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.eb{padding:10px 11px 12px}.epr strong{font-size:16px}.estats div{min-width:0;flex:1 1 40%}.sbox kbd{display:none}.eshh{grid-template-columns:90px minmax(0,1fr)}}
@@ -118,7 +145,8 @@ dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 .eadd{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid #d6e3fb;background:rgba(255,255,255,.92);color:var(--tink);font:700 18px/1 "Inter Tight",sans-serif;cursor:pointer;display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.25s cubic-bezier(.32,.72,0,1);z-index:2}
 .ec:hover .eadd,.ec:focus-within .eadd,.eadd.on{opacity:1;transform:none}
 .eadd.on{background:var(--car);border-color:var(--car);color:#fff}
-.eadd.big{position:static;float:right;opacity:1;transform:none;width:auto;height:auto;border-radius:999px;padding:8px 14px;font-size:14px}
+.ehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 6px}.ehead h3{margin:0!important}
+.eadd.big{position:static;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:2px;opacity:1;transform:none;width:auto;height:auto;border-radius:999px;padding:8px 14px;font-size:14px}
 .eadd.big::after{content:" komplektam";font-weight:600}
 @media(hover:none){.eadd{opacity:1;transform:none}}
 .etray{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);display:flex;align-items:center;gap:12px;border:0;cursor:pointer;background:var(--mid);color:#fff;padding:10px 10px 10px 18px;border-radius:999px;box-shadow:0 14px 40px rgba(11,18,32,.45);font:600 14px/1 "Inter Tight",sans-serif;z-index:40;transition:transform .45s cubic-bezier(.32,.72,0,1);max-width:calc(100vw - 24px)}
@@ -184,6 +212,7 @@ dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 <select id="ebrand" aria-label="Zīmols"><option value="">Visi zīmoli</option></select>
 <select id="esort" aria-label="Kārtot"><option value="cmp">Vispirms salīdzināmās</option><option value="diff">Lielākais ietaupījums</option><option value="cheap">Lētākās vispirms</option><option value="dear">Dārgākās vispirms</option></select>
 <label class="tgl">Tikai vairākos veikalos<input type="checkbox" id="eonly"></label>
+<button class="ebell" id="ebell" type="button" aria-label="Cenu brīdinājumi">🔔 Brīdinājumi <i id="nbell"></i></button>
 </div>
 <div class="estamp" id="estamp" aria-live="polite"></div>
 <div class="egrid" id="egrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
@@ -235,6 +264,24 @@ const norm=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u0
 const icon=(k,c="")=>`<svg viewBox="0 0 24 24" class="${c}" aria-hidden="true">${I[k]||I.all}</svg>`;
 let B=new Set(),byId=new Map();try{B=new Set(JSON.parse(localStorage.getItem("kaapa-build")||"[]"))}catch(e){}
 const saveB=()=>{try{localStorage.setItem("kaapa-build",JSON.stringify([...B]))}catch(e){}};
+let A=[],H={};try{A=JSON.parse(localStorage.getItem("kaapa-ealerts")||"[]")}catch(e){}
+const saveA=()=>{try{localStorage.setItem("kaapa-ealerts",JSON.stringify(A))}catch(e){}bell()};
+function bell(){const n=$("#nbell");if(!n)return;const live=A.filter(a=>byId.has(a.id)),hit=live.filter(a=>lo(byId.get(a.id))<=a.t).length;n.textContent=live.length?(hit?hit+"!":live.length):"";n.classList.toggle("hit",!!hit)}
+const fd=s=>{const[y,m,d]=s.split("-");return`${+d}.${+m}.`};
+function histBox(p){const h=(H[p.id]||[]).slice(),now=lo(p),today=new Date().toISOString().slice(0,10);
+ if(!h.length)return`<div class="ehist"><p>Cenu vēsturi sākam pierakstīt šodien: kaapa katru dienu atzīmē zemāko cenu.</p></div>`;
+ if(h.length<2)return`<div class="ehist"><p>Kopš ${fd(h[0][0])} zemākā cena nav mainījusies: <b>${eur(h[0][1])}</b>. Līkne parādīsies, tiklīdz cena mainīsies.</p></div>`;
+ if(h[h.length-1][0]!==today)h.push([today,h[h.length-1][1]]);
+ const t=s=>new Date(s+"T12:00:00").getTime(),x0=t(h[0][0]),x1=Math.max(t(h[h.length-1][0]),x0+864e5),ps=h.map(q=>q[1]),mn=Math.min(...ps),mx=Math.max(...ps),r=mx-mn||1;
+ const X=s=>(t(s)-x0)/(x1-x0)*300,Y=v=>84-(v-mn)/r*72;let d=`M0 ${Y(h[0][1]).toFixed(1)}`;
+ for(let i=1;i<h.length;i++)d+=`H${X(h[i][0]).toFixed(1)}V${Y(h[i][1]).toFixed(1)}`;
+ const low=Math.min(...ps),note=now<=low+0.005?"Šobrīd zemākā cena, kopš sekojam.":`Zemākā bija ${eur(low)}, tagad ${eur(now)}.`;
+ return`<div class="ehist"><p><b>Cenu vēsture.</b> ${note}</p><svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-label="Zemākās cenas līkne"><path d="${d}H300" fill="none" stroke="var(--car)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="300" cy="${Y(h[h.length-1][1]).toFixed(1)}" r="4" fill="var(--car)" stroke="#fff" stroke-width="2"/></svg><div class="ax"><span>${fd(h[0][0])}</span><span>${eur(mn)} – ${eur(mx)}</span><span>šodien</span></div></div>`}
+function alertBox(p){const a=A.find(x=>x.id===p.id),now=lo(p),sug=Math.floor(now*0.95);
+ return`<form class="ealert" id="eaf" data-id="${esc(p.id)}"><label for="eat">${a?"🔔 Sekojam šai cenai":"🔔 Paziņot, kad cena nokrītas zem"}</label><div class="row"><input id="eat" type="number" inputmode="decimal" min="1" step="0.01" value="${a?a.t:sug}" aria-label="Mērķa cena eiro"><button type="submit">${a?"Atjaunot":"Sekot"}</button>${a?'<button type="button" class="off" data-unal="'+esc(p.id)+'">Dzēst</button>':""}</div><small>Pārbaudām katru reizi, kad atver kaapa elektroniku šajā ierīcē; sasniegtās cenas redzēsi pogā „Brīdinājumi”. Nekādu e-pastu, nekādas reģistrācijas.</small></form>`}
+function alertSheet(){const live=A.filter(a=>byId.has(a.id));
+ $("#eshc").innerHTML=`<div class="eshb" style="padding-top:22px"><h2 id="esht" style="font:800 20px/1.2 Unbounded,sans-serif;margin:0 0 12px">Cenu brīdinājumi</h2>${live.length?live.map(a=>{const p=byId.get(a.id),n=lo(p),ok=n<=a.t;return`<div class="alrow"><button class="op" data-open="${esc(a.id)}">${esc(p.name)}</button><small>Zem ${eur(a.t)}, tagad ${eur(n)}</small><span class="pl${ok?" ok":""}">${ok?"Cena sasniegta":"Sekojam"}</span><button class="rm" data-unal="${esc(a.id)}">Dzēst</button></div>`}).join(""):'<p class="esnote">Atver detaļu un ieslēdz brīdinājumu, lai tai sekotu šeit.</p>'}</div>`;
+ const d=$("#esh");if(!d.open)d.showModal?d.showModal():d.setAttribute("open","")}
 function tray(){const t=$("#etray");if(!t)return;const it=[...B].map(id=>byId.get(id)).filter(Boolean);
  if(!it.length){t.classList.remove("on");return}
  const sum=it.reduce((a,p)=>a+lo(p),0);
@@ -366,15 +413,24 @@ $("#emore").addEventListener("click",()=>{more();$("#emore").blur()});
 function open(i){const p=L[i];if(!p)return;const h=hi(p),n=shops(p);
  $("#eshc").innerHTML=`<div class="eshh"><div class="eimg">${p.image?`<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">${icon(p.sub,"ph0 alt")}`:icon(p.sub,"ph0")}</div>
  <div><small>${esc(p.brand)}, ${esc(SUBS[p.sub]||"")}</small><h2 id="esht">${esc(p.name)}</h2>${p.mpn?`<button class="ecode" data-code="${esc(p.mpn)}" title="Kopēt ražotāja kodu">${esc(p.mpn)}</button>`:""}</div></div>
- <div class="eshb"><button class="eadd big${B.has(p.id)?" on":""}" data-add="${esc(p.id)}" aria-pressed="${B.has(p.id)}">${B.has(p.id)?"✓":"+"}</button><h3>${n>1?`Cenas ${n} veikalos`:"Cena"}</h3>${p.offers.map(o=>`<a class="orow" href="${esc(o.url)}" target="_blank" rel="nofollow sponsored noopener"><span class="sn">${esc(SH[o.shop]||o.shop)}</span><em>${eur(o.price)}</em><span class="go">Uz veikalu</span><span class="bar"><i data-w="${Math.round(100*o.price/h)}"></i></span>${o.stock===false?'<span class="st">Nav noliktavā</span>':""}</a>`).join("")}
+ <div class="eshb"><div class="ehead"><h3>${n>1?`Cenas ${n} veikalos`:"Cena"}</h3><button class="eadd big${B.has(p.id)?" on":""}" data-add="${esc(p.id)}" aria-pressed="${B.has(p.id)}">${B.has(p.id)?"✓":"+"}</button></div>${p.offers.map(o=>`<a class="orow" href="${esc(o.url)}" target="_blank" rel="nofollow sponsored noopener"><span class="sn">${esc(SH[o.shop]||o.shop)}</span><em>${eur(o.price)}</em><span class="go">Uz veikalu</span><span class="bar"><i data-w="${Math.round(100*o.price/h)}"></i></span>${n>1?`<span class="mt">✓ ${o.m==="A"?"svītrkods sakrīt":"ražotāja kods sakrīt"}</span>`:""}${o.stock===false?'<span class="st">Nav noliktavā</span>':""}</a>`).join("")}
  ${n>1&&h-lo(p)>=0.5?`<p class="esnote">Izvēloties lētāko veikalu, ietaupi <b>${eur(h-lo(p))}</b>.</p>`:""}
- <p class="esnote">Salīdzinām tikai to pašu detaļu: pēc ražotāja koda vai svītrkoda, nekad tikai pēc nosaukuma. Cena veikalā norēķinu brīdī var atšķirties.</p></div>`;
- const d=$("#esh");d.showModal?d.showModal():d.setAttribute("open","");
+ ${n>1?`<div class="eproof"><span class="ok">✓</span><b>Tā pati prece visos ${n} veikalos</b><span>${p.mpn?`Ražotāja kods <code>${esc(p.mpn)}</code>`:""}${p.mpn&&p.ean?", ":""}${p.ean?`svītrkods <code>${esc(p.ean)}</code>`:""}. Salīdzinām tikai pēc koda, nekad pēc līdzīga nosaukuma, tāpēc krāsa un versija ir tieši tā pati.</span></div>`:""}
+ ${histBox(p)}${alertBox(p)}
+ <p class="esnote">Cena veikalā norēķinu brīdī var atšķirties. Piegādes cena nav ieskaitīta.</p></div>`;
+ const d=$("#esh");if(!d.open)d.showModal?d.showModal():d.setAttribute("open","");d.scrollTop=0;
  requestAnimationFrame(()=>requestAnimationFrame(()=>d.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w+"%")))}
 $("#eshx").addEventListener("click",()=>$("#esh").close());
 $("#esh").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 /* copy code */
 let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1800)}
+document.addEventListener("submit",e=>{const f=e.target.closest("#eaf");if(!f)return;e.preventDefault();const v=parseFloat(String($("#eat").value).replace(",","."));
+ if(!(v>0)){toast("Ievadi cenu eiro");return}const id=f.dataset.id;A=A.filter(a=>a.id!==id);A.push({id,t:Math.round(v*100)/100,ts:Date.now()});saveA();
+ const p=byId.get(id);f.outerHTML=alertBox(p);toast(lo(p)<=v?"Cena jau ir zem šīs summas":"Sekojam: paziņosim pogā „Brīdinājumi”")});
+document.addEventListener("click",e=>{const un=e.target.closest("[data-unal]");if(un){e.preventDefault();e.stopPropagation();const id=un.dataset.unal;A=A.filter(a=>a.id!==id);saveA();
+  const f=$("#eaf");if(f&&f.dataset.id===id)f.outerHTML=alertBox(byId.get(id));else alertSheet();toast("Brīdinājums dzēsts");return}
+ const op=e.target.closest("[data-open]");if(op){const i=L.findIndex(p=>p.id===op.dataset.open);if(i>=0)open(i);else{const p=byId.get(op.dataset.open);if(p){L.push(p);open(L.length-1)}}return}
+ if(e.target.closest("#ebell")){alertSheet();return}},true);
 document.addEventListener("click",e=>{const ad=e.target.closest("[data-add]");if(ad){e.stopPropagation();const id=ad.dataset.add,on=!B.has(id);on?B.add(id):B.delete(id);saveB();
   document.querySelectorAll(`[data-add="${CSS.escape(id)}"]`).forEach(x=>{x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);x.textContent=on?"✓":"+"});tray();if(on)toast("Pievienots tavam komplektam");return}
  const rm=e.target.closest("[data-rm]");if(rm){B.delete(rm.dataset.rm);saveB();tray();document.querySelectorAll(`[data-add="${CSS.escape(rm.dataset.rm)}"]`).forEach(x=>{x.classList.remove("on");x.textContent="+"});B.size?buildSheet():$("#esh").close();return}
@@ -402,7 +458,9 @@ function stats(d){const nShops=new Set(P.flatMap(p=>p.offers.map(o=>o.shop))).si
 fetch("data/elektronika/list.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
  P=(d&&d.products||[]).filter(p=>p.offers&&p.offers.length).map(p=>(p.offers.sort((a,b)=>a.price-b.price),p));
  {const br={};P.forEach(p=>{const k=(p.mpn||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(k)(br[k]=br[k]||new Set).add(p.brand)});P=P.filter(p=>{const k=(p.mpn||"").toUpperCase().replace(/[^A-Z0-9]/g,"");return !k||br[k].size<3})}
- byId=new Map(P.map(p=>[p.id,p]));[...B].forEach(id=>{if(!byId.has(id))B.delete(id)});tray();
+ byId=new Map(P.map(p=>[p.id,p]));[...B].forEach(id=>{if(!byId.has(id))B.delete(id)});tray();bell();
+ {const hit=A.filter(a=>byId.has(a.id)&&lo(byId.get(a.id))<=a.t).length;if(hit)setTimeout(()=>toast(hit>1?`${hit} brīdinājumi: cena sasniegta`:"Brīdinājums: cena sasniegta"),900)}
+ fetch("data/elektronika/history.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(h=>{H=h||{}});
  if(!P.length){$("#egrid").innerHTML="";$("#eempty").hidden=false;$(".tools").hidden=true;$("#rail").hidden=true;return}
  window.__upd=d&&d.updated;render()})
 })();
