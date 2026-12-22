@@ -209,6 +209,8 @@ def _q(u):
 
 
 def parse(html, url):
+    if isinstance(html, str) and "ld&#" in html:  # Euronics writes type="application/ld&#x2B;json" (an HTML-encoded "+")
+        html = re.sub(r"ld&#(?:x2[bB]|0*43);json", "ld+json", html)
     r = R.parse_page(html, url, "electronics")
     if not r and isinstance(html, str) and '"@id"' in html and "ld+json" in html:
         r = R.parse_page(_inline_refs(html), url, "electronics")
