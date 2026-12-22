@@ -3,72 +3,231 @@
 <meta name="description" content="Salīdzini datoru komponenšu un elektronikas aksesuāru cenas Latvijas interneta veikalos. Tā pati detaļa pēc ražotāja koda vai svītrkoda, lētākā cena pirmā.">
 <link rel="canonical" href="https://kaapa.lv/elektronika.html"><meta property="og:image" content="https://kaapa.lv/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="pages.css?v=8">
-<style>:root{--car:light-dark(#1F6BDB,#5B9BFF);--tint:light-dark(#E8F0FD,#0e1f3d);--tink:light-dark(#154EA6,#B5D4F4)}
-.ph{background:radial-gradient(900px 480px at 82% 10%,rgba(47,128,255,.55),rgba(47,128,255,0) 62%),radial-gradient(700px 400px at 5% 110%,rgba(31,107,219,.35),rgba(31,107,219,0) 60%),#0B1220!important}
-.pf{background:radial-gradient(800px 420px at 15% 0%,rgba(47,128,255,.4),rgba(47,128,255,0) 60%),#0B1220!important}
+<style>:root{--car:#1F6BDB;--car2:#2F80FF;--tint:#E8F0FD;--tink:#154EA6;--mid:#0B1220}
 [hidden]{display:none!important}
-body{margin:0;font:16px/1.6 "Inter Tight",system-ui,sans-serif}.ph{min-height:auto}
-.secsw{--swc:var(--car);position:relative;display:inline-flex;width:auto;max-width:max-content;background:rgba(255,255,255,.16);border-radius:999px;padding:4px;gap:0;margin:0 0 14px;isolation:isolate}.secsw::before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:var(--x,4px);width:var(--w,0);background:#fff;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.12);transition:left .34s cubic-bezier(.32,.72,0,1),width .34s cubic-bezier(.32,.72,0,1)}.secsw.ready::before{opacity:1}.secsw:not(.ready)::before{opacity:0}.secsw a{position:relative;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;transition:color .3s;-webkit-tap-highlight-color:transparent}.secsw:not(.ready) a[aria-current]{background:#fff}.secsw a[aria-current]{color:var(--swc)}.secsw.noanim::before{transition:none}@media (prefers-reduced-motion:reduce){.secsw::before{transition:none}}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
-.tools input[type=search]{flex:1 1 260px;font:inherit;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.tools select{font:inherit;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.tools label{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);cursor:pointer}
-.tgl input{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .25s}.tgl input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .32s cubic-bezier(.32,.72,0,1)}.tgl input:checked{background:var(--car)}.tgl input:checked::after{transform:translateX(18px)}.tgl input:focus-visible{outline:2px solid var(--car);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.chips button{font:600 14px/1 "Inter Tight",sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--car);border-color:var(--car);color:#fff}.chips small{opacity:.7;margin-left:4px;font-weight:400}
-.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.ec{background:#fff;border:1px solid var(--line);border-radius:26px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.ec .top{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}.ec img{width:72px;height:72px;object-fit:contain;border-radius:18px;background:var(--card);mix-blend-mode:multiply}
-.ec b{display:block;font-weight:700;line-height:1.3}.ec small{color:var(--mute);font-size:13px}.ec .best{font-size:12px;font-weight:600;background:var(--tint);color:var(--tink);border-radius:999px;padding:3px 9px;align-self:flex-start}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;text-decoration:none;color:var(--ink)}.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row em{font-style:normal;font-weight:700}
-.row:first-of-type em{color:var(--car)}.row i{grid-column:1/-1;height:5px;border-radius:3px;background:var(--card);overflow:hidden}.row i::after{content:"";display:block;height:100%;width:var(--w);background:var(--car);opacity:.85}
-.row:not(:first-of-type) i::after{opacity:.35}.diff{font-size:13px;color:var(--mute)}
-.empty{background:var(--card);border-radius:30px;padding:26px;text-align:center}.empty b{font:800 20px/1.2 Unbounded,sans-serif;display:block;margin-bottom:8px}
-.shops{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.shops span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
-.more{display:block;margin:18px auto 0;font:600 15px/1 "Inter Tight",sans-serif;border:0;background:var(--car);color:#fff;border-radius:999px;padding:12px 20px;cursor:pointer}
-@media (prefers-color-scheme:dark){.ec,.chips button,.tools input[type=search],.tools select,.shops span{background:var(--card)}.ec img{mix-blend-mode:normal}}
-</style></head>
-<body><header class="ph"><svg class="hwm" viewBox="-20 -640 1510 700" aria-hidden="true" fill="currentColor"><mask id="hwmm" maskUnits="userSpaceOnUse" x="-100" y="-800" width="3000" height="1000"><rect x="-100" y="-800" width="3000" height="1000" fill="#fff"/><path transform="translate(649 0)" d="M563 0 549 -107Q512 -52 458 -21Q394 17 312 17Q229 17 165.0 -21.0Q101 -59 65.5 -127.5Q30 -196 30 -286Q30 -378 65.5 -446.5Q101 -515 165.0 -552.5Q229 -590 312 -590Q394 -590 458 -553Q511 -522 549 -467L563 -573H801L763 -287L801 0ZM261 -286Q261 -248 276.5 -219.0Q292 -190 320.0 -173.0Q348 -156 384 -156Q421 -156 455.0 -173.0Q489 -190 515.0 -219.0Q541 -248 553 -286Q541 -324 515.0 -353.5Q489 -383 455.0 -400.0Q421 -417 384 -417Q348 -417 320.0 -400.0Q292 -383 276.5 -353.5Q261 -324 261 -286Z" fill="#000" stroke="#000" stroke-width="90" stroke-linejoin="round"/></mask><path d="M563 0 549 -107Q512 -52 458 -21Q394 17 312 17Q229 17 165.0 -21.0Q101 -59 65.5 -127.5Q30 -196 30 -286Q30 -378 65.5 -446.5Q101 -515 165.0 -552.5Q229 -590 312 -590Q394 -590 458 -553Q511 -522 549 -467L563 -573H801L763 -287L801 0ZM261 -286Q261 -248 276.5 -219.0Q292 -190 320.0 -173.0Q348 -156 384 -156Q421 -156 455.0 -173.0Q489 -190 515.0 -219.0Q541 -248 553 -286Q541 -324 515.0 -353.5Q489 -383 455.0 -400.0Q421 -417 384 -417Q348 -417 320.0 -400.0Q292 -383 276.5 -353.5Q261 -324 261 -286Z" mask="url(#hwmm)"/><path transform="translate(649 0)" d="M563 0 549 -107Q512 -52 458 -21Q394 17 312 17Q229 17 165.0 -21.0Q101 -59 65.5 -127.5Q30 -196 30 -286Q30 -378 65.5 -446.5Q101 -515 165.0 -552.5Q229 -590 312 -590Q394 -590 458 -553Q511 -522 549 -467L563 -573H801L763 -287L801 0ZM261 -286Q261 -248 276.5 -219.0Q292 -190 320.0 -173.0Q348 -156 384 -156Q421 -156 455.0 -173.0Q489 -190 515.0 -219.0Q541 -248 553 -286Q541 -324 515.0 -353.5Q489 -383 455.0 -400.0Q421 -417 384 -417Q348 -417 320.0 -400.0Q292 -383 276.5 -353.5Q261 -324 261 -286Z"/></svg><div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="./">Sākums</a><a href="elektronika.html" aria-current="page">Elektronika</a><a href="about.html">Par kaapa</a></nav></div>
+body{margin:0;font:16px/1.6 "Inter Tight",system-ui,sans-serif}
+.ph{background:radial-gradient(900px 480px at 82% 10%,rgba(47,128,255,.55),rgba(47,128,255,0) 62%),radial-gradient(700px 400px at 5% 110%,rgba(31,107,219,.35),rgba(31,107,219,0) 60%),#0B1220!important;min-height:auto!important}
+.pf{background:radial-gradient(800px 420px at 15% 0%,rgba(47,128,255,.4),rgba(47,128,255,0) 60%),#0B1220!important}
+.ph .bar,.ph .hd{position:relative;z-index:1}
+/* moving "circuit" grid + light sweep */
+.escan{position:absolute;inset:0;z-index:0;pointer-events:none;
+ background-image:linear-gradient(rgba(120,170,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.09) 1px,transparent 1px);
+ background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 75% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 80% at 75% 30%,#000 10%,transparent 75%);animation:egrid 18s linear infinite}
+.escan::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-40%;background:linear-gradient(100deg,transparent,rgba(110,170,255,.22),transparent);transform:skewX(-14deg);animation:esweep 7s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes egrid{to{background-position:44px 44px,44px 44px}}
+@keyframes esweep{0%{left:-40%}55%,100%{left:120%}}
+.estats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.estats div{background:rgba(255,255,255,.07);border:1px solid rgba(140,180,255,.22);border-radius:18px;padding:10px 16px;min-width:108px;backdrop-filter:blur(6px)}
+.estats b{display:block;font:800 22px/1.1 Unbounded,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.estats span{font-size:12px;color:#a9c4f5;letter-spacing:.04em}
+.estats .live b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#46e39a;margin-left:8px;vertical-align:middle;box-shadow:0 0 0 0 rgba(70,227,154,.6);animation:epulse 2s infinite}
+@keyframes epulse{70%{box-shadow:0 0 0 8px rgba(70,227,154,0)}100%{box-shadow:0 0 0 0 rgba(70,227,154,0)}}
+main{max-width:1180px!important}
+/* type rail with sliding pill */
+.rail{position:relative;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px;margin:0 0 14px;background:#eef2f8;border-radius:22px;isolation:isolate;scroll-behavior:smooth}
+.rail::-webkit-scrollbar{display:none}
+.rail .pill{position:absolute;left:0;top:6px;z-index:-1;border-radius:16px;background:var(--mid);box-shadow:0 6px 16px rgba(11,18,32,.25);transition:transform .38s cubic-bezier(.32,.72,0,1),width .38s cubic-bezier(.32,.72,0,1),height .38s cubic-bezier(.32,.72,0,1)}
+.rail .pill.now{transition:none}
+.rail button{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:76px;padding:10px 10px 8px;border:0;background:transparent;border-radius:16px;font:600 12px/1.15 "Inter Tight",sans-serif;color:#2b3445;cursor:pointer;transition:color .3s}
+.rail button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.rail button:hover svg{transform:translateY(-2px)}
+.rail button small{font-weight:400;opacity:.6;font-size:11px}
+.rail button[aria-pressed=true]{color:#fff}
+.rail button[aria-pressed=true] svg{stroke:#7fb2ff}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.sbox{flex:1 1 280px;position:relative}
+.sbox input{width:100%;box-sizing:border-box;font:inherit;padding:13px 52px 13px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.sbox input:focus{outline:0;border-color:var(--car);box-shadow:0 0 0 4px rgba(31,107,219,.15)}
+.sbox kbd{position:absolute;right:16px;top:50%;transform:translateY(-50%);font:600 12px/1 ui-monospace,monospace;color:#7a8396;border:1px solid var(--line);border-radius:8px;padding:4px 7px;background:#f6f8fc}
+.tools select{flex:1 1 150px;font:inherit;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.tgl{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);cursor:pointer}
+.tgl input{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .25s}
+.tgl input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .32s cubic-bezier(.32,.72,0,1)}
+.tgl input:checked{background:var(--car)}.tgl input:checked::after{transform:translateX(18px)}
+.estamp{font-size:13px!important;color:var(--mute);margin:0 0 14px}
+/* cards */
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.ec{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid #e6eaf2;border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;transition:transform .35s cubic-bezier(.32,.72,0,1),box-shadow .35s,border-color .35s;animation:ein .5s cubic-bezier(.2,.7,.2,1) both}
+.ec:hover,.ec:focus-visible{transform:translateY(-4px);border-color:#bcd3fb;box-shadow:0 14px 34px rgba(31,107,219,.16);outline:0}
+@keyframes ein{from{opacity:0;transform:translateY(14px)}}
+.eimg{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,#fff,#eef2f8 75%);display:grid;place-items:center;overflow:hidden}
+.eimg img{width:82%;height:82%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.32,.72,0,1)}
+.ec:hover .eimg img{transform:scale(1.07)}
+.eimg .alt{display:none}.eimg img[hidden]{display:none}.eimg img[hidden]~.alt{display:block}
+.eimg .ph0{width:46%;height:46%;stroke:#9fb3d6;fill:none;stroke-width:1.2}
+.esave{position:absolute;left:10px;top:10px;background:var(--mid);color:#fff;font:700 12px/1 "Inter Tight",sans-serif;padding:7px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(11,18,32,.25)}
+.esave i{font-style:normal;color:#7fb2ff}
+.emany{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.9);color:var(--tink);font:700 11px/1 "Inter Tight",sans-serif;padding:6px 9px;border-radius:999px;border:1px solid #d6e3fb}
+.eb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.eb small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a8396}
+.eb b{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.ecode{align-self:flex-start;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#3b4a66;background:#f1f4fa;border:1px dashed #c9d5ea;border-radius:8px;padding:5px 7px;cursor:copy;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .2s}
+.ecode:hover{background:var(--tint)}
+.epr{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:auto}
+.epr strong{font:800 19px/1.1 Unbounded,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.epr span{font-size:12px;color:var(--mute);white-space:nowrap}
+.espread{position:relative;height:6px;border-radius:3px;background:#edf1f7;overflow:hidden}
+.espread i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,var(--car),#7fb2ff);border-radius:3px;transform-origin:left;animation:egrow .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes egrow{from{transform:scaleX(0)}}
+.sk{border-radius:24px;background:linear-gradient(100deg,#eef2f8 30%,#f8faff 50%,#eef2f8 70%);background-size:300% 100%;animation:shim 1.2s linear infinite;aspect-ratio:.72}
+@keyframes shim{to{background-position:-150% 0}}
+.enone{text-align:center;padding:40px 16px;color:var(--mute)}
+.enone b{display:block;font:800 18px/1.3 Unbounded,sans-serif;color:var(--ink);margin-bottom:6px}
+#esent{height:1px}
+/* detail sheet */
+dialog.esh{border:0;padding:0;border-radius:30px;width:min(560px,94vw);max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(11,18,32,.45)}
+dialog.esh::backdrop{background:rgba(11,18,32,.55);backdrop-filter:blur(4px)}
+dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
+@keyframes eup{from{opacity:0;transform:translateY(30px) scale(.98)}}
+.eshh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:22px 22px 10px;align-items:center}
+.eshh .eimg{border-radius:20px;aspect-ratio:1}
+.eshh small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a8396}
+.eshh h2{font:700 18px/1.3 "Inter Tight",sans-serif;margin:4px 0 8px}
+.eshb{padding:6px 22px 22px}
+.eshb h3{font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a8396;margin:14px 0 10px}
+.orow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:16px;transition:background .2s}
+.orow:hover{background:#f3f6fc}
+.orow .sn{font-weight:700}
+.orow em{font-style:normal;font-weight:800;font-family:Unbounded,sans-serif;font-size:15px}
+.orow .go{font-size:13px;font-weight:700;color:#fff;background:var(--car);border-radius:999px;padding:7px 12px}
+.orow:not(:first-of-type) .go{background:#e9eef7;color:var(--tink)}
+.orow .bar{grid-column:1/-1;height:6px;border-radius:3px;background:#edf1f7;overflow:hidden}
+.orow .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--car);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.orow:not(:first-of-type) .bar i{background:#9dbdf0}
+.orow .st{grid-column:1/-1;font-size:12px;color:var(--mute);margin-top:-2px}
+.eshx{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:38px;height:38px;border-radius:50%;border:0;background:#eef2f8;font-size:20px;cursor:pointer;z-index:2}
+.esnote{font-size:12px;color:var(--mute);margin:14px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--mid);color:#fff;font-weight:600;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(11,18,32,.35);transition:.35s cubic-bezier(.32,.72,0,1);z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.esave{font-size:11px;padding:6px 8px;left:8px;top:8px}.ec{border-radius:20px}.egrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.eb{padding:10px 11px 12px}.epr strong{font-size:16px}.estats div{min-width:0;flex:1 1 40%}.sbox kbd{display:none}.eshh{grid-template-columns:90px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.escan,.escan::after,.ec,.espread i,dialog.esh[open],.sk{animation:none!important}.rail .pill,.ec,.eimg img{transition:none}}
+
+.secsw{--swc:var(--car);position:relative;display:inline-flex;width:auto;max-width:max-content;background:rgba(255,255,255,.16);border-radius:999px;padding:4px;gap:0;margin:0 0 14px;isolation:isolate}.secsw::before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:var(--x,4px);width:var(--w,0);background:#fff;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.12);transition:left .34s cubic-bezier(.32,.72,0,1),width .34s cubic-bezier(.32,.72,0,1)}.secsw.ready::before{opacity:1}.secsw:not(.ready)::before{opacity:0}.secsw a{position:relative;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;transition:color .3s;-webkit-tap-highlight-color:transparent}.secsw:not(.ready) a[aria-current]{background:#fff}.secsw a[aria-current]{color:var(--swc)}.secsw.noanim::before{transition:none}@media (prefers-reduced-motion:reduce){.secsw::before{transition:none}}</style></head>
+<body><header class="ph"><div class="escan" aria-hidden="true"></div><svg class="hwm" viewBox="-20 -640 1510 700" aria-hidden="true" fill="currentColor"><mask id="hwmm" maskUnits="userSpaceOnUse" x="-100" y="-800" width="3000" height="1000"><rect x="-100" y="-800" width="3000" height="1000" fill="#fff"/><path transform="translate(649 0)" d="M563 0 549 -107Q512 -52 458 -21Q394 17 312 17Q229 17 165.0 -21.0Q101 -59 65.5 -127.5Q30 -196 30 -286Q30 -378 65.5 -446.5Q101 -515 165.0 -552.5Q229 -590 312 -590Q394 -590 458 -553Q511 -522 549 -467L563 -573H801L763 -287L801 0ZM261 -286Q261 -248 276.5 -219.0Q292 -190 320.0 -173.0Q348 -156 384 -156Q421 -156 455.0 -173.0Q489 -190 515.0 -219.0Q541 -248 553 -286Q541 -324 515.0 -353.5Q489 -383 455.0 -400.0Q421 -417 384 -417Q348 -417 320.0 -400.0Q292 -383 276.5 -353.5Q261 -324 261 -286Z" fill="#000" stroke="#000" stroke-width="90" stroke-linejoin="round"/></mask><path d="M563 0 549 -107Q512 -52 458 -21Q394 17 312 17Q229 17 165.0 -21.0Q101 -59 65.5 -127.5Q30 -196 30 -286Q30 -378 65.5 -446.5Q101 -515 165.0 -552.5Q229 -590 312 -590Q394 -590 458 -553Q511 -522 549 -467L563 -573H801L763 -287L801 0ZM261 -286Q261 -248 276.5 -219.0Q292 -190 320.0 -173.0Q348 -156 384 -156Q421 -156 455.0 -173.0Q489 -190 515.0 -219.0Q541 -248 553 -286Q541 -324 515.0 -353.5Q489 -383 455.0 -400.0Q421 -417 384 -417Q348 -417 320.0 -400.0Q292 -383 276.5 -353.5Q261 -324 261 -286Z" mask="url(#hwmm)"/><path transform="translate(649 0)" d="M563 0 549 -107Q512 -52 458 -21Q394 17 312 17Q229 17 165.0 -21.0Q101 -59 65.5 -127.5Q30 -196 30 -286Q30 -378 65.5 -446.5Q101 -515 165.0 -552.5Q229 -590 312 -590Q394 -590 458 -553Q511 -522 549 -467L563 -573H801L763 -287L801 0ZM261 -286Q261 -248 276.5 -219.0Q292 -190 320.0 -173.0Q348 -156 384 -156Q421 -156 455.0 -173.0Q489 -190 515.0 -219.0Q541 -248 553 -286Q541 -324 515.0 -353.5Q489 -383 455.0 -400.0Q421 -417 384 -417Q348 -417 320.0 -400.0Q292 -383 276.5 -353.5Q261 -324 261 -286Z"/></svg><div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="./">Sākums</a><a href="elektronika.html" aria-current="page">Elektronika</a><a href="about.html">Par kaapa</a></nav></div>
 <div class="hd"><div class="secsw" role="navigation" aria-label="Sadaļa"><a href="./">Apģērbi un apavi</a><a href="elektronika.html" aria-current="page">Elektronika</a></div><script>(()=>{const s=document.querySelector(".secsw");if(!s)return;const L=[...s.querySelectorAll("a")];const put=a=>{s.style.setProperty("--x",a.offsetLeft+"px");s.style.setProperty("--w",a.offsetWidth+"px")};const cur=()=>s.querySelector("a[aria-current]")||L[0];s.classList.add("noanim");put(cur());s.classList.add("ready");requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove("noanim")));const re=()=>{s.classList.add("noanim");put(cur());requestAnimationFrame(()=>s.classList.remove("noanim"))};addEventListener("resize",re);document.fonts&&document.fonts.ready.then(re);L.forEach(a=>a.addEventListener("click",e=>{if(a.hasAttribute("aria-current")||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();L.forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","page");put(a);const go=matchMedia("(prefers-reduced-motion:reduce)").matches?0:300;setTimeout(()=>location.href=a.href,go)}))})()</script>
-<h1>Elektronikas cenas</h1><p class="lede">Datoru komponentes un aksesuāri: tā pati detaļa pēc ražotāja koda dažādos Latvijas veikalos, lētākā cena pirmā.</p></div></header>
+<h1>Elektronikas cenas</h1><p class="lede">Datoru komponentes un aksesuāri. Tā pati detaļa pēc ražotāja koda dažādos Latvijas veikalos, lētākā cena pirmā.</p><div class="estats" id="estats" aria-live="polite"></div></div></header>
 <main>
-<div class="tools"><input type="search" id="eq" placeholder="piem. 990 PRO 2TB, DDR5 32GB, RTX 4070" aria-label="Meklēt elektroniku" autocomplete="off">
+<div class="rail" id="rail" role="group" aria-label="Detaļas veids"></div>
+<div class="tools">
+<div class="sbox"><input type="search" id="eq" placeholder="Meklē pēc nosaukuma vai koda: 990 PRO, MZ-V9P2T0BW, DDR5 32GB" aria-label="Meklēt elektroniku" autocomplete="off"><kbd aria-hidden="true">/</kbd></div>
 <select id="ebrand" aria-label="Zīmols"><option value="">Visi zīmoli</option></select>
-<select id="esort" aria-label="Kārtot"><option value="cmp">Vispirms salīdzināmās</option><option value="cheap">Lētākās vispirms</option><option value="diff">Lielākā cenu starpība</option></select>
-<label class="tgl">Tikai vairākos veikalos<input type="checkbox" id="eonly"></label></div>
-<div class="chips" id="echips" role="group" aria-label="Preču veids"></div>
-<div id="estamp" class="diff" aria-live="polite"></div>
-<div class="egrid" id="egrid"></div><button class="more" id="emore" hidden>Rādīt vairāk</button>
-<div class="empty" id="eempty" hidden><b>Elektronikas cenas drīz būs šeit</b>Pirmās cenas parādīsies pēc nākamās cenu nolasīšanas, un lapa tad atjaunosies pati. Mēs salīdzinām tikai to pašu detaļu: pēc ražotāja koda vai svītrkoda, nekad tikai pēc nosaukuma.
-<div class="shops" id="eshops"></div></div>
+<select id="esort" aria-label="Kārtot"><option value="cmp">Vispirms salīdzināmās</option><option value="diff">Lielākais ietaupījums</option><option value="cheap">Lētākās vispirms</option><option value="dear">Dārgākās vispirms</option></select>
+<label class="tgl">Tikai vairākos veikalos<input type="checkbox" id="eonly"></label>
+</div>
+<div class="estamp" id="estamp" aria-live="polite"></div>
+<div class="egrid" id="egrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+<div id="esent"></div>
+<div class="enone" id="eempty" hidden><b>Elektronikas cenas drīz būs šeit</b>Pirmās cenas parādīsies pēc nākamās cenu nolasīšanas, un lapa atjaunosies pati.</div>
 </main>
-<footer class="pf"><div class="in"><img class="big" src="logo-white.svg" alt="kaapa" width="560" height="142"><div class="links"><a href="./">Sākums</a><a href="about.html">Par kaapa</a><a href="privacy.html">Privātuma politika</a><a href="bot.html">Kā nolasām cenas</a><a href="https://www.instagram.com/kaapa_latvia/" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597585049798" rel="noopener">Facebook</a></div><small>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small></div></footer><script>
-(()=>{const SH={m79:"M79",euronics:"Euronics",dateks:"Dateks.lv","1a":"1a.lv",rdveikals:"RD Electronics",aio:"AIO.lv",itworkshop:"ITworkshop.lv",ksenukai:"Ksenukai"};
-const SUBS={ssd:"SSD diski",hdd:"Cietie diski (HDD)",ram:"Operatīvā atmiņa",gpu:"Videokartes",cpu:"Procesori",matesplates:"Mātesplates",barosana:"Barošanas bloki",korpusi:"Datoru korpusi",dzesetaji:"Dzesētāji",monitori:"Monitori",peles:"Peles",tastaturas:"Tastatūras",austinas:"Austiņas",ladetaji:"Lādētāji",kabeli:"Kabeļi",akumulatori:"Ārējie akumulatori",atminas:"Atmiņas kartes un USB",kameras:"Web kameras"};
-const $=s=>document.querySelector(s),eur=v=>v.toLocaleString("lv-LV",{minimumFractionDigits:2,maximumFractionDigits:2})+" €",esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let P=[],F={q:"",sub:"",brand:"",only:false,sort:"cmp"},shown=48;
+<dialog class="esh" id="esh" aria-labelledby="esht"><button class="eshx" id="eshx" aria-label="Aizvērt">×</button><div id="eshc"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="pf"><div class="in"><img class="big" src="logo-white.svg" alt="kaapa" width="560" height="142"><div class="links"><a href="./">Sākums</a><a href="about.html">Par kaapa</a><a href="privacy.html">Privātuma politika</a><a href="bot.html">Kā nolasām cenas</a><a href="https://www.instagram.com/kaapa_latvia/" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597585049798" rel="noopener">Facebook</a></div><small>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small></div></footer><script>(()=>{
+const SH={m79:"M79",euronics:"Euronics",dateks:"Dateks.lv","1a":"1a.lv",rdveikals:"RD Electronics",aio:"AIO.lv",itworkshop:"ITworkshop.lv",ksenukai:"Ksenukai"};
+const I={
+all:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ssd:'<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h6M7 13.5h3"/><circle cx="17" cy="12" r="1.3"/>',
+hdd:'<rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="11" r="4.5"/><circle cx="12" cy="11" r="1"/><path d="M8 18h3"/>',
+ram:'<rect x="2" y="7" width="20" height="8" rx="1.5"/><path d="M5 10h2v2H5zM9 10h2v2H9zM13 10h2v2h-2zM17 10h2v2h-2zM4 15v2M8 15v2M12 15v2M16 15v2M20 15v2"/>',
+gpu:'<rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="9" cy="11.5" r="3.2"/><circle cx="17" cy="11.5" r="2"/><path d="M4 17v2M8 17v2"/>',
+cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+matesplates:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="6" width="5" height="5" rx="1"/><path d="M14 6h4M14 9h4M6 15h12M6 18h8"/>',
+barosana:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M12.5 8.5 10 12h3l-1.5 3.5"/><circle cx="17.5" cy="12" r="1.5"/>',
+korpusi:'<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="14" r="3"/><path d="M9 6h6"/>',
+dzesetaji:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4c0-3 1-5 3-5.4M13.6 12c3 0 5 1 5.4 3M12 13.6c0 3-1 5-3 5.4M10.4 12c-3 0-5-1-5.4-3"/>',
+monitori:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M9 21h6M12 17v4"/>',
+peles:'<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v3"/>',
+tastaturas:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+austinas:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+ladetaji:'<path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>',
+kabeli:'<path d="M4 20c4 0 4-6 8-6s4-6 8-6"/><rect x="2" y="18" width="4" height="4" rx="1"/><rect x="18" y="4" width="4" height="4" rx="1"/>',
+akumulatori:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M7 10v4M10.5 10v4"/>',
+atminas:'<rect x="7" y="9" width="10" height="13" rx="2"/><path d="M9 9V3h6v6M11 5h.01M13 5h.01"/>',
+kameras:'<circle cx="12" cy="10" r="6"/><circle cx="12" cy="10" r="2"/><path d="M8 20h8M12 16v4"/>'
+};
+const SUBS={ssd:"SSD",hdd:"HDD",ram:"Atmiņa (RAM)",gpu:"Videokartes",cpu:"Procesori",matesplates:"Mātesplates",barosana:"Barošana",korpusi:"Korpusi",dzesetaji:"Dzesētāji",monitori:"Monitori",peles:"Peles",tastaturas:"Tastatūras",austinas:"Austiņas",ladetaji:"Lādētāji",kabeli:"Kabeļi",akumulatori:"Powerbank",atminas:"USB un kartes",kameras:"Kameras"};
+const $=s=>document.querySelector(s),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const eur=v=>v.toLocaleString("lv-LV",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ");
-const nsh=p=>new Set(p.offers.map(o=>o.shop)).size;
-function pass(p,skip){if(skip!=="sub"&&F.sub&&p.sub!==F.sub)return false;if(skip!=="brand"&&F.brand&&p.brand!==F.brand)return false;if(F.only&&nsh(p)<2)return false;
- if(F.q){const t=norm(p.brand+" "+p.name+" "+p.mpn);if(!norm(F.q).split(" ").filter(Boolean).every(w=>t.includes(w)||t.replace(/ /g,"").includes(w)))return false}return true}
-function chips(){const c={};P.filter(p=>pass(p,"sub")).forEach(p=>c[p.sub]=(c[p.sub]||0)+1);
- $("#echips").innerHTML=`<button data-s="" aria-pressed="${!F.sub}">Visas</button>`+Object.keys(SUBS).filter(k=>c[k]).map(k=>`<button data-s="${k}" aria-pressed="${F.sub===k}">${SUBS[k]}<small>${c[k]}</small></button>`).join("")}
-function brands(){const b=[...new Set(P.filter(p=>pass(p,"brand")).map(p=>p.brand))].sort((a,b)=>a.localeCompare(b));const sel=$("#ebrand");
- sel.innerHTML='<option value="">Visi zīmoli</option>'+b.map(x=>`<option${x===F.brand?" selected":""}>${esc(x)}</option>`).join("")}
-function card(p){const o=p.offers,lo=o[0].price,hi=o[o.length-1].price,n=nsh(p);
- const rows=o.map(x=>`<a class="row" href="${esc(x.url)}" target="_blank" rel="nofollow sponsored noopener"><span>${esc(SH[x.shop]||x.shop)}</span><em>${eur(x.price)}</em><i style="--w:${Math.round(100*x.price/hi)}%"></i></a>`).join("");
- return `<div class="ec"><div class="top">${p.image?`<img src="${esc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span></span>'}<div><b>${esc(p.name)}</b><small>${esc(p.brand)}${p.mpn?", kods "+esc(p.mpn):""}</small></div></div>
- ${n>1?`<span class="best">Lētākā: ${esc(SH[o[0].shop]||o[0].shop)}</span>`:""}${rows}${n>1&&hi-lo>=1?`<div class="diff">Starpība starp veikaliem: ${eur(hi-lo)}</div>`:""}</div>`}
-function render(){let L=P.filter(p=>pass(p));const lo=p=>p.offers[0].price,sp=p=>p.offers[p.offers.length-1].price-p.offers[0].price;
- L.sort(F.sort==="cheap"?(a,b)=>lo(a)-lo(b):F.sort==="diff"?(a,b)=>sp(b)-sp(a):(a,b)=>nsh(b)-nsh(a)||sp(b)-sp(a));
- const cmp=L.filter(p=>nsh(p)>1).length;$("#estamp").textContent=P.length?`${L.length.toLocaleString("lv-LV")} preces, ${cmp.toLocaleString("lv-LV")} salīdzināmas vairākos veikalos`:"";
- $("#egrid").innerHTML=L.slice(0,shown).map(card).join("");$("#emore").hidden=L.length<=shown;chips();brands()}
-$("#echips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.sub=b.dataset.s;shown=48;render()});
-$("#ebrand").addEventListener("change",e=>{F.brand=e.target.value;shown=48;render()});$("#esort").addEventListener("change",e=>{F.sort=e.target.value;render()});
-$("#eonly").addEventListener("change",e=>{F.only=e.target.checked;shown=48;render()});let tq;$("#eq").addEventListener("input",e=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=e.target.value.trim();shown=48;render()},150)});
-$("#emore").addEventListener("click",()=>{shown+=48;render()});
-$("#eshops").innerHTML=Object.values(SH).map(s=>`<span>${s}</span>`).join("");
-fetch("data/elektronika/list.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{P=(d&&d.products||[]).filter(p=>p.offers&&p.offers.length);
- if(!P.length){$("#eempty").hidden=false;$(".tools").hidden=true;return}render()})})();
+const icon=(k,c="")=>`<svg viewBox="0 0 24 24" class="${c}" aria-hidden="true">${I[k]||I.all}</svg>`;
+let P=[],L=[],F={q:"",sub:"",brand:"",only:false,sort:"cmp"},shown=0,PAGE=36;
+const shops=p=>new Set(p.offers.map(o=>o.shop)).size;
+const lo=p=>p.offers[0].price,hi=p=>p.offers[p.offers.length-1].price,gap=p=>hi(p)-lo(p);
+function pass(p,skip){
+ if(skip!=="sub"&&F.sub&&p.sub!==F.sub)return false;
+ if(skip!=="brand"&&F.brand&&p.brand!==F.brand)return false;
+ if(F.only&&shops(p)<2)return false;
+ if(F.q){const t=p._t||(p._t=norm(p.brand+" "+p.name+" "+p.mpn)),tc=p._c||(p._c=t.replace(/ /g,""));
+  if(!norm(F.q).split(" ").filter(Boolean).every(w=>t.includes(w)||tc.includes(w)))return false}
+ return true}
+/* type rail + sliding pill */
+let pill,lastPill=null;
+function rail(){const c={};let all=0;P.forEach(p=>{if(pass(p,"sub")){c[p.sub]=(c[p.sub]||0)+1;all++}});
+ const keys=Object.keys(SUBS).filter(k=>c[k]||k===F.sub);
+ $("#rail").innerHTML='<i class="pill" aria-hidden="true"></i>'+[["",all,"Visas"],...keys.map(k=>[k,c[k]||0,SUBS[k]])].map(([k,n,l])=>
+  `<button data-s="${k}" aria-pressed="${F.sub===k}">${icon(k||"all")}${l}<small>${n.toLocaleString("lv-LV")}</small></button>`).join("");
+ pill=$("#rail .pill");placePill(false)}
+function placePill(anim){const b=$("#rail button[aria-pressed=true]");if(!b||!pill)return;
+ const r={x:b.offsetLeft,y:b.offsetTop,w:b.offsetWidth,h:b.offsetHeight};
+ const go=r2=>{pill.style.width=r2.w+"px";pill.style.height=r2.h+"px";pill.style.transform=`translate(${r2.x}px,0)`};
+ if(anim&&lastPill&&!RM){pill.classList.add("now");go(lastPill);pill.offsetWidth;pill.classList.remove("now");go(r)}else{pill.classList.add("now");go(r);pill.offsetWidth;pill.classList.remove("now")}
+ lastPill=r;const rl=$("#rail");if(b.offsetLeft<rl.scrollLeft||b.offsetLeft+b.offsetWidth>rl.scrollLeft+rl.clientWidth)rl.scrollLeft=b.offsetLeft-rl.clientWidth/2+b.offsetWidth/2}
+function brands(){const b=[...new Set(P.filter(p=>pass(p,"brand")).map(p=>p.brand))].sort((a,b)=>a.localeCompare(b));
+ $("#ebrand").innerHTML='<option value="">Visi zīmoli</option>'+b.map(x=>`<option${x===F.brand?" selected":""}>${esc(x)}</option>`).join("")}
+function card(p,i){const n=shops(p),g=gap(p),img=p.image?`<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true">${icon(p.sub,"ph0 alt")}`:icon(p.sub,"ph0");
+ return `<article class="ec" tabindex="0" role="button" data-i="${i}" style="animation-delay:${Math.min(i%PAGE,12)*35}ms" aria-label="${esc(p.name)}, no ${eur(lo(p))}">
+ <div class="eimg">${img}${n>1&&g>=0.5?`<span class="esave">Ietaupi <i>${eur(g)}</i></span>`:""}</div>
+ <div class="eb"><small>${esc(p.brand)}</small><b>${esc(p.name)}</b>${p.mpn?`<button class="ecode" data-code="${esc(p.mpn)}" title="Kopēt ražotāja kodu">${esc(p.mpn)}</button>`:""}
+ <div class="epr"><strong>${eur(lo(p))}</strong><span>${n>1?`${n} veikalos`:esc(SH[p.offers[0].shop]||p.offers[0].shop)}</span></div>
+ ${n>1?`<div class="espread" title="Cenu atšķirība starp veikaliem"><i style="--w:${Math.max(8,Math.round(100*lo(p)/hi(p)))}%"></i></div>`:""}</div></article>`}
+function render(reset=true){
+ L=P.filter(p=>pass(p));
+ const by={cheap:(a,b)=>lo(a)-lo(b),dear:(a,b)=>lo(b)-lo(a),diff:(a,b)=>gap(b)-gap(a)||lo(a)-lo(b),cmp:(a,b)=>shops(b)-shops(a)||gap(b)-gap(a)||a.name.localeCompare(b.name)};
+ L.sort(by[F.sort]||by.cmp);
+ const cmp=L.filter(p=>shops(p)>1).length;
+ $("#estamp").textContent=`${L.length.toLocaleString("lv-LV")} detaļas, ${cmp.toLocaleString("lv-LV")} salīdzināmas vairākos veikalos`+(F.q||F.sub||F.brand||F.only?"":", vispirms tās, kur ietaupi visvairāk");
+ if(reset){shown=0;$("#egrid").innerHTML=""}
+ more();rail();brands();
+ if(!L.length)$("#egrid").innerHTML=`<div class="enone" style="grid-column:1/-1"><b>Nekas neatbilst</b>Pamēģini citu kodu vai noņem kādu filtru.</div>`}
+function more(){if(shown>=L.length)return;const part=L.slice(shown,shown+PAGE);
+ $("#egrid").insertAdjacentHTML("beforeend",part.map((p,j)=>card(p,shown+j)).join(""));shown+=part.length}
+new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&P.length)more()},{rootMargin:"900px"}).observe($("#esent"));
+/* detail sheet */
+function open(i){const p=L[i];if(!p)return;const h=hi(p),n=shops(p);
+ $("#eshc").innerHTML=`<div class="eshh"><div class="eimg">${p.image?`<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">${icon(p.sub,"ph0 alt")}`:icon(p.sub,"ph0")}</div>
+ <div><small>${esc(p.brand)}, ${esc(SUBS[p.sub]||"")}</small><h2 id="esht">${esc(p.name)}</h2>${p.mpn?`<button class="ecode" data-code="${esc(p.mpn)}" title="Kopēt ražotāja kodu">${esc(p.mpn)}</button>`:""}</div></div>
+ <div class="eshb"><h3>${n>1?`Cenas ${n} veikalos`:"Cena"}</h3>${p.offers.map(o=>`<a class="orow" href="${esc(o.url)}" target="_blank" rel="nofollow sponsored noopener"><span class="sn">${esc(SH[o.shop]||o.shop)}</span><em>${eur(o.price)}</em><span class="go">Uz veikalu</span><span class="bar"><i data-w="${Math.round(100*o.price/h)}"></i></span>${o.stock===false?'<span class="st">Nav noliktavā</span>':""}</a>`).join("")}
+ ${n>1&&h-lo(p)>=0.5?`<p class="esnote">Izvēloties lētāko veikalu, ietaupi <b>${eur(h-lo(p))}</b>.</p>`:""}
+ <p class="esnote">Salīdzinām tikai to pašu detaļu: pēc ražotāja koda vai svītrkoda, nekad tikai pēc nosaukuma. Cena veikalā norēķinu brīdī var atšķirties.</p></div>`;
+ const d=$("#esh");d.showModal?d.showModal():d.setAttribute("open","");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>d.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w+"%")))}
+$("#eshx").addEventListener("click",()=>$("#esh").close());
+$("#esh").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+/* copy code */
+let tt;function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1800)}
+document.addEventListener("click",e=>{const c=e.target.closest(".ecode");if(c){e.stopPropagation();const v=c.dataset.code;
+  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(`Kods ${v} nokopēts`),()=>toast(v));return}
+ const a=e.target.closest(".ec");if(a)open(+a.dataset.i);
+ const b=e.target.closest("#rail button");if(b&&F.sub!==b.dataset.s){const prev=lastPill;F.sub=b.dataset.s;render();lastPill=prev;placePill(true)}},true);
+document.addEventListener("keydown",e=>{const a=e.target.closest&&e.target.closest(".ec");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(+a.dataset.i)}
+ if(e.key==="/"&&!/input|select|textarea/i.test(document.activeElement.tagName)){e.preventDefault();$("#eq").focus()}});
+$("#ebrand").addEventListener("change",e=>{F.brand=e.target.value;render()});
+$("#esort").addEventListener("change",e=>{F.sort=e.target.value;render()});
+$("#eonly").addEventListener("change",e=>{F.only=e.target.checked;render()});
+let tq;$("#eq").addEventListener("input",e=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=e.target.value.trim();render()},140)});
+addEventListener("resize",()=>placePill(false));
+/* header numbers count up */
+function count(el,to){if(RM||!to){el.textContent=to.toLocaleString("lv-LV");return}const t0=performance.now(),d=1100;
+ const f=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString("lv-LV");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function stats(d){const nShops=new Set(P.flatMap(p=>p.offers.map(o=>o.shop))).size,cmp=P.filter(p=>shops(p)>1).length;
+ const up=d&&d.updated?new Date(d.updated):null;
+ $("#estats").innerHTML=`<div><b data-n="${P.length}">0</b><span>detaļas</span></div><div><b data-n="${cmp}">0</b><span>salīdzināmas</span></div><div><b data-n="${nShops}">0</b><span>veikali</span></div>`+(up?`<div class="live"><b>${up.toLocaleTimeString("lv-LV",{hour:"2-digit",minute:"2-digit"})}</b><span>cenas atjaunotas ${up.toLocaleDateString("lv-LV",{day:"numeric",month:"numeric"})}</span></div>`:"");
+ $("#estats").querySelectorAll("b[data-n]").forEach(b=>count(b,+b.dataset.n))}
+fetch("data/elektronika/list.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+ P=(d&&d.products||[]).filter(p=>p.offers&&p.offers.length).map(p=>(p.offers.sort((a,b)=>a.price-b.price),p));
+ if(!P.length){$("#egrid").innerHTML="";$("#eempty").hidden=false;$(".tools").hidden=true;$("#rail").hidden=true;return}
+ stats(d);render()})
+})();
 </script>
 <script src="pages.js?v=8" defer></script></body></html>
