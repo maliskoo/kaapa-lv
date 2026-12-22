@@ -43,12 +43,12 @@ SUBS = [
     ("datori", "Stacionārie datori", r"stacion[aā]r(ais|ie) dator|galda dator|desktop (pc|computer)|\bmini ?pc\b|datorkomplekt|\bimac\b|mac mini|all[- ]in[- ]one (pc|dators)"),
     ("telefoni", "Viedtālruņi", r"viedt[aā]lru|smartphone|mobil(ais|ie) telefon|\biphone \d|galaxy [sazm]\d|\bpixel \d|redmi note|xiaomi \d{2}|poco [fxm]\d"),
     ("plansetes", "Planšetdatori", r"plan[sš]et|\btablet\b|\bipad\b|galaxy tab"),
+    ("skalruni", "Skaļruņi", r"ska[lļ]ru[nņ]|\bspeaker\b|soundbar|ska[nņ]as josla"),
     ("televizori", "Televizori", r"televizor|smart tv|\b(oled|qled|mini ?led|led) tv\b|\b\d{2}[\"”] .*\btv\b|\btv \d{2}[\"”]"),
     ("konsoles", "Spēļu konsoles", r"sp[eē][lļ]u konsol|playstation 5|\bps5\b(?! (kontrol|controller|pult))|xbox series|nintendo switch(?! (kontrol|controller|pro controller))|steam deck"),
     ("viedpulksteni", "Viedpulksteņi", r"viedpulkste|smart ?watch|apple watch|galaxy watch|fitnesa aproc|fitness tracker|\bgarmin (forerunner|fenix|venu|vivoactive)"),
     ("tikls", "Rūteri un tīkls", r"r[uū]ter|\brouter\b|mesh wi-?fi|wi-?fi (sist[eē]ma|system)|access point|piek[lļ]uves punkt|t[iī]kla komutator|network switch|\b\d+-port.*switch"),
     ("printeri", "Printeri", r"printer|daudzfunkcij|multifunction|\bmfp\b|l[aā]zerprinter"),
-    ("skalruni", "Skaļruņi", r"ska[lļ]ru[nņ]|\bspeaker\b|soundbar|ska[nņ]as josla"),
     ("dzesetaji", "Dzesētāji", r"dzes[eē]t|cooler|heatsink(?! ssd)|aio |liquid|ventilator|\bfan\b|termopast|thermal paste"),
     ("ssd", "SSD diski", r"\bssd\b|nvme|m\.2 .*tb|cietvielu"),
     ("hdd", "Cietie diski (HDD)", r"\bhdd\b|cietais disks|hard dis[ck]|3\.5\" .*tb"),
@@ -145,7 +145,7 @@ DEVICES = {"klepjdatori", "datori", "telefoni", "plansetes", "televizori", "kons
 ACCESSORY = re.compile(r"v[aā]ci[nņ]|maci[nņ]|\bcase\b|\bcover\b|aizsargstikl|aizsargpl[eē]v|screen protector|tempered glass|stilus|\bstylus\b|"
                        r"siksni|\bstrap\b|\bband\b|\bsoma\b|\bbag\b|mugursom|backpack|stat[iī]v|\bstand\b|turet[aā]j|holder|dokstacij|"
                        r"docking|l[aā]d[eē]t[aā]j|charger|adapter|kabel|cable|\bdock\b|kontrolier|controller|pult|toneris|toner|"
-                       r"kasetne|cartridge|tinte|\bink\b|papīrs|paper|sienas kronšt|wall mount|kronšteins|tālvadības|remote", re.I)
+                       r"kasetne|cartridge|tinte|\bink\b|papīrs|paper|sienas kronšt|wall mount|kronšteins|tālvadības|remote|stiprin|\\bmount\\b|statn|floor stand", re.I)
 
 
 def sub_of(*texts):
@@ -472,6 +472,12 @@ def build(pj=None):
     rows = []
     for p in pj["products"]:
         offers = sorted(p["offers"], key=lambda o: o["price"])
+        if p["sub"] in DEVICES and ACCESSORY.search(p["name"]):  # a mount or case filed under its device's category
+            p["sub"] = sub_of(p["name"])
+            if not p["sub"]:
+                continue
+        if p["sub"] == "televizori" and re.search(r"soundbar|ska[nņ]as josla|ska[lļ]ru", p["name"], re.I):
+            p["sub"] = "skalruni"
         rows.append(dict(id=p["id"], brand=p["brand"], name=p["name"], sub=p["sub"], mpn=p["mpn"], image=p.get("image", ""),
                          offers=[dict(shop=o["shop"], price=o["price"], url=o["url"], stock=o.get("stock"), m=o.get("match", "B")) for o in offers]))
     owners = lambda r: len({Q.owner(o["shop"]) for o in r["offers"]})
