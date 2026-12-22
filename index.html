@@ -1116,5 +1116,18 @@ addEventListener('resize',()=>sync(false));sync(false);document.fonts&&document.
 document.addEventListener('click',e=>{const t=e.target.closest('.ck.tg input');if(t)tg={a:t.dataset.act,t:Date.now()};
 const a=e.target.closest('.lang a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const b=a.parentNode.querySelector('[aria-current]');if(!b)return;e.preventDefault();
 b.removeAttribute('aria-current');a.setAttribute('aria-current','true');setTimeout(()=>location.href=a.href,matchMedia('(prefers-reduced-motion:reduce)').matches?0:300)},true)})()</script>
+<script>/* pull to refresh in the home-screen app (iOS and Android web apps have none of their own) */
+(()=>{const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(!sa||!("ontouchstart" in window))return;
+const st=document.createElement("style");st.textContent=".ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.22);z-index:9999;display:grid;place-items:center;pointer-events:none;transform:translateY(-70px);opacity:0;transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .2s}.ptr.drag{transition:none}.ptr i{width:18px;height:18px;border:2.6px solid var(--car,#9e1b32);border-top-color:transparent;border-radius:50%;transform:rotate(var(--r,0deg))}.ptr.ready i{border-color:var(--car,#9e1b32);border-top-color:transparent;border-width:3px}.ptr.go i{animation:ptrs .7s linear infinite}@keyframes ptrs{to{transform:rotate(360deg)}}";
+document.head.appendChild(st);const el=document.createElement("div");el.className="ptr";el.setAttribute("aria-hidden","true");el.innerHTML="<i></i>";document.body.appendChild(el);
+let y0=null,ready=false;const hide=()=>{el.classList.remove("drag","ready");el.style.transform="translateY(-70px)";el.style.opacity="0"};
+addEventListener("touchstart",e=>{y0=(scrollY<=0&&e.touches.length===1&&!document.querySelector("dialog[open]")&&!e.target.closest("input,select,textarea,.rail,.row,[data-noptr]"))?e.touches[0].clientY:null;ready=false},{passive:true});
+addEventListener("touchmove",e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(d<=0||scrollY>0){if(d<0)y0=null;hide();return}
+ e.preventDefault();const p=Math.min(d*.5,120);el.classList.add("drag");el.style.transform=`translateY(${p-30}px)`;el.style.opacity=String(Math.min(1,p/50));el.style.setProperty("--r",p*4+"deg");
+ const r=p>=72;if(r&&!ready&&navigator.vibrate)navigator.vibrate(8);ready=r;el.classList.toggle("ready",r)},{passive:false});
+addEventListener("touchend",()=>{if(y0==null)return;y0=null;el.classList.remove("drag");
+ if(ready){el.classList.add("go");el.style.transform="translateY(24px)";setTimeout(()=>location.reload(),380)}else hide()},{passive:true});
+})();
+</script>
 </body>
 </html>

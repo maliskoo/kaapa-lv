@@ -129,6 +129,7 @@ dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 .btot{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}.btot div{flex:1 1 160px;background:#f3f6fc;border-radius:18px;padding:12px 14px}
 .btot span{display:block;font-size:12px;color:var(--mute)}.btot strong{font:800 20px/1.2 Unbounded,sans-serif}.btot .g{color:#178a4f}
 @media(max-width:600px){.tools select{flex:1 1 40%;width:auto!important;min-width:0}.tgl{flex:1 1 100%}.etray b{display:none}}
+.emoreb{text-align:center;margin:22px 0 6px}#emore{font:700 15px/1 "Inter Tight",sans-serif;border:0;background:var(--mid);color:#fff;border-radius:999px;padding:15px 24px;cursor:pointer;box-shadow:0 10px 26px rgba(11,18,32,.25);transition:transform .2s}#emore:hover{transform:translateY(-2px)}
 </style></head>
 <body data-nochips="1"><header class="ph"><div class="escan" aria-hidden="true"></div><div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="./">Sākums</a><a href="elektronika.html" aria-current="page">Elektronika</a><a href="about.html">Par kaapa</a></nav></div>
 <div class="hd"><div class="secsw" role="navigation" aria-label="Sadaļa"><a href="./">Apģērbi un apavi</a><a href="elektronika.html" aria-current="page">Elektronika</a></div><script>(()=>{const s=document.querySelector(".secsw");if(!s)return;const L=[...s.querySelectorAll("a")];const put=a=>{s.style.setProperty("--x",a.offsetLeft+"px");s.style.setProperty("--w",a.offsetWidth+"px")};const cur=()=>s.querySelector("a[aria-current]")||L[0];s.classList.add("noanim");put(cur());s.classList.add("ready");requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove("noanim")));const re=()=>{s.classList.add("noanim");put(cur());requestAnimationFrame(()=>s.classList.remove("noanim"))};addEventListener("resize",re);document.fonts&&document.fonts.ready.then(re);L.forEach(a=>a.addEventListener("click",e=>{if(a.hasAttribute("aria-current")||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();L.forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","page");put(a);const go=matchMedia("(prefers-reduced-motion:reduce)").matches?0:300;setTimeout(()=>location.href=a.href,go)}))})()</script>
@@ -185,7 +186,7 @@ dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 </div>
 <div class="estamp" id="estamp" aria-live="polite"></div>
 <div class="egrid" id="egrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
-<div id="esent"></div>
+<div id="esent"></div><div class="emoreb"><button id="emore" hidden></button></div>
 <div class="enone" id="eempty" hidden><b>Elektronikas cenas drīz būs šeit</b>Pirmās cenas parādīsies pēc nākamās cenu nolasīšanas, un lapa atjaunosies pati.</div>
 </main>
 <dialog class="esh" id="esh" aria-labelledby="esht"><button class="eshx" id="eshx" aria-label="Aizvērt">×</button><div id="eshc"></div></dialog>
@@ -285,9 +286,12 @@ function render(reset=true){
  if(reset){shown=0;$("#egrid").innerHTML=""}
  more();rail();brands();
  if(!L.length)$("#egrid").innerHTML=`<div class="enone" style="grid-column:1/-1"><b>Nekas neatbilst</b>Pamēģini citu kodu vai noņem kādu filtru.</div>`}
-function more(){if(shown>=L.length)return;const part=L.slice(shown,shown+PAGE);
+function more(){if(shown<L.length){const part=L.slice(shown,shown+PAGE);
  $("#egrid").insertAdjacentHTML("beforeend",part.map((p,j)=>card(p,shown+j)).join(""));shown+=part.length}
-new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&P.length)more()},{rootMargin:"900px"}).observe($("#esent"));
+ const b=$("#emore"),left=L.length-shown;b.hidden=!(left>0&&shown>=AUTO);b.textContent=`Rādīt vēl ${Math.min(PAGE,left)} (no ${left.toLocaleString("lv-LV")})`}
+const AUTO=PAGE*2;/* first batches load as you scroll, then a button: the footer stays reachable and the list stops for a look (Baymard) */
+new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&P.length&&shown<AUTO)more()},{rootMargin:"900px"}).observe($("#esent"));
+$("#emore").addEventListener("click",()=>{more();$("#emore").blur()});
 /* detail sheet */
 function open(i){const p=L[i];if(!p)return;const h=hi(p),n=shops(p);
  $("#eshc").innerHTML=`<div class="eshh"><div class="eimg">${p.image?`<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">${icon(p.sub,"ph0 alt")}`:icon(p.sub,"ph0")}</div>
