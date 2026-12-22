@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-22",
-"count": 664,
+"count": 644,
 "items": [
 {
 "id": "saik",
@@ -61,6 +61,11 @@
 "id": "nike-court-borough-low-recraft-white-3",
 "why": "price gap 28.50 to 54.99",
 "name": "Nike Court Borough Low Recraft Bpv"
+},
+{
+"id": "adidas-samba-grey",
+"why": "price gap 62.99 to 119.95",
+"name": "adidas Samba"
 },
 {
 "id": "nike-flex-runner-4-black",
@@ -923,6 +928,11 @@
 "name": "Salomon XA"
 },
 {
+"id": "asics-gel-sonoma-8-gtx-shoes-black",
+"why": "price gap 64.98 to 119.00",
+"name": "ASICS Gel-Sonoma 8 GTX"
+},
+{
 "id": "new-balance-rc-sorti-apparel-green",
 "why": "odd model name",
 "name": "New Balance RC"
@@ -1016,11 +1026,6 @@
 "id": "only-carmakoma-tops-jana-apparel-white",
 "why": "price gap 14.50 to 26.99",
 "name": "ONLY Jana"
-},
-{
-"id": "converse-chuck-taylor-all-star-shoes-white-2",
-"why": "price gap 37.20 to 74.90",
-"name": "Converse Chuck Taylor All Star"
 },
 {
 "id": "nike-snikeri-air-safari-hm3818-melns-shoes-black",
@@ -1128,6 +1133,16 @@
 "name": "Ralph Lauren Lauren Rīta Svārki"
 },
 {
+"id": "ralph-lauren-lauren-naktskrekls-iln31684-melns-regular-fit-a",
+"why": "price gap 48.99 to 89.90",
+"name": "Ralph Lauren Lauren Apakškleita"
+},
+{
+"id": "converse-ctas-move-ox-570257c-balts-shoes-white",
+"why": "price gap 44.00 to 84.90",
+"name": "Converse Ctas Move Ox 570257C Balts"
+},
+{
 "id": "only-kazoks-manny-15322406-bess-regular-fit-apparel-beige",
 "why": "price gap 39.99 to 79.99",
 "name": "ONLY Manny Sintētiskās Kažokādas"
@@ -1146,11 +1161,6 @@
 "id": "nike-everyday-lightweight-footie-socks-3-pairs-apparel-black",
 "why": "price gap 8.98 to 19.99",
 "name": "Nike 3 Pāri"
-},
-{
-"id": "nike-fast-apparel-black",
-"why": "price gap 21.98 to 42.90",
-"name": "Nike Fast Mid-Rise Crop Leggings"
 },
 {
 "id": "salomon-xc-rs8-and-prolink-pro-ski-set-slepes-apparel-blue",
@@ -2023,6 +2033,11 @@
 "name": "ONLY OLMMary"
 },
 {
+"id": "only-play-mila-apparel-black",
+"why": "price gap 18.00 to 34.99",
+"name": "ONLY PLAY Mila"
+},
+{
 "id": "only-sons-onswill-apparel-black",
 "why": "price gap 19.90 to 39.99",
 "name": "Only & Sons Will Brīvs Fit"
@@ -2091,6 +2106,11 @@
 "id": "new-balance-saurs-sporta-bikses-ac-apparel-green",
 "why": "odd model name",
 "name": "New Balance AC"
+},
+{
+"id": "vero-moda-tessa-jeans-white",
+"why": "price gap 25.00 to 49.99",
+"name": "VERO MODA Tessa"
 },
 {
 "id": "vero-moda-dorit-apparel-black",
@@ -2173,6 +2193,11 @@
 "name": "Jack & Jones Mike"
 },
 {
+"id": "vero-moda-million-augsa-apparel-black",
+"why": "price gap 12.99 to 24.99",
+"name": "VERO MODA Blūze Million 10334613 Melns Regular Fit"
+},
+{
 "id": "vero-moda-delilah-gara-kleita-apparel-blue",
 "why": "price gap 50.99 to 99.99",
 "name": "VERO MODA Vasaras Kleita Delillah 10338846 Gaiši Zila Regular Fit"
@@ -2186,6 +2211,11 @@
 "id": "topshop-tsmia-isa-kleita-apparel-brown",
 "why": "price gap 34.90 to 74.99",
 "name": "Topshop Mia"
+},
+{
+"id": "topshop-tsmarya-augstceltne-garie-svarki-apparel-yellow",
+"why": "price gap 30.00 to 54.90",
+"name": "Topshop Topshop Svārki"
 },
 {
 "id": "vero-moda-sabrina-gara-kleita-apparel-pink",
@@ -2211,6 +2241,11 @@
 "id": "topshop-tsyvonne-midi-kleita-apparel-black",
 "why": "price gap 32.00 to 59.90",
 "name": "Topshop Yvonne"
+},
+{
+"id": "vero-moda-cnerina-gara-kleita-apparel-blue",
+"why": "price gap 25.90 to 64.99",
+"name": "VERO MODA VMCNerina"
 },
 {
 "id": "vero-moda-sally-gara-kleita-apparel-blue",
@@ -2248,6 +2283,11 @@
 "name": "Topshop Milla"
 },
 {
+"id": "topshop-tsminna-augstceltne-midi-svarki-apparel-black",
+"why": "price gap 30.00 to 54.90",
+"name": "Topshop Minna"
+},
+{
 "id": "vero-moda-cmayli-pielagotas-apparel-black",
 "why": "price gap 15.90 to 39.99",
 "name": "VERO MODA Cmayli Pielāgotas"
@@ -2260,7 +2300,7 @@
 {
 "id": "vero-moda-panda-apparel-red",
 "why": "price gap 11.99 to 21.99",
-"name": "VERO MODA Panda"
+"name": "VERO MODA Blūze Panda 10274133 Melns Regular Fit"
 },
 {
 "id": "vero-moda-trine-augsa-apparel-blue",
@@ -2373,134 +2413,94 @@
 "name": "ONLY Džinsa Madison"
 },
 {
-"id": "beverly-hills-polo-club-sniega-beverly-hills-polo-club-ceo-c",
-"why": "odd model name",
-"name": "Beverly Hills Polo Club Sniega Beverly Hills Polo Club CEO-CM240118 IV (DZ) Melns"
+"id": "armani-exchange-isie-xw003091-af11912-uc001-melns-shoes-blac",
+"why": "price gap 92.99 to 196.99",
+"name": "Armani Exchange Īsie XW003091 AF11912 uc001 Melns"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-3229-01-ii-dz-gaisi-",
+"id": "reebok-ceowb-cp50-26023-iv-dz-gaisi-roza-apparel-pink",
 "why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-3229-01(II)DZ Gaiši Rozā"
+"name": "Reebok CEOWB-CP50-26023(IV)dz Gaiši Rozā"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-pluto-01a-ii-dz-roza",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-PLUTO-01A(II)DZ Rozā"
+"id": "marc-o-polo-midi-svarki-503-0855-20041-melns-regular-fit-app",
+"why": "price gap 72.99 to 159.95",
+"name": "Marc O'Polo Midi Svārki 503 0855 20041 Melns Regular Fit"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-tyson-ci12-tyson-03-iii-dz-ro",
+"id": "herskind-herskind-5533519-g-balts-regular-fit-jacket-white",
 "why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki Tyson CI12-TYSON-03(III)DZ Rozā"
+"name": "Herskind Herskind 5533519(G) Balts Regular Fit"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-volga-01-iii-dz-tums",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-VOLGA-01(III)DZ Tumši Rozā"
+"id": "adidas-barreda-decode-shoes-black",
+"why": "price gap 27.50 to 54.99",
+"name": "adidas Snīkeri Barreda Decode jr0762 Melns"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-tyson-08-iii-dz-gais",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-TYSON-08(III)DZ Gaiši Rozā"
+"id": "only-dzinsa-comet-apparel-blue",
+"why": "price gap 13.50 to 24.99",
+"name": "ONLY Comet Vidukļa Vidusdaļa Plaša Kāju Piegulšana"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-tyson-12-ii-dz-gaisi",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-TYSON-12(II)DZ Gaiši Rozā"
+"id": "vero-moda-dzinsa-flash-apparel-grey-2",
+"why": "price gap 20.80 to 44.90",
+"name": "VERO MODA Flash 10303196 Pelēks Flared Fit"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-cruise-ci12-cruise-01-ii-dz-r",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki Cruise CI12-CRUISE-01(II)DZ Rozā"
+"id": "vero-moda-adijums-saba-apparel-beige",
+"why": "price gap 14.50 to 29.99",
+"name": "VERO MODA Saba Trikotāžas Pulovers"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-tyson-08-iii-dz-meln",
+"id": "adidas-sportswear-sporta-svarki-ak-apparel-black",
 "why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-TYSON-08(III)DZ Melns"
+"name": "adidas AK"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-baku-05-ii-dz-bess-s",
+"id": "reebok-standarta-sporta-bikses-id-apparel-black",
 "why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-BAKU-05(II)DZ Bēšs"
+"name": "Reebok ID"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-baku-05-ii-dz-bess-s-2",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-BAKU-05(II)DZ Bēšs"
+"id": "roxy-good-keepsake-apparel-brown",
+"why": "price gap 24.99 to 49.90",
+"name": "Roxy Ikdienas Kleita Good Keepsake ERJKD03442 Zaļš Regular Fit"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ci12-lemon-01-ii-dz-violets-s",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CI12-LEMON-01(II)DZ Violets"
+"id": "vero-moda-alva-isa-kleita-apparel-black-2",
+"why": "price gap 18.99 to 39.90",
+"name": "VERO MODA Alva Īsa Kleita"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-c-019-6-ii-dz-bess-shoes-",
+"id": "dc-shoes-snikeri-dc-ceowb-cp40-23383h2-dz-tumsi-bruna-shoes-",
 "why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-C-019-6(II)DZ Bēšs"
+"name": "DC Shoes Snīkeri DC CEOWB-CP40-23383H2(DZ) Tumši Brūna"
 },
 {
-"id": "lasocki-kids-isi-lasocki-ceo-ci12-cruise-22-ii-ch-tumsi-zils",
+"id": "dc-shoes-snikeri-dc-ceowb-cp40-23383h2-dz-tumsi-besa-shoes-b",
 "why": "odd model name",
-"name": "Lasocki Kids Īsi Lasocki CEO-CI12-CRUISE-22(II)CH Tumši Zils"
+"name": "DC Shoes Snīkeri DC CEOWB-CP40-23383H2(DZ) Tumši Bēša"
 },
 {
-"id": "beverly-hills-polo-club-sniega-beverly-hills-polo-club-ceo-c-2",
+"id": "kappa-snikeri-ceo-cp40-24976w-a-ch-peleks-shoes-grey",
 "why": "odd model name",
-"name": "Beverly Hills Polo Club Sniega Beverly Hills Polo Club CEO-CM240118 IV (CH) Zaļš"
+"name": "Kappa Snīkeri CEO-CP40-24976W-A(CH) Pelēks"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-1797-24a-iii-ch-meln",
+"id": "kappa-snikeri-ceo-ss24-3c006-ch-melns-shoes-black",
 "why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-1797-24A(III)CH Melns"
+"name": "Kappa Snīkeri CEO-SS24-3C006(CH) Melns"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-3229-01-ii-ch-tumsi-",
+"id": "g-star-raw-garas-ceo-as-g-star-312-w-aw26-3-pack-melns-appar",
 "why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-3229-01(II)CH Tumši Brūna"
+"name": "G-Star RAW Garās CEO_AS_G-STAR_312_W_AW26 (3-PACK) Melns"
 },
 {
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-volga-02-iii-ch-bess",
+"id": "gino-rossi-garas-gino-rossi-ceo-as-gr-3mb-002w-aw26-3-pack-m",
 "why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-VOLGA-02(III)CH Bēšs"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-pluto-01a-ii-ch-tums",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO- CI12-PLUTO-01A(II)CH Tumši Zils"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-pluto-01a-ii-ch-tums-2",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-PLUTO-01A(II)CH Tumši Zils"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-tyson-03a-iii-ch-bru",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-TYSON-03A(III)CH Brūns"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-volga-01-iii-ch-tums",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-VOLGA-01(III)CH Tumši Brūna"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-ci12-dubai-05-iii-ch-tums",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-CI12-DUBAI-05(III)CH Tumši Zils"
-},
-{
-"id": "lasocki-kids-isi-lasocki-cruise-ci12-cruise-01-ii-ch-tumsi-b",
-"why": "odd model name",
-"name": "Lasocki Kids Īsi Lasocki CRUISE CI12-CRUISE-01(II)CH Tumši Brūna"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ci12-pluto-01-ii-ch-tumsi-zil",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CI12-PLUTO-01(II)CH Tumši Zils"
-},
-{
-"id": "lasocki-kids-puszabaki-lasocki-ceo-c-019-6-ii-ch-gaisi-bruna",
-"why": "odd model name",
-"name": "Lasocki Kids Puszābaki Lasocki CEO-C-019-6(II)CH Gaiši Brūna"
+"name": "Gino Rossi Garās Gino Rossi CEO_AS_GR_3MB_002W-AW26 (3-PACK) Melns"
 }
 ]
 }
