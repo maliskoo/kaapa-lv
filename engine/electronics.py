@@ -117,6 +117,10 @@ ESHOPS = {
     # Electro Base: JSON-LD Product with the maker part number (mpn); sitemap index of ?page=N parts, 10,000 addresses each
     "electrobase": dict(base="https://electrobase.lv", sitemaps=["https://electrobase.lv/sitemap.xml"], child=r"sitemap\.xml\?page=",
                         product=r"^https://electrobase\.lv/katalogs/[a-z0-9-]+/[a-z0-9-]+$", cache_urls=True),
+    # Smartech (Estonian shop selling in Latvia, on its /lv/ pages): JSON-LD Product with the maker code as sku, gtin and EUR
+    # price; 23 Latvian sitemap parts of up to 40,000 addresses each (?cc=lv sets Latvia), read a part at a time
+    "smartech": dict(base="https://www.smartech.ee", sitemaps=["https://www.smartech.ee/11_index_sitemap.xml"], child=r"_lv_\d+_sitemap\.xml",
+                     product=r"^https://www\.smartech\.ee/lv/products/[^?#]+/(\?cc=lv)?$", cache_urls=True),
     "ksenukai": dict(base="https://www.ksenukai.lv", product=r"^https://www\.ksenukai\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
                      seeds=r"^/c/datortehnika-preces-birojam(/[a-z0-9-]+)+$", mpn_label="Modelis"),
 }
