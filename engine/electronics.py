@@ -32,6 +32,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 EDATA = os.path.join(ROOT, "data", "elektronika")
 TODAY = date.today().isoformat()
 STALE_DAYS = 14
+DISCOVERY_SHARE = 0.35  # at most this part of a run on a cached shop sitemap
 REFRESH_SHARE = 0.4
 
 # What the section covers. Order matters: the first match wins ("SSD dzesētājs" is a cooler, not an SSD).
@@ -100,7 +101,7 @@ ESHOPS = {
     "m79":      dict(base="https://www.m79.lv", sitemaps=["https://www.m79.lv/sitemap.xml"], child=r"products",
                      product=r"^https://www\.m79\.lv/[^?#]+$"),
     "euronics": dict(base="https://www.euronics.lv", sitemaps=["https://www.euronics.lv/sitemap.xml"], child=r"type=Product",
-                     product=r"^https://www\.euronics\.lv/(?!en/|ru/)[^?#]+$"),
+                     product=r"^https://www\.euronics\.lv/(?!en/|ru/)[^?#]+$", cache_urls=True),
     "dateks":   dict(base="https://www.dateks.lv", product=r"^https://www\.dateks\.lv/cenas/[a-z0-9-]+/\d+-[a-z0-9-]+$",
                      seeds=r"^/cenas/[a-z0-9-]+/?$"),
     "1a":       dict(base="https://www.1a.lv", product=r"^https://www\.1a\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
@@ -248,9 +249,11 @@ def parse(html, url):
 
 # ---------------------------------------------------------------- reading
 
-def product_urls(shop, cfg, polite, seen):
+def product_urls(shop, cfg, polite, seen, st=None):
     pat = re.compile(cfg["product"])
     out = {}
+    if cfg.get("cache_urls") and st is not None:
+        return cached_urls(shop, cfg, polite, seen, st, pat)
     for sm in cfg.get("sitemaps", []):
         raw = polite.get(sm, binary=True)
         if not isinstance(raw, (bytes, bytearray)):
@@ -297,6 +300,39 @@ def product_urls(shop, cfg, polite, seen):
     return sorted(out, key=lambda u: -out[u])
 
 
+def cached_urls(shop, cfg, polite, seen, st, pat):
+    """Shops with a slow, very large sitemap (Euronics asks for long pauses): read the sitemap a part at a time over
+    several runs, remember the product addresses we cover, and spend most of each run on prices instead of sitemaps."""
+    c = st.get("disc")
+    if not c or c.get("at", "") < (date.today() - timedelta(days=7)).isoformat():
+        c = st["disc"] = {"at": TODAY, "done": [], "urls": []}
+    urls, done = dict.fromkeys(c["urls"]), set(c["done"])
+    stop = time.time() + R.SHOP_BUDGET * DISCOVERY_SHARE
+    for sm in cfg.get("sitemaps", []):
+        if sm in done:
+            continue
+        raw = polite.get(sm, binary=True)
+        if not isinstance(raw, (bytes, bytearray)):
+            continue
+        text = raw.decode("utf-8", errors="replace")
+        locs = [unescape(x) for x in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", text)]
+        children = [l for l in locs if re.search(cfg.get("child", "product"), l, re.I)] if "<sitemapindex" in text else [sm]
+        for ch in [x for x in children if x not in done]:
+            if time.time() > stop or polite.out_of_time() or polite.blocks >= 2:
+                break
+            got = R.sitemap_urls(polite, ch, depth=1, budget=[0]) if ch != sm else locs
+            for u in got:
+                if pat.match(u) and WANT.search(u):
+                    urls[u] = None
+            done.add(ch)
+        if all(ch in done for ch in children):
+            done.add(sm)
+    c["urls"], c["done"] = list(urls), sorted(done)
+    todo = [u for u in urls if u not in seen]
+    R.log(shop, f"sitemap parts read: {len(done)}, addresses we cover so far: {len(urls)}, not yet read: {len(todo)}")
+    return todo
+
+
 def read_shop(shop, items, state, results, stats):
     cfg = ESHOPS[shop]
     polite = R.Polite(shop, cfg)
@@ -324,7 +360,7 @@ def read_shop(shop, items, state, results, stats):
         results.append(dict(k="price", key=k, shop=shop, url=o["url"], price=r["price"], stock=r.get("in_stock")))
         s["refreshed"] += 1
     seen = {o["url"] for _, o in known} | set(st["no"])
-    for u in product_urls(shop, cfg, polite, seen):  # 2. new offers
+    for u in product_urls(shop, cfg, polite, seen, st):  # 2. new offers
         if polite.blocks >= 2 or polite.out_of_time():
             break
         html = polite.get(_q(u))
