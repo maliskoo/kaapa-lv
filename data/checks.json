@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-23",
-"count": 667,
+"count": 669,
 "items": [
 {
 "id": "saik",
@@ -8,13 +8,8 @@
 "name": "The North Face Saikuru (women)"
 },
 {
-"id": "colpb",
-"why": "price gap 69.90 to 144.19",
-"name": "Columbia Puffect Hooded"
-},
-{
 "id": "vans-authentic-black",
-"why": "price gap 33.14 to 65.00",
+"why": "price gap 33.14 to 74.00",
 "name": "Vans Authentic"
 },
 {
@@ -31,11 +26,6 @@
 "id": "nike-revolution-7-black",
 "why": "price gap 24.80 to 48.99",
 "name": "Nike Revolution 7"
-},
-{
-"id": "adidas-knitted-track-black",
-"why": "price gap 100.00 to 199.00",
-"name": "adidas Knitted Track"
 },
 {
 "id": "adidas-tensaur-i-blue",
@@ -65,7 +55,7 @@
 {
 "id": "adidas-samba-grey",
 "why": "price gap 62.99 to 119.95",
-"name": "adidas Samba"
+"name": "adidas Snīkeri Samba Xlg ki6159 Pelēks"
 },
 {
 "id": "nike-flex-runner-4-black",
@@ -259,7 +249,7 @@
 },
 {
 "id": "nike-victori-one-slides-apparel-black",
-"why": "price gap 17.47 to 39.99",
+"why": "price gap 17.47 to 42.99",
 "name": "Nike Victori One Slides"
 },
 {
@@ -269,7 +259,7 @@
 },
 {
 "id": "converse-chuck-taylor-all-star-lugged-shoes-white",
-"why": "price gap 55.80 to 105.00",
+"why": "price gap 55.80 to 119.00",
 "name": "Converse Chuck Taylor All Star Lugged"
 },
 {
@@ -381,6 +371,11 @@
 "id": "only-dzinsa-wauw-apparel-navy",
 "why": "price gap 14.40 to 34.99",
 "name": "ONLY Wauw Vidukļa Vidusdaļa Izdilis Fit"
+},
+{
+"id": "vero-moda-dzinsa-tessa-apparel-blue",
+"why": "price gap 22.99 to 44.90",
+"name": "VERO MODA Džinsa Tessa"
 },
 {
 "id": "only-sons-dzinsa-weft-apparel-navy",
@@ -499,8 +494,8 @@
 },
 {
 "id": "vero-moda-seven-apparel-black",
-"why": "price gap 23.50 to 44.99",
-"name": "VERO MODA Seven"
+"why": "price gap 24.99 to 44.99",
+"name": "VERO MODA Auduma Seven 10138972 Melns Slim Fit"
 },
 {
 "id": "only-bikses-my-apparel-black",
@@ -653,11 +648,6 @@
 "name": "Tommy Hilfiger Bikini Biksītes"
 },
 {
-"id": "boss-c-sandy-jacket-black",
-"why": "price gap 242.99 to 449.00",
-"name": "BOSS C_Sandy"
-},
-{
 "id": "kappa-garas-wb-as-kappa-008-w-aw26-3-pack-melns-apparel-blac",
 "why": "odd model name",
 "name": "Kappa Garās WB_AS_KAPPA_008_W_AW26 (3 -Pack) Melns"
@@ -716,11 +706,6 @@
 "id": "jack-jones-jjglenn-cooper-jeans-black",
 "why": "price gap 26.90 to 89.99",
 "name": "Jack & Jones Jjglenn Cooper"
-},
-{
-"id": "jack-jones-jjekingsley-winter-jacket-black",
-"why": "price gap 25.00 to 49.90",
-"name": "Jack & Jones Kingsley Winter"
 },
 {
 "id": "jdy-new-erica-winter-jacket-black",
@@ -944,7 +929,7 @@
 },
 {
 "id": "adidas-sl-72-og-shoes-white",
-"why": "price gap 40.00 to 90.49",
+"why": "price gap 40.00 to 80.49",
 "name": "adidas Snīkeri Sl 72 OG W jh7394 Krēmkrāsas"
 },
 {
@@ -1436,11 +1421,6 @@
 "id": "jdy-kiloti-geggo-15208417-bess-wide-leg-apparel-beige",
 "why": "price gap 11.60 to 26.99",
 "name": "JDY Kiloti Geggo 15208417 Bēšs Wide Leg"
-},
-{
-"id": "vero-moda-parejas-fortuneaya-10278330-melns-regular-fit-jack",
-"why": "price gap 29.99 to 59.99",
-"name": "VERO MODA Pārejas Fortuneaya 10278330 Melns Regular Fit"
 },
 {
 "id": "element-element-auduma-eljnp00124-zils-regular-fit-apparel-b",
@@ -2243,11 +2223,6 @@
 "name": "VERO MODA Vakarkleita Sally 10333766 Zils Regular Fit"
 },
 {
-"id": "vero-moda-sazzy-dzinsu-jeans-white",
-"why": "price gap 26.99 to 59.99",
-"name": "VERO MODA Sazzy Džinsu"
-},
-{
 "id": "vero-moda-hosanna-gara-kleita-apparel-red",
 "why": "price gap 17.99 to 34.99",
 "name": "VERO MODA Kokteiļkleita Hosanna 10337644 Violets Slim Fit"
@@ -2338,9 +2313,14 @@
 "name": "ONLY Kleita Ada-may Heart"
 },
 {
+"id": "only-wonder-dzinsu-jeans-blue",
+"why": "price gap 20.50 to 39.99",
+"name": "ONLY Džinsa Wonder 15243147 Zils Regular Fit"
+},
+{
 "id": "only-heart-stepeta-jacket-grey",
 "why": "price gap 24.99 to 49.99",
-"name": "ONLY Heart Stepēta"
+"name": "ONLY Pārejas Heart 15366265 Zaļš Regular Fit"
 },
 {
 "id": "only-stella-dzinss-isie-svarki-jeans-blue",
@@ -2375,7 +2355,7 @@
 {
 "id": "only-sons-loom-vidukla-vidusdala-slim-fit-jeans-navy",
 "why": "price gap 20.50 to 39.99",
-"name": "Only & Sons Džinsa Loom"
+"name": "Only & Sons Loom Džinsa"
 },
 {
 "id": "only-gianna-vidukla-vidusdala-balons-fit-jeans-white",
@@ -2501,6 +2481,26 @@
 "id": "reebok-isas-r0253-ss24-3-pack-melns-apparel-black",
 "why": "odd model name",
 "name": "Reebok Īsās R0253-SS24 (3-pack) Melns"
+},
+{
+"id": "g-star-raw-garas-as-g-star-w-047-ss25-3-pack-melns-apparel-b",
+"why": "odd model name",
+"name": "G-Star RAW Garās AS_G-STAR_W_047_SS25 (3-PACK) Melns"
+},
+{
+"id": "ottimo-isi-ottimo-cyl6146-7-v-ch-melns-shoes-black",
+"why": "odd model name",
+"name": "Ottimo Īsi Ottimo CYL6146-7(V)CH Melns"
+},
+{
+"id": "nelli-blu-isi-nelli-blu-cf2155-1-iv-dz-roza-shoes-pink",
+"why": "odd model name",
+"name": "Nelli Blu Īsi Nelli Blu CF2155-1(IV)DZ Rozā"
+},
+{
+"id": "nelli-blu-isi-nelli-blu-css20521-03-iv-dz-melns-shoes-black",
+"why": "odd model name",
+"name": "Nelli Blu Īsi Nelli Blu CSS20521-03(IV)DZ Melns"
 }
 ]
 }
