@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-22",
-"count": 644,
+"updated": "2026-12-23",
+"count": 667,
 "items": [
 {
 "id": "saik",
@@ -1418,11 +1418,6 @@
 "name": "Reebok Snīkeri V9-25198-01(IV)CH Melns"
 },
 {
-"id": "only-auduma-15115847-balts-regular-fit-apparel-white",
-"why": "price gap 20.99 to 39.90",
-"name": "ONLY Auduma 15115847 Balts Regular Fit"
-},
-{
 "id": "vero-moda-auduma-linn-10305091-melns-loose-fit-apparel-black",
 "why": "price gap 20.50 to 39.99",
 "name": "VERO MODA Auduma Linn 10305091 Melns Loose Fit"
@@ -1439,7 +1434,7 @@
 },
 {
 "id": "jdy-kiloti-geggo-15208417-bess-wide-leg-apparel-beige",
-"why": "price gap 11.60 to 20.90",
+"why": "price gap 11.60 to 26.99",
 "name": "JDY Kiloti Geggo 15208417 Bēšs Wide Leg"
 },
 {
@@ -1728,11 +1723,6 @@
 "name": "Wrangler Low Rise Cowboy Jean"
 },
 {
-"id": "only-bea-15369260-zils-wide-fit-jeans-blue",
-"why": "price gap 17.99 to 34.90",
-"name": "ONLY Etty-Bea"
-},
-{
 "id": "hugo-geredith-50553175-zils-wide-leg-jeans-blue",
 "why": "price gap 64.99 to 129.00",
 "name": "HUGO Geredith"
@@ -1764,7 +1754,7 @@
 },
 {
 "id": "vero-moda-flash-10300173-zils-skinny-fit-jeans-blue",
-"why": "price gap 19.99 to 44.90",
+"why": "price gap 19.99 to 39.90",
 "name": "VERO MODA Flash"
 },
 {
@@ -2423,11 +2413,6 @@
 "name": "Reebok CEOWB-CP50-26023(IV)dz Gaiši Rozā"
 },
 {
-"id": "marc-o-polo-midi-svarki-503-0855-20041-melns-regular-fit-app",
-"why": "price gap 72.99 to 159.95",
-"name": "Marc O'Polo Midi Svārki 503 0855 20041 Melns Regular Fit"
-},
-{
 "id": "herskind-herskind-5533519-g-balts-regular-fit-jacket-white",
 "why": "odd model name",
 "name": "Herskind Herskind 5533519(G) Balts Regular Fit"
@@ -2501,6 +2486,21 @@
 "id": "gino-rossi-garas-gino-rossi-ceo-as-gr-3mb-002w-aw26-3-pack-m",
 "why": "odd model name",
 "name": "Gino Rossi Garās Gino Rossi CEO_AS_GR_3MB_002W-AW26 (3-PACK) Melns"
+},
+{
+"id": "g-star-raw-garas-raw-ceo-la-g-star-11968-w-aw25-3-pack-pelek",
+"why": "odd model name",
+"name": "G-Star RAW Garās Raw CEO_LA_G-STAR_11968_W_AW25 (3-PACK) Pelēks"
+},
+{
+"id": "g-star-raw-garas-ceo-as-g-star-001w-aw26-3-pack-melns-appare",
+"why": "odd model name",
+"name": "G-Star RAW Garās CEO_AS_G_STAR_001W_AW26 (3-PACK) Melns"
+},
+{
+"id": "reebok-isas-r0253-ss24-3-pack-melns-apparel-black",
+"why": "odd model name",
+"name": "Reebok Īsās R0253-SS24 (3-pack) Melns"
 }
 ]
 }
