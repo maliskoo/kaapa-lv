@@ -193,3 +193,31 @@ def test_sizes_from_magento_pages():
     assert list(reader.page_sizes(t)) == [("36", False), ("36.5", True)]
     t2 = '"code":"size","label":"Size","options":[{"id":"55","label":"42","products":["11"]},{"id":"56","label":"43","products":[]}]'
     assert list(reader.page_sizes(t2)) == [("42", True), ("43", False)]
+
+
+def test_busy_server_stops_after_five_503(monkeypatch):
+    import reader
+    import urllib.error, urllib.request
+    calls = []
+
+    def fake_urlopen(req, timeout=0):
+        calls.append(req.full_url)
+        raise urllib.error.HTTPError(req.full_url, 503, "busy", {}, None)
+
+    p = reader.Polite.__new__(reader.Polite)
+    p.shop, p.cfg, p.delay, p.last, p.blocks, p.count, p.busy = "x", {}, 0, 0.0, 0, 0, 0
+    p.deadline, p.ok = 1e18, True
+    p.rp = type("R", (), {"can_fetch": lambda self, ua, u: True})()
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    for i in range(20):
+        p.get(f"https://example.lv/p{i}")
+    assert len(calls) == reader.BUSY_LIMIT and p.blocks >= 2
+
+
+def test_puma_style_colour_and_barcode():
+    html = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Speedcat OG Sneakers Unisex",'
+            '"sku":"197670315807","color":"PUMA Black-PUMA White","model":"398846","brand":{"@type":"Brand","name":"PUMA"},'
+            '"image":["https://images.puma.com/image/upload/w_2000/global/398846/01/sv01/fnd/EEA/fmt/png/Speedcat"],'
+            '"offers":{"@type":"Offer","price":77,"priceCurrency":"EUR","availability":"https://schema.org/InStock"}}</script>')
+    r = parse_page(html, "https://eu.puma.com/lv/en/pd/speedcat-og-sneakers-unisex/398846")
+    assert r["mpn"] == "398846-01" and r["gtin"].endswith("197670315807") and r["price"] == 77.0

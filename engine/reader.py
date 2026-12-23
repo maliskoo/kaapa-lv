@@ -89,6 +89,9 @@ SHOPS = {
     # GUESS Latvia (English section): the style number (mpn) and colour in the page, the style-colour code in the address
     "guess":      dict(base="https://www.guess.com", sitemaps=["https://www.guess.com/sitemap-products_en-lv_1.xml"],
                        product=r"^https://www\.guess\.com/en-lv/[^?#]+/[A-Z0-9]{6,14}-[A-Z0-9]{2,6}\.html$", render="auto", all_pages=True),
+    # PUMA's own Latvian shop (English section): style number in the address, colour code in the image, one barcode per colour
+    "puma":     dict(base="https://eu.puma.com", sitemaps=["https://eu.puma.com/sitemaps/urls/lv/sitemap_index.xml"],
+                     product=r"^https://eu\.puma\.com/lv/en/pd/[^/?#]+/\d{6}$", render="auto", all_pages=True),
     # Boozt: Latvian-language section only (robots.txt disallows /lv/en/); pages carry size barcodes and Bestseller style numbers
     "boozt":    dict(base="https://www.boozt.com", sitemaps=["https://www.boozt.com/lv/lv/sitemap.xml"],
                      product=r"^https://www\.boozt\.com/lv/lv/[a-z0-9-]+/[a-z0-9-]+_\d+(?:/\d+)?$", render="auto"),
@@ -140,11 +143,15 @@ SEARCH_Q = {"af1": "nike air force 1 07", "dunk": "nike dunk low retro", "am90":
 
 
 # ----------------------------------------------------------------------------- polite HTTP
+BUSY_LIMIT = 5
+
+
 class Polite:
     def __init__(self, shop, cfg):
         self.shop, self.cfg = shop, cfg
         self.rp = urllib.robotparser.RobotFileParser(cfg["base"] + "/robots.txt")
         self.delay, self.last, self.blocks, self.count = max(MIN_DELAY, cfg.get("delay", 0)), 0.0, 0, 0
+        self.busy = 0  # 502/503/504 answers in a row: the shop is overloaded or limiting us
         self.deadline = time.time() + SHOP_BUDGET
         self.ok = True
         # Fetch robots.txt with our own identity (Python's default one is refused by many shops).
@@ -190,11 +197,18 @@ class Polite:
                         raw = gzip.decompress(raw)
                     except OSError:
                         break
+                self.busy = 0
                 return raw if binary else raw.decode(r.headers.get_content_charset() or "utf-8", errors="replace")
         except urllib.error.HTTPError as e:
             if e.code in (403, 429):
                 self.blocks += 1
                 log(self.shop, f"{e.code} on {url[:90]}" + (" - stopping for today" if self.blocks >= 2 else ""))
+            elif e.code in (502, 503, 504):
+                # Do not keep knocking on an overloaded (or quietly limiting) shop: 5 in a row ends it for today.
+                self.busy += 1
+                if self.busy >= BUSY_LIMIT:
+                    self.blocks = max(self.blocks, 2)
+                log(self.shop, f"HTTP {e.code} on {url[:90]}" + (" - server busy, stopping for today" if self.busy >= BUSY_LIMIT else ""))
             elif e.code not in (404, 410):
                 log(self.shop, f"HTTP {e.code} on {url[:90]}")
             return {"gone": True} if e.code in (404, 410) else None
@@ -426,6 +440,17 @@ def parse_page(html, url, cat="shoes"):
         r["gtins"] = sorted(found) if len(found) <= 80 else []  # more than 80 is a product list, not one product's sizes
         r["gtin"] = r["gtins"][0] if r["gtins"] else (Q.gtin(prod.get("gtin13") or prod.get("gtin") or prod.get("gtin12")) or "")
         r["mpn"] = str(prod.get("mpn") or prod.get("sku") or prod.get("productGroupID") or "")
+        if "eu.puma.com/" in (url or "") and prod.get("model"):
+            # PUMA's own shop: the sku is one size's barcode, "model" the style number; the colour code sits in the
+            # image address (".../global/398846/01/...") and other shops write "398846-01"
+            sku = str(prod.get("sku") or "")
+            g = Q.gtin(sku) if re.fullmatch(r"\d{12,14}", sku) else None
+            if g and g not in r["gtins"]:
+                r["gtins"].append(g)
+                r["gtin"] = r["gtin"] or g
+            model = re.sub(r"\D", "", str(prod["model"]))
+            cm = re.search(rf"/{model}/(\d{{2}})/", r["image"] or "") if model else None
+            r["mpn"] = f"{model}-{cm.group(1)}" if cm else model
         r["color"] = str(prod.get("color") or next((v.get("color") for v in prod.get("hasVariant") or []
                                                       if isinstance(v, dict) and isinstance(v.get("color"), str) and v.get("color")), "") or "")
         prices, stock = [], []

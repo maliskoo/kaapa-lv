@@ -734,6 +734,31 @@
    }
   },
   {
+   "id": "puma",
+   "name": "PUMA",
+   "type": "web",
+   "url": "https://eu.puma.com/lv/en",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "puma",
+   "note": "Zīmola PUMA oficiālais interneta veikals Latvijai. Cenas nolasām no eu.puma.com.",
+   "note_en": "PUMA's official online shop for Latvia. Prices read from eu.puma.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
    "id": "guess",
    "name": "GUESS",
    "type": "web",
