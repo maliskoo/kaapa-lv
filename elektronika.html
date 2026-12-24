@@ -160,19 +160,31 @@ dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 .eglow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(420px 300px at var(--gx,70%) var(--gy,30%),rgba(120,170,255,.16),transparent 70%)}
 .ph:hover .eglow{opacity:1}
 @media (prefers-reduced-motion:reduce){.eaur i{animation:none}.eglow{display:none}}
-/* barcode field: light bars ripple, a scan line passes and they snap into the real barcode of a product compared today */
-.ebar{position:absolute;right:max(24px,calc((100vw - 1180px)/2 + 10px));top:50%;transform:translateY(-38%);width:min(40vw,520px);z-index:1;pointer-events:auto;touch-action:pan-y}
-.ebar canvas{display:block;width:100%;height:190px}
-.ebar .cap{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font:600 12.5px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9cc4ff;letter-spacing:.06em;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;min-height:34px}
-.ebar .cap.on{opacity:1;transform:none}
-.ebar .cap b{color:#fff;font-weight:700}
-.ebar .cap span:last-child{text-align:right}
-.ebar .cap a{color:inherit;text-decoration:none}
-@media(max-width:860px){.ebar{position:relative;right:auto;top:auto;transform:none;width:100%;margin:2px 0 18px}.ebar canvas{height:96px}.ebar .cap{font-size:11px;margin-top:8px}}
+/* card deck: every barcode line is a product card seen edge-on; one at a time swings out in 3D, shows its listing, swings back */
+.ebar{position:absolute;right:max(24px,calc((100vw - 1180px)/2 + 10px));top:50%;transform:translateY(-40%);width:min(40vw,520px);z-index:1}
+.deck{position:relative;height:230px;perspective:1000px;perspective-origin:50% 45%}
+.deck .lines{position:absolute;inset:0;transform-style:preserve-3d}
+.eln{position:absolute;top:35px;left:0;width:70px;height:160px;margin-left:-35px;border-radius:3px;will-change:transform;
+ background:linear-gradient(180deg,rgba(170,205,255,.0),#9cc6ff 10%,#5d9fff 50%,#9cc6ff 90%,rgba(170,205,255,0))}
+.eln.gone{opacity:0!important;transition:opacity .2s}
+.ecard{position:absolute;top:30px;left:0;width:250px;margin-left:-125px;border-radius:20px;background:#fff;color:#0B1220;overflow:hidden;cursor:pointer;
+ box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(140,190,255,.4);transform-origin:50% 50%;z-index:5;will-change:transform}
+.ecard .ed{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#8cc0ff,#3c86ff);pointer-events:none}
+.ecard .im{height:92px;background:radial-gradient(circle at 50% 45%,#fff,#eef2f8 75%);display:grid;place-items:center}
+.ecard .im img{max-width:78%;max-height:80px;object-fit:contain}
+.ecard .bd{padding:10px 14px 13px}
+.ecard .br{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1F6BDB}
+.ecard .nm{font-size:13px;font-weight:600;line-height:1.3;margin:2px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.ecard .pr{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ecard .pr b{font:800 19px/1 Unbounded,sans-serif}
+.ecard .pr s{font-size:12px;color:#8a93a6}
+.ecard .sh{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:#4a5468}
+.ecard .sh i{font-style:normal;font-weight:700;color:#1d8a5a;background:#e6f7ef;border-radius:999px;padding:2px 8px}
+@media(max-width:860px){.ebar{position:relative;right:auto;top:auto;transform:none;width:100%;margin:0 0 10px}.deck{height:200px}.eln{top:40px;height:120px;width:56px;margin-left:-28px}.ecard{width:220px;margin-left:-110px;top:14px}.ecard .im{height:74px}.ecard .im img{max-height:64px}}
 </style></head>
 <body data-nochips="1"><header class="ph"><div class="eaur" aria-hidden="true"><i></i><i></i><i></i></div><div class="escan" aria-hidden="true"></div><div class="eglow" aria-hidden="true"></div><div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="./">Sākums</a><a href="elektronika.html" aria-current="page">Elektronika</a><a href="about.html">Par kaapa</a></nav></div>
 <div class="hd"><div class="secsw" role="navigation" aria-label="Sadaļa"><a href="./">Apģērbi un apavi</a><a href="elektronika.html" aria-current="page">Elektronika</a></div><script>(()=>{const s=document.querySelector(".secsw");if(!s)return;const L=[...s.querySelectorAll("a")];const put=a=>{s.style.setProperty("--x",a.offsetLeft+"px");s.style.setProperty("--w",a.offsetWidth+"px")};const cur=()=>s.querySelector("a[aria-current]")||L[0];s.classList.add("noanim");put(cur());s.classList.add("ready");requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove("noanim")));const re=()=>{s.classList.add("noanim");put(cur());requestAnimationFrame(()=>s.classList.remove("noanim"))};addEventListener("resize",re);document.fonts&&document.fonts.ready.then(re);L.forEach(a=>a.addEventListener("click",e=>{if(a.hasAttribute("aria-current")||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();L.forEach(x=>x.removeAttribute("aria-current"));a.setAttribute("aria-current","page");put(a);const go=matchMedia("(prefers-reduced-motion:reduce)").matches?0:300;setTimeout(()=>location.href=a.href,go)}))})()</script>
-<h1>Elektronikas cenas</h1><p class="lede">Datori, telefoni, televizori, komponentes un aksesuāri. Tā pati prece pēc ražotāja koda dažādos Latvijas veikalos, lētākā cena pirmā.</p></div><div class="ebar" id="ebar" aria-hidden="true"><canvas></canvas><div class="cap"><span></span><span></span></div></div>
+<h1>Elektronikas cenas</h1><p class="lede">Datori, telefoni, televizori, komponentes un aksesuāri. Tā pati prece pēc ražotāja koda dažādos Latvijas veikalos, lētākā cena pirmā.</p></div><div class="ebar" id="ebar"><div class="deck"><div class="lines" aria-hidden="true"></div></div></div>
 </header>
 <main>
 <div class="rail" id="rail" role="group" aria-label="Detaļas veids"></div>
@@ -435,45 +447,43 @@ fetch("data/elektronika/list.json",{cache:"no-cache"}).then(r=>r.ok?r.json():nul
 })();
 </script>
 <script src="pages.js?v=8" defer></script><script>(()=>{const h=document.querySelector(".ph"),g=h&&h.querySelector(".eglow");if(!g||!matchMedia("(hover:hover)").matches)return;let f=0;h.addEventListener("pointermove",e=>{if(f)return;f=requestAnimationFrame(()=>{f=0;const r=h.getBoundingClientRect();g.style.setProperty("--gx",(e.clientX-r.left)+"px");g.style.setProperty("--gy",(e.clientY-r.top)+"px")})})})()</script>
+
 <script>(()=>{
-const box=document.getElementById("ebar");if(!box)return;const cv=box.querySelector("canvas"),cx=cv.getContext("2d"),cap=box.querySelector(".cap"),[c1,c2]=cap.children;
-const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-// EAN-13 modules (95): start 101, 6 left digits (L/G by first digit), 01010, 6 right digits (R), 101
-const L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"],
- G=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"],
- R=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"],
- PAR=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
-const ok=e=>{if(!/^\d{13}$/.test(e))return false;let s=0;for(let i=0;i<12;i++)s+=+e[i]*(i%2?3:1);return (10-s%10)%10===+e[12]};
-const mods=e=>{let m="101";const p=PAR[+e[0]];for(let i=1;i<7;i++)m+=(p[i-1]=="L"?L:G)[+e[i]];m+="01010";for(let i=7;i<13;i++)m+=R[+e[i]];return m+"101"};
-let pool=[],W=0,H=0,dpr=1,N=95,cur=null,code="",phase="wave",t0=0,scan=-1,px=-1,lastSwap=0;
-const lvl=new Float32Array(N),tgt=new Float32Array(N);
-function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-addEventListener("resize",size);size();
-window.__ebar=P=>{pool=P.filter(p=>{const n=new Set(p.offers.map(o=>o.shop)).size;let e=String(p.ean||"");if(e.length==12)e="0"+e;return n>1&&ok(e)}).map(p=>{let e=String(p.ean);if(e.length==12)e="0"+e;return{p,e}});};
-const nm=s=>({m79:"M79",euronics:"Euronics",dateks:"Dateks.lv",electrobase:"Electro Base",masterfoto:"Master Foto",itworkshop:"ITworkshop"}[s]||s);
-function pick(){if(!pool.length)return null;return pool[Math.floor(Math.random()*pool.length)]}
-box.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width});box.addEventListener("pointerleave",()=>px=-1);
-box.addEventListener("click",()=>{if(cur&&phase!="wave"){const q=document.getElementById("eq");if(q){q.value=cur.p.mpn||cur.e;q.dispatchEvent(new Event("input",{bubbles:true}));q.scrollIntoView({behavior:"smooth",block:"center"})}}});
-function caption(on){if(!on||!cur){cap.classList.remove("on");return}const p=cur.p,n=new Set(p.offers.map(o=>o.shop)).size,lo=p.offers.reduce((a,o)=>o.price<a.price?o:a);
- const nmx=(p.mpn&&p.mpn.length>3?p.brand+" "+p.mpn:p.name);c1.innerHTML=`<b>${cur.e}</b><br>${nmx.length>34?nmx.slice(0,33)+"…":nmx}`;c2.innerHTML=`${n} veikalos<br>lētākā: <b>${lo.price.toLocaleString("lv-LV",{minimumFractionDigits:2})} €</b>`;cap.classList.add("on");box.title=p.name}
-function frame(now){
- const t=now/1000;
- if(phase=="wave"&&pool.length&&now-lastSwap>(lastSwap?5200:1600)){cur=pick();if(cur){code=mods(cur.e);phase="scan";scan=0;t0=now}}
- if(phase=="scan"){scan=Math.min(1,(now-t0)/1100);if(scan>=1){phase="hold";t0=now;caption(true)}}
- if(phase=="hold"&&now-t0>3200){phase="wave";lastSwap=now;caption(false);scan=-1}
- for(let i=0;i<N;i++){const x=i/(N-1);
-  let w=.28+.22*Math.sin(t*1.3+i*.21)*Math.sin(t*.7+i*.05)+.12*Math.sin(t*2.1-i*.37);
-  if(px>=0)w+=.55*Math.exp(-Math.pow((x-px)*9,2));
-  let g=w;if(code&&(phase=="hold"||(phase=="scan"&&x<=scan)))g=code[i]=="1"?1:.04;
-  tgt[i]=Math.max(.03,Math.min(1,g));lvl[i]+=(tgt[i]-lvl[i])*(phase=="wave"?.12:.32)}
- cx.clearRect(0,0,W,H);const bw=W/N;
- for(let i=0;i<N;i++){const v=lvl[i],h=(code&&phase!="wave"?.25+.75*v:v)*H,y=(H-h)/2,isG=code&&phase!="wave"&&(i<3||(i>=45&&i<50)||i>=92);
-  const gr=cx.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,`rgba(140,190,255,${.25+.6*v})`);gr.addColorStop(.5,`rgba(${isG?"255,255,255":"90,160,255"},${.35+.65*v})`);gr.addColorStop(1,`rgba(140,190,255,${.25+.6*v})`);
-  cx.fillStyle=gr;const ww=Math.max(1,bw*(code&&phase!="wave"?(lvl[i]>.5?.92:.4):.55));cx.fillRect(i*bw+(bw-ww)/2,isG?y-6:y,ww,isG?h+12:h)}
- if(phase=="scan"){const sx=scan*W;const lg=cx.createLinearGradient(sx-40,0,sx+6,0);lg.addColorStop(0,"rgba(70,227,154,0)");lg.addColorStop(1,"rgba(70,227,154,.35)");cx.fillStyle=lg;cx.fillRect(sx-40,0,46,H);
-  cx.fillStyle="#46e39a";cx.shadowColor="#46e39a";cx.shadowBlur=14;cx.fillRect(sx-1,0,2,H);cx.shadowBlur=0}
- if(!RM)requestAnimationFrame(frame)}
-if(RM){const wait=setInterval(()=>{if(pool.length){clearInterval(wait);cur=pick();code=mods(cur.e);phase="hold";for(let i=0;i<N;i++)lvl[i]=code[i]=="1"?1:.04;frame(0);caption(true)}},300)}else requestAnimationFrame(frame);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)lastSwap=performance.now()});
+const box=document.getElementById("ebar");if(!box)return;const deck=box.querySelector(".deck"),lines=deck.querySelector(".lines");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,SH={m79:"M79",euronics:"Euronics",dateks:"Dateks.lv",electrobase:"Electro Base",masterfoto:"Master Foto",itworkshop:"ITworkshop"};
+const eur=v=>v.toLocaleString("lv-LV",{minimumFractionDigits:2,maximumFractionDigits:2})+" €",esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let slots=[],N=0,W=0,px=-1,active=-1,busy=false,started=false;
+function layout(){W=deck.clientWidth;slots.forEach((s,i)=>{s.x=(i+.5)*W/N})}
+window.__ebar=P=>{if(started)return;started=true;
+ const pool=P.filter(p=>p.image&&new Set(p.offers.map(o=>o.shop)).size>1);if(!pool.length)return;
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ N=innerWidth<860?24:34;
+ for(let i=0;i<N;i++){const el=document.createElement("div");el.className="eln";const r=82+Math.random()*7.6;el.style.opacity=(.45+Math.random()*.55).toFixed(2);lines.appendChild(el);slots.push({el,r,p:pool[i%pool.length],x:0,k:i})}
+ layout();addEventListener("resize",layout);if(!RM)requestAnimationFrame(tick);else draw(0);
+ setTimeout(next,RM?0:1400);};
+function draw(t){for(const s of slots){let r=s.r+(RM?0:2.6*Math.sin(t*1.1-s.k*.32));
+  if(px>=0){const d=Math.abs(s.x/W-px);r-=26*Math.exp(-d*d*120)}
+  s.el.style.transform=`translateX(${s.x}px) rotateY(${r}deg)`}}
+function tick(now){draw(now/1000);requestAnimationFrame(tick)}
+deck.addEventListener("pointermove",e=>{const b=deck.getBoundingClientRect();px=(e.clientX-b.left)/b.width});deck.addEventListener("pointerleave",()=>px=-1);
+function face(p){const os=p.offers.slice().sort((a,b)=>a.price-b.price),lo=os[0],hi=os[os.length-1],n=new Set(os.map(o=>o.shop)).size,sv=hi.price-lo.price;
+ return`<div class="ed"></div><div class="im"><img src="${esc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div><div class="bd"><div class="br">${esc(p.brand||"")}</div><div class="nm">${esc(p.name)}</div><div class="pr"><b>${eur(lo.price)}</b>${sv>=.5?`<s>${eur(hi.price)}</s>`:""}</div><div class="sh"><span>${esc(SH[lo.shop]||lo.shop)}, ${n} veikalos</span>${sv>=.5?`<i>−${eur(sv)}</i>`:""}</div></div>`}
+function next(){if(busy||!slots.length||document.hidden){setTimeout(next,1500);return}busy=true;
+ let i;do{i=Math.floor(Math.random()*N)}while(i===active&&N>1);active=i;const s=slots[i];
+ const c=document.createElement("div");c.className="ecard";c.dataset.open=s.p.id;c.setAttribute("role","button");c.setAttribute("aria-label",s.p.name);c.innerHTML=face(s.p);deck.appendChild(c);
+ const ed=c.querySelector(".ed"),xc=W/2,lift=innerWidth<860?-6:-12;
+ const out=[{transform:`translateX(${s.x}px) translateY(0) translateZ(0) rotateY(${s.r}deg) scale(.62)`},
+  {transform:`translateX(${s.x}px) translateY(-70px) translateZ(60px) rotateY(${s.r*.75}deg) scale(.7)`,offset:.35},
+  {transform:`translateX(${xc}px) translateY(${lift}px) translateZ(110px) rotateY(0deg) scale(1)`}];
+ s.el.classList.add("gone");
+ if(RM){c.style.transform=out[2].transform;ed.style.opacity=0;return}
+ const a1=c.animate(out,{duration:1050,easing:"cubic-bezier(.22,.8,.24,1)",fill:"forwards"});
+ ed.animate([{opacity:1},{opacity:1,offset:.3},{opacity:0}],{duration:1050,fill:"forwards"});
+ let hold=3300,hov=false;c.addEventListener("pointerenter",()=>hov=true);c.addEventListener("pointerleave",()=>hov=false);
+ a1.finished.then(()=>new Promise(r=>{const w=()=>hov?setTimeout(w,300):r();setTimeout(w,hold)})).then(()=>{
+  const a2=c.animate(out.slice().reverse(),{duration:800,easing:"cubic-bezier(.6,0,.4,1)",fill:"forwards"});ed.animate([{opacity:0},{opacity:1,offset:.6},{opacity:1}],{duration:800,fill:"forwards"});
+  return a2.finished}).then(()=>{c.remove();s.el.classList.remove("gone");
+  // the card goes back as a different product next time it comes out
+  busy=false;setTimeout(next,450)});}
 })()</script>
 </body></html>
