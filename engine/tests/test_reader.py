@@ -244,3 +244,16 @@ def test_results_file_survives_parallel_saves(tmp_path):
         t.join()
     assert not errors
     assert "stats" in json.load(open(path, encoding="utf-8"))
+
+
+def test_masterfoto_codes():
+    """Master Foto: its own sku codes are ignored, the maker code comes from the name when the address ends with it,
+    and a barcode with the UPC digits moved left is read in the form other shops print."""
+    import electronics as E
+    u = "https://www.masterfoto.lv/lv/arejie-cietie-diski-hdd-ssd/62188-sandisk-extreme-portable-1tb-ssd-1050mbs-sdssde611t00g25.html"
+    r = {"name": "SanDisk Extreme Portable 1TB SSD 1050MB/s SDSSDE61-1T00-G25", "mpn": "141370923VOK"}
+    assert E.page_mpn('"mpn":"141370923VOK"', r, u, "masterfoto") == "SDSSDE61-1T00-G25"
+    r2 = {"name": "Intenso microSDHC 32GB Class 10", "mpn": "141371118VOK"}
+    assert E.page_mpn('"mpn":"141371118VOK"', r2, "https://www.masterfoto.lv/lv/atminas-kartes/1-intenso-microsdhc-32gb.html", "masterfoto") == ""
+    assert E.upc_forms(["6196591825574"]) == ["0619659182557"]
+    assert E.upc_forms(["0619659182557"]) == []

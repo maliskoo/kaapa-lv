@@ -121,6 +121,14 @@ ESHOPS = {
     # price; 23 Latvian sitemap parts of up to 40,000 addresses each (?cc=lv sets Latvia), read a part at a time
     "smartech": dict(base="https://www.smartech.ee", sitemaps=["https://www.smartech.ee/11_index_sitemap.xml"], child=r"_lv_\d+_sitemap\.xml",
                      product=r"^https://www\.smartech\.ee/lv/products/[^?#]+/(\?cc=lv)?$", cache_urls=True),
+    # Master Foto (photo/video shop, also memory cards, headphones, cables, webcams): JSON-LD Product with price and EAN
+    # (gtin13); its sku/mpn is often the shop's own code ("141370923VOK"), so those are ignored and the maker code is taken
+    # from the end of the name only when the address ends with the same code. Some EANs are written with the US UPC digits
+    # moved left ("6196591825574" for 0619659182557): such a barcode is joined by its UPC form when that one is known.
+    "masterfoto": dict(base="https://www.masterfoto.lv", sitemaps=["https://www.masterfoto.lv/sitemap.xml"],
+                       child=r"/products-lv-(?:active|new|stable|updated)-\d+\.xml", cache_urls=True,
+                       product=r"^https://www\.masterfoto\.lv/lv/[a-z0-9-]+/\d+-[a-z0-9-]+\.html$",
+                       mpn_skip=r"^\d+VOK$|^\d+$", mpn_name_tail=True, upc_shift=True),
     "ksenukai": dict(base="https://www.ksenukai.lv", product=r"^https://www\.ksenukai\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
                      seeds=r"^/c/datortehnika-preces-birojam(/[a-z0-9-]+)+$", mpn_label="Modelis"),
 }
@@ -179,9 +187,20 @@ MPN_RXS = [re.compile(p, re.I) for p in (
 
 
 def page_mpn(html, r, url="", shop=""):
+    skip = ESHOPS.get(shop, {}).get("mpn_skip")
+
+    def ok(v):
+        return norm_mpn(v) and not (skip and re.search(skip, str(v).strip(), re.I))
     for v in (r.get("mpn"),):
-        if norm_mpn(v):
+        if ok(v):
             return str(v).strip()
+    if ESHOPS.get(shop, {}).get("mpn_name_tail") and url:
+        # the maker code at the end of the name ("... 1050MB/s SDSSDE61-1T00-G25"), trusted only if the address ends with it too
+        words = str(r.get("name") or "").split()
+        v = words[-1].strip("()[],") if words else ""
+        slug = re.sub(r"\.html$", "", url.rstrip("/").rsplit("/", 1)[-1])
+        if ok(v) and len(norm_mpn(v)) >= 6 and slug.upper().replace("-", "").endswith(norm_mpn(v)):
+            return v
     rx = ESHOPS.get(shop, {}).get("mpn_url")
     if rx and url:
         m = re.search(rx, url)
@@ -191,9 +210,22 @@ def page_mpn(html, r, url="", shop=""):
     if isinstance(html, str):
         for rx in MPN_RXS:
             for m in rx.finditer(html):
-                if norm_mpn(m.group(1)):
+                if ok(m.group(1)):
                     return m.group(1).strip()
     return ""
+
+
+def upc_ok(s):
+    """A valid 12-digit UPC-A code."""
+    if not re.fullmatch(r"\d{12}", s or ""):
+        return False
+    d = [int(c) for c in s]
+    return (10 - (sum(d[0:11:2]) * 3 + sum(d[1:11:2])) % 10) % 10 == d[11]
+
+
+def upc_forms(eans):
+    """"6196591825574" (UPC digits moved left, new check digit) -> "0619659182557", the code other shops print."""
+    return ["0" + e[:12] for e in eans if len(e) == 13 and e[0] != "0" and upc_ok(e[:12])]
 
 
 def describe(html, r, url, shop=""):
@@ -463,6 +495,12 @@ def apply(folder):
             key = x["key"]
             if x["k"] == "offer":
                 it = x["item"]
+                if ESHOPS.get(x["shop"], {}).get("upc_shift") and not any(e in ean_key for e in it["eans"]):
+                    fixed = [e for e in upc_forms(it["eans"]) if e in ean_key]
+                    if fixed:  # the shop's barcode is a known UPC with its digits moved: use the real one
+                        it["eans"] = fixed
+                        if key.startswith("ean:"):
+                            key = f"ean:{fixed[0]}"
                 key = key if key in items else next((ean_key[e] for e in it["eans"] if e in ean_key), key)  # same barcode, other part-number spelling
                 p = items.get(key)
                 if p is None:
