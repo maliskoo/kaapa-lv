@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-24",
-"count": 863,
+"count": 874,
 "items": [
 {
 "id": "campb",
@@ -678,11 +678,6 @@
 "name": "New Balance 80"
 },
 {
-"id": "vans-old-skool-backpack-apparel-black",
-"why": "price gap 28.99 to 54.00",
-"name": "Vans Old Skool Backpack"
-},
-{
 "id": "new-balance-furon-pro-v7-fg-2e-width-soccer-cleats-sf3fz75-d",
 "why": "odd model name",
 "name": "New Balance Furon Pro v7+ FG (2e Width) Soccer Cleats SF3FZ75 Dzeltens"
@@ -701,6 +696,11 @@
 "id": "tommy-hilfiger-bikini-apaksdala-uw0uw05293-sarkans-apparel-r",
 "why": "price gap 23.75 to 44.90",
 "name": "Tommy Hilfiger Bikini Biksītes"
+},
+{
+"id": "calvin-klein-kleita-jeans-grey-2",
+"why": "price gap 19.16 to 42.99",
+"name": "Calvin Klein Ikdienas Kleita LV047B266G Pelēks Slim Fit"
 },
 {
 "id": "kappa-garas-wb-as-kappa-008-w-aw26-3-pack-melns-apparel-blac",
@@ -746,6 +746,11 @@
 "id": "salomon-xa-cepure-apparel-black",
 "why": "odd model name",
 "name": "Salomon XA"
+},
+{
+"id": "guess-gedali-shoes-black",
+"why": "price gap 68.25 to 131.99",
+"name": "GUESS Īsie Flfged lea10 Melns"
 },
 {
 "id": "hummel-sporta-jaka-go-jacket-black",
@@ -1201,11 +1206,6 @@
 "id": "calvin-klein-lv047c200g-melns-slim-fit-apparel-black",
 "why": "price gap 19.53 to 39.99",
 "name": "Calvin Klein Woven Label Baby"
-},
-{
-"id": "calvin-klein-underwear-pidzamas-000qs6799e-peleks-regular-fi",
-"why": "price gap 20.94 to 52.00",
-"name": "Calvin Klein Underwear Pidžamas 000QS6799E Pelēks Regular Fit"
 },
 {
 "id": "only-kazoks-manny-15322406-bess-regular-fit-apparel-beige",
