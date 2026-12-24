@@ -249,6 +249,7 @@ class Polite:
 
 _lock = threading.Lock()
 _browser_slots = threading.Semaphore(3)
+_dump_lock = threading.Lock()  # shops of one job share one results file: one writer at a time
 
 
 def log(shop, msg):
@@ -863,7 +864,13 @@ def run(shops, max_pages):
             if OUT and time.time() - last_ck[0] > 600:
                 last_ck[0] = time.time()
                 s["pages"] = polite.count
-                dump_results(OUT, results, {shop: dict(s, partial=True)}, {shop: st})
+                ck_stats[shop] = dict(s, partial=True)
+                try:  # every shop of this job in one file (shops share OUT); a failed save must never end the shop's work
+                    with _dump_lock:
+                        everything = [x for sh in list(partial) for x in list(partial[sh])]
+                        dump_results(OUT, everything, dict(ck_stats), {sh: state.get(sh, {"nomatch": {}}) for sh in list(partial)})
+                except Exception as e:
+                    log(shop, f"checkpoint not saved: {type(e).__name__}: {e}")
         browser = Browser() if cfg["render"] == "browser" else None  # one browser per shop thread
         fetch = (lambda u: browser.html(polite, u)) if browser else polite.get
         static_misses = [0]
@@ -971,7 +978,7 @@ def run(shops, max_pages):
         log(shop, f"done: {s}")
         return results
 
-    partial = {}
+    partial, ck_stats = {}, {}
     ex = ThreadPoolExecutor(max_workers=len(shops))
     futs = {ex.submit(work, sh): sh for sh in shops}
     done, late = wait(futs, timeout=SHOP_BUDGET + 8 * 60)  # a hung page must not take the whole day's work down
@@ -980,7 +987,9 @@ def run(shops, max_pages):
         try:
             all_results += f.result()
         except Exception as e:
-            print(f"[{futs[f]}] failed: {type(e).__name__}: {e}")
+            kept = list(partial.get(futs[f], []))
+            print(f"[{futs[f]}] failed: {type(e).__name__}: {e}; keeping the {len(kept)} pages it read")
+            all_results += kept
     for f in late:
         kept = list(partial.get(futs[f], []))
         print(f"[{futs[f]}] did not finish in time; keeping the {len(kept)} pages it read before the cut-off")
@@ -988,7 +997,8 @@ def run(shops, max_pages):
         stats.setdefault(futs[f], {})["late"] = True
     ex.shutdown(wait=False, cancel_futures=True)
     if OUT:  # one job per shop: hand the results to the merge job
-        dump_results(OUT, all_results, stats, {sh: state.get(sh, {"nomatch": {}}) for sh in shops})
+        with _dump_lock:
+            dump_results(OUT, all_results, stats, {sh: state.get(sh, {"nomatch": {}}) for sh in shops})
         print(f"results saved to {OUT}: {len(all_results)}")
         return
     finish(pj, products, all_results, stats, state, state_path)
@@ -1104,7 +1114,7 @@ def dump_results(path, results, stats, state_part):
         elif kind == "create":
             out.append({"k": "create", "p": p, "o": o, "r": r, "row": row})
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    tmp = path + ".tmp"
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"date": TODAY, "stats": stats, "state": state_part, "results": out}, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, path)

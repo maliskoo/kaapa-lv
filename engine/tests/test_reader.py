@@ -221,3 +221,26 @@ def test_puma_style_colour_and_barcode():
             '"offers":{"@type":"Offer","price":77,"priceCurrency":"EUR","availability":"https://schema.org/InStock"}}</script>')
     r = parse_page(html, "https://eu.puma.com/lv/en/pd/speedcat-og-sneakers-unisex/398846")
     assert r["mpn"] == "398846-01" and r["gtin"].endswith("197670315807") and r["price"] == 77.0
+
+
+def test_results_file_survives_parallel_saves(tmp_path):
+    """Shops of one job save to one file at the same time (Bestseller job, 24 Dec): no save may fail."""
+    import json
+    import threading
+    from reader import dump_results
+    path = str(tmp_path / "bestseller.json")
+    errors = []
+
+    def save(i):
+        try:
+            for _ in range(20):
+                dump_results(path, [], {f"shop{i}": {"pages": i}}, {})
+        except Exception as e:  # pragma: no cover - the failure being guarded against
+            errors.append(e)
+    threads = [threading.Thread(target=save, args=(i,)) for i in range(6)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert not errors
+    assert "stats" in json.load(open(path, encoding="utf-8"))
