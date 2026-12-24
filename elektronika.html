@@ -166,7 +166,7 @@ dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 .deck .lines{position:absolute;inset:0;transform-style:preserve-3d}
 .eln{position:absolute;top:35px;left:0;width:70px;height:160px;margin-left:-35px;border-radius:3px;will-change:transform;
  background:linear-gradient(180deg,rgba(170,205,255,.0),#9cc6ff 10%,#5d9fff 50%,#9cc6ff 90%,rgba(170,205,255,0))}
-.eln.gone{opacity:0!important;transition:opacity .2s}
+.eln{transition:opacity .16s linear}.eln.gone{opacity:0!important}
 .ecard{position:absolute;top:30px;left:0;width:250px;margin-left:-125px;border-radius:20px;background:#fff;color:#0B1220;overflow:hidden;cursor:pointer;
  box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(140,190,255,.4);transform-origin:50% 50%;z-index:5;will-change:transform}
 .ecard .ed{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#8cc0ff,#3c86ff);pointer-events:none}
@@ -452,38 +452,49 @@ fetch("data/elektronika/list.json",{cache:"no-cache"}).then(r=>r.ok?r.json():nul
 const box=document.getElementById("ebar");if(!box)return;const deck=box.querySelector(".deck"),lines=deck.querySelector(".lines");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,SH={m79:"M79",euronics:"Euronics",dateks:"Dateks.lv",electrobase:"Electro Base",masterfoto:"Master Foto",itworkshop:"ITworkshop"};
 const eur=v=>v.toLocaleString("lv-LV",{minimumFractionDigits:2,maximumFractionDigits:2})+" €",esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let slots=[],N=0,W=0,px=-1,active=-1,busy=false,started=false;
+let slots=[],N=0,W=0,px=-1,pxs=-1,fan=0,active=-1,busy=false,started=false,last=0;
 function layout(){W=deck.clientWidth;slots.forEach((s,i)=>{s.x=(i+.5)*W/N})}
 window.__ebar=P=>{if(started)return;started=true;
  const pool=P.filter(p=>p.image&&new Set(p.offers.map(o=>o.shop)).size>1);if(!pool.length)return;
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
  N=innerWidth<860?24:34;
- for(let i=0;i<N;i++){const el=document.createElement("div");el.className="eln";const r=82+Math.random()*7.6;el.style.opacity=(.45+Math.random()*.55).toFixed(2);lines.appendChild(el);slots.push({el,r,p:pool[i%pool.length],x:0,k:i})}
- layout();addEventListener("resize",layout);if(!RM)requestAnimationFrame(tick);else draw(0);
- setTimeout(next,RM?0:1400);};
-function draw(t){for(const s of slots){let r=s.r+(RM?0:2.6*Math.sin(t*1.1-s.k*.32));
-  if(px>=0){const d=Math.abs(s.x/W-px);r-=26*Math.exp(-d*d*120)}
-  s.el.style.transform=`translateX(${s.x}px) rotateY(${r}deg)`}}
-function tick(now){draw(now/1000);requestAnimationFrame(tick)}
-deck.addEventListener("pointermove",e=>{const b=deck.getBoundingClientRect();px=(e.clientX-b.left)/b.width});deck.addEventListener("pointerleave",()=>px=-1);
+ for(let i=0;i<N;i++){const el=document.createElement("div");el.className="eln";const r=82+Math.random()*7.6;el.style.opacity=(.45+Math.random()*.55).toFixed(2);lines.appendChild(el);slots.push({el,r,cur:r,p:pool[i%pool.length],x:0,k:i,frozen:false})}
+ layout();addEventListener("resize",layout);if(!RM)requestAnimationFrame(tick);else draw(0,1);
+ setTimeout(next,RM?0:1200);};
+// every line glides toward its target angle (wave + pointer fan), so nothing snaps: leaving the deck, edges and returning cards all flow
+function draw(t,dt){const k=1-Math.pow(.0015,dt);fan+=((px>=0?1:0)-fan)*k*.9;if(px>=0)pxs=pxs<0?px:pxs+(px-pxs)*k*1.4;
+ for(const s of slots){let tg=s.r;if(!s.frozen&&!RM){tg+=2.4*Math.sin(t*1.05-s.k*.3);if(pxs>=0){const d=(s.x/W-pxs);tg-=24*fan*Math.exp(-d*d*110)}}
+  s.cur+=(tg-s.cur)*(RM?1:k);s.el.style.transform=`translateX(${s.x}px) rotateY(${s.cur}deg)`}}
+function tick(now){const dt=last?Math.min(.05,(now-last)/1000):.016;last=now;draw(now/1000,dt);requestAnimationFrame(tick)}
+deck.addEventListener("pointermove",e=>{const b=deck.getBoundingClientRect();px=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))});
+deck.addEventListener("pointerleave",()=>{px=-1});
 function face(p){const os=p.offers.slice().sort((a,b)=>a.price-b.price),lo=os[0],hi=os[os.length-1],n=new Set(os.map(o=>o.shop)).size,sv=hi.price-lo.price;
  return`<div class="ed"></div><div class="im"><img src="${esc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div><div class="bd"><div class="br">${esc(p.brand||"")}</div><div class="nm">${esc(p.name)}</div><div class="pr"><b>${eur(lo.price)}</b>${sv>=.5?`<s>${eur(hi.price)}</s>`:""}</div><div class="sh"><span>${esc(SH[lo.shop]||lo.shop)}, ${n} veikalos</span>${sv>=.5?`<i>−${eur(sv)}</i>`:""}</div></div>`}
-function next(){if(busy||!slots.length||document.hidden){setTimeout(next,1500);return}busy=true;
- let i;do{i=Math.floor(Math.random()*N)}while(i===active&&N>1);active=i;const s=slots[i];
- const c=document.createElement("div");c.className="ecard";c.dataset.open=s.p.id;c.setAttribute("role","button");c.setAttribute("aria-label",s.p.name);c.innerHTML=face(s.p);deck.appendChild(c);
- const ed=c.querySelector(".ed"),xc=W/2,lift=innerWidth<860?-6:-12;
- const out=[{transform:`translateX(${s.x}px) translateY(0) translateZ(0) rotateY(${s.r}deg) scale(.62)`},
-  {transform:`translateX(${s.x}px) translateY(-70px) translateZ(60px) rotateY(${s.r*.75}deg) scale(.7)`,offset:.35},
-  {transform:`translateX(${xc}px) translateY(${lift}px) translateZ(110px) rotateY(0deg) scale(1)`}];
- s.el.classList.add("gone");
- if(RM){c.style.transform=out[2].transform;ed.style.opacity=0;return}
- const a1=c.animate(out,{duration:1050,easing:"cubic-bezier(.22,.8,.24,1)",fill:"forwards"});
- ed.animate([{opacity:1},{opacity:1,offset:.3},{opacity:0}],{duration:1050,fill:"forwards"});
- let hold=3300,hov=false;c.addEventListener("pointerenter",()=>hov=true);c.addEventListener("pointerleave",()=>hov=false);
- a1.finished.then(()=>new Promise(r=>{const w=()=>hov?setTimeout(w,300):r();setTimeout(w,hold)})).then(()=>{
-  const a2=c.animate(out.slice().reverse(),{duration:800,easing:"cubic-bezier(.6,0,.4,1)",fill:"forwards"});ed.animate([{opacity:0},{opacity:1,offset:.6},{opacity:1}],{duration:800,fill:"forwards"});
-  return a2.finished}).then(()=>{c.remove();s.el.classList.remove("gone");
-  // the card goes back as a different product next time it comes out
-  busy=false;setTimeout(next,450)});}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function next(){if(busy||!slots.length||document.hidden){setTimeout(next,1500);return}busy=true;
+ let i;do{i=Math.floor(Math.random()*N)}while((i===active||i<2||i>N-3)&&N>4);active=i;const s=slots[i];
+ const c=document.createElement("div");c.className="ecard";c.dataset.open=s.p.id;c.setAttribute("role","button");c.setAttribute("aria-label",s.p.name);c.innerHTML=face(s.p);
+ c.style.visibility="hidden";deck.appendChild(c);await new Promise(r=>requestAnimationFrame(r));
+ const ed=c.querySelector(".ed"),cw=c.offsetWidth,ch=c.offsetHeight,lw=s.el.offsetWidth,lh=s.el.offsetHeight;
+ // the card's own pose when it is the line: same plane size, centre, angle (scale in its own plane before turning)
+ const dy=(s.el.offsetTop+lh/2)-(c.offsetTop+ch/2),sx=lw/cw,sy=lh/ch,xc=W/2,up=innerWidth<860?-4:-10;
+ const asLine=r=>`translateX(${s.x}px) translateY(${dy}px) translateZ(0) rotateY(${r}deg) scale3d(${sx},${sy},1)`;
+ const lifted=r=>`translateX(${s.x+(xc-s.x)*.25}px) translateY(${dy-62}px) translateZ(70px) rotateY(${r*.62}deg) scale3d(${.55+sx*.45},${.6+sy*.4},1)`;
+ const front=`translateX(${xc}px) translateY(${up}px) translateZ(120px) rotateY(0deg) scale3d(1,1,1)`;
+ s.frozen=true;
+ if(RM){s.el.classList.add("gone");c.style.transform=front;c.style.visibility="";ed.style.opacity=0;return}
+ const r0=s.cur;c.style.transform=asLine(r0);c.style.visibility="";s.el.classList.add("gone");
+ const a1=c.animate([{transform:asLine(r0)},{transform:lifted(r0),offset:.38},{transform:front}],{duration:1150,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"});
+ ed.animate([{opacity:1},{opacity:1,offset:.25},{opacity:0,offset:.7},{opacity:0}],{duration:1150,easing:"ease-out",fill:"forwards"});
+ c.animate([{boxShadow:"0 0 0 rgba(0,0,0,0)"},{boxShadow:"0 34px 70px rgba(0,0,0,.5),0 0 0 1px rgba(140,190,255,.35)"}],{duration:1150,fill:"forwards"});
+ let hov=false;c.addEventListener("pointerenter",()=>hov=true);c.addEventListener("pointerleave",()=>hov=false);
+ await a1.finished;await wait(3300);while(hov)await wait(250);
+ // go back to where the line is now (it is frozen at its own resting angle, reached smoothly while the card was out)
+ const r1=s.r;
+ const a2=c.animate([{transform:front},{transform:lifted(r1),offset:.6},{transform:asLine(r1)}],{duration:950,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"});
+ ed.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1,offset:.8},{opacity:1}],{duration:950,fill:"forwards"});
+ c.animate([{opacity:1},{opacity:1,offset:.86},{opacity:0}],{duration:950,fill:"forwards"});
+ setTimeout(()=>s.el.classList.remove("gone"),950*.84);
+ await a2.finished;c.remove();s.frozen=false;busy=false;setTimeout(next,600);}
 })()</script>
 </body></html>
