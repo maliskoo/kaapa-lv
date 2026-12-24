@@ -8,13 +8,18 @@
 "name": "The North Face Saikuru (women)"
 },
 {
-"id": "puma-t7-relaxed-track-black",
-"why": "price gap 34.00 to 72.00",
-"name": "PUMA t7 Relaxed Track"
+"id": "vans-lx-denim-station-blue",
+"why": "price gap 78.99 to 144.00",
+"name": "Vans LX Denim Station"
+},
+{
+"id": "vans-lx-denim-torrey-coaches-beige",
+"why": "price gap 55.49 to 124.00",
+"name": "Vans Denim Torrey Coaches"
 },
 {
 "id": "vans-authentic-black",
-"why": "price gap 33.14 to 74.00",
+"why": "price gap 38.99 to 74.00",
 "name": "Vans Authentic"
 },
 {
@@ -31,6 +36,11 @@
 "id": "nike-revolution-7-black",
 "why": "price gap 24.80 to 48.99",
 "name": "Nike Revolution 7"
+},
+{
+"id": "vans-knu-skool-black",
+"why": "price gap 48.00 to 94.00",
+"name": "Vans Knu Skool"
 },
 {
 "id": "adidas-tensaur-i-blue",
@@ -56,11 +66,6 @@
 "id": "nike-court-borough-low-recraft-white-3",
 "why": "price gap 28.50 to 54.99",
 "name": "Nike Court Borough Low Recraft Bpv"
-},
-{
-"id": "nike-flex-runner-4-black",
-"why": "price gap 25.00 to 47.99",
-"name": "Nike Skriešanai Flex Runner 4 PS"
 },
 {
 "id": "nike-unlimited-repel-hooded-versatile-un-parkas-black",
@@ -653,6 +658,11 @@
 "name": "New Balance 80"
 },
 {
+"id": "vans-old-skool-backpack-apparel-black",
+"why": "price gap 28.99 to 54.00",
+"name": "Vans Old Skool Backpack"
+},
+{
 "id": "new-balance-furon-pro-v7-fg-2e-width-soccer-cleats-sf3fz75-d",
 "why": "odd model name",
 "name": "New Balance Furon Pro v7+ FG (2e Width) Soccer Cleats SF3FZ75 Dzeltens"
@@ -894,7 +904,7 @@
 },
 {
 "id": "adidas-dzinsa-svarki-3-stripes-kd2901-zils-regular-fit-jeans",
-"why": "price gap 19.16 to 39.99",
+"why": "price gap 19.16 to 42.49",
 "name": "adidas Džinsa Svārki 3-Stripes kd2901 Zils Regular Fit"
 },
 {
@@ -984,7 +994,7 @@
 },
 {
 "id": "new-balance-harmony-high-rise-shorts-6-apparel-black",
-"why": "price gap 20.00 to 36.80",
+"why": "price gap 20.00 to 40.00",
 "name": "New Balance Nb Harmony High Rise Short 6\""
 },
 {
@@ -994,13 +1004,8 @@
 },
 {
 "id": "adidas-handball-spezial-shoes-blue",
-"why": "price gap 48.00 to 108.49",
+"why": "price gap 48.00 to 102.49",
 "name": "adidas Handball Spezial"
-},
-{
-"id": "adidas-firebird-adicolor-denim-jorts-mid-rise-straight-leg-1",
-"why": "price gap 40.94 to 75.00",
-"name": "adidas Firebird Adicolor Denim Jorts Mid-rise Straight Leg"
 },
 {
 "id": "only-dzinsa-madison-apparel-blue",
@@ -1069,7 +1074,7 @@
 },
 {
 "id": "nike-snikeri-air-safari-hm3818-melns-shoes-black",
-"why": "price gap 49.49 to 99.99",
+"why": "price gap 42.49 to 99.99",
 "name": "Nike Air Safari"
 },
 {
@@ -1488,6 +1493,11 @@
 "name": "JDY Kiloti Geggo 15208417 Bēšs Wide Leg"
 },
 {
+"id": "vero-moda-parejas-fortuneaya-10278330-melns-regular-fit-jack",
+"why": "price gap 29.99 to 59.99",
+"name": "VERO MODA Pārejas Fortuneaya 10278330 Melns Regular Fit"
+},
+{
 "id": "element-element-auduma-eljnp00124-zils-regular-fit-apparel-b",
 "why": "price gap 39.99 to 74.90",
 "name": "Element 365 Hickory"
@@ -1594,7 +1604,7 @@
 },
 {
 "id": "calvin-klein-authentic-j20j225001-zils-bootcut-fit-shoes-blu",
-"why": "price gap 36.99 to 66.99",
+"why": "price gap 30.99 to 66.99",
 "name": "Calvin Klein Authentic Bootcut"
 },
 {
@@ -2491,16 +2501,6 @@
 "id": "vero-moda-vmmymilo-apparel-grey",
 "why": "price gap 19.90 to 39.99",
 "name": "VERO MODA Mymilo Īsa Kleita"
-},
-{
-"id": "vero-moda-vmnellie-apparel-navy",
-"why": "price gap 15.96 to 49.99",
-"name": "VERO MODA Nellie Garā Kleita"
-},
-{
-"id": "vero-moda-vmpetra-apparel-black",
-"why": "price gap 17.96 to 32.99",
-"name": "VERO MODA Petra Garā Kleita"
 }
 ]
 }
