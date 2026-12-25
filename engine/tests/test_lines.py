@@ -25,3 +25,13 @@ def test_petite_and_tall():
 
 def test_shoes_are_not_lines():
     assert not PL.line_conflict(P("Air Max Plus", "Nike Air Max Plus", cat="shoes"), "Air Max Plus TN")
+
+
+def test_types_straps_tops_belts():
+    import ptypes
+    t = lambda *x: ptypes.type_and_style("apparel", list(x))[0]
+    assert t("Aude Īsa kleita", "https://only.com/lv-lv/product/15374742/u-kakls-platas-siksnas-isa-kleita") == "kleitas"
+    assert t("TSELLA Augša", "https://veromoda.com/lv-lv/product/x/regulara-piemerotiba-u-kakls-platas-siksnas-augsa") == "tkrekli"
+    assert t("Tara Augša", "Vero Moda Blūze Tara 10346962") == "krekli"
+    assert t("Josta Calvin Klein Dress Plaque 35mm") == "jostas"
+    assert t("JDY bikses Say", "mw-linen-belt-shorts-wvn") != "jostas"

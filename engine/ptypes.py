@@ -31,7 +31,7 @@ WEAR_RULES = [
     ("pulksteni", r"pulkstenis|pulksteni|\bwatch(es)?\b|smartwatch|часы|armbanduhr"),
     ("rotaslietas", r"rotaslie|kaklarot|auskar|gredzen|aproce|rokassprad|piekari|necklace|earring|\bring\b|bracelet|pendant|jewel|украшен|серьг|кольц|браслет|schmuck"),
     ("brilles", r"brilles|sunglass|eyewear|очки|sonnenbrille"),
-    ("jostas", r"siksna|josta\b|jostas\b(?! soma)|\bbelt\b(?! bag)|ремень|gürtel"),
+    ("jostas", r"\bsiksna\b|josta\b|jostas\b(?! soma)|\bbelt\b(?! ?bag|ed\b| shorts?| dress| skirt)|ремень|gürtel"),  # not "platas siksnas" (a dress's straps), "belt shorts"
     ("treninterpi", r"treninterp|sporta komplekt|tracksuit|track suit|спортивный костюм|jogging suit|2 piece set|piece set"),
     ("peldkostimi", r"peld(kostim|bikses|sorti)|swim|bikini|купальн|плавк|badeanzug"),
     ("zekes", r"zekes|sock|носк|socken"),
@@ -45,6 +45,7 @@ WEAR_RULES = [
     ("dzinsi", r"dzinsi\b|dzinsa bikses|\bjeans\b|джинсы"),
     ("bikses", r"sweat ?pants|joggers?\b|\bpants?\b|bikses|trousers?|track ?pants|брюк|штан"),
     ("dzemperi", r"dzemper|hood|hoodie|sweat|kapuc|pullover|fleece|flisa|cardigan|jacina|kofta|кофт|толстовк|свитер|худи|crewneck|1 4 zip|half zip|quarter zip|full zip|adijums|knit|\bcrew\b(?! sock)|crewneck"),
+    ("tkrekli", r"^(?!.*\bbluz|.*\bblouse|.*\bkrekl|.*\bshirt)(?=.*\baugsa\b)"),  # Bestseller's "Augša" (a top), unless a blouse or shirt
     ("tkrekli", r"apakskrekl|sporta krekl|peldesanas krekl|rash ?guard|t ?krekl|t ?shirt|\btee\b|\btop\b|\btops\b|singlet|tank|longsleeve|long sleeve|футбол|майк|jersey|krustur|sports bra|\bbra\b|polo"),
     ("krekli", r"krekls|krekli|shirt|блуз|рубаш|bluze|blouse|flannel|kreklkleita"),
     ("sorti", r"sorti|shorts?\b(?! ?sleeve)|jorts|шорт|bermud"),
