@@ -35,3 +35,14 @@ def test_types_straps_tops_belts():
     assert t("Tara Augša", "Vero Moda Blūze Tara 10346962") == "krekli"
     assert t("Josta Calvin Klein Dress Plaque 35mm") == "jostas"
     assert t("JDY bikses Say", "mw-linen-belt-shorts-wvn") != "jostas"
+
+
+def test_underwear_type():
+    import ptypes
+    t = lambda *x: ptypes.type_and_style("apparel", list(x))[0]
+    assert t("HUGO Pidžama Nite 50570157 Melns") == "vela"
+    assert t("Calvin Klein Underwear Klasiskās biksītes LV00QF8524") == "vela"
+    assert t("Tommy Hilfiger bokseri 3 pāri") == "vela"
+    assert t("NIKE PRO DRI-FIT FITNESS SHORTS sporta apakšveļa") != "vela"
+    assert t("Tommy Hilfiger bikini biksītes") == "peldkostimi"
+    assert t("Asics Core Train Print Bra, Black | Sporta Krūšturis") != "vela"

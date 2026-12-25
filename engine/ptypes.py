@@ -32,6 +32,8 @@ WEAR_RULES = [
     ("rotaslietas", r"rotaslie|kaklarot|auskar|gredzen|aproce|rokassprad|piekari|necklace|earring|\bring\b|bracelet|pendant|jewel|украшен|серьг|кольц|браслет|schmuck"),
     ("brilles", r"brilles|sunglass|eyewear|очки|sonnenbrille"),
     ("jostas", r"\bsiksna\b|josta\b|jostas\b(?! soma)|\bbelt\b(?! ?bag|ed\b| shorts?| dress| skirt)|ремень|gürtel"),  # not "platas siksnas" (a dress's straps), "belt shorts"
+    ("vela", r"^(?!.*(?:peld|swim|bikini|sport|running|base ?layer|termo|merino|\bsoma\b|\bbag\b|treninterp|\btights\b|legging|legingi|\bsocks?\b|\bzekes\b|\bpro dri|nike pro|brief ?lined|training|asics))"
+             r".*(?:pidzam|pyjama|pajama|nightwear|naktskrekl|naktsterp|apaksvel|lingerie|\bstring[iua]\b|\bbiksites\b|brazilu stila|bokser|\bboxers?\b|\bbriefs?\b|\btrunks?\b|halat|bathrobe|ritasvark|krusturis|\bbralette\b)"),
     ("treninterpi", r"treninterp|sporta komplekt|tracksuit|track suit|спортивный костюм|jogging suit|2 piece set|piece set"),
     ("peldkostimi", r"peld(kostim|bikses|sorti)|swim|bikini|купальн|плавк|badeanzug"),
     ("zekes", r"zekes|sock|носк|socken"),
@@ -62,13 +64,13 @@ TYPE_LABEL = {  # Latvian labels; the English page translates them
     "zabaki": "Zābaki", "sandales": "Sandales un čības", "kurpes": "Kurpes",
     "tkrekli": "T-krekli un topi", "krekli": "Krekli", "dzemperi": "Džemperi un hūdiji", "jakas": "Jakas un mēteļi",
     "dzinsi": "Džinsi", "bikses": "Bikses", "sorti": "Šorti", "legingi": "Legingi", "treninterpi": "Treniņtērpi",
-    "kleitas": "Kleitas un svārki", "peldkostimi": "Peldkostīmi", "zekes": "Zeķes", "cepures": "Cepures",
+    "kleitas": "Kleitas un svārki", "peldkostimi": "Peldkostīmi", "vela": "Apakšveļa un pidžamas", "zekes": "Zeķes", "cepures": "Cepures",
     "somas": "Somas un mugursomas", "cimdi": "Cimdi un šalles", "jostas": "Jostas", "brilles": "Saulesbrilles",
     "rotaslietas": "Rotaslietas", "pulksteni": "Pulksteņi", "citi": "Citi",
 }
 GROUPS = [  # how the filter shows them
     ("apavi", ["kedas", "skriesana", "futbols", "basketbols", "zabaki", "sandales", "kurpes"]),
-    ("apgerbs", ["tkrekli", "krekli", "dzemperi", "jakas", "dzinsi", "bikses", "sorti", "legingi", "treninterpi", "kleitas", "peldkostimi"]),
+    ("apgerbs", ["tkrekli", "krekli", "dzemperi", "jakas", "dzinsi", "bikses", "sorti", "legingi", "treninterpi", "kleitas", "peldkostimi", "vela"]),
     ("aksesuari", ["zekes", "cepures", "somas", "cimdi", "jostas", "brilles", "rotaslietas", "pulksteni", "citi"]),
 ]
 
