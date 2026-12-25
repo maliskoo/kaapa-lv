@@ -43,7 +43,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
 from pipeline import match, variant_conflict, family_only, GENERIC  # noqa: E402
 import store  # noqa: E402
-from catalog import make_product, url_has_brand, model_name, canon_brand, category, slug, family  # noqa: E402
+from catalog import make_product, url_has_brand, model_name, canon_brand, category, slug, family, HEX  # noqa: E402
 import quality as Q  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -398,6 +398,37 @@ def page_sizes(html):
             yield o.group(1), bool(o.group(2).strip())
 
 
+def _vurl(v):
+    o = v.get("offers")
+    o = o[0] if isinstance(o, list) and o else o
+    u = (o.get("url") if isinstance(o, dict) else None) or v.get("url") or ""
+    return re.sub(r"[?#].*$", "", str(u)).rstrip("/").lower()
+
+
+def own_colour(prod, url):
+    """A ProductGroup can hold every colour of a style (Bestseller shops: the Dark Grey page lists 36 sizes of four
+    colours, each with its own barcode and address). Only the page's own colour belongs to this product, so keep the
+    sizes whose address is this page (or whose code starts with the group id); if none can be told apart, keep no
+    sizes, so no other colour's barcode is ever taken. Returns (product block, True if it had to choose)."""
+    vs = [v for v in prod.get("hasVariant") or [] if isinstance(v, dict)]
+    colours = {N.norm_text(str(v.get("color"))) for v in vs if isinstance(v.get("color"), str) and v.get("color")}
+    if len(colours) <= 1:
+        return prod, False
+    page = re.sub(r"[?#].*$", "", str(url or "")).rstrip("/").lower()
+    own = [v for v in vs if _vurl(v) and _vurl(v) == page]
+    pg = str(prod.get("productGroupID") or "")
+    if not own and pg:
+        own = [v for v in vs if re.match(re.escape(pg) + r"(?![0-9A-Za-z])", str(v.get("sku") or ""))]
+    if own and len({str(v.get("color")) for v in own}) > 1:
+        own = []
+    p2 = dict(prod)
+    # cannot tell: keep the prices (all colours cost the same here, and a price is still useful) but no barcodes or sizes
+    p2["hasVariant"] = own or [{"offers": v.get("offers")} for v in vs if v.get("offers")]
+    if own and isinstance(own[0].get("color"), str):
+        p2["color"] = own[0]["color"]
+    return p2, True
+
+
 def parse_page(html, url, cat="shoes"):
     """Returns {name, brand, price, currency, image, gtin, mpn, color, sizes, in_stock} or None."""
     if not isinstance(html, str):
@@ -416,7 +447,13 @@ def parse_page(html, url, cat="shoes"):
                 break
         if prod:
             break
+    if prod:
+        prod, chose = own_colour(prod, url)
+        if chose:
+            prod_block = prod  # other blocks on the page may carry the other colours too
     r = dict(name="", brand="", price=None, currency="EUR", image="", gtin="", gtins=[], mpn="", color="", sizes={}, in_stock=None, crumbs="")
+    if prod and chose:
+        r["own_colour"] = True
     crumbs = []  # the shop's own category path ("Sievietēm > Apavi > Kedas"): who it is for and what kind of item
     for block in LD_RE.findall(html):
         try:
@@ -986,6 +1023,11 @@ def run(shops, max_pages):
                     p, tier, why = match(row, fam_products or products) if fam_products else (None, None, None)
                 if p is None:
                     p, tier, why = match(row, by_brand.get(N.norm_brand(r["brand"]), products) if r["brand"] else products)
+                if p is not None and any(x["shop"] == shop and x["url"] != u for x in p["offers"]):
+                    # this shop already sells that product on another page: this page is another colour or item
+                    # (Bestseller pages listed every colour's barcodes until 25 Dec), so it starts its own product
+                    s["same_shop"] = s.get("same_shop", 0) + 1
+                    p = None
                 if p is None:  # not on kaapa yet: becomes a new product if it can be described exactly
                     np_, reason = make_product(r, u, set(), allow_unlisted=bool(r.get("gtins")))
                     if np_ is None:
@@ -1100,11 +1142,35 @@ def finish(pj, products, all_results, stats, state, state_path):
             o["image"] = r["image"]
             if not p.get("image"):
                 p["image"] = r["image"]
-        o["gtins"] = r.get("gtins") or o.get("gtins") or []
+        if r.get("own_colour"):  # page of a multi-colour group: its own sizes only, even if that leaves none
+            o["gtins"] = r.get("gtins") or []
+            o["colourfix"] = 1
+        else:
+            o["gtins"] = r.get("gtins") or o.get("gtins") or []
         if r.get("mpn"):
             o["mpn"] = str(r["mpn"])[:60]  # the maker's article number as the shop gives it (Weekend: "12293763-ODYSSEYGRAY...")
+        if r.get("own_colour") and r.get("gtins") and o is p["offers"][0] and p.get("auto") and r.get("color"):
+            c1, c2 = N.norm_color(r["color"])  # the product was made from this page: it takes the page's own colour
+            if c1:
+                p["color"] = f"{c1}/{c2}" if c2 else c1
+                p["hex"] = HEX.get(c1, p.get("hex"))
         if r.get("gtins") and (o is p["offers"][0] or o.get("match") in ("A", "B")):
             p["eans"] = sorted(set(p.get("eans") or []) | set(r["gtins"]))
+
+    for p in products:  # barcodes once a multi-colour page is re-read: rebuilt from the offers, so other colours' ones go
+        if any(o.get("colourfix") for o in p["offers"]):
+            first = p["offers"][0] if p["offers"] else None
+            anchor = set((first or {}).get("gtins") or [])
+            if anchor:
+                keep = []
+                for o in p["offers"]:
+                    g = set(o.get("gtins") or [])
+                    if o is not first and o.get("match") == "A" and g and not g & anchor:
+                        print(f"[{o['shop']}] barcode match no longer shares a barcode with {p['id']}: detached, will be matched again")
+                        continue
+                    keep.append(o)
+                p["offers"] = keep
+            p["eans"] = sorted({e for o in p["offers"] if o is first or o.get("match") in ("A", "B") for e in (o.get("gtins") or [])})
 
     cutoff = (date.today() - timedelta(days=STALE_DAYS)).isoformat()
     for p in products:  # offers nobody could confirm for a month are removed; empty automatic products too

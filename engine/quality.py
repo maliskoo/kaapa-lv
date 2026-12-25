@@ -282,7 +282,7 @@ def snapshot(live, reader=None, actions=None, built="") -> dict:
         conf[proof(p)] += 1
     rd = {}
     for sh, s in ((reader or {}).get("shops") or {}).items():
-        rd[sh] = {k: s.get(k) for k in ("pages", "refreshed", "new", "created", "skipped", "failed", "unreadable", "discovered", "blocked", "late") if s.get(k)}
+        rd[sh] = {k: s.get(k) for k in ("pages", "refreshed", "new", "created", "same_shop", "skipped", "failed", "unreadable", "discovered", "blocked", "late") if s.get(k)}
     # The selling point: a woman looking for a dress or trousers finds many of them compared across shops
     focus = {}
     for p in live:
