@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-25",
-"count": 858,
+"count": 874,
 "items": [
 {
 "id": "campb",
@@ -16,6 +16,11 @@
 "id": "saik",
 "why": "odd model name",
 "name": "The North Face Saikuru (women)"
+},
+{
+"id": "vans-lx-denim-station-blue",
+"why": "price gap 78.99 to 144.00",
+"name": "Vans Denim Station"
 },
 {
 "id": "vans-lx-denim-torrey-coaches-beige",
@@ -290,6 +295,11 @@
 {
 "id": "nike-victori-one-slides-apparel-black",
 "why": "price gap 17.47 to 42.99",
+"name": "Nike Victori One Slides"
+},
+{
+"id": "nike-victori-one-slides-apparel-pink",
+"why": "price gap 19.98 to 42.99",
 "name": "Nike Victori One Slides"
 },
 {
@@ -698,6 +708,11 @@
 "name": "Kappa Garās WB_AS_KAPPA_008_W_AW26 (3 -Pack) Melns"
 },
 {
+"id": "geox-snikeri-d-bulmya-d65nqb-054ac-c1s2l-bess-shoes-beige",
+"why": "price gap 52.99 to 99.95",
+"name": "Geox Snīkeri D Bulmya d65nqb 054ac c1s2l Bēšs"
+},
+{
 "id": "adidas-tensaur-run-4-0-shoes-blue",
 "why": "price gap 19.90 to 35.99",
 "name": "adidas Tensaur Run 4.0"
@@ -736,6 +751,16 @@
 "id": "salomon-xa-cepure-apparel-black",
 "why": "odd model name",
 "name": "Salomon XA"
+},
+{
+"id": "geox-d-spherica-ec1-b-shoes-black",
+"why": "price gap 81.25 to 149.95",
+"name": "Geox Īsi U Spherica ec1 B Abx u46hnb 00043 c9999 Melns"
+},
+{
+"id": "geox-spherica-shoes-white",
+"why": "price gap 79.90 to 149.95",
+"name": "Geox Spherica"
 },
 {
 "id": "guess-gedali-shoes-black",
@@ -926,11 +951,6 @@
 "id": "only-mini-svarki-katti-15376205-tumsi-zils-regular-fit-appar",
 "why": "price gap 9.56 to 19.49",
 "name": "ONLY Mini Svārki Katti 15376205 Tumši Zils Regular Fit"
-},
-{
-"id": "only-maksi-svarki-chigo-sakura-15366894-melns-regular-fit-ap",
-"why": "price gap 14.99 to 33.26",
-"name": "ONLY Maksi Svārki Chigo Sakura 15366894 Melns Regular Fit"
 },
 {
 "id": "jdy-maksi-svarki-dalila-15317570-melns-regular-fit-apparel-b",
@@ -1268,9 +1288,19 @@
 "name": "Nike Snīkeri Dunk High (GS) db2179 008 Gaiši Zila"
 },
 {
+"id": "geox-snikeri-u-renan-u654ga-02285-c9999-melns-shoes-black",
+"why": "price gap 62.99 to 119.95",
+"name": "Geox Snīkeri U Renan u654ga 02285 c9999 Melns"
+},
+{
 "id": "clara-barson-clara-barson-balerinas-wyl3395-7-melns-shoes-bl",
 "why": "price gap 15.99 to 29.99",
 "name": "Clara Barson Īsi Clara Barson WYL3395-4 Melns"
+},
+{
+"id": "geox-balerinas-d-annytah-d-d927nd-00085-c4002-tumsi-zils-sho",
+"why": "price gap 40.99 to 99.95",
+"name": "Geox Balerīnas D Annytah D d927nd 00085 c4002 Tumši Zils"
 },
 {
 "id": "nike-snikeri-manoa-ltr-gs-bq5372-700-bruns-shoes-brown",
@@ -1998,6 +2028,11 @@
 "name": "VERO MODA Bumpy"
 },
 {
+"id": "geox-spherica-shoes-black-4",
+"why": "price gap 54.99 to 118.36",
+"name": "Geox Spherica"
+},
+{
 "id": "only-puszabaki-shoes-black",
 "why": "price gap 31.00 to 59.99",
 "name": "ONLY tola-1"
@@ -2466,41 +2501,6 @@
 "id": "vero-moda-vmrita-apparel-green",
 "why": "price gap 38.94 to 79.99",
 "name": "VERO MODA Rita Garā Kleita"
-},
-{
-"id": "vero-moda-vmrose-apparel-black",
-"why": "price gap 17.45 to 49.99",
-"name": "VERO MODA Rose Midi Kleita"
-},
-{
-"id": "vero-moda-vmsmilla-apparel-pink",
-"why": "price gap 13.96 to 33.74",
-"name": "VERO MODA Smilla Garā Kleita"
-},
-{
-"id": "vero-moda-vmsummer-apparel-white",
-"why": "price gap 15.90 to 39.99",
-"name": "VERO MODA Summer Īsa Kleita"
-},
-{
-"id": "vero-moda-vmtinna-apparel-white",
-"why": "price gap 14.37 to 34.99",
-"name": "VERO MODA Tinna Īsa Kleita"
-},
-{
-"id": "vero-moda-natalie-apparel-blue",
-"why": "price gap 11.56 to 34.99",
-"name": "VERO MODA Natalie Augsts Viduklis Midi Svārki"
-},
-{
-"id": "vero-moda-vmbirkley-apparel-blue",
-"why": "price gap 13.96 to 49.99",
-"name": "VERO MODA Birkley Vidukļa Vidusdaļa Garie Svārki"
-},
-{
-"id": "vero-moda-vmdicthe-apparel-green",
-"why": "price gap 18.95 to 44.99",
-"name": "VERO MODA Dicthe Augsts Viduklis Garie Svārki"
 }
 ]
 }
