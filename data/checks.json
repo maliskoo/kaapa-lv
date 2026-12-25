@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-24",
-"count": 874,
+"updated": "2026-12-25",
+"count": 876,
 "items": [
 {
 "id": "campb",
@@ -1208,6 +1208,11 @@
 "name": "Calvin Klein Woven Label Baby"
 },
 {
+"id": "calvin-klein-underwear-pidzamas-000qs6799e-peleks-regular-fi",
+"why": "price gap 20.94 to 52.00",
+"name": "Calvin Klein Heritage"
+},
+{
 "id": "only-kazoks-manny-15322406-bess-regular-fit-apparel-beige",
 "why": "price gap 39.99 to 79.99",
 "name": "ONLY Manny Sintētiskās Kažokādas"
@@ -1246,16 +1251,6 @@
 "id": "only-dzinsa-yasmin-apparel-blue",
 "why": "price gap 20.50 to 39.99",
 "name": "ONLY Yasmin Vidukļa Vidusdaļa Plaša Kāju Piegulšana"
-},
-{
-"id": "adidas-3-stripes-dress-apparel-black",
-"why": "price gap 26.00 to 57.90",
-"name": "adidas 3 Stripes Dress"
-},
-{
-"id": "adidas-dress-with-balloon-apparel-black",
-"why": "price gap 34.00 to 74.90",
-"name": "adidas Dress With Balloon"
 },
 {
 "id": "gino-rossi-isas-gino-rossi-ceo-as-gr-3mb-001s-aw26-3-pack-pe",
@@ -1531,6 +1526,11 @@
 "id": "vero-moda-auduma-elisa-10347961-bruns-loose-fit-apparel-brow",
 "why": "price gap 21.99 to 39.99",
 "name": "VERO MODA Elisa"
+},
+{
+"id": "tommy-hilfiger-auduma-ww0ww45589-tumsi-zils-relaxed-fit-appa",
+"why": "price gap 72.99 to 149.00",
+"name": "Tommy Hilfiger Auduma WW0WW45589 Tumši Zils Relaxed Fit"
 },
 {
 "id": "ralph-lauren-lauren-auduma-200735138001-balts-wide-leg-appar",
