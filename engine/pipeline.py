@@ -435,6 +435,34 @@ def first_screen(prods, n=600, women=220):
     return rest + wom
 
 
+SITEMAP_MAX = 45000  # Google reads at most 50,000 addresses (and 50 MB) per sitemap file
+
+
+def write_sitemaps(urls, updated):
+    """sitemap.xml is an index; the addresses go in sitemap-1.xml, sitemap-2.xml ... (root folder, so every
+    address sits below its sitemap). The electronics sitemap is listed in the index too."""
+    parts = [urls[i:i + SITEMAP_MAX] for i in range(0, len(urls), SITEMAP_MAX)] or [[]]
+    names = []
+    for n, chunk in enumerate(parts, 1):
+        name = f"sitemap-{n}.xml"
+        names.append(name)
+        with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+            f.writelines(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n" for u in chunk)
+            f.write("</urlset>\n")
+    for f in os.listdir(ROOT):  # drop parts left over from a bigger catalogue
+        m = re.fullmatch(r"sitemap-(\d+)\.xml", f)
+        if m and int(m.group(1)) > len(parts):
+            os.remove(os.path.join(ROOT, f))
+    if os.path.exists(os.path.join(ROOT, "sitemap-elektronika.xml")):
+        names.append("sitemap-elektronika.xml")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        f.writelines(f"<sitemap><loc>{SITE}/{n}</loc><lastmod>{updated}</lastmod></sitemap>\n" for n in names)
+        f.write("</sitemapindex>\n")
+    return names
+
+
 def write_site(products, updated):
     """Everything built from the data: product and brand pages, live numbers (stats.json), checks, sitemap, RSS, price drops."""
     os.makedirs(os.path.join(ROOT, "p"), exist_ok=True)
@@ -458,10 +486,7 @@ def write_site(products, updated):
         print("category pages failed:", e)
         kurls = []
     urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/cenu-kritumi.html", f"{SITE}/elektronika.html"] + kurls + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
-    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        f.writelines(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n" for u in urls)
-        f.write("</urlset>\n")
+    write_sitemaps(urls, updated)
     ping_indexnow(urls)
     deals = []
     for p in live:
