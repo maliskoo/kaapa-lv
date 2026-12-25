@@ -135,7 +135,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Daily prices $(date -u +%F)"
           for i in 1 2 3 4 5; do          # another change can land meanwhile: fetch it and try again
-            git pull --rebase -X theirs && git push && exit 0
+            git pull --rebase --autostash -X theirs && git push && exit 0   # autostash: files the save did not add must not block the pull
             echo "save raced with another change, trying again ($i)"; sleep $((i * 10))
           done
           exit 1
