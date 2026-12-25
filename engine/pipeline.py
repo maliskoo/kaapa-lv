@@ -266,6 +266,8 @@ def match(row, products):
             if shared and (not brand or not p.get("brand") or N.norm_brand(p["brand"]) == brand):
                 return p, "A", f"Same barcode {min(shared)}"
     row_kind = kind_of_texts([row["name"], row.get("url", "")])
+    # the row's own maker code, read the brand's way ("D6811D 43 C9999" is Geox's D6811D00043C9999)
+    row_code = (article_code(brand, row["name"], row.get("mpn") or "", row.get("url", "")) if brand else "").upper().replace("-", "")
     for p in products:
         code = (p.get("code") or "").upper()
         if brand and N.norm_brand(p["brand"]) != brand or not N.same_kind(kind, p.get("cat", "")):
@@ -274,7 +276,8 @@ def match(row, products):
             continue  # brand unknown: the other brand's model of the same name ("Hero") is not this one
         if kinds_conflict(row_kind, anchor_kind(p), strong=True):
             continue
-        if code and len(code) >= 5 and (code in blob or code.replace("-", "_") in blob or code.replace("-", "") in blob.replace("-", "")):
+        if code and len(code) >= 5 and (code in blob or code.replace("-", "_") in blob or code.replace("-", "") in blob.replace("-", "")
+                                        or (len(row_code) >= 8 and code.replace("-", "") == row_code)):
             if N.norm_brand(p["brand"]) in N.STYLE_ONLY:  # the number names the item, not its colour: colours must agree
                 pc = N.norm_color(p.get("color"))[0]
                 rc0 = N.norm_color(row.get("color") or "")[0] or N.norm_color(row["name"])[0]

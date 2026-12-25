@@ -56,7 +56,7 @@ jobs:
           - { name: footshop, shops: footshop, minutes: 285 }
           - { name: bestseller, shops: 'only,veromoda,jackjones,onlyandsons,selected', minutes: 285 }
           - { name: electronics, shops: '', minutes: 285 }
-          - { name: brands, shops: 'tommy,calvinklein,levis,guess,puma', minutes: 285 }
+          - { name: brands, shops: 'tommy,calvinklein,levis,guess,puma,geox', minutes: 285 }
           - { name: zalando, shops: zalando, minutes: 60 }
           - { name: other, shops: "eiropasapavi,answear,sinsay,house,pigu220,varuste,aio", minutes: 45 }
     steps:

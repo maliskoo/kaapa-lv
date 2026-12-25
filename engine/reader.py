@@ -92,6 +92,14 @@ SHOPS = {
     # PUMA's own Latvian shop (English section): style number in the address, colour code in the image, one barcode per colour
     "puma":     dict(base="https://eu.puma.com", sitemaps=["https://eu.puma.com/sitemaps/urls/lv/sitemap_index.xml"],
                      product=r"^https://eu\.puma\.com/lv/en/pd/[^/?#]+/\d{6}$", render="auto", all_pages=True),
+    # Geox's own shop for Latvia (English section, EUR prices, LV delivery): style + material + colour code ("D16LQA00081C0013")
+    # as mpn in the JSON-LD and at the end of the address; no barcodes. Its sitemap holds only ~160 of the products, so the
+    # category pages (52 products a page, ?page=N) are read; the same items Eapavi and Modivo list as "D16LQA 00081 C0013"
+    "geox":     dict(base="https://www.geox.com", home="https://www.geox.com/en-LV/", render="static",
+                     sitemaps=["https://www.geox.com/en-LV/sitemap_0-product.xml"],
+                     listing=r"^/en-LV/(woman|man|girl|boy|kids)/[a-z_]+/([a-z_-]+/)?$", page_fmt="?page={n}",
+                     link_rx=r'href="(/en-LV/[a-z0-9_-]+-[A-Z0-9]{16}\.html)"',
+                     product=r"^https://www\.geox\.com/en-LV/[a-z0-9_-]+-[A-Z0-9]{16}\.html$"),
     # Boozt: Latvian-language section only (robots.txt disallows /lv/en/); pages carry size barcodes and Bestseller style numbers
     "boozt":    dict(base="https://www.boozt.com", sitemaps=["https://www.boozt.com/lv/lv/sitemap.xml"],
                      product=r"^https://www\.boozt\.com/lv/lv/[a-z0-9-]+/[a-z0-9-]+_\d+(?:/\d+)?$", render="auto"),
@@ -433,6 +441,12 @@ def parse_page(html, url, cat="shoes"):
             r["brand"] = "Levi's"
         if str(r["brand"]).strip().lower() == "selected":  # SELECTED's own shop; other shops write SELECTED FEMME / HOMME
             r["brand"] = "SELECTED FEMME"
+        if not r["brand"] and "www.geox.com/" in (url or ""):  # Geox's own shop names no brand; its name is "CATRIA WOMAN"
+            r["brand"] = "Geox"
+            r["name"] = "Geox " + re.sub(r"\s+(WOMAN|MAN|GIRL|BOY|JUNIOR|BABY)$", "", r["name"].strip(), flags=re.I).title()
+            slugcol = re.search(r"/en-LV/[a-z0-9_]+-([a-z_]+)-", url)  # "ankle_boots_with_laces-brown-catria_woman-D16..."
+            if slugcol:
+                r["color"] = slugcol.group(1).replace("_", " ")
         if str(r["brand"]).strip().lower() == "marciano":  # GUESS's own shop; other shops write "Marciano Guess" / "GUESS"
             r["brand"] = "GUESS"
         r["image"] = _img(prod.get("image"))
@@ -452,7 +466,7 @@ def parse_page(html, url, cat="shoes"):
             model = re.sub(r"\D", "", str(prod["model"]))
             cm = re.search(rf"/{model}/(\d{{2}})/", r["image"] or "") if model else None
             r["mpn"] = f"{model}-{cm.group(1)}" if cm else model
-        r["color"] = str(prod.get("color") or next((v.get("color") for v in prod.get("hasVariant") or []
+        r["color"] = str(prod.get("color") or r["color"] or next((v.get("color") for v in prod.get("hasVariant") or []
                                                       if isinstance(v, dict) and isinstance(v.get("color"), str) and v.get("color")), "") or "")
         prices, stock = [], []
         offers = _offers(prod.get("offers") or prod.get("Offers"))  # PVH shops (Tommy Hilfiger, Calvin Klein) write "Offers"
@@ -740,24 +754,25 @@ LISTING_PAGES = min(1200, max(160, int(160 * SHOP_BUDGET / (38 * 60))))  # categ
 
 def listing_urls(shop, cfg, polite, pat, seen, targets):
     """Product links from a shop's category pages, for shops without a sitemap. Products other shops list come first."""
-    home = polite.get(cfg["base"] + "/")
+    home = polite.get(cfg.get("home") or cfg["base"] + "/")
     if not isinstance(home, str):
         return []
     rx = re.compile(cfg["listing"])
+    link_rx, page_fmt = cfg.get("link_rx", r'href="(/p/[^"#?]+)"'), cfg.get("page_fmt", "?p={n}")
     cats = list(dict.fromkeys(h for h in re.findall(r'href="(/[^"#?]+)"', home) if rx.match(h)))
-    want = re.compile(r"snik|sport|kedas|apav|zabak|dzins|jak|dzemper|hood|virie|vira|unisex|krekl|bikse|kleit|metel|apgerb|sievie|apgērb", re.I)
+    want = re.compile(r"snik|sport|kedas|apav|zabak|dzins|jak|dzemper|hood|virie|vira|unisex|krekl|bikse|kleit|metel|apgerb|sievie|apgērb|/woman/", re.I)
     cats.sort(key=lambda c: (0 if want.search(c) else 1, c.count("/")))
     links, pages = {}, 0
     for c in cats:
         for n in range(1, 41):
             if pages >= LISTING_PAGES or polite.blocks >= 2 or polite.out_of_time():
                 break
-            html = polite.get(cfg["base"] + c + (f"?p={n}" if n > 1 else ""))
+            html = polite.get(cfg["base"] + c + (page_fmt.format(n=n) if n > 1 else ""))
             pages += 1
             if not isinstance(html, str):
                 break
             new = 0
-            for h in re.findall(r'href="(/p/[^"#?]+)"', html):
+            for h in re.findall(link_rx, html):
                 u = cfg["base"] + h
                 if pat.match(u) and u not in seen and u not in links:
                     links[u] = targets.score(u) if targets else 0
@@ -830,9 +845,25 @@ def discover(shop, cfg, polite, families, seen, targets=None):
 
 
 # ----------------------------------------------------------------------------- main
+def fill_codes(products):
+    """Products made before their brand's code format was known (Geox, 25 Dec) get the maker's code from their first or
+    proven listings, as the page build does, so a shop that writes the code another way still finds them by it."""
+    from catalog import article_code
+    n = 0
+    for p in products:
+        if p.get("offers") and not p.get("code"):
+            texts = [x for o in p["offers"] if o is p["offers"][0] or o.get("match") in ("A", "B")
+                     for x in (o.get("mpn", ""), o.get("title", ""), o.get("url", ""))]
+            c = article_code(N.norm_brand(p.get("brand", "")), *texts)
+            if c:
+                p["code"], n = c, n + 1
+    return n
+
+
 def run(shops, max_pages):
     pj = store.load(DATA)
     products = pj["products"]
+    fill_codes(products)
     state_path = os.path.join(DATA, "reader-state.json")
     state = json.load(open(state_path, encoding="utf-8")) if os.path.exists(state_path) else {}
     families = sorted({p["fam"] for p in products if not p.get("auto")})

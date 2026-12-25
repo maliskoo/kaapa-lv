@@ -62,3 +62,12 @@ def test_cluster_and_size_grid():
     assert {o.shop for o in af1.offers} == {"zalando", "aboutyou", "sportland"}
     assert af1.best_price("42.5").shop == "sportland"
     assert set(af1.size_grid()["42.5"]) == {"zalando", "aboutyou", "sportland"}
+
+
+def test_geox_code_both_ways():
+    from catalog import article_code
+    full = "D6811D00043C9999"
+    assert article_code("geox", "Jātnieku stila puszābaki Geox D Esmeena D6811D 43 C9999 Melns") == full
+    assert article_code("geox", "https://eapavi.lv/p/puszabaki-geox-d-esmeena-d6811d-43-c9999-melns-0000306091832") == full
+    assert article_code("geox", "https://www.geox.com/en-LV/ankle_boots-black-esmeena_woman-D6811D00043C9999.html") == full
+    assert article_code("geox", "GEOX Sporta apavi 'Kirya B | D92BPB 02214 | 40 (EU)'") == ""  # no colour code: not the full item

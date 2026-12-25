@@ -131,6 +131,9 @@ STYLE_PATTERNS = {
     "timberland": re.compile(r"\b(TB0[A-Z0-9]{5,8})\b()"),
     "salomon": re.compile(r"\b(L\d{8})\b()"),
     "dickies": re.compile(r"\b(DK0A[0-9A-Z]{4,8})\b()"),
+    # Geox: style D16LQA + material 00081 + colour C0013, written "D16LQA00081C0013" (Geox's own shop) or
+    # "D16LQA 00081 C0013" / "D6811D 43 C9999" (Eapavi, Modivo: material without its leading zeros); see parse_style_code
+    "geox": re.compile(r"\b([A-Z][0-9][0-9A-Z]{4}[0-9A-Z]{5})(C[0-9A-Z]{4})\b"),
 }
 # Bestseller brands share one 8-digit style number (12293763 is a Jack & Jones jumper in every shop); the colour is separate.
 for _b in ("jack & jones", "only", "only & sons", "vero moda", "selected", "selected homme", "selected femme", "vila", "pieces", "noisy may",
@@ -148,6 +151,9 @@ def parse_style_code(brand: str, *texts: str | None) -> tuple[str | None, str | 
     blob = " ".join(t for t in texts if t).upper()
     if brand == "guess":
         blob = re.sub(r"\b([A-Z][0-9][A-Z]{1,3}[0-9]{2}) ([A-Z0-9]{4,6})\b", r"\1\2", blob)
+    if brand == "geox":  # "D6811D 43 C9999" -> "D6811D00043C9999"
+        blob = re.sub(r"\b([A-Z][0-9][0-9A-Z]{4})[\s-]+([0-9A-Z]{1,5})[\s-]+(C[0-9A-Z]{4})\b",
+                      lambda m: m.group(1) + (m.group(2).zfill(5) if m.group(2).isdigit() else m.group(2)) + m.group(3), blob)
     pat = STYLE_PATTERNS.get(brand)
     if pat:
         m = pat.search(blob)

@@ -187,7 +187,7 @@ def article_code(brand: str, *texts: str) -> str:
         return ""
     if brand in ("nike", "levis", "jordan", "puma", "under armour") and b:
         return f"{a}-{b}"
-    if brand in ("new balance", "vans") and b:
+    if brand in ("new balance", "vans", "geox") and b:
         return a + b
     return a
 
