@@ -232,6 +232,27 @@ def gen_numbers(name):
     return out
 
 
+LINE_RX = [("plus", re.compile(r"carmakoma|\bcurve\b|plus[ -]?size|\bplus\b|big ?(?:&|and|un)? ?tall|\bpls\b|\bvmc[a-z]{3,}", re.I)),
+           ("petite", re.compile(r"petite", re.I)),
+           ("tall", re.compile(r"(?<!big & )(?<!big and )(?<!big )\btall\b", re.I)),
+           ("maternity", re.compile(r"maternity|mama\.?licious|grūtniec|grutniec|\bolm[a-z]{3,}|\bvmm[a-z]{3,}", re.I))]  # OLM/VMM/VMC: Bestseller's line prefixes
+
+
+def line_of(*texts):
+    """The size line a garment belongs to: plus size (Carmakoma, Curve, Big & Tall), petite, tall, maternity.
+    The same model name in another line is another item with its own barcodes ("Levi's 501 Big & Tall" is not "501")."""
+    t = " ".join(x or "" for x in texts)
+    return frozenset(k for k, rx in LINE_RX if rx.search(t))
+
+
+def line_conflict(p, title, url=""):
+    """True when a name-only match would join two size lines (apparel only: "Air Max Plus" is a shoe model, not a line)."""
+    if p.get("cat") == "shoes":
+        return False
+    first = (p.get("offers") or [{}])[0]
+    return line_of(title, url_words(url)) != line_of(p.get("name", ""), first.get("title", ""), url_words(first.get("url", "")))
+
+
 def variant_conflict(product_name, row_name, url=""):
     """True when the shop's name or page address shows a variant the kaapa product is not:
     'Campus 00s BETA', kids sizes ('Campus 00s J', 'GS'), editions ('LTR', 'SE')."""
@@ -313,6 +334,8 @@ def match(row, products):
             continue  # the name alone cannot tell which model it is
         if variant_conflict(p["name"], row["name"], row.get("url", "")):
             continue
+        if line_conflict(p, row["name"], row.get("url", "")):
+            continue  # Curve / Carmakoma / Big & Tall / Petite / Maternity next to the standard line: another item
         pc, pc2 = N.norm_color(p["color"])
         if pc and rc and pc == rc and pc2 == rc2:  # both colours must agree: white != white/black
             return p, "N", "Model name and colour match"
@@ -879,7 +902,8 @@ def main(argv=None):
             continue
         first = p["offers"][0]
         keep = [o for o in p["offers"] if o is first or o.get("match") != "N" or not (
-            family_only(p["name"], p.get("brand", "")) or variant_conflict(p["name"], o.get("title", ""), o.get("url", "")))]
+            family_only(p["name"], p.get("brand", "")) or variant_conflict(p["name"], o.get("title", ""), o.get("url", ""))
+            or line_conflict(p, o.get("title", ""), o.get("url", "")))]
         dropped += len(p["offers"]) - len(keep)
         p["offers"] = keep
     if dropped:
