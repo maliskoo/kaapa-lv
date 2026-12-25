@@ -566,6 +566,127 @@ def history(rows, day):
     return live
 
 
+SHOP_LV = {"m79": "M79", "euronics": "Euronics", "dateks": "Dateks.lv", "1a": "1a.lv", "rdveikals": "RD Electronics", "aio": "AIO.lv",
+           "itworkshop": "ITworkshop.lv", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto"}
+PAGE_CSS = """*{box-sizing:border-box;min-width:0}body{margin:0;background:#f3f6fc;color:#0B1220;font:16px/1.55 "Inter Tight",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#0B1220,#13284f 70%,#1F6BDB);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}header nav{display:flex;gap:16px;font-size:14px}@media(max-width:520px){header nav a:last-child{display:none}}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}.crumb{font-size:13px;color:#5b6477}.crumb a{color:#1F6BDB}
+.top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;margin-top:12px}@media(max-width:720px){.top{grid-template-columns:1fr}}
+.fig{background:#fff;border-radius:22px;display:grid;place-items:center;min-height:220px;padding:14px}.fig img{max-width:100%;max-height:260px;object-fit:contain}
+h1{font:800 clamp(24px,3.4vw,34px)/1.12 Unbounded,sans-serif;margin:4px 0 10px}h2{font:800 20px/1.2 Unbounded,sans-serif;margin:30px 0 12px}
+.price b{font:800 34px/1 Unbounded,sans-serif;color:#1F6BDB}.price span{display:block;color:#5b6477;font-size:14px;margin-top:4px}
+.proof{margin:14px 0;border-radius:18px;background:linear-gradient(135deg,#0B1220,#14284f);color:#dbe7ff;padding:12px 14px;font-size:14px}.proof b{color:#fff}.proof code{color:#9cc4ff}
+.off{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;margin-top:8px}
+.off.win{outline:2px solid #1F6BDB}.off .s{font-weight:700}.off small{display:block;color:#5b6477;font-size:12px}.off b{font-size:18px}
+.off a{background:#1F6BDB;color:#fff;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.cta{display:inline-block;margin-top:16px;background:#0B1220;color:#fff;border-radius:999px;padding:12px 20px;text-decoration:none;font-weight:700}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.rel a{background:#fff;border-radius:14px;padding:10px 12px;color:#0B1220;text-decoration:none;font-size:14px}.rel a b{display:block;color:#1F6BDB}
+footer{max-width:980px;margin:0 auto;padding:20px 16px 40px;font-size:13px;color:#5b6477}footer a{color:#1F6BDB;margin-right:14px}"""
+
+
+def _eur(v):
+    return f"{v:,.2f}".replace(",", " ").replace(".", ",") + " €"
+
+
+def write_pages(rows, updated):
+    """e/<id>.html for every part sold by 2+ independent companies (Google finds part numbers), plus sitemap-elektronika.xml.
+    Pages of parts no longer compared are removed."""
+    from html import escape
+    site = "https://kaapa.lv"
+    root = os.path.abspath(os.path.join(EDATA, "..", ".."))
+    edir = os.path.join(root, "e")
+    os.makedirs(edir, exist_ok=True)
+    try:
+        hist = json.load(open(os.path.join(EDATA, "history.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        hist = {}
+    owners = lambda r: len({Q.owner(o["shop"]) for o in r["offers"]})
+    comp = [r for r in rows if owners(r) > 1 and re.fullmatch(r"[a-z0-9-]{3,120}", r["id"])]
+    by_sub = {}
+    for r in comp:
+        by_sub.setdefault(r["sub"], []).append(r)
+    day = (updated or TODAY)[:10]
+    lvd = ".".join(reversed(day.split("-"))) + "."
+    keep = set()
+    for r in comp:
+        best = {}
+        for o in r["offers"]:
+            if o["shop"] not in best or o["price"] < best[o["shop"]]["price"]:
+                best[o["shop"]] = o
+        offs = sorted(best.values(), key=lambda o: o["price"])
+        lo, hi, n = offs[0]["price"], offs[-1]["price"], len(offs)
+        ns = f'{n} {"veikalā" if n % 10 == 1 and n % 100 != 11 else "veikalos"}'
+        code = r.get("mpn") or ""
+        full = f'{r["brand"]} {r["name"]}'.strip()
+        if r["name"].lower().startswith(r["brand"].lower()):
+            full = r["name"]
+        title = f'{full}{f" ({code})" if code and code.lower() not in full.lower() else ""} cena: no {_eur(lo)}, {ns} | kaapa'
+        desc = f'{full}: tā pati prece {ns} Latvijā pēc ražotāja koda{" " + code if code else ""}. Lētākā cena {_eur(lo)}, pārbaudīta {lvd}'
+        canon = f'{site}/e/{r["id"]}.html'
+        ld = {"@context": "https://schema.org", "@type": "Product", "name": full, "brand": {"@type": "Brand", "name": r["brand"]},
+              "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": f"{lo:.2f}", "highPrice": f"{hi:.2f}", "offerCount": n,
+                         "offers": [{"@type": "Offer", "price": f'{o["price"]:.2f}', "priceCurrency": "EUR", "url": o["url"],
+                                     "availability": "https://schema.org/" + ("OutOfStock" if o.get("stock") is False else "InStock"),
+                                     "seller": {"@type": "Organization", "name": SHOP_LV.get(o["shop"], o["shop"])}} for o in offs]}}
+        if code:
+            ld["mpn"] = code
+        if r.get("ean"):
+            ld["gtin13"] = r["ean"]
+        if r.get("image"):
+            ld["image"] = r["image"]
+        rows_html = "".join(f'<div class="off{" win" if i == 0 else ""}"><div><span class="s">{escape(SHOP_LV.get(o["shop"], o["shop"]))}</span>'
+                            f'<small>{"svītrkods sakrīt" if o.get("m") == "A" else "ražotāja kods sakrīt"}{", nav noliktavā" if o.get("stock") is False else ""}</small></div>'
+                            f'<b>{_eur(o["price"])}</b><a href="{escape(o["url"])}" rel="nofollow sponsored noopener" target="_blank">Uz veikalu</a></div>'
+                            for i, o in enumerate(offs))
+        h = hist.get(r["id"]) or []
+        hl = ""
+        if len(h) > 1:
+            low = min(x[1] for x in h)
+            since = ".".join(reversed(h[0][0].split("-"))) + "."
+            hl = f'<h2>Cenu vēsture</h2><p>Kopš {since} zemākā cena mainījusies {len(h) - 1} reizes; zemākā bija {_eur(low)}, tagad {_eur(lo)}.</p>'
+        proof = (f'<div class="proof"><b>Tā pati prece visos {ns}.</b> ' +
+                 (f'Ražotāja kods <code>{escape(code)}</code>' if code else "") + (", " if code and r.get("ean") else "") +
+                 (f'svītrkods <code>{escape(r["ean"])}</code>' if r.get("ean") else "") +
+                 '. Salīdzinām tikai pēc koda, nekad pēc līdzīga nosaukuma.</div>')
+        sub = SUB_NAMES.get(r["sub"], r["sub"])
+        rel = [x for x in by_sub.get(r["sub"], []) if x["id"] != r["id"]][:8]
+        rels = "".join(f'<a href="{x["id"]}.html">{escape(x["name"][:70])}<b>no {_eur(min(o["price"] for o in x["offers"]))}</b></a>' for x in rel)
+        save = f'<p>Starpība starp veikaliem: <b>{_eur(hi - lo)}</b>.</p>' if hi - lo >= 0.5 else ""
+        img = f'<img src="{escape(r["image"])}" alt="{escape(full)}" referrerpolicy="no-referrer">' if r.get("image") else ""
+        html = f"""<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canon}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{escape(r.get("image") or site + "/og.png")}">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><style>{PAGE_CSS}</style></head>
+<body><header><a href="../elektronika.html">kaapa elektronika</a><nav><a href="../elektronika.html">Visas detaļas</a><a href="../">Apģērbi un apavi</a></nav></header>
+<main><div class="crumb"><a href="../elektronika.html">Elektronika</a> / {escape(sub)} / {escape(r["brand"])}</div>
+<div class="top"><div class="fig">{img}</div><div><h1>{escape(full)}</h1>
+<div class="price"><b>{_eur(lo)}</b><span>lētākā cena, {ns} Latvijā, pārbaudīta {lvd}</span></div>{save}{proof}
+<div class="offs">{rows_html}</div><a class="cta" href="../elektronika.html#e-{r["id"]}">Atvērt kaapa elektronikā, pievienot komplektam</a></div></div>
+{hl}{f'<h2>Vēl: {escape(sub.lower())}</h2><div class="rel">{rels}</div>' if rels else ""}</main>
+<footer><a href="../elektronika.html">kaapa elektronika</a><a href="../about.html">Par kaapa</a><a href="../privacy.html">Privātums</a>
+<p>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī. Piegādes cena nav ieskaitīta. Par pirkumiem caur saitēm kaapa var saņemt komisiju; tā neietekmē secību.</p></footer></body></html>"""
+        fn = os.path.join(edir, r["id"] + ".html")
+        keep.add(r["id"] + ".html")
+        try:
+            if open(fn, encoding="utf-8").read() == html:
+                continue
+        except OSError:
+            pass
+        with open(fn, "w", encoding="utf-8") as f:
+            f.write(html)
+    for fn in os.listdir(edir):
+        if fn.endswith(".html") and fn not in keep:
+            os.remove(os.path.join(edir, fn))
+    with open(os.path.join(root, "sitemap-elektronika.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for r in comp:
+            f.write(f'<url><loc>{site}/e/{r["id"]}.html</loc><lastmod>{day}</lastmod></url>\n')
+        f.write("</urlset>\n")
+    return len(comp)
+
+
 def build(pj=None):
     """data/elektronika/list.json: what the page shows (one row per part, cheapest first within it)."""
     pj = pj or load()
@@ -596,6 +717,8 @@ def build(pj=None):
     with open(os.path.join(EDATA, "stats.json"), "w", encoding="utf-8") as f:
         json.dump(dict(updated=out["updated"], products=len(rows), compared=compared, perSub=per_sub, reader=pj.get("reader", {})), f,
                   ensure_ascii=False, separators=(",", ":"))
+    pages = write_pages(rows, out["updated"])
+    print(f"electronics pages: {pages}")
     print(f"electronics list: {len(rows)} parts, {compared} compared across shops; " +
           ", ".join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(per_sub.items())))
 

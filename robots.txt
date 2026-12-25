@@ -3,3 +3,4 @@ Allow: /
 Disallow: /engine/
 Disallow: /admin.html
 Sitemap: https://kaapa.lv/sitemap.xml
+Sitemap: https://kaapa.lv/sitemap-elektronika.xml

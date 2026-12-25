@@ -398,7 +398,7 @@ function open(i){const p=L[i];if(!p)return;const h=hi(p),n=shops(p);
  ${n>1&&h-lo(p)>=0.5?`<p class="esnote">Izvēloties lētāko veikalu, ietaupi <b>${eur(h-lo(p))}</b>.</p>`:""}
  ${n>1?`<div class="eproof"><span class="ok">✓</span><b>Tā pati prece visos ${n} veikalos</b><span>${p.mpn?`Ražotāja kods <code>${esc(p.mpn)}</code>`:""}${p.mpn&&p.ean?", ":""}${p.ean?`svītrkods <code>${esc(p.ean)}</code>`:""}. Salīdzinām tikai pēc koda, nekad pēc līdzīga nosaukuma, tāpēc krāsa un versija ir tieši tā pati.</span></div>`:""}
  ${histBox(p)}${alertBox(p)}
- <p class="esnote">Cena veikalā norēķinu brīdī var atšķirties. Piegādes cena nav ieskaitīta.</p></div>`;
+ <p class="esnote">Cena veikalā norēķinu brīdī var atšķirties. Piegādes cena nav ieskaitīta.${n>1?` <a href="e/${esc(p.id)}.html" style="color:var(--car);font-weight:700">Preces lapa ar saiti dalīšanai</a>`:""}</p></div>`;
  const d=$("#esh");if(!d.open)d.showModal?d.showModal():d.setAttribute("open","");d.scrollTop=0;
  requestAnimationFrame(()=>requestAnimationFrame(()=>d.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w+"%")))}
 $("#eshx").addEventListener("click",()=>$("#esh").close());
@@ -441,7 +441,9 @@ fetch("data/elektronika/list.json",{cache:"no-cache"}).then(r=>r.ok?r.json():nul
  {const br={};P.forEach(p=>{const k=(p.mpn||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(k)(br[k]=br[k]||new Set).add(p.brand)});P=P.filter(p=>{const k=(p.mpn||"").toUpperCase().replace(/[^A-Z0-9]/g,"");return !k||br[k].size<3})}
  byId=new Map(P.map(p=>[p.id,p]));window.__ebar&&window.__ebar(P);[...B].forEach(id=>{if(!byId.has(id))B.delete(id)});tray();bell();
  {const hit=A.filter(a=>byId.has(a.id)&&lo(byId.get(a.id))<=a.t).length;if(hit)setTimeout(()=>toast(hit>1?`${hit} brīdinājumi: cena sasniegta`:"Brīdinājums: cena sasniegta"),900)}
- fetch("data/elektronika/history.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(h=>{H=h||{}});
+ fetch("data/elektronika/history.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(h=>{H=h||{};
+  // links from the part pages (e/<id>.html) open that part: kaapa.lv/elektronika.html#e-<id>
+  const m=location.hash.match(/^#e-([a-z0-9-]+)$/);if(m&&byId.has(m[1])){const b=document.createElement("button");b.dataset.open=m[1];b.hidden=true;document.body.append(b);b.click();b.remove()}});
  if(!P.length){$("#egrid").innerHTML="";$("#eempty").hidden=false;$(".tools").hidden=true;$("#rail").hidden=true;return}
  window.__upd=d&&d.updated;render()})
 })();
