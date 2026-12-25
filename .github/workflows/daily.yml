@@ -130,6 +130,7 @@ jobs:
           git add data p sitemap.xml feed.xml
           git add b cenu-kritumi.html 2>/dev/null || true   # brand pages and the price-drops page
           git add -A e sitemap-elektronika.xml 2>/dev/null || true   # electronics part pages and their sitemap
+          git add -A k 2>/dev/null || true   # category pages
           git diff --cached --quiet && exit 0
           git commit -m "Daily prices $(date -u +%F)"
           for i in 1 2 3 4 5; do          # another change can land meanwhile: fetch it and try again

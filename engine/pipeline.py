@@ -429,7 +429,12 @@ def write_site(products, updated):
     write_stats(live, updated)
     write_lists(live, updated)
     write_checks(live, updated)
-    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/cenu-kritumi.html", f"{SITE}/elektronika.html"] + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
+    try:
+        kurls = write_categories(live, updated)
+    except Exception as e:  # a category page problem must never stop the daily save
+        print("category pages failed:", e)
+        kurls = []
+    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/cenu-kritumi.html", f"{SITE}/elektronika.html"] + kurls + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         f.writelines(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n" for u in urls)
@@ -484,7 +489,7 @@ def page_shell(title, desc, canon, body, ld=None, img=""):
 <title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{escape(img or SITE + '/og.png')}">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">{FONTS}{lds}<style>{PAGE_CSS}</style></head>
-<body><header><a href="../" aria-label="kaapa sākums"><img src="../logo-white.svg" alt="kaapa" width="111" height="28"></a><nav><a href="../#browse">Visas preces</a><a href="../#deals">Īstas atlaides</a></nav></header>
+<body><header><a href="../" aria-label="kaapa sākums"><img src="../logo-white.svg" alt="kaapa" width="111" height="28"></a><nav><a href="../#browse">Visas preces</a><a href="../k/index.html">Kategorijas</a></nav></header>
 <main>{body}</main><footer><a href="../">kaapa.lv</a><a href="../about.html">Par kaapa</a><a href="../privacy.html">Privātums</a><a href="https://www.instagram.com/kaapa_latvia/">Instagram</a>
 <p>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī. Par pirkumiem caur saitēm kaapa var saņemt komisiju; tā neietekmē secību.</p></footer></body></html>"""
 
@@ -575,6 +580,83 @@ def write_pages(live, updated):
 <p class="note">Cenas un preču sasaisti kaapa veic automātiski, tāpēc retos gadījumos iespējamas neatbilstības.</p>"""
         with open(os.path.join(ROOT, "b", f"{brand_slug(b)}.html"), "w", encoding="utf-8") as f:
             f.write(page_shell(title, desc, f"{SITE}/b/{brand_slug(b)}.html", body))
+
+
+GENDER_LV = {"women": "Sieviešu", "men": "Vīriešu", "kids": "Bērnu"}
+
+
+def write_categories(live, updated):
+    """k/<gender>-<type>.html: items of one kind sold by 2+ independent companies, biggest price gap first (what a shopper searches:
+    "sieviešu kleitas", "vīriešu džinsi"), plus k/index.html. Only kinds with at least 5 compared items get a page."""
+    import quality as Qy
+    from ptypes import TYPE_LABEL
+    kdir = os.path.join(ROOT, "k")
+    os.makedirs(kdir, exist_ok=True)
+    def offs(p):
+        best = {}
+        for o in p["offers"]:
+            if o.get("price") and (o["shop"] not in best or o["price"] < best[o["shop"]]["price"]):
+                best[o["shop"]] = o
+        return sorted(best.values(), key=lambda o: o["price"])
+    def lvd(d):
+        return ".".join(reversed(str(d or updated)[:10].split("-"))) + "."
+    groups = {}
+    for p in live:
+        g, t = p.get("gender"), p.get("sub")
+        if g not in GENDER_LV or not t or t == "citi":
+            continue
+        if len(Qy.owners_of(p)) < 2:
+            continue
+        groups.setdefault((g, t), []).append(p)
+    pages, keep = [], set()
+    for (g, t), items in groups.items():
+        if len(items) < 5:
+            continue
+        rows = []
+        for p in items:
+            o = offs(p)
+            if len(o) < 2:
+                continue
+            rows.append((o[-1]["price"] - o[0]["price"], p, o))
+        rows.sort(key=lambda r: (-r[0], r[1]["id"]))
+        label = TYPE_LABEL.get(t, t)
+        name = f'{GENDER_LV[g]} {label[0].lower() + label[1:]}'
+        slug = f"{g}-{t}"
+        big = sum(1 for r in rows if r[0] >= 5)
+        title = f'{name}: {len(rows)} salīdzinātas cenas Latvijas veikalos | kaapa'
+        desc = (f'{name}, ko pārdod vairāki Latvijas interneta veikali: {len(rows)} tieši tās pašas preces ar cenām katrā veikalā'
+                f'{f", {big} ar starpību virs 5 €" if big else ""}. Cenas pārbaudītas {lvd(updated)}')
+        cards = "".join(
+            f'<a href="../p/{escape(p["id"])}.html">{f"""<img src="{escape(p["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">""" if p.get("image") else ""}'
+            f'<b>{escape(p["name"] if p["name"].lower().startswith(p["brand"].lower()) else p["brand"] + " " + p["name"])}</b><span>{escape(colour_lv(p["color"]))}, {len(o)} veikalos</span>'
+            f'<em>no {eur(o[0]["price"])}{f" <s>{eur(o[-1]["price"])}</s>" if gap >= 1 else ""}</em></a>'
+            for gap, p, o in rows[:300])
+        body = f"""<div class="crumb"><a href="../">kaapa</a> / <a href="index.html">Kategorijas</a> / {escape(name)}</div>
+<h1>{escape(name)}: tās pašas preces, dažādas cenas</h1>
+<p>{len(rows)} {escape(label.lower())}, ko pārdod vismaz divi neatkarīgi Latvijas interneta veikali. Katra ir tieši tā pati prece: kaapa to sasaista pēc svītrkoda vai ražotāja artikula numura, ne pēc līdzīga nosaukuma. Augšā tās, kur starpība starp veikaliem ir lielākā. Cenas pārbaudītas {lvd(updated)}</p>
+<p><a class="cta" href="../#browse">Meklēt un filtrēt pēc izmēra, krāsas un zīmola</a></p>
+<div class="grid kg">{cards}</div>
+<p class="note">Cenas un preču sasaisti kaapa veic automātiski, tāpēc retos gadījumos iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</p>"""
+        html = page_shell(title, desc, f"{SITE}/k/{slug}.html", body.replace('<div class="grid kg">', '<style>.kg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.kg a img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:8px}.kg em s{color:#7a706c;font-weight:400;margin-left:6px}</style><div class="grid kg">'))
+        with open(os.path.join(kdir, f"{slug}.html"), "w", encoding="utf-8") as f:
+            f.write(html)
+        keep.add(f"{slug}.html")
+        pages.append((g, t, name, len(rows), slug))
+    order = {"women": 0, "men": 1, "kids": 2}
+    pages.sort(key=lambda x: (order[x[0]], -x[3]))
+    hub = "".join(f'<h2>{GENDER_LV[g]}</h2><div class="grid">' + "".join(
+        f'<a href="{slug}.html"><b>{escape(name)}</b><em>{n} salīdzinātas</em></a>' for gg, t, name, n, slug in pages if gg == g) + "</div>"
+        for g in ("women", "men", "kids") if any(x[0] == g for x in pages))
+    with open(os.path.join(kdir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page_shell("Kategorijas: salīdzinātās apģērbu un apavu cenas | kaapa",
+                           f"Visas kaapa kategorijas: {sum(x[3] for x in pages)} preces, ko pārdod vairāki Latvijas interneta veikali, ar cenām katrā.",
+                           f"{SITE}/k/index.html",
+                           f'<div class="crumb"><a href="../">kaapa</a> / Kategorijas</div><h1>Kategorijas</h1><p>Tikai preces, ko pārdod vismaz divi neatkarīgi veikali. Cenas pārbaudītas {lvd(updated)}</p>{hub}'))
+    keep.add("index.html")
+    for fn in os.listdir(kdir):
+        if fn.endswith(".html") and fn not in keep:
+            os.remove(os.path.join(kdir, fn))
+    return [f"{SITE}/k/{x[4]}.html" for x in pages] + [f"{SITE}/k/index.html"]
 
 
 BUILT = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds")  # one stamp per run: open pages reload when it changes
