@@ -44,9 +44,9 @@ WEAR_RULES = [
     ("sorti", r"\bshorts?\b(?! ?sleeve)|\bsorti\b|jorts|шорт"),
     ("dzinsi", r"dzinsi\b|dzinsa bikses|\bjeans\b|джинсы"),
     ("bikses", r"sweat ?pants|joggers?\b|\bpants?\b|bikses|trousers?|track ?pants|брюк|штан"),
-    ("dzemperi", r"dzemper|hood|hoodie|sweat|kapuc|pullover|fleece|flisa|cardigan|jacina|kofta|кофт|толстовк|свитер|худи|crewneck|1 4 zip|half zip|quarter zip|full zip|adijums|knit|\bcrew\b(?! sock)|crewneck"),
+    ("dzemperi", r"dzemper|hood|hoodie|sweat|kapuc|pullover|pulover|fleece|flisa|cardigan|kardigan|jacina|kofta|кофт|толстовк|свитер|худи|crewneck|1 4 zip|half zip|quarter zip|full zip|adijums|knit|\bcrew\b(?! sock)|crewneck"),
     ("tkrekli", r"^(?!.*\bbluz|.*\bblouse|.*\bkrekl|.*\bshirt)(?=.*\baugsa\b)"),  # Bestseller's "Augša" (a top), unless a blouse or shirt
-    ("tkrekli", r"apakskrekl|sporta krekl|peldesanas krekl|rash ?guard|t ?krekl|t ?shirt|\btee\b|\btop\b|\btops\b|singlet|tank|longsleeve|long sleeve|футбол|майк|jersey|krustur|sports bra|\bbra\b|polo"),
+    ("tkrekli", r"apakskrekl|sporta krekl|peldesanas krekl|rash ?guard|t ?krekl|t ?shirt|\btee\b|\btop\b|\btops\b|singlet|tank|topin|longsleeve|long sleeve|футбол|майк|jersey|krustur|sports bra|\bbra\b|polo"),
     ("krekli", r"krekls|krekli|shirt|блуз|рубаш|bluze|blouse|flannel|kreklkleita"),
     ("sorti", r"sorti|shorts?\b(?! ?sleeve)|jorts|шорт|bermud"),
     ("somas", r"\bsoma\b|somas|maisin|drawstr|gym ?sack|\b\d{1,3}l\b|rokassom|mugursom|backpack|\bbag\b|bags|tote|waist ?bag|duffel|рюкзак|сумк|rucksack|\bmaks\b|wallet|kosmetik"),
