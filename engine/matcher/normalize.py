@@ -129,6 +129,8 @@ STYLE_PATTERNS = {
     "vans": re.compile(r"\b(VN0[A-Z0-9]{5})[-\s]?([A-Z0-9]{4})?\b"),   # VN000D7Q + colour BKA1, written VN000D7QBKA1 or VN000D7Q-BKA1
     "converse": re.compile(r"\b(A\d{5}C|\d{6}C|M\d{4}C?)\b()"),
     "timberland": re.compile(r"\b(TB0[A-Z0-9]{5,8})\b()"),
+    # Tamaris: style + season after the brand's own normalising in parse_style_code ("T2541147", colour "001")
+    "tamaris": re.compile(r"\bT(\d{7})(?:-(\d{3}))?\b"),
     "salomon": re.compile(r"\b(L\d{8})\b()"),
     "dickies": re.compile(r"\b(DK0A[0-9A-Z]{4,8})\b()"),
     # Geox: style D16LQA + material 00081 + colour C0013, written "D16LQA00081C0013" (Geox's own shop) or
@@ -142,7 +144,7 @@ for _b in ("jack & jones", "only", "only & sons", "vero moda", "selected", "sele
 # Brands whose code above names the item but not its colour: an article-number match must also agree on colour.
 STYLE_ONLY = {"the north face", "tommy hilfiger", "calvin klein", "guess", "carhartt wip", "dickies", "jack & jones", "only", "only & sons",
               "vero moda", "selected", "selected homme", "selected femme", "vila", "pieces", "noisy may", "name it", "jjxx", "object", "yas",
-              "y.a.s", "jdy", "only play", "mamalicious", "vero moda curve", "only carmakoma", "asics", "converse"}
+              "y.a.s", "jdy", "only play", "mamalicious", "vero moda curve", "only carmakoma", "asics", "converse", "tamaris"}
 GENERIC_PATTERN = re.compile(r"\b([A-Z0-9]{2,}[-_.]?[A-Z0-9]{3,})\b")
 
 
@@ -154,6 +156,10 @@ def parse_style_code(brand: str, *texts: str | None) -> tuple[str | None, str | 
     if brand == "geox":  # "D6811D 43 C9999" -> "D6811D00043C9999"
         blob = re.sub(r"\b([A-Z][0-9][0-9A-Z]{4})[\s-]+([0-9A-Z]{1,5})[\s-]+(C[0-9A-Z]{4})\b",
                       lambda m: m.group(1) + (m.group(2).zfill(5) if m.group(2).isdigit() else m.group(2)) + m.group(3), blob)
+    if brand == "tamaris":  # Eapavi "1-25411-47", full "1-1-25411-41-001", Weekend "12510741-001" / "112691127-546":
+        # width digit(s) + style (5) + season (2) [+ colour (3)] -> "T2541147" (+ colour)
+        blob = re.sub(r"\b1[-\s]+(?:1[-\s]+)?(\d{5})[-\s]+(\d{2})\b", r"T\1\2", blob)
+        blob = re.sub(r"\b1{1,2}(\d{5})(\d{2})[-\s]+(\d{3})\b", r"T\1\2-\3", blob)
     pat = STYLE_PATTERNS.get(brand)
     if pat:
         m = pat.search(blob)
