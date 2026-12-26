@@ -1105,6 +1105,40 @@ def run(shops, max_pages):
     finish(pj, products, all_results, stats, state, state_path)
 
 
+
+def fix_by_barcodes(p):
+    """A product with a re-read multi-colour page (its sizes now complete and its own colour only): offers sharing
+    barcodes form groups; the biggest group is the product (a tie goes to the earliest offer). Barcode or maker-code
+    matches whose barcodes are all outside it are another colour or item: detached, to be matched again. Name matches
+    without barcodes stay. The product's barcodes are rebuilt from what is left."""
+    withg = [o for o in p["offers"] if o.get("gtins")]
+    groups = []
+    for o in withg:
+        g = set(o["gtins"])
+        hit = [k for k in groups if k[0] & g]
+        merged = [g, [o]]
+        for k in hit:
+            merged[0] |= k[0]
+            merged[1] += k[1]
+            groups.remove(k)
+        groups.append(merged)
+    if len(groups) > 1:
+        order = {id(o): i for i, o in enumerate(p["offers"])}
+        f0 = p["offers"][0]
+        own = [k for k in groups if any(o is f0 for o in k[1])]
+        best = own[0] if own else max(groups, key=lambda k: (len(k[1]), -min(order[id(o)] for o in k[1])))
+        keep_ids = {id(o) for o in best[1]}
+        keep = []
+        for o in p["offers"]:
+            if o.get("gtins") and id(o) not in keep_ids:
+                print(f"[{o['shop']}] shares no barcode with the rest of {p['id']}: detached, will be matched again")
+                continue
+            keep.append(o)
+        if keep:
+            p["offers"] = keep
+    first = p["offers"][0] if p["offers"] else None
+    p["eans"] = sorted({e for o in p["offers"] if o is first or o.get("match") in ("A", "B") for e in (o.get("gtins") or [])})
+
 def finish(pj, products, all_results, stats, state, state_path):
     """Applies read results to the catalogue and writes products.json and the reader state."""
 
@@ -1189,18 +1223,7 @@ def finish(pj, products, all_results, stats, state, state_path):
 
     for p in products:  # barcodes once a multi-colour page is re-read: rebuilt from the offers, so other colours' ones go
         if any(o.get("colourfix") for o in p["offers"]):
-            first = p["offers"][0] if p["offers"] else None
-            anchor = set((first or {}).get("gtins") or [])
-            if anchor:
-                keep = []
-                for o in p["offers"]:
-                    g = set(o.get("gtins") or [])
-                    if o is not first and o.get("match") == "A" and g and not g & anchor:
-                        print(f"[{o['shop']}] barcode match no longer shares a barcode with {p['id']}: detached, will be matched again")
-                        continue
-                    keep.append(o)
-                p["offers"] = keep
-            p["eans"] = sorted({e for o in p["offers"] if o is first or o.get("match") in ("A", "B") for e in (o.get("gtins") or [])})
+            fix_by_barcodes(p)
 
     cutoff = (date.today() - timedelta(days=STALE_DAYS)).isoformat()
     for p in products:  # offers nobody could confirm for a month are removed; empty automatic products too

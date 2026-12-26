@@ -49,3 +49,24 @@ def test_by_group_id_without_urls():
 def test_cannot_tell_keeps_no_barcodes():
     r = reader.parse_page(page("", with_urls=False), "https://example.com/p/1", "clothing")
     assert r["gtins"] == []
+
+
+def _o(shop, match, gtins, fix=0):
+    o = {"shop": shop, "match": match, "gtins": gtins, "url": f"https://{shop}/x"}
+    if fix:
+        o["colourfix"] = 1
+    return o
+
+
+def test_fix_by_barcodes_groups():
+    # ONLY & SONS Mark (26 Dec): Weekend first without barcodes; ONLY's page is another colour
+    p = {"id": "mark", "offers": [_o("weekend", "N", []), _o("only", "B", ["1", "2"], 1),
+                                   _o("aboutyou", "A", ["5", "6"]), _o("onlyandsons", "A", ["5", "6"], 1)]}
+    reader.fix_by_barcodes(p)
+    assert [o["shop"] for o in p["offers"]] == ["weekend", "aboutyou", "onlyandsons"]
+    assert p["eans"] == ["5", "6"]
+    # Maya: first offer has barcodes, so its group is the product; the other-colour code match goes
+    p = {"id": "maya", "offers": [_o("aboutyou", "N", ["1", "2"]), _o("veromoda", "B", ["8", "9"], 1),
+                                   _o("weekend", "B", []), _o("modivo", "A", ["1", "2"])]}
+    reader.fix_by_barcodes(p)
+    assert [o["shop"] for o in p["offers"]] == ["aboutyou", "weekend", "modivo"]
