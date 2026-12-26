@@ -1089,6 +1089,8 @@ def finish(pj, products, all_results, stats, state, state_path):
             continue
         brand_list = by_brand.get(N.norm_brand(p["brand"]), [])
         q, tier, why = match(row, brand_list)
+        if q is not None and any(x["shop"] == o["shop"] and x["url"] != o["url"] for x in q["offers"]):
+            q = None  # its shop already sells that product on another page: another colour or item, so its own product
         if q is not None:
             o.update(match=tier, why=why)
             all_results[i] = ("new", q, o, r, row)
