@@ -429,6 +429,32 @@ def own_colour(prod, url):
     return p2, True
 
 
+def _join_group(html, prod):
+    """SELECTED pages hold a bare Product (no sizes, no barcodes) first and a ProductGroup with every size's gtin13 in a
+    later block. Take the group's sizes that are this Product's own (same sku, else same colour); none if unsure."""
+    sku, col = str(prod.get("sku") or "").strip(), N.norm_text(str(prod.get("color") or ""))
+    for block in LD_RE.findall(html):
+        try:
+            data = json.loads(block.strip())
+        except Exception:
+            continue
+        for d in _walk(data):
+            if d is prod or not isinstance(d, dict) or "ProductGroup" not in _types(d):
+                continue
+            vs = [v for v in d.get("hasVariant") or [] if isinstance(v, dict)]
+            own = [v for v in vs if sku and str(v.get("sku") or "").strip() == sku]
+            if not own and col:
+                own = [v for v in vs if N.norm_text(str(v.get("color") or "")) == col]
+            if not own:
+                continue
+            p2 = dict(prod)
+            p2["hasVariant"] = own
+            if d.get("productGroupID") and not p2.get("productGroupID"):
+                p2["productGroupID"] = d["productGroupID"]
+            return p2
+    return prod
+
+
 def parse_page(html, url, cat="shoes"):
     """Returns {name, brand, price, currency, image, gtin, mpn, color, sizes, in_stock} or None."""
     if not isinstance(html, str):
@@ -447,6 +473,8 @@ def parse_page(html, url, cat="shoes"):
                 break
         if prod:
             break
+    if prod and not prod.get("hasVariant") and not Q.collect_gtins(prod):
+        prod = _join_group(html, prod)
     if prod:
         prod, chose = own_colour(prod, url)
         if chose:
