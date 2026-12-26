@@ -61,7 +61,7 @@ SUBS = [
     ("korpusi", "Datoru korpusi", r"korpus|computer case|\bpc case\b|tower case|midi tower|mid tower"),
     ("monitori", "Monitori", r"monitor|displejs"),
     ("peles", "Peles", r"\bpele\b|\bpeles\b|\bmouse\b|gaming mouse"),
-    ("tastaturas", "Tastatūras", r"tastat[uū]r|keyboard"),
+    ("tastaturas", "Tastatūras", r"tastat[uū]r|klaviat[uū]r|keyboard"),
     ("austinas", "Austiņas", r"austi[nņ]|headset|headphone|earbuds|earphone"),
     ("ladetaji", "Lādētāji", r"l[aā]d[eē]t[aā]j|charger|adapteris .*w\b|gan .*w\b"),
     ("kabeli", "Kabeļi", r"kabel|cable|vads"),
@@ -129,6 +129,10 @@ ESHOPS = {
                        child=r"/products-lv-(?:active|new|stable|updated)-\d+\.xml", cache_urls=True,
                        product=r"^https://www\.masterfoto\.lv/lv/[a-z0-9-]+/\d+-[a-z0-9-]+\.html$",
                        mpn_skip=r"^\d+VOK$|^\d+$", mpn_name_tail=True, upc_shift=True),
+    # Baltic Data (Latvian IT shop): no Product JSON-LD, but every page's parameter table gives the maker code ("Artikuls"),
+    # the maker ("Ražotājs") and EAN barcodes ("Svītru kodi"); flat sitemap of ~19,000 Latvian addresses (234 are categories)
+    "balticdata": dict(base="https://www.balticdata.lv", sitemaps=["https://www.balticdata.lv/sitemap.xml"],
+                       product=r"^https://www\.balticdata\.lv/lv/(?!info/|nitu/)[a-z0-9_-]+/[a-z0-9_/.-]+$", leaf_only=True),
     "ksenukai": dict(base="https://www.ksenukai.lv", product=r"^https://www\.ksenukai\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
                      seeds=r"^/c/datortehnika-preces-birojam(/[a-z0-9-]+)+$", mpn_label="Modelis"),
 }
@@ -233,7 +237,10 @@ def describe(html, r, url, shop=""):
     brand = canon(r.get("brand"), r.get("name"))
     if not brand:
         return None, "brand not covered"
-    sub = sub_of(r.get("name"), r.get("crumbs"), url.replace("-", " "))
+    crumbs, where = r.get("crumbs"), url
+    if ESHOPS.get(shop, {}).get("leaf_only"):  # the shop's top sections are broad ("Telefoni, Viedpulksteņi" holds FM modulators)
+        crumbs, where = str(crumbs or "").split(" > ")[-1], url.rstrip("/").rsplit("/", 1)[-1].replace("_", " ")
+    sub = sub_of(r.get("name"), crumbs, where.replace("-", " "))
     if not sub:
         return None, "not a part we cover"
     mpn = page_mpn(html, r, url, shop)
@@ -286,7 +293,42 @@ def _q(u):
     return urllib.parse.quote(u, safe=":/?&=%+#~;,@!$'()*[]")
 
 
+def _bd_val(html, label):
+    m = re.search(r'bd-product-detail-param-label">\s*' + re.escape(label) + r'\s*</div>\s*<div class="[^"]*bd-product-detail-param-value[^"]*">(.*?)</div>',
+                  html, re.S)
+    return m.group(1) if m else ""
+
+
+def parse_balticdata(html, url):
+    """Baltic Data: no Product JSON-LD; the page's parameter table names the maker code ("Artikuls"), the maker
+    ("Ražotājs") and the barcodes ("Svītru kodi"), and the price sits in data-product-detail-price."""
+    if not isinstance(html, str):
+        return None
+    pm = re.search(r'data-product-detail-price>\s*([\d\s.,]+?)\s*(?:&nbsp;|\s)*€', html)
+    name = re.search(r'bd-product-detail-title-text">(.*?)</span>', html, re.S)
+    if not pm or not name:
+        return None
+    try:
+        price = float(re.sub(r"\s", "", pm.group(1)).replace(",", "."))
+    except ValueError:
+        return None
+    clean = lambda s: re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+    gtins = []
+    for e in re.findall(r"<span>\s*(\d{8,14})\s*</span>", _bd_val(html, "Svītru kodi")):
+        g = Q.gtin(e)
+        if g and not g.startswith("2") and g not in gtins:  # 20..29 prefixes are the shop's own in-store codes
+            gtins.append(g)
+    img = re.search(r'<meta property="og:image" content="([^"]+)"', html)
+    nav = re.search(r'bd-product-detail-breadcrumbs[^>]*>(.*?)</nav>', html, re.S)
+    crumbs = " > ".join(clean(x) for x in re.findall(r"<a [^>]*>(.*?)</a>", nav.group(1), re.S)) if nav else ""
+    return dict(name=clean(name.group(1)), brand=clean(_bd_val(html, "Ražotājs")), price=price, currency="EUR",
+                image=img.group(1) if img else "", gtin=gtins[0] if gtins else "", gtins=gtins, mpn=clean(_bd_val(html, "Artikuls")),
+                color="", sizes={}, in_stock=True if "Ielikt grozā" in html else None, crumbs=crumbs[:300])
+
+
 def parse(html, url):
+    if "://www.balticdata.lv/" in (url or ""):
+        return parse_balticdata(html, url)
     if isinstance(html, str) and "ld&#" in html:  # Euronics writes type="application/ld&#x2B;json" (an HTML-encoded "+")
         html = re.sub(r"ld&#(?:x2[bB]|0*43);json", "ld+json", html)
     r = R.parse_page(html, url, "electronics")
@@ -567,7 +609,7 @@ def history(rows, day):
 
 
 SHOP_LV = {"m79": "M79", "euronics": "Euronics", "dateks": "Dateks.lv", "1a": "1a.lv", "rdveikals": "RD Electronics", "aio": "AIO.lv",
-           "itworkshop": "ITworkshop.lv", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto"}
+           "itworkshop": "ITworkshop.lv", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto", "balticdata": "Baltic Data"}
 PAGE_CSS = """*{box-sizing:border-box;min-width:0}body{margin:0;background:#f3f6fc;color:#0B1220;font:16px/1.55 "Inter Tight",system-ui,sans-serif}
 header{background:linear-gradient(120deg,#0B1220,#13284f 70%,#1F6BDB);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 header a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}header nav{display:flex;gap:16px;font-size:14px}@media(max-width:520px){header nav a:last-child{display:none}}

@@ -257,3 +257,27 @@ def test_masterfoto_codes():
     assert E.page_mpn('"mpn":"141371118VOK"', r2, "https://www.masterfoto.lv/lv/atminas-kartes/1-intenso-microsdhc-32gb.html", "masterfoto") == ""
     assert E.upc_forms(["6196591825574"]) == ["0619659182557"]
     assert E.upc_forms(["0619659182557"]) == []
+
+
+def test_balticdata_table():
+    """Baltic Data (read 26 Dec 2026): no Product JSON-LD; maker code, maker and barcodes come from the parameter table;
+    in-store 2xx barcodes are not EANs; the leaf category decides the type (top section 'Telefoni' holds FM modulators)."""
+    import electronics as E
+
+    def row(label, val):
+        return (f'<div class="bd-product-detail-param-row"><div class="bd-product-detail-param-label">{label}</div>'
+                f'<div class="bd-product-detail-param-value">{val}</div></div>')
+    html = ('<nav class="bd-product-detail-breadcrumbs" aria-label="x"><a href="/lv/a">Datortehnika</a> <a href="/lv/a/b">Monitori</a></nav>'
+            '<h1><span class="bd-product-detail-title-text">Monitors Benq PD2730S 27 IPS</span></h1>'
+            '<span class="bd-product-detail-current-price" data-product-detail-price>1076.95&nbsp;€</span>'
+            + row("Artikuls", "9H.LN7LA.TBE") + row("Preces kods", "BD125789") + row("Ražotājs", "BenQ")
+            + '<div class="bd-product-detail-param-row"><div class="bd-product-detail-param-label">Svītru kodi</div>'
+              '<div class="eanContainer bd-product-detail-param-value bd-product-detail-ean-value"><span>4718755094842</span><span>2000001440117</span></div></div>'
+            + 'Ielikt grozā')
+    u = "https://www.balticdata.lv/lv/datortehnika/monitori-un-piederumi/monitori/monitors-benq-pd2730s-27-ips"
+    r = E.parse(html, u)
+    assert (r["brand"], r["mpn"], r["gtins"], r["price"], r["in_stock"]) == ("BenQ", "9H.LN7LA.TBE", ["4718755094842"], 1076.95, True)
+    key, it = E.describe(html, r, u, "balticdata")
+    assert key == "benq:9HLN7LATBE" and it["sub"] == "monitori"
+    r2 = dict(r, name="FM Modulators Baseus T typed S-13 Black", brand="Baseus", mpn="CCMT000101", crumbs="Telefoni, Viedpulksteņi > FM Modulatori")
+    assert E.describe("", r2, "https://www.balticdata.lv/lv/mobilie_telefoni_un_viedtalruni/fm-modulatori/fm-modulators-baseus-t-typed-s-13-black", "balticdata")[0] is None
