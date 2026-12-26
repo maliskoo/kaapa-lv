@@ -130,6 +130,8 @@ STYLE_PATTERNS = {
     "vans": re.compile(r"\b(VN0[A-Z0-9]{5})[-\s]?([A-Z0-9]{4})?\b"),   # VN000D7Q + colour BKA1, written VN000D7QBKA1 or VN000D7Q-BKA1
     "converse": re.compile(r"\b(A\d{5}C|\d{6}C|M\d{4}C?)\b()"),
     "timberland": re.compile(r"\b(TB0[A-Z0-9]{5,8})\b()"),
+    # Desigual: season (2) + line (4 letters) + number (2): "25WWVK38" (Weekend adds "-2000" colour)
+    "desigual": re.compile(r"\b(\d{2}[A-Z]{4}\d{2})(?:-(\d{4}))?\b"),
     # Tamaris: style + season after the brand's own normalising in parse_style_code ("T2541147", colour "001")
     "tamaris": re.compile(r"\bT(\d{7})(?:-(\d{3}))?\b"),
     "salomon": re.compile(r"\b(L\d{8})\b()"),
@@ -145,7 +147,7 @@ for _b in ("jack & jones", "only", "only & sons", "vero moda", "selected", "sele
 # Brands whose code above names the item but not its colour: an article-number match must also agree on colour.
 STYLE_ONLY = {"the north face", "tommy hilfiger", "calvin klein", "guess", "carhartt wip", "dickies", "jack & jones", "only", "only & sons",
               "vero moda", "selected", "selected homme", "selected femme", "vila", "pieces", "noisy may", "name it", "jjxx", "object", "yas",
-              "y.a.s", "jdy", "only play", "mamalicious", "vero moda curve", "only carmakoma", "asics", "converse", "tamaris"}
+              "y.a.s", "jdy", "only play", "mamalicious", "vero moda curve", "only carmakoma", "asics", "converse", "tamaris", "desigual"}
 GENERIC_PATTERN = re.compile(r"\b([A-Z0-9]{2,}[-_.]?[A-Z0-9]{3,})\b")
 
 
