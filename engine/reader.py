@@ -733,8 +733,14 @@ class Targets:
         self.brands = {}   # brand address words -> how many products other shops list from it
         self.big = None
         self.models = {}   # brand address words -> model names other shops list ("only" -> {("siesta",), ("nova", "life")})
+        self.own = {}      # brand address words -> how many products this shop already has from it
         for p in products:
-            if any(o["shop"] == shop for o in p["offers"]) or not p["offers"]:
+            if any(o["shop"] == shop for o in p["offers"]):
+                b = slug(p.get("brand") or "")
+                if b:
+                    self.own[b] = self.own.get(b, 0) + 1
+                continue
+            if not p["offers"]:
                 continue
             brand = slug(p.get("brand") or "")
             if brand:
@@ -772,6 +778,21 @@ class Targets:
                 if n > best and tuple(toks[i:i + len(bt)]) == bt:
                     best = n
         return best
+
+    def brand_gap(self, url, toks=None):
+        """Listings other shops have from the address's brand per listing this shop already has from it. About You
+        (26 Dec): GUESS 4,865 elsewhere vs 215 read here, 43% of those compared; its own labels (LUNOIR, Edited,
+        Bwldr) 0 elsewhere, 0% compared. High gap = pages most likely to become comparisons."""
+        self.brand_weight(url, toks)  # builds self.big
+        toks = toks if toks is not None else [t for t in re.sub(r"[^a-z0-9]+", "-", url.lower()).split("-") if t]
+        best, best_bt = 0, None
+        for i, t in enumerate(toks):
+            for bt, n in self.big.get(t, ()):
+                if n > best and tuple(toks[i:i + len(bt)]) == bt:
+                    best, best_bt = n, bt
+        if not best:
+            return 0.0
+        return best / (1 + self.own.get("-".join(best_bt), 0))
 
     def score(self, url):
         toks = [t for t in re.sub(r"[^a-z0-9]+", "-", url.lower()).split("-") if t]
@@ -866,9 +887,8 @@ def discover(shop, cfg, polite, families, seen, targets=None):
     if sitemaps:
         # Every product address in the sitemaps is looked at (About You lists ~340,000, sorted by brand: stopping
         # early meant never reaching ONLY, Vero Moda or Tommy Hilfiger). What gets read first:
-        # 1. pages for products other shops already list (a second price is worth most),
-        # 2. brands other shops sell, women's clothing first (dresses, trousers, skirts, jeans: the comparisons
-        #    kaapa lacks), then footwear/jeans/jackets/hoodies, brands with more listings elsewhere first, 3. the rest
+        # brands with the biggest gap between listings elsewhere and listings already read here, addresses naming a
+        # product other shops list ahead within that, women's clothing first; brands nobody else sells last (order())
         extra, rank, seen_urls = {}, {}, 0
         for sm in sitemaps[:6]:
             for u in sitemap_urls(polite, sm, budget=[0]):
@@ -888,8 +908,14 @@ def discover(shop, cfg, polite, families, seen, targets=None):
                   f"of brands they sell: {sum(1 for v in rank.values() if v == 1)}")
 
         def order(u):
+            # expected value: brand gap (listed elsewhere per listing already read here) x how directly the address
+            # names something other shops list x women's clothing first; a brand nobody else sells comes last
             t = N.norm_text(u)
-            return (-rank[u], 0 if WOMEN_RX.search(t) else 1 if CAT_RX.search(t) else 2, -(targets.brand_weight(u) if targets else 0))
+            if not targets:
+                return (-rank[u], 0 if WOMEN_RX.search(t) else 1 if CAT_RX.search(t) else 2)
+            gap = targets.brand_gap(u)
+            value = gap * (1 + rank[u]) * (1.5 if WOMEN_RX.search(t) else 1.2 if CAT_RX.search(t) else 1)
+            return (-value, -rank[u])
         for u in sorted(extra, key=order):
             found.setdefault(u, [])
     if cfg.get("listing"):
