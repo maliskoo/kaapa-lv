@@ -11,3 +11,11 @@ def test_tamaris_forms():
     assert N.parse_style_code("tamaris", "112691127-546") == ("2691127", "546")
     assert article_code("tamaris", "tamaris-1-1-25411-41-001") == "2541141"
     assert "tamaris" in N.STYLE_ONLY  # colours must agree: the code names the model, not the colour
+
+
+def test_guess_model_fabric():
+    assert N.parse_style_code("guess", "Guess Laiviņas FLFBAR LEP08 Bēšs")[0] == "FLFBARLEP08"
+    assert N.parse_style_code("guess", "FL8DRAFAL10-BLACK")[0] == "FL8DRAFAL10"
+    assert N.parse_style_code("guess", "Guess Soma HWJT93 44140 Melns")[0] == "HWJT9344140"
+    assert N.parse_style_code("guess", "Guess Soma Melinda Mini Bēšs")[0] is None
+    assert N.parse_style_code("guess", "W4RI23D4Q00")[0] == "W4RI23D4Q00"
