@@ -565,6 +565,12 @@ def parse_page(html, url, cat="shoes"):
     if isinstance(html, str) and "www.pinko.com/" in (url or ""):
         return _pinko(html, url)
     r = _parse_page(html, url, cat)
+    if r:
+        m = re.search(r"//www\.(?:only|veromoda|jackjones|onlyandsons|jjxx|selected)\.com/.*/product/\d+_(\d+)", url or "")
+        if m:  # the shade's own name ("Pure Cashmere"), which Weekend writes too; the page's colour field only says "Light Grey"
+            sh = re.search(rf'"id":"{m.group(1)}","name":"([^"\\]{{2,40}})","hexCode"', html)
+            if sh:
+                r["shade"] = unescape(sh.group(1))
     return _brand_shop(r, html, url) if r and re.search(r"//(?:www\.(?:liujo|armani)\.com|stevemadden\.eu)/", url or "") else r
 
 
@@ -1474,6 +1480,8 @@ def finish(pj, products, all_results, stats, state, state_path):
             o["image"] = r["image"]
             if not p.get("image"):
                 p["image"] = r["image"]
+        if r.get("shade"):
+            o["shade"] = r["shade"]
         if r.get("own_colour"):  # page of a multi-colour group: its own sizes only, even if that leaves none
             o["gtins"] = r.get("gtins") or []
             o["colourfix"] = 1

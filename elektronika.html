@@ -102,8 +102,9 @@ dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 .orow .mt{font-size:11px;font-weight:700;color:#1d8a5a;background:#e6f7ef;border-radius:999px;padding:3px 8px;justify-self:start;grid-column:1/-1;margin-top:-2px}
 .ehist{margin:16px 0 0;border-radius:20px;background:#f3f6fc;padding:14px 16px}
 .ehist p{margin:0 0 8px;font-size:13px;color:var(--mute)}
-.ehist svg{display:block;width:calc(100% - 6px);height:96px;overflow:visible}
-.ehist .ax{display:flex;justify-content:space-between;font-size:11px;color:#7a8396;margin-top:4px}
+.pc{display:grid;grid-template-columns:auto 1fr;column-gap:8px;margin:12px 0 0}.pc svg{display:block;width:100%;height:120px;overflow:visible}
+.py{position:relative;font-size:11px;line-height:1;color:var(--mute);font-variant-numeric:tabular-nums}.py i{visibility:hidden;font-style:normal}.py span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
+.pc .px{grid-column:2;display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:9px}
 .ealert{margin:16px 0 0;border-radius:20px;border:1.5px solid #d6e3fb;padding:14px 16px}
 .ealert label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
 .ealert .row{display:flex;gap:8px}
@@ -249,15 +250,20 @@ let A=[],H={};try{A=JSON.parse(localStorage.getItem("kaapa-ealerts")||"[]")}catc
 const saveA=()=>{try{localStorage.setItem("kaapa-ealerts",JSON.stringify(A))}catch(e){}bell()};
 function bell(){const n=$("#nbell");if(!n)return;const live=A.filter(a=>byId.has(a.id)),hit=live.filter(a=>lo(byId.get(a.id))<=a.t).length;n.textContent=live.length?(hit?hit+"!":live.length):"";n.classList.toggle("hit",!!hit)}
 const fd=s=>{const[y,m,d]=s.split("-");return`${+d}.${+m}.`};
-function histBox(p){const h=(H[p.id]||[]).slice(),now=lo(p),today=new Date().toISOString().slice(0,10);
+// price axis: 3 to 5 round steps around the lowest and highest price ("40 €, 45 €, 50 €"), cents only when the step needs them
+function priceAxis(mn,mx){const pad=mx-mn||Math.max(mx*.1,1),raw=pad/3,m=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(k=>k*m).find(s=>s>=raw-1e-9);let a=Math.floor((mx===mn?mn-pad/2:mn)/st+1e-9)*st,b=Math.ceil((mx===mn?mx+pad/2:mx)/st-1e-9)*st;if(a<0)a=0;
+ const t=[];for(let v=a;v<=b+st/1e3;v+=st)t.push(Math.round(v*100)/100);const y=v=>(b-v)/(b-a)*100,dec=t.some(v=>Math.abs(v-Math.round(v))>.004)?2:0;
+ return{y,lines:t.map(v=>`<line x1="0" x2="300" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="currentColor" stroke-opacity=".14" vector-effect="non-scaling-stroke"/>`).join(''),
+  labels:`<div class="py" aria-hidden="true"><i>${t[t.length-1].toFixed(dec).replace('.',',')}\u00a0€</i>${t.map(v=>`<span style="top:${y(v).toFixed(1)}%">${v.toFixed(dec).replace('.',',')}\u00a0€</span>`).join('')}</div>`}}
+function histBox(p){const now=lo(p),h=(H[p.id]||[]).filter(q=>q[1]<now*20&&q[1]>now/20)/* a shop's typing error (254 112 €) would flatten the line */,today=new Date().toISOString().slice(0,10);
  if(!h.length)return`<div class="ehist"><p>Cenu vēsturi sākam pierakstīt šodien: kaapa katru dienu atzīmē zemāko cenu.</p></div>`;
  if(h.length<2)return`<div class="ehist"><p>Kopš ${fd(h[0][0])} zemākā cena nav mainījusies: <b>${eur(h[0][1])}</b>. Līkne parādīsies, tiklīdz cena mainīsies.</p></div>`;
  if(h[h.length-1][0]!==today)h.push([today,h[h.length-1][1]]);
- const t=s=>new Date(s+"T12:00:00").getTime(),x0=t(h[0][0]),x1=Math.max(t(h[h.length-1][0]),x0+864e5),ps=h.map(q=>q[1]),mn=Math.min(...ps),mx=Math.max(...ps),r=mx-mn||1;
- const X=s=>(t(s)-x0)/(x1-x0)*300,Y=v=>84-(v-mn)/r*72;let d=`M0 ${Y(h[0][1]).toFixed(1)}`;
+ const t=s=>new Date(s+"T12:00:00").getTime(),x0=t(h[0][0]),x1=Math.max(t(h[h.length-1][0]),x0+864e5),ps=h.map(q=>q[1]),mn=Math.min(...ps),mx=Math.max(...ps),ax=priceAxis(mn,mx);
+ const X=s=>(t(s)-x0)/(x1-x0)*300,Y=ax.y;let d=`M0 ${Y(h[0][1]).toFixed(1)}`;
  for(let i=1;i<h.length;i++)d+=`H${X(h[i][0]).toFixed(1)}V${Y(h[i][1]).toFixed(1)}`;
  const low=Math.min(...ps),note=now<=low+0.005?"Šobrīd zemākā cena, kopš sekojam.":`Zemākā bija ${eur(low)}, tagad ${eur(now)}.`;
- return`<div class="ehist"><p><b>Cenu vēsture.</b> ${note}</p><svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-label="Zemākās cenas līkne"><path d="${d}H300" fill="none" stroke="var(--car)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="300" cy="${Y(h[h.length-1][1]).toFixed(1)}" r="4" fill="var(--car)" stroke="#fff" stroke-width="2"/></svg><div class="ax"><span>${fd(h[0][0])}</span><span>${eur(mn)} – ${eur(mx)}</span><span>šodien</span></div></div>`}
+ return`<div class="ehist"><p><b>Cenu vēsture.</b> ${note}</p><div class="pc">${ax.labels}<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-label="Zemākās cenas līkne">${ax.lines}<path d="${d}H300" fill="none" stroke="var(--car)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M300 ${Y(h[h.length-1][1]).toFixed(1)}h.01" stroke="var(--car)" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="px"><span>${fd(h[0][0])}</span><span>šodien</span></div></div></div>`}
 function alertBox(p){const a=A.find(x=>x.id===p.id),now=lo(p),sug=Math.floor(now*0.95);
  return`<form class="ealert" id="eaf" data-id="${esc(p.id)}"><label for="eat">${a?"🔔 Sekojam šai cenai":"🔔 Paziņot, kad cena nokrītas zem"}</label><div class="row"><input id="eat" type="number" inputmode="decimal" min="1" step="0.01" value="${a?a.t:sug}" aria-label="Mērķa cena eiro"><button type="submit">${a?"Atjaunot":"Sekot"}</button>${a?'<button type="button" class="off" data-unal="'+esc(p.id)+'">Dzēst</button>':""}</div><small>Pārbaudām katru reizi, kad atver kaapa elektroniku šajā ierīcē; sasniegtās cenas redzēsi pogā „Brīdinājumi”. Nekādu e-pastu, nekādas reģistrācijas.</small></form>`}
 function alertSheet(){const live=A.filter(a=>byId.has(a.id));

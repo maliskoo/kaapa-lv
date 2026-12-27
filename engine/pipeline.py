@@ -231,6 +231,8 @@ def merge_same_code(products):
             grp = "shoes" if p.get("cat") == "shoes" else (__import__("quality").group_of(__import__("quality").anchor_kind(p)) or "clothes")
             groups.setdefault((c, N.norm_brand(p.get("brand", "")), grp, N.norm_color(p.get("color", ""))[0]), []).append(p)
     gone, merged = set(), 0
+    import proof
+    cat = proof.Catalogue(products)
     for key, ps in groups.items():
         ps = list({id(p): p for p in ps if id(p) not in gone}.values())
         if len(ps) < 2 or not key[3]:
@@ -238,6 +240,8 @@ def merge_same_code(products):
         ps.sort(key=lambda p: (-len({o["shop"] for o in p["offers"]}), p["id"]))
         keep = ps[0]
         for other in ps[1:]:
+            if not proof.may_merge(keep, other, cat):
+                continue  # same style number and rough colour, but another shade
             have = {o["shop"]: o for o in keep["offers"]}
             for o in other["offers"]:
                 if o["shop"] not in have:
@@ -1029,6 +1033,10 @@ def main(argv=None):
     n_before = len([p for p in products if p["offers"]])
     products = merge_same_code(products)
     merged_code = n_before - len([p for p in products if p["offers"]])
+    import proof
+    products, n_split, n_lost = proof.split_unproven(products)
+    print(f"split off {n_split} offers without proof that they are the same item ({n_lost} products are no longer compared)")
+    ACTIONS["unproven"] = n_split
     ACTIONS.update(nameRule=dropped, wrongKind=wrong_kind, collectionName=weak, mergedBarcode=merged_ean, mergedArticle=merged_code)
     from ptypes import type_and_style, GROUPS, gender
     shoe_types = set(GROUPS[0][1])

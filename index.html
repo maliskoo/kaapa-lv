@@ -299,17 +299,14 @@ input[type=range]{width:100%;accent-color:var(--car);height:32px}
 
 <style>
 .shops h2{font-size:clamp(24px,3vw,34px);margin-bottom:16px}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.sgrid div{border:1px solid var(--line);border-radius:22px;padding:16px}
-.sgrid b{font-size:18px}
-.sgrid p{margin:6px 0 0;font-size:14px;color:var(--mute)}
-.sgrid small{display:block;margin-top:6px;font-size:13px}
+.sgrid{columns:3 260px;column-gap:clamp(24px,4vw,56px)}
+.sgrid button{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:11px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left;break-inside:avoid;cursor:pointer}
+.sgrid button:hover b,.sgrid button:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.sgrid b{font-weight:600}
+.sgrid span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .forshops{margin-top:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border-radius:22px;padding:18px}
 .forshops b{font-size:18px}.forshops p{margin:4px 0 0;color:var(--mute);font-size:15px;max-width:62ch}
 .forshops a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:14px;background:var(--car);color:#fff;text-decoration:none;font-weight:700}
-.st{font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;background:var(--card);color:var(--mute);white-space:nowrap}
-.st.store{background:var(--soft);color:var(--car)}
-.st.live{background:light-dark(#e6f4ec,#173527);color:var(--ok)}
 footer{background:var(--car);color:#fff;padding:40px max(5vw,16px) 28px}
 .fcols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
 @media(max-width:800px){.fcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -393,7 +390,9 @@ dialog.pd{width:min(1120px,calc(100% - 32px));max-height:calc(100% - 32px);borde
 @media(max-width:700px){.more{grid-template-columns:minmax(0,1fr)}}
 .hist,.alert{background:var(--card);border-radius:22px;padding:16px}
 .hist p{margin:0 0 10px;font-size:14px;color:var(--mute)}
-.hist svg{display:block;width:100%;height:110px}
+.pc{display:grid;grid-template-columns:auto 1fr;column-gap:8px;margin:12px 0 0}.pc svg{display:block;width:100%;height:120px;overflow:visible}
+.py{position:relative;font-size:11px;line-height:1;color:var(--mute);font-variant-numeric:tabular-nums}.py i{visibility:hidden;font-style:normal}.py span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
+.pc .px{grid-column:2;display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:9px}
 .hx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 .alert h3{font:700 18px/1.2 "Inter Tight",sans-serif;margin-bottom:10px}
 .alert label{font-size:14px;display:block;margin-bottom:6px}
@@ -716,13 +715,19 @@ function all(live){const y=scrollY,b=$('#browse'),t0=b?b.getBoundingClientRect()
 function openProduct(id){const p=byId(id);if(!p)return;if(LISTMODE&&!p._full){fullOf(p).catch(()=>{p._full=true}).then(()=>openProduct(id));return}remember('v',id);cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();d.scrollTop=0;$('#pdin').scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0;$('#pdin').scrollTop=0});if(location.hash!=='#p-'+id)location.hash='p-'+id}
 function sizeLine(p){const m={};p.offers.forEach(o=>Object.entries(o.sizes||{}).forEach(([s,ok])=>{if(ok)(m[s]=m[s]||[]).push(shopOf(o).name)}));const ks=Object.keys(m).sort((a,b)=>parseFloat(a.replace(/[^0-9.]/g,''))-parseFloat(b.replace(/[^0-9.]/g,''))||a.localeCompare(b));
  return ks.length?`<p class="hint">Pēdējās pārbaudes laikā pieejamie izmēri: ${ks.map(k=>`<b style="color:var(--ink)">${esc(k)}</b>`).join(', ')}. Pirms pirkuma pārbaudi izmēru veikalā.</p>`:`<p class="hint">Izmēri un krājumi mainās katru stundu, tāpēc izmēru izvēlies veikalā.</p>`}
+// price axis: 3 to 5 round steps around the lowest and highest price ("40 €, 45 €, 50 €"), cents only when the step needs them
+function priceAxis(mn,mx){const pad=mx-mn||Math.max(mx*.1,1),raw=pad/3,m=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(k=>k*m).find(s=>s>=raw-1e-9);let a=Math.floor((mx===mn?mn-pad/2:mn)/st+1e-9)*st,b=Math.ceil((mx===mn?mx+pad/2:mx)/st-1e-9)*st;if(a<0)a=0;
+ const t=[];for(let v=a;v<=b+st/1e3;v+=st)t.push(Math.round(v*100)/100);const y=v=>(b-v)/(b-a)*100,dec=t.some(v=>Math.abs(v-Math.round(v))>.004)?2:0;
+ return{y,lines:t.map(v=>`<line x1="0" x2="300" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="currentColor" stroke-opacity=".14" vector-effect="non-scaling-stroke"/>`).join(''),
+  labels:`<div class="py" aria-hidden="true"><i>${t[t.length-1].toFixed(dec).replace('.',',')}\u00a0€</i>${t.map(v=>`<span style="top:${y(v).toFixed(1)}%">${v.toFixed(dec).replace('.',',')}\u00a0€</span>`).join('')}</div>`}}
 function histBlock(p){const h=(HIST[p.id]||[]).filter(x=>x&&x[1]);if(h.length<2)return`<p>Cenu vēsture tiek veidota kopš ${h.length?fmtD(pd(h[0][0])):'šodienas'}: kaapa katru dienu pieraksta zemāko cenu.</p>`;
  const vals=h.map(x=>x[1]),lo=Math.min(...vals),hi=Math.max(...vals),now=vals[vals.length-1],n=h.length-1;
- const pts=h.map((x,i)=>`${(i/n*300).toFixed(1)},${(8+(hi-x[1])/(hi-lo||1)*84).toFixed(1)}`).join(' ');const ly=(8+(hi-lo)/(hi-lo||1)*84).toFixed(1);
+ const ax=priceAxis(lo,hi),t0=+pd(h[0][0]),t1=Math.max(+pd(h[n][0]),t0+1);
+ const pts=h.map(x=>`${((+pd(x[0])-t0)/(t1-t0)*300).toFixed(1)},${ax.y(x[1]).toFixed(1)}`).join(' '),ly=ax.y(lo).toFixed(1);
  const loI=vals.lastIndexOf(lo);
  return`<p>${now<=lo?'<b style="color:var(--ok)">Zemākā cena, ko kaapa ir fiksējis.</b>':`Tagad ${eur(now)}. Zemākā ${eur(lo)} (${fmtD(pd(h[loI][0]))}).`}</p>
- <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-label="Cenu vēstures līnija"><line x1="0" x2="300" y1="${ly}" y2="${ly}" stroke="var(--ok)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="var(--car)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
- <div class="hx"><span>${fmtD(pd(h[0][0]))}</span><span>${fmtD(pd(h[n][0]))}</span></div>`}
+ <div class="pc">${ax.labels}<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-label="Cenu vēstures līnija">${ax.lines}<line x1="0" x2="300" y1="${ly}" y2="${ly}" stroke="var(--ok)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="var(--car)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+ <div class="px"><span>${fmtD(pd(h[0][0]))}</span><span>${fmtD(pd(h[n][0]))}</span></div></div>`}
 function renderProduct(){const p=byId(cur);if(!p)return;
  const fam=P.filter(x=>x.fam===p.fam&&x.cat===p.cat);
  const offs=p.offers.map(o=>({...o,dd:door(o)})).sort((a,b)=>a.dd.total-b.dd.total);
@@ -897,6 +902,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'grp':F.grp=F.grp===v&&v?'':v;F.cat='';F.sub='';all();break;
   case 'color':F.colors.has(v)?F.colors.delete(v):F.colors.add(v);all();break;
   case 'rm':{const k=b.dataset.k;if(k==='q'){F.q='';$('#q').value=''}else if(k==='cat'){F.cat='';F.sub=''}else if(k==='grp'){F.grp='';F.sub=''}else if(k==='sub')F.sub='';else if(k==='style')F.style='';else if(k==='gender')F.gender='';else if(k==='max')F.max=400;else if(k==='brand')F.brands.delete(v);else if(k==='color')F.colors.delete(v);else if(k==='shop')F.shops.delete(v);else if(k==='sale')F.sale=false;else if(k==='multi')F.multi=false;else if(k==='size')F.sizes.delete(v);all();break}
+  case 'toshop':Object.assign(F,{q:'',cat:'',grp:'',sub:'',style:'',gender:'',max:400,sale:false,multi:false});F.sizes.clear();F.brands.clear();F.colors.clear();F.shops.clear();F.shops.add(v);$('#q').value='';all();$('#browse').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});break;
   case 'clear':Object.assign(F,{q:'',cat:'',grp:'',sub:'',style:'',gender:'',max:400,sale:false,multi:false});F.sizes.clear();F.brands.clear();F.colors.clear();F.shops.clear();$('#q').value='';all();break;
   case 'nav':if($('#pd').open)$('#pd').close();photo=null;F.sub='';F.grp='';F.q='';$('#q').value='';F.brands.clear();F.colors.clear();if(v==='sale'){F.cat='';F.sale=true;F.sort='disc'}else{const m={shoes:['apavi',''],jeans:['apgerbs','dzinsi'],jacket:['apgerbs','jakas'],hoodie:['apgerbs','dzemperi']}[v];F.cat=m?'':v;if(m){F.grp=m[0];F.sub=m[1]}F.sale=false;if(F.sort==='match')F.sort='pop'}all();go();break;
   case 'more':SHOWN+=48;renderGrid();break;
@@ -1021,7 +1027,7 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
  const renderShops=()=>{
  const LIVE=SHOPLIST.filter(s=>P.some(p=>p.offers.some(o=>o.shop===s.id))),nOf=id=>P.filter(p=>p.offers.some(o=>o.shop===id)).length;
  {const n=LIVE.length;$('#shopsh').textContent=LANG==='lv'?`${n} ${n%10===1&&n%100!==11?'veikals':'veikali'} ar aktuālām cenām`:`${n} shop${n===1?'':'s'} with live prices`}
- $('#sgrid').innerHTML=LIVE.sort((a,b)=>nOf(b.id)-nOf(a.id)).map(s=>{const k=nOf(s.id);return`<div><b>${esc(s.name)}</b><span class="st live">${LANG==='lv'?`${k.toLocaleString('lv-LV')} ${k%10===1&&k%100!==11?'prece':'preces'}`:`${k.toLocaleString('en-GB')} product${k===1?'':'s'}`}</span><p>${esc(s.note)}</p>${s.where?`<small>${esc(s.where)}</small>`:''}</div>`}).join('');
+ $('#sgrid').innerHTML=LIVE.sort((a,b)=>nOf(b.id)-nOf(a.id)).map(s=>{const k=nOf(s.id);return`<button type="button" data-act="toshop" data-v="${esc(s.id)}"><b>${esc(s.name)}</b><span>${LANG==='lv'?`${k.toLocaleString('lv-LV')} ${k%10===1&&k%100!==11?'prece':'preces'}`:`${k.toLocaleString('en-GB')} product${k===1?'':'s'}`}</span></button>`}).join('');
  };if(!PARTIAL)renderShops();
  SUGG=shuffle(POOL);renderQuick();
  renderDeals();all();route();setTimeout(renderForYou,50);
@@ -1031,7 +1037,7 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
    if(todo.length)later(step);else if(ok.length>=5){SUGG=ok;renderQuick()}};later(step)}
  getJSON('data/history.json').then(h=>{HIST=h||{};if($('#pd').open&&byId(cur))openProduct(cur)}).catch(()=>{});
  setTimeout(()=>liveCheck(true),1200);
- if(FULL)FULL.then(pj=>{P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;PARTIAL=false;FULL=null;loadSaved();counts();setStamp();renderShops();renderDeals();all(true);
+ if(FULL)FULL.then(pj=>{P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;PARTIAL=false;FULL=null;loadSaved();counts();setStamp();renderShops();renderDeals();all(true);if(!cur&&location.hash.startsWith("#p-"))route();/* a shared link to an item outside the first screen */
    if($('#pd').open&&byId(cur))openProduct(cur)}).catch(()=>{$('#stamp').textContent=LANG==='lv'?'Visas cenas neizdevās ielādēt. Lūdzu, pārlādē lapu.':'Could not load all prices. Please reload the page.'});
  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/kaapa\.lv$|github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 })();
