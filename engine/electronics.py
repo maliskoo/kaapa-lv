@@ -133,6 +133,12 @@ ESHOPS = {
     # the maker ("Ražotājs") and EAN barcodes ("Svītru kodi"); flat sitemap of ~19,000 Latvian addresses (234 are categories)
     "balticdata": dict(base="https://www.balticdata.lv", sitemaps=["https://www.balticdata.lv/sitemap.xml"],
                        product=r"^https://www\.balticdata\.lv/lv/(?!info/|nitu/)[a-z0-9_-]+/[a-z0-9_/.-]+$", leaf_only=True),
+    # Multicore (Latvian IT shop, ~49,000 items from distributors' stock): JSON-LD Product with brand and EUR price with VAT
+    # (the cheapest stock line); the maker code (manufacturerCode) and EAN sit in the page's embedded product data.
+    # Flat sitemap of all addresses (/product/<code>_<slug>); much of it is software licences and services, which the
+    # brand and part filters drop.
+    "multicore": dict(base="https://multicore.lv", sitemaps=["https://multicore.lv/sitemap.xml"],
+                      product=r"^https://multicore\.lv/product/[^/?#]+$"),
     "ksenukai": dict(base="https://www.ksenukai.lv", product=r"^https://www\.ksenukai\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
                      seeds=r"^/c/datortehnika-preces-birojam(/[a-z0-9-]+)+$", mpn_label="Modelis"),
 }
@@ -326,9 +332,37 @@ def parse_balticdata(html, url):
                 color="", sizes={}, in_stock=True if "Ielikt grozā" in html else None, crumbs=crumbs[:300])
 
 
+def parse_multicore(html, url):
+    """Multicore: price, name and brand from JSON-LD; maker code and EAN from the embedded product data of this page's
+    own product (the block whose productSlug is the address's last part)."""
+    r = R.parse_page(html, url, "electronics")
+    if not r or not isinstance(html, str):
+        return r
+    data = unescape(html)
+    slug = url.rstrip("/").rsplit("/", 1)[-1]
+    at = re.search(r'"productSlug"\s*:\s*"' + re.escape(slug) + '"', data)
+    if not at:
+        return r
+    block = data[at.start():at.start() + 4000]
+    m = re.search(r'"manufacturerCode"\s*:\s*"([^"]{3,40})"', block)
+    e = re.search(r'"ean"\s*:\s*"(\d{8,14})"', block)
+    g = Q.gtin(e.group(1)) if e else ""
+    r = dict(r)
+    if m:
+        r["mpn"] = m.group(1).strip()
+    if g:
+        r["gtin"], r["gtins"] = g, [g]
+    c = re.search(r'"categoryUrlPath"\s*:\s*"([^"]+)"', block)
+    if c:
+        r["crumbs"] = (r.get("crumbs") or "") + " > " + c.group(1).replace("_", " ").replace("/", " > ")
+    return r
+
+
 def parse(html, url):
     if "://www.balticdata.lv/" in (url or ""):
         return parse_balticdata(html, url)
+    if "://multicore.lv/" in (url or ""):
+        return parse_multicore(html, url)
     if isinstance(html, str) and "ld&#" in html:  # Euronics writes type="application/ld&#x2B;json" (an HTML-encoded "+")
         html = re.sub(r"ld&#(?:x2[bB]|0*43);json", "ld+json", html)
     r = R.parse_page(html, url, "electronics")
@@ -609,7 +643,7 @@ def history(rows, day):
 
 
 SHOP_LV = {"m79": "M79", "euronics": "Euronics", "dateks": "Dateks.lv", "1a": "1a.lv", "rdveikals": "RD Electronics", "aio": "AIO.lv",
-           "itworkshop": "ITworkshop.lv", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto", "balticdata": "Baltic Data"}
+           "itworkshop": "ITworkshop.lv", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto", "balticdata": "Baltic Data", "multicore": "Multicore"}
 PAGE_CSS = """*{box-sizing:border-box;min-width:0}body{margin:0;background:#f3f6fc;color:#0B1220;font:16px/1.55 "Inter Tight",system-ui,sans-serif}
 header{background:linear-gradient(120deg,#0B1220,#13284f 70%,#1F6BDB);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 header a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}header nav{display:flex;gap:16px;font-size:14px}@media(max-width:520px){header nav a:last-child{display:none}}
