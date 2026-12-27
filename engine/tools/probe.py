@@ -28,6 +28,8 @@ for t in TARGETS:
         pat = re.compile(t.get("pattern") or r".")
         pages += [u for u in locs if not re.search(r"\.xml|\.txt", u) and pat.search(u)]
         subs = [u for u in locs if re.search(r"\.xml", u)]
+        lv = sorted({x.group(0) for u in locs for x in [re.search(r"/(?:[a-z]{2}[-_/])?(?:lv|LV)(?:[-_/][a-z]{2})?/", u)] if x})
+        print("    Latvian sections:", lv[:6])
         subs = [u for u in subs if re.search(t.get("sub", "."), u)]
         maps += subs[:6]
     pages += t.get("pages", [])
@@ -39,6 +41,8 @@ for t in TARGETS:
             continue
         r = reader.parse_page(h, u, "clothing")
         print("   parsed:", json.dumps({k: (v if k != "sizes" else len(v)) for k, v in (r or {}).items()}, ensure_ascii=False)[:700])
-        for b in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', h, re.S)[:4]:
-            print("   LD:", re.sub(r"\s+", " ", b)[:900])
+        for b in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', h, re.S)[:5]:
+            print("   LD:", re.sub(r"\s+", " ", b)[:260])
+        if t.get("grep"):
+            print("   grep:", [re.sub(r"\s+", " ", h[max(0, m.start() - 80):m.end() + 160]) for m in list(re.finditer(t["grep"], h))[:4]])
         print("   codes:", sorted(set(re.findall(r'"(?:gtin13|gtin|ean|barcode|sku|mpn|styleNumber)"\s*:\s*"?([^",}]+)', h)))[:12])
