@@ -26,3 +26,16 @@ def test_code_and_barcode_from_embedded_data():
     key, it = E.describe(page(), r, URL, "multicore")
     assert key == "samsung:MZ77E1T0BEU"
     assert it["sub"] == "ssd"
+
+
+def test_empty_own_barcode_never_taken_from_a_later_product():
+    """A Ryzen 9 page with "ean": "" was joined to a Ryzen 5 by the barcode of a related item further down the page."""
+    own = {"productSlug": "100-000000719_cpu-amd-desktop-ryzen-9-2", "ean": "", "manufacturerCode": "100-000000719"}
+    later = {"productSlug": "100-000000597_amd-ryzen-5-7500f", "ean": "8592978468668", "manufacturerCode": "100-000000597"}
+    ld = {"@context": "https://schema.org", "@type": "Product", "name": "CPU|AMD|Desktop|Ryzen 9|9950X3D", "brand": {"@type": "Brand", "name": "AMD"},
+          "offers": {"@type": "Offer", "priceCurrency": "EUR", "price": "781.32"}}
+    data = json.dumps({"product": {"data": own}, "related": [later]}, separators=(",", ":")).replace('"', "&quot;")
+    html = f'<script type="application/ld+json">{json.dumps(ld)}</script><div data-page="{data}"></div>'
+    u = "https://multicore.lv/product/100-000000719_cpu-amd-desktop-ryzen-9-2"
+    r = E.parse(html, u)
+    assert r["gtins"] == [] and r["mpn"] == "100-000000719"

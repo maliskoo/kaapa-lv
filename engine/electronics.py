@@ -344,8 +344,12 @@ def parse_multicore(html, url):
     if not at:
         return r
     block = data[at.start():at.start() + 4000]
-    m = re.search(r'"manufacturerCode"\s*:\s*"([^"]{3,40})"', block)
-    e = re.search(r'"ean"\s*:\s*"(\d{8,14})"', block)
+    nxt = re.search(r'"productSlug"\s*:', block[15:])  # stop at the next product's data (related items)
+    block = block[:15 + nxt.start()] if nxt else block
+    m = re.search(r'"manufacturerCode"\s*:\s*"([^"]{0,40})"', block)
+    e = re.search(r'"ean"\s*:\s*"([^"]*)"', block)  # the first "ean" is this product's own, even when empty
+    m = m if m and len(m.group(1).strip()) >= 3 else None
+    e = e if e and re.fullmatch(r"\d{8,14}", e.group(1).strip()) else None
     g = Q.gtin(e.group(1)) if e else ""
     r = dict(r)
     if m:
