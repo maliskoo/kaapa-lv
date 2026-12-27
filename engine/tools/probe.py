@@ -1,0 +1,44 @@
+"""Look at a candidate shop once from GitHub's servers: robots.txt answer, sitemaps, and what a product page carries.
+Uses the reader's own identity, pace and robots.txt rules. Prints only; saves nothing."""
+import json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import reader
+
+TARGETS = json.loads(os.environ["PROBE"])  # [{"base": "...", "sitemaps": ["/sitemap.xml"], "pattern": "regex"}]
+for t in TARGETS:
+    base = t["base"].rstrip("/")
+    print("=" * 20, base)
+    P = reader.Polite("probe", {"base": base, "delay": 2})
+    if not P.ok:
+        continue
+    print("crawl-delay:", P.delay, "| robots sitemaps:", (P.rp.site_maps() or [])[:12])
+    maps = [m if m.startswith("http") else base + m for m in t.get("sitemaps", [])] or (P.rp.site_maps() or [])[:6]
+    pages, seen = [], set()
+    while maps and len(seen) < 10 and P.blocks < 2:
+        m = maps.pop(0)
+        if m in seen:
+            continue
+        seen.add(m)
+        raw = P.get(m)
+        if not isinstance(raw, str):
+            print("  sitemap", m, "->", raw)
+            continue
+        locs = [x.replace("&amp;", "&") for x in re.findall(r"<loc>\s*([^<\s]+)", raw)] or re.findall(r"^https?://\S+", raw, re.M)
+        print("  sitemap", m, len(locs), locs[:3])
+        pat = re.compile(t.get("pattern") or r".")
+        pages += [u for u in locs if not re.search(r"\.xml|\.txt", u) and pat.search(u)]
+        subs = [u for u in locs if re.search(r"\.xml", u)]
+        subs = [u for u in subs if re.search(t.get("sub", "."), u)]
+        maps += subs[:6]
+    pages += t.get("pages", [])
+    print("  product addresses:", len(pages))
+    for u in (pages[len(pages) // 3:][:1] + pages[len(pages) // 2:][:1] + pages[-1:]):
+        h = P.get(u)
+        print("  PAGE", u, "allowed" if P.allowed(u) else "NOT ALLOWED", type(h).__name__, len(h) if isinstance(h, str) else h)
+        if not isinstance(h, str):
+            continue
+        r = reader.parse_page(h, u, "clothing")
+        print("   parsed:", json.dumps({k: (v if k != "sizes" else len(v)) for k, v in (r or {}).items()}, ensure_ascii=False)[:700])
+        for b in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>', h, re.S)[:4]:
+            print("   LD:", re.sub(r"\s+", " ", b)[:900])
+        print("   codes:", sorted(set(re.findall(r'"(?:gtin13|gtin|ean|barcode|sku|mpn|styleNumber)"\s*:\s*"?([^",}]+)', h)))[:12])
