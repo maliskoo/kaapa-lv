@@ -45,3 +45,35 @@ def test_learned_order_prefers_models_another_company_lists():
     own = T.value("https://www.aboutyou.lv/p/edited/kleita-kahula-32616040")
     assert named > other > own == 0
     assert T.value("https://www.aboutyou.lv/p/lun-ir-studio/blauze-hugo-32616041") == 0
+
+
+def test_half_a_code_never_joins_two_items():
+    import pipeline
+    def p(i, shop, title):
+        return {"id": i, "brand": "Armani Exchange", "name": title, "cat": "apparel", "color": "black", "code": "", "offers": [
+            {"shop": shop, "title": title, "url": f"https://{shop}/{i}", "price": 50, "match": "N"}]}
+    a, b = p("a", "armani", "Sweatshirt XW003170 AF18853 UC001"), p("b", "modivo", "Sweatshirt XW001848 AF18853 UC001")
+    assert not pipeline.article_codes(a) & pipeline.article_codes(b)
+    c = p("c", "modivo", "Sweatshirt XW003170 AF18853 UC001")
+    assert pipeline.article_codes(a) & pipeline.article_codes(c)
+
+
+def test_offers_with_another_makers_code_leave_unless_a_barcode_ties_them():
+    import pipeline
+    o = lambda shop, title, match, g=(): {"shop": shop, "title": title, "match": match, "gtins": list(g), "url": f"https://{shop}/x"}
+    p = {"id": "x", "brand": "Liu Jo", "offers": [o("eapavi", "Soma Liu Jo AF6099 E1065 Brūns", "N", ["1"]), o("modivo", "Liu Jo Soma AF6099 E1168 Brūna", "B", ["2"]),
+                                                  o("liujo", "Bag AF6099E106522222", "B")]}
+    assert pipeline.drop_other_codes(p) == 1 and [x["shop"] for x in p["offers"]] == ["eapavi", "liujo"]
+    p = {"id": "y", "brand": "Liu Jo", "offers": [o("eapavi", "AF6099 E1065", "N", ["1"]), o("modivo", "AF6099 E1168", "A", ["1"])]}
+    assert pipeline.drop_other_codes(p) == 0
+
+
+def test_a_products_own_page_is_not_another_variant(tmp_path, monkeypatch):
+    monkeypatch.setattr(reader, "DATA", str(tmp_path))
+    monkeypatch.setattr(reader.store, "save", lambda *a, **k: None)
+    o = {"shop": "mysport", "url": "https://www.mysport.lv/lv/viking-veme-mid-gtx-r-kids-shoes-black.html", "title": "Viking Veme Mid GTX R kids shoes", "price": 54.97, "match": "N"}
+    p = {"id": "viking-veme", "brand": "Viking", "name": "Veme Mid GTX R", "cat": "shoes", "color": "black", "auto": True, "offers": [o], "eans": []}
+    r = {"name": "Viking Veme Mid GTX R kids shoes black", "price": 49.97, "in_stock": True, "sizes": {}, "image": "", "gtins": [], "color": "black", "mpn": ""}
+    prods = [p]
+    reader.finish({"products": prods}, prods, [("refresh", p, o, r, None)], {}, {}, str(tmp_path / "state.json"))
+    assert p["offers"] and p["offers"][0]["price"] == 49.97

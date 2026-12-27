@@ -181,12 +181,44 @@ def article_codes(p):
             c = article_code(N.norm_brand(p.get("brand", "")), o["mpn"])
             if c:
                 out.add(re.sub(r"[^A-Z0-9]", "", c.upper()))
+        if N.norm_brand(p.get("brand", "")) in N.WHOLE_CODE:
+            c = article_code(N.norm_brand(p.get("brand", "")), o.get("title", "")) if o is p["offers"][0] or o.get("match") in ("A", "B") else ""
+            if c:
+                out.add(re.sub(r"[^A-Z0-9]", "", c.upper()))
+            continue
         for t in (o.get("title", ""), (o.get("url") or "").upper().replace("-", " ").replace("_", " ")):
             for m in CODE_RX.findall((t or "").upper()):
                 c = re.sub(r"[^A-Z0-9]", "", m)
                 if len(c) >= 6 and re.search(r"\d{4}", c):
                     out.add(c)
     return out
+
+
+def drop_other_codes(p):
+    """Offers whose own maker's code differs from the code of the product (the first offer that shows one): another item
+    joined earlier by a partial code or by a loose name ("Converse Chuck Taylor" A04689C and 563508C, Tommy "Essential"
+    AW0AW19347 and AU0AU01864). A shared barcode outranks the code: those stay. About You shows no maker codes, its
+    numbers are its own. Returns how many offers left."""
+    import quality as Q
+    brand = N.norm_brand(p.get("brand", ""))
+    if len(p["offers"]) < 2 or brand not in N.STYLE_ONLY:
+        return 0
+    def code(o):
+        if Q.owner(o["shop"]) == "aboutyou":
+            return ""
+        return re.sub(r"[^A-Z0-9]", "", (article_code(brand, o.get("mpn") or "", o.get("title") or "") or "").upper())
+    codes = [(o, code(o)) for o in p["offers"]]
+    ref = next((c for _, c in codes if c), "")
+    if not ref:
+        return 0
+    anchor = {g for o, c in codes if c == ref or o is p["offers"][0] for g in (o.get("gtins") or [])}
+    keep = [o for o, c in codes if o is p["offers"][0] or not c or c.startswith(ref) or ref.startswith(c) or anchor & set(o.get("gtins") or [])]
+    n = len(p["offers"]) - len(keep)
+    if n:
+        p["offers"] = keep
+        if brand in N.WHOLE_CODE and p.get("code") and article_code(brand, p["code"]) not in ("", ref):
+            p["code"] = ref
+    return n
 
 
 def merge_same_code(products):
@@ -977,7 +1009,7 @@ def main(argv=None):
             if m:
                 p["name"] = m.group(2).capitalize() + p["name"][m.end():]
     ACTIONS["codesFilled"] = filled
-    other_code = 0
+    other_code = sum(drop_other_codes(p) for p in products)
     for p in products:  # a name match whose own maker's number differs ("Only kleita Nova 15222214" vs "Midi svārki Nova 15222223")
         if len(p["offers"]) < 2 or not p.get("code") or N.norm_brand(p.get("brand", "")) not in N.STYLE_ONLY:
             continue

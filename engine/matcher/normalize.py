@@ -160,6 +160,9 @@ STYLE_ONLY = {"the north face", "tommy hilfiger", "calvin klein", "guess", "carh
               "vero moda", "selected", "selected homme", "selected femme", "vila", "pieces", "noisy may", "name it", "jjxx", "object", "yas",
               "y.a.s", "jdy", "only play", "mamalicious", "vero moda curve", "only carmakoma", "asics", "converse", "tamaris", "desigual", "liu jo", "pinko",
               "ea7", "ea7 emporio armani", "emporio armani", "armani exchange", "steve madden"}
+# The code has two halves (style + fabric) and shops write other items with one half the same: "XW003170 AF18853" is a sweatshirt,
+# "XW001848 AF18853" trousers; "AF6099 E1065" and "AF6099 E1168" are two bags. Only the whole code names the item.
+WHOLE_CODE = {"liu jo", "pinko", "ea7", "ea7 emporio armani", "emporio armani", "armani exchange", "guess"}
 GENERIC_PATTERN = re.compile(r"\b([A-Z0-9]{2,}[-_.]?[A-Z0-9]{3,})\b")
 
 

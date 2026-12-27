@@ -1391,7 +1391,9 @@ def finish(pj, products, all_results, stats, state, state_path):
             print(f"[{o['shop']}] dropping name-only match to an ambiguous model name: {p['name']!r} <- {(r['name'] or '')[:60]!r}")
             p["offers"] = [x for x in p["offers"] if x is not o]
             continue
-        if kind == "refresh" and o.get("match") == "N" and variant_conflict(p["name"], r["name"] or o.get("title", ""), o["url"]):
+        # (never the product's first offer: the product was made from that very page, so its own wording cannot contradict it;
+        # until 27 Dec ~2,700 items a run were thrown away here and had to be found again)
+        if kind == "refresh" and o.get("match") == "N" and o is not p["offers"][0] and variant_conflict(p["name"], r["name"] or o.get("title", ""), o["url"]):
             print(f"[{o['shop']}] dropping earlier match, shop name shows a different variant: {r['name'][:70]!r}")
             p["offers"] = [x for x in p["offers"] if x is not o]
             continue
