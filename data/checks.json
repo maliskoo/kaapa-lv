@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-26",
-"count": 1056,
+"count": 1008,
 "items": [
 {
 "id": "campb",
@@ -383,6 +383,11 @@
 "name": "adidas Breaknet Sleek"
 },
 {
+"id": "tamaris-jatnieku-stila-puszabaki-1-25026-41-melns-shoes-blac",
+"why": "price gap 41.50 to 74.99",
+"name": "Tamaris Jātnieku Stila Puszābaki 1-25026-41 Melns"
+},
+{
 "id": "jjxx-kleita-kelly-apparel-pink",
 "why": "price gap 16.80 to 39.99",
 "name": "JJXX Kelly Kleita"
@@ -416,6 +421,11 @@
 "id": "pieces-svarki-franan-apparel-blue",
 "why": "price gap 14.40 to 29.95",
 "name": "Pieces Midi Svārki Franan 17116541 Gaiši Zils Regular Fit"
+},
+{
+"id": "vero-moda-kleita-jennie-apparel-white",
+"why": "price gap 20.50 to 39.99",
+"name": "VERO MODA Jennie Īsa Kleita"
 },
 {
 "id": "vero-moda-svarki-nelly-apparel-blue",
@@ -880,7 +890,7 @@
 {
 "id": "only-siesta-apparel-beige",
 "why": "price gap 18.99 to 39.99",
-"name": "ONLY Siesta"
+"name": "ONLY Auduma Siesta 15322263 Bēšs Regular Fit"
 },
 {
 "id": "only-bluze-raya-apparel-navy",
@@ -939,6 +949,11 @@
 },
 {
 "id": "jjxx-star-apparel-black",
+"why": "price gap 10.50 to 19.99",
+"name": "JJXX Star T-Krakls Ar Garom Pīdurknem"
+},
+{
+"id": "jjxx-star-apparel-grey",
 "why": "price gap 10.50 to 19.99",
 "name": "JJXX Star T-Krakls Ar Garom Pīdurknem"
 },
@@ -1596,6 +1611,11 @@
 "id": "adidas-spiritain-2000-shoes-white",
 "why": "price gap 44.93 to 89.99",
 "name": "adidas Spiritain 2000"
+},
+{
+"id": "vero-moda-josie-apparel-beige-2",
+"why": "price gap 12.80 to 29.99",
+"name": "VERO MODA Josie"
 },
 {
 "id": "only-dzinsa-yasmin-apparel-blue",
@@ -2453,6 +2473,11 @@
 "name": "ONLY Helen Midi Kleita"
 },
 {
+"id": "only-carjerome-apparel-black",
+"why": "price gap 15.96 to 49.99",
+"name": "ONLY Jerome Midi Kleita"
+},
+{
 "id": "only-carlinka-apparel-black",
 "why": "price gap 17.96 to 37.49",
 "name": "ONLY Linka Midi Kleita"
@@ -2476,31 +2501,6 @@
 "id": "only-poptrash-apparel-black-3",
 "why": "price gap 13.50 to 24.99",
 "name": "ONLY Poptrash Regulāra Piemērotība"
-},
-{
-"id": "only-juicy-jeans-black",
-"why": "price gap 17.00 to 32.99",
-"name": "ONLY Juicy"
-},
-{
-"id": "only-kogbea-apparel-blue",
-"why": "price gap 14.45 to 34.99",
-"name": "ONLY Bea Īsa Kleita"
-},
-{
-"id": "only-kogbelfast-apparel-black",
-"why": "price gap 9.00 to 16.99",
-"name": "ONLY Belfast"
-},
-{
-"id": "only-koglou-apparel-white",
-"why": "price gap 9.96 to 19.49",
-"name": "ONLY Lou Īsie Svārki"
-},
-{
-"id": "only-olmrain-jeans-navy",
-"why": "price gap 13.16 to 25.99",
-"name": "ONLY OLMRAIN Vidukļa Vidusdaļa Izdilis Fit"
 }
 ]
 }
