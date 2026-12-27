@@ -19,6 +19,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python engine/tools/probe.py
+      - run: if [ "$PROBE" = markets ]; then python engine/tools/markets.py; else python engine/tools/probe.py; fi
         env:
           PROBE: ${{ github.event.inputs.probe }}
