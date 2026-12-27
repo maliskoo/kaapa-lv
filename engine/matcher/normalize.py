@@ -17,6 +17,7 @@ import unicodedata
 # --------------------------------------------------------------------------- brands
 # Shops add sub-lines ("Nike Sportswear", "Levi's Red Tab") – collapse to the parent brand.
 BRAND_ALIASES = {
+    "liujo": "liu jo", "liu-jo": "liu jo", "liu.jo": "liu jo", "ea7": "ea7 emporio armani", "steve madden bags": "steve madden",
     "nike sportswear": "nike", "nike performance": "nike", "nike": "nike",
     "levis": "levis", "levi's": "levis", "levi strauss": "levis", "levi's red tab": "levis",
     "adidas originals": "adidas", "adidas performance": "adidas", "adidas sportswear": "adidas",
@@ -132,6 +133,16 @@ STYLE_PATTERNS = {
     "timberland": re.compile(r"\b(TB0[A-Z0-9]{5,8})\b()"),
     # Desigual: season (2) + line (4 letters) + number (2): "25WWVK38" (Weekend adds "-2000" colour)
     "desigual": re.compile(r"\b(\d{2}[A-Z]{4}\d{2})(?:-(\d{4}))?\b"),
+    # Liu Jo: style (6) + fabric (5), its own shop adds colour (5) and size: "TF6082MS63L22222XS"; Modivo "TF6082 MS63L"
+    "liu jo": re.compile(r"\b((?=[A-Z0-9]*\d)[A-Z0-9]{2}\d[A-Z0-9]{3}[A-Z0-9]{5})(?:[A-Z0-9]{5}(?:[A-Z0-9]{0,3}|T U))?\b()"),
+    # Pinko: article (6 digits) + fabric (4) or shoe code, its own shop adds the colour: "106228A3UZPJ9"; Modivo "106228 A3UZ"
+    "pinko": re.compile(r"\b(\d{6}[A-Z][A-Z0-9]{3}|SD\d{4}[A-Z]\d{3})(?:[A-Z0-9]{2,8})?\b()"),
+    # Armani lines: style (8) + fabric (7), or style (6) + fabric (5) on shoes and bags; colour code after it in its own shop
+    "ea7 emporio armani": re.compile(r"\b((?:[A-Z0-9]{2}\d{6}AF\d{5}|X[A-Z0-9]{5}X[A-Z]\d{3}))(?:[A-Z0-9]{5})?\b()"),
+    "ea7": re.compile(r"\b((?:[A-Z0-9]{2}\d{6}AF\d{5}|X[A-Z0-9]{5}X[A-Z]\d{3}))(?:[A-Z0-9]{5})?\b()"),
+    "emporio armani": re.compile(r"\b((?:[A-Z0-9]{2}\d{6}AF\d{5}|X[A-Z0-9]{5}X[A-Z]\d{3}))(?:[A-Z0-9]{5})?\b()"),
+    "armani exchange": re.compile(r"\b((?:[A-Z0-9]{2}\d{6}AF\d{5}|X[A-Z0-9]{5}X[A-Z]\d{3}))(?:[A-Z0-9]{5})?\b()"),
+    "steve madden": re.compile(r"\b(?:SM)?(1[1-3]\d{6})\b()"),
     # Tamaris: style + season after the brand's own normalising in parse_style_code ("T2541147", colour "001")
     "tamaris": re.compile(r"\bT(\d{7})(?:-(\d{3}))?\b"),
     "salomon": re.compile(r"\b(L\d{8})\b()"),
@@ -147,7 +158,8 @@ for _b in ("jack & jones", "only", "only & sons", "vero moda", "selected", "sele
 # Brands whose code above names the item but not its colour: an article-number match must also agree on colour.
 STYLE_ONLY = {"the north face", "tommy hilfiger", "calvin klein", "guess", "carhartt wip", "dickies", "jack & jones", "only", "only & sons",
               "vero moda", "selected", "selected homme", "selected femme", "vila", "pieces", "noisy may", "name it", "jjxx", "object", "yas",
-              "y.a.s", "jdy", "only play", "mamalicious", "vero moda curve", "only carmakoma", "asics", "converse", "tamaris", "desigual"}
+              "y.a.s", "jdy", "only play", "mamalicious", "vero moda curve", "only carmakoma", "asics", "converse", "tamaris", "desigual", "liu jo", "pinko",
+              "ea7", "ea7 emporio armani", "emporio armani", "armani exchange", "steve madden"}
 GENERIC_PATTERN = re.compile(r"\b([A-Z0-9]{2,}[-_.]?[A-Z0-9]{3,})\b")
 
 
@@ -159,6 +171,13 @@ def parse_style_code(brand: str, *texts: str | None) -> tuple[str | None, str | 
         # model (6) + fabric (5), Modivo writes them apart: "FLFBAR LEP08", "BW9319 P6135", "W5RA1N D5ACC"
         blob = re.sub(r"\b([A-Z][A-Z0-9]{5}) ([A-Z0-9]{5})\b",
                       lambda m: m.group(1) + m.group(2) if sum(ch.isdigit() for ch in m.group(0)) >= 2 else m.group(0), blob)
+    if brand == "liu jo":
+        blob = re.sub(r"\b([A-Z0-9]{2}\d[A-Z0-9]{3}) ([A-Z0-9]{5})\b", r"\1\2", blob)
+    if brand == "pinko":
+        blob = re.sub(r"\b(\d{6}) ([A-Z][A-Z0-9]{3})\b", r"\1\2", blob)
+    if brand in ("ea7", "ea7 emporio armani", "emporio armani", "armani exchange"):  # "7X000764 AF29356 UC001", "X3E488 XF271 00002"
+        blob = re.sub(r"\b([A-Z0-9]{2}\d{6})[\s-]+(AF\d{5})(?:[\s-]+[A-Z]{1,2}\d{3,4})?\b", r"\1\2", blob)
+        blob = re.sub(r"\b(X[A-Z0-9]{5})[\s-]+(X[A-Z]\d{3})(?:[\s-]+[A-Z0-9]{5})?\b", r"\1\2", blob)
     if brand == "geox":  # "D6811D 43 C9999" -> "D6811D00043C9999"
         blob = re.sub(r"\b([A-Z][0-9][0-9A-Z]{4})[\s-]+([0-9A-Z]{1,5})[\s-]+(C[0-9A-Z]{4})\b",
                       lambda m: m.group(1) + (m.group(2).zfill(5) if m.group(2).isdigit() else m.group(2)) + m.group(3), blob)

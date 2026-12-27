@@ -64,7 +64,7 @@ MAX_PRODUCTS = float("inf")   # no cap on the automatic catalogue (was 6000, the
 SHOPS = {
     "ballzy":   dict(base="https://ballzy.eu", sitemaps=["https://ballzy.eu/en/pub/media/sitemap/en_sitemap.xml"], all_pages=True,
                      product=r"^https://ballzy\.eu/en/(product/)?[a-z0-9-]+-cnf(\.html)?$", render="static"),
-    "aboutyou": dict(base="https://www.aboutyou.lv", sitemaps=["https://www.aboutyou.lv/sitemap/lv/sitemap-index.xml"],
+    "aboutyou": dict(refresh=0.3, base="https://www.aboutyou.lv", sitemaps=["https://www.aboutyou.lv/sitemap/lv/sitemap-index.xml"],
                      product=r"^https://www\.aboutyou\.lv/p/[^?#]+-\d+$", render="browser"),   # plain pages lack the Product data for robots (all 434 refreshes failed on 15 Dec)
     # Bestseller's own Latvian shops (ONLY, VERO MODA, JACK & JONES): the style number is in the address,
     # every size's barcode in the page; the same items Weekend (style numbers), About You and Modivo (barcodes) sell
@@ -100,6 +100,19 @@ SHOPS = {
                      listing=r"^/en-LV/(woman|man|girl|boy|kids)/[a-z_]+/([a-z_-]+/)?$", page_fmt="?page={n}",
                      link_rx=r'href="(/en-LV/[a-z0-9_-]+-[A-Z0-9]{16}\.html)"',
                      product=r"^https://www\.geox\.com/en-LV/[a-z0-9_-]+-[A-Z0-9]{16}\.html$"),
+    # Liu Jo's own shop for Latvia (EUR, LV prices): one address per size ("...-TF6082MS63L22222XS.html"); one of them is read
+    # per style and colour ("key"). No barcodes; the code is the one Modivo and Eapavi print ("TF6082 MS63L")
+    "liujo":    dict(base="https://www.liujo.com", sitemaps=["https://www.liujo.com/sitemap_index.xml"], render="static", all_pages=True,
+                     product=r"^https://www\.liujo\.com/lv/[^/?#]+-[A-Z0-9]{16}(?:T\.U\.|[A-Z0-9]{1,3})\.html$", key=r"-([A-Z0-9]{16})(?:T\.U\.|[A-Z0-9]{1,3})\.html$"),
+    # Pinko (Shopify): Latvia belongs to its /en-eu/ market (hreflang en-LV); barcodes per size in the page's product data
+    "pinko":    dict(base="https://www.pinko.com", sitemaps=["https://www.pinko.com/sitemap.xml"], render="static", all_pages=True, sub=r"/en-eu/",
+                     product=r"^https://www\.pinko\.com/en-eu/products/[a-z0-9-]+$"),
+    # Steve Madden's EU shop (one EUR price list, delivers to Latvia); barcodes per size
+    "stevemadden": dict(base="https://stevemadden.eu", sitemaps=["https://stevemadden.eu/sitemap.xml"], render="static", all_pages=True,
+                        product=r"^https://stevemadden\.eu/products/[a-z0-9-]+$"),
+    # Armani's own shop for Latvia: EA7, Emporio Armani and Armani Exchange only (the lines other shops here sell)
+    "armani":   dict(base="https://www.armani.com", sitemaps=["https://www.armani.com/en-lv/sitemap_index.xml"], render="static", all_pages=True,
+                     product=r"^https://www\.armani\.com/en-lv/(?:ea7|emporio-armani|armani-exchange)/[^?#]+-cod-[A-Z0-9]+-[A-Z0-9]+-[A-Z0-9]+/$"),
     # Boozt: Latvian-language section only (robots.txt disallows /lv/en/); pages carry size barcodes and Bestseller style numbers
     "boozt":    dict(base="https://www.boozt.com", sitemaps=["https://www.boozt.com/lv/lv/sitemap.xml"],
                      product=r"^https://www\.boozt\.com/lv/lv/[a-z0-9-]+/[a-z0-9-]+_\d+(?:/\d+)?$", render="auto"),
@@ -455,7 +468,72 @@ def _join_group(html, prod):
     return prod
 
 
+def _pinko(html, url):
+    """Pinko's pages have no JSON-LD: the Shopify product object of the address' own handle (prices in cents, EUR)."""
+    handle = re.sub(r"[?#].*$", "", url).rstrip("/").rsplit("/", 1)[-1]
+    if not re.search(r'Shopify\.currency\s*=\s*\{"active":"EUR"', html):
+        return None
+    for m in re.finditer(r'\{"id":\d+,"title":"', html):
+        try:
+            d, _ = json.JSONDecoder().raw_decode(html[m.start():])
+        except ValueError:
+            continue
+        if d.get("handle") != handle or not d.get("variants"):
+            continue
+        vs = d["variants"]
+        live = [v for v in vs if v.get("available")]
+        price = min((v["price"] for v in (live or vs) if v.get("price")), default=0) / 100
+        if not price:
+            return None
+        colour = next((t for t in d.get("tags") or [] if N.norm_color(t)[0] and len(t) < 25 and not re.search(r"\d|_", t)), "")
+        img = str(d.get("featured_image") or "")
+        gt = sorted({g for g in (Q.gtin(v.get("barcode")) for v in vs) if g})
+        sizes = {}
+        for v in vs:
+            z = N.norm_size(str(v.get("option1") or ""), "clothing")
+            if z:
+                sizes[z] = bool(v.get("available")) or sizes.get(z, False)
+        men = "GENDER_uomo" in (d.get("tags") or [])
+        return dict(name=unescape(d["title"]), brand="Pinko", price=price, currency="EUR", image=("https:" + img) if img.startswith("//") else img,
+                    gtin=gt[0] if gt else "", gtins=gt, mpn=str(vs[0].get("sku") or "")[:13], color=colour or unescape(d["title"]), sizes=sizes,
+                    in_stock=bool(live), crumbs=("Men" if men else "Women") + " > " + str(d.get("type") or "").replace("/", " > "))
+    return None
+
+
+def _brand_shop(r, html, url):
+    """Details the brands' own shops keep outside the JSON-LD: Liu Jo's style + colour code, Armani's code and colour name."""
+    if "www.liujo.com/" in url:
+        m = re.search(r"-([A-Z0-9]{16})(?:T\.U\.|[A-Z0-9]{1,3})?\.html", url)
+        r["brand"], r["mpn"] = "Liu Jo", m.group(1) if m else r["mpn"]
+        top = re.search(r'data-top-level-category="([^"]+)"', html)
+        r["crumbs"] = r["crumbs"] or (top.group(1).title() if top else "")
+        if r["in_stock"] is False:  # the page is one size's: other sizes may still be there
+            r["in_stock"] = None
+    elif "//stevemadden.eu/" in url:
+        r["brand"] = "Steve Madden"
+    elif "www.armani.com/" in url:
+        m = re.search(r"/en-lv/([a-z0-9-]+)/.*-cod-([A-Z0-9]+)-([A-Z0-9]+)-([A-Z0-9]+)/?$", url)
+        if m:
+            r["brand"] = {"ea7": "EA7 Emporio Armani", "emporio-armani": "Emporio Armani", "armani-exchange": "Armani Exchange"}.get(m.group(1), r["brand"])
+            code = "".join(m.groups()[1:])
+            r["mpn"], r["color"] = f"{m.group(2)} {m.group(3)} {m.group(4)}", ""
+            for c in re.finditer(re.escape(code), html):  # "... | Grey | 7W001666AF16413U6100 | ..."
+                before = re.sub(r"(\|\s*)+", "|", re.sub(r"<[^>]*>", "|", html[max(0, c.start() - 900):c.start()])).strip("| ")
+                word = before.rsplit("|", 1)[-1].strip()
+                if 2 < len(word) < 40 and N.norm_color(word)[0]:
+                    r["color"] = word
+                    break
+    return r
+
+
 def parse_page(html, url, cat="shoes"):
+    if isinstance(html, str) and "www.pinko.com/" in (url or ""):
+        return _pinko(html, url)
+    r = _parse_page(html, url, cat)
+    return _brand_shop(r, html, url) if r and re.search(r"//(?:www\.(?:liujo|armani)\.com|stevemadden\.eu)/", url or "") else r
+
+
+def _parse_page(html, url, cat="shoes"):
     """Returns {name, brand, price, currency, image, gtin, mpn, color, sizes, in_stock} or None."""
     if not isinstance(html, str):
         return None
@@ -700,9 +778,9 @@ def wanted(url, families):
     return [f for f in families if any(all(w in u for w in alt) for alt in KEYS.get(f, []))]
 
 
-def sitemap_urls(polite, url, depth=0, budget=[0]):
+def sitemap_urls(polite, url, depth=0, budget=[0], sub=None):
     """Yields page URLs from a sitemap or sitemap index (recursive, size-capped)."""
-    if depth > 3 or budget[0] > 120_000_000:
+    if depth > 3 or budget[0] > 300_000_000:
         return
     raw = polite.get(url, binary=True)
     if not isinstance(raw, (bytes, bytearray)):
@@ -713,12 +791,25 @@ def sitemap_urls(polite, url, depth=0, budget=[0]):
     if not locs:  # plain-text sitemap: one URL per line (About You)
         locs = [l.strip() for l in text.splitlines() if l.strip().startswith("http")]
     if "<sitemapindex" in text or (locs and all(re.search(r"sitemap[^/]*\.(xml|txt)(\.gz)?$", l) for l in locs[:5])):
+        if sub:  # only the Latvian market's own sitemaps of an index that lists every country's
+            locs = [l for l in locs if re.search(sub, l)]
         prio = sorted(locs, key=lambda l: (0 if re.search(r"product|item|p-|pdp", l, re.I) else 1))
         for child in prio[:60]:
-            yield from sitemap_urls(polite, unescape(child), depth + 1, budget)
+            yield from sitemap_urls(polite, unescape(child), depth + 1, budget, sub)
     else:
         for l in locs:
             yield unescape(l)
+
+
+# Oskars' priority (27 Dec 2026): sold here almost only by Modivo and Eapavi (one company) and About You, whose size barcodes
+# are the only way to compare them. Their unread addresses go first; the learned chance still decides the order among them.
+FOCUS = {"ralph-lauren", "karl-lagerfeld", "michael-kors", "hugo", "boss", "liu-jo"}
+# words of addresses that say what kind of item it is, not which model
+STOP_WORDS = set("""apavi kleita svarki bikses dzinsi jaka krekls krekli tops topi bluze blauze dzemperis dzemperi puloveris adita adits kardigans soma
+somina mugursoma josta cepure salle sals cimdi zekes zabaki puszabaki sandales kurpes laivinas laiveles kedas zemie augstie brivalaika ikdienas sporta
+ziemas starpsezonu metelis mets veste zakete klasiska klasiskas standarta piegriezums komforta saurinats platas stara staras kombinezons apaksbikses
+peldkostims bikini bodijs karsu maks brilles saulesbrilles pulkstenis funkcionala jostas pleca rokas makss t-krekls polokrekls sorti legingi
+lv products product html women woman men man the with and for bag dress jacket trousers skirt shirt sweater knit boots shoes sneakers""".split())
 
 
 class Targets:
@@ -729,6 +820,7 @@ class Targets:
     yet another single-shop listing."""
 
     def __init__(self, products, shop):
+        self.products, self.shop = products, shop
         self.first = {}
         self.brands = {}   # brand address words -> how many products other shops list from it
         self.big = None
@@ -793,6 +885,77 @@ class Targets:
         if not best:
             return 0.0
         return best / (1 + self.own.get("-".join(best_bt), 0))
+
+    def learn(self):
+        """How often this shop's pages became comparisons, per brand and by how well the address names a model that an
+        independent company lists. About You, 27 Dec: HUGO addresses naming a model Modivo writes in its titles
+        ("kleita-kahula") matched in 39 of 49, those naming another model in 0 of 60; Michael Kors 11 of 13 against 0 of 11."""
+        me, bt = Q.owner(self.shop), {}
+        self.words, self.hits, self.left = {}, {}, {}
+        lift, rows = {}, []
+        for p in self.products:
+            b = slug(p.get("brand") or "")
+            mine = [o for o in p["offers"] if o["shop"] == self.shop]
+            others = [o for o in p["offers"] if Q.owner(o["shop"]) != me]
+            if others:
+                c = self.words.setdefault(b, {})
+                for t in {t for o in others for t in self._words(o.get("title") or "", b)} | set(self._words(p.get("name") or "", b)):
+                    c[t] = c.get(t, 0) + 1
+                if not mine:
+                    self.left[b] = self.left.get(b, 0) + 1
+            if mine:
+                h = self.hits.setdefault(b, [0, 0])
+                h[0] += 1
+                h[1] += bool(others)
+                rows.append((b, mine[0]["url"], bool(others)))
+        n = max(1, len(rows))
+        base = (sum(h for _, _, h in rows) + 5) / (n + 50)
+        for b, u, h in rows:
+            c = lift.setdefault(self.naming(u, b), [0, 0, 0.0])
+            c[0] += 1
+            c[1] += h
+            c[2] += (self.hits[b][1] + 20 * base) / (self.hits[b][0] + 20)  # expected from the brand alone
+        prior = {"rare": 1.8, "some": 1.5, "common": 1.2, "none": 0.9, "other": 0.4}
+        self.lift = {k: (lift.get(k, [0, 0, 0.0])[1] + 10 * v) / (lift.get(k, [0, 0, 0.0])[2] + 10) for k, v in prior.items()}
+        self.base = base
+
+    @staticmethod
+    def _words(text, brand):
+        skip = set(brand.split("-")) | {"polo", "jeans", "sport"}
+        return [t for t in slug(text).split("-") if len(t) >= 3 and t not in GENERIC and t not in COLOUR_TOKS and t not in skip
+                and not (t.isdigit() and len(t) < 5)]
+
+    def naming(self, url, brand):
+        """Does the address name a model or code an independent company lists for the brand? rare / some / common word,
+        "other" (it names something else), "none" (it only says "dress")."""
+        ws = [w for w in self._words(re.sub(r"[-_/]\d{6,}(?:\.html)?/?$", "", url.split("//", 1)[-1].split("/", 1)[-1].rsplit("/p/", 1)[-1]), brand)]
+        c = self.words.get(brand, {})
+        ns = [c[w] for w in ws if w in c]
+        if ns:
+            return "rare" if min(ns) <= 5 else "some" if min(ns) <= 40 else "common"
+        return "other" if any(w not in STOP_WORDS and not w.isdigit() for w in ws) else "none"
+
+    def value(self, url, rank=0):
+        """Expected chance that reading this address gives a comparison."""
+        if not hasattr(self, "lift"):
+            self.learn()
+        # About You writes the brand as its own part (/p/hugo/kleita-...): a "Hugo" elsewhere is one of its own labels' model names
+        seg = re.search(r"/p/([^/]+)/[^/]+$", url)
+        toks = [t for t in re.sub(r"[^a-z0-9]+", "-", (seg.group(1) if seg else url).lower()).split("-") if t]
+        self.brand_weight(url, toks)  # builds self.big
+        best = None
+        for i, t in enumerate(toks[:12]):
+            for bt, n in self.big.get(t, ()):
+                if (best is None or len(bt) > len(best)) and tuple(toks[i:i + len(bt)]) == bt:
+                    best = bt
+        if best is None:
+            return 0.0
+        b = "-".join(best)
+        n, h = self.hits.get(b, (0, 0))
+        left = self.left.get(b, 0)
+        chance = (h + 20 * max(self.base, 0.15)) / (n + 20) * left / (left + 30)  # a brand nobody else has left to match: little to gain
+        named = self.naming(url, b)
+        return chance * self.lift[named] * (2 if rank >= 3 else 1) * (4 if b in FOCUS and named != "other" else 1)
 
     def score(self, url):
         toks = [t for t in re.sub(r"[^a-z0-9]+", "-", url.lower()).split("-") if t]
@@ -890,13 +1053,20 @@ def discover(shop, cfg, polite, families, seen, targets=None):
         # brands with the biggest gap between listings elsewhere and listings already read here, addresses naming a
         # product other shops list ahead within that, women's clothing first; brands nobody else sells last (order())
         extra, rank, seen_urls = {}, {}, 0
+        key = re.compile(cfg["key"]) if cfg.get("key") else None  # shops with one address per size: one per style and colour is enough
+        keys = {m.group(1) for m in (key.search(u) for u in seen) if m} if key else set()
         for sm in sitemaps[:6]:
-            for u in sitemap_urls(polite, sm, budget=[0]):
+            for u in sitemap_urls(polite, sm, budget=[0], sub=cfg.get("sub")):
                 if polite.out_of_time():
                     break
                 seen_urls += 1
                 if not pat.match(u) or u in seen or u in found or u in extra:
                     continue
+                if key:
+                    k = key.search(u)
+                    if not k or k.group(1) in keys:
+                        continue
+                    keys.add(k.group(1))
                 fams = wanted(u, families)
                 if fams:
                     found[u] = fams
@@ -908,14 +1078,12 @@ def discover(shop, cfg, polite, families, seen, targets=None):
                   f"of brands they sell: {sum(1 for v in rank.values() if v == 1)}")
 
         def order(u):
-            # expected value: brand gap (listed elsewhere per listing already read here) x how directly the address
-            # names something other shops list x women's clothing first; a brand nobody else sells comes last
+            # pages most likely to become a comparison first (learned from what this shop's pages gave so far), see Targets.value
             t = N.norm_text(u)
+            women, wear = WOMEN_RX.search(t), CAT_RX.search(t)
             if not targets:
-                return (-rank[u], 0 if WOMEN_RX.search(t) else 1 if CAT_RX.search(t) else 2)
-            gap = targets.brand_gap(u)
-            value = gap * (1 + rank[u]) * (1.5 if WOMEN_RX.search(t) else 1.2 if CAT_RX.search(t) else 1)
-            return (-value, -rank[u])
+                return (-rank[u], 0 if women else 1 if wear else 2)
+            return (-targets.value(u, rank[u]) * (1.3 if women else 1.1 if wear else 1), -rank[u])
         for u in sorted(extra, key=order):
             found.setdefault(u, [])
     if cfg.get("listing"):
@@ -975,7 +1143,9 @@ def run(shops, max_pages):
             stats[shop] = s
             return []
         known = [(p, o) for p in products for o in p["offers"] if o["shop"] == shop]
-        known.sort(key=lambda x: x[1].get("checked") or "")  # oldest first: shops that cut us off still rotate through all offers
+        # prices people compare are re-checked first, then the rest, oldest first (shops that cut us off still rotate through all)
+        known.sort(key=lambda x: (0 if len(Q.owners_of(x[0])) > 1 and (x[1].get("checked") or "") < TODAY else 1, x[1].get("checked") or ""))
+        noprice, unpriced = st.get("noprice") or {}, []
         known_urls = {o["url"] for _, o in known}
         results = []
         partial[shop] = results  # kept even if this shop is cut off by the time limit
@@ -1008,8 +1178,9 @@ def run(shops, max_pages):
                 browser = Browser()
                 fetch = (lambda u: browser.html(polite, u))
 
-        refresh_cap = int(max_pages * REFRESH_SHARE)
-        refresh_deadline = polite.deadline - SHOP_BUDGET * (1 - REFRESH_SHARE)
+        share = cfg.get("refresh", REFRESH_SHARE)
+        refresh_cap = int(max_pages * share)
+        refresh_deadline = polite.deadline - SHOP_BUDGET * (1 - share)
         api = cfg.get("api") == "magento_gql"
         if api:
             if not st.get("api"):  # pages marked unreadable before the API reader existed get another chance
@@ -1026,6 +1197,8 @@ def run(shops, max_pages):
         for p, o in known:  # 1. refresh existing offers (oldest first), leaving time to find new products
             if polite.count >= refresh_cap or polite.blocks >= 2 or time.time() > refresh_deadline:
                 break
+            if noprice.get(o["url"]) == TODAY:
+                continue
             if o.get("checked") == TODAY and "gtins" in o:
                 continue  # read today already: once a day is enough, the time goes to finding new products
             checkpoint()
@@ -1040,8 +1213,24 @@ def run(shops, max_pages):
                 s["refreshed"] += 1
             else:
                 s["failed"] += 1
+                if isinstance(html, str):
+                    unpriced.append((p, o))
                 if s["failed"] <= 2:
                     log(shop, f"could not read price on {o['url'][:90]} (got {'page' if isinstance(html, str) else html!r:.20})")
+
+        # A page that answers but has no price is a sold-out item (About You sends a "product unavailable" page, ~1,500 a run).
+        # Seen on two different days: the offer goes, instead of staying for a month with its old price. Not when most pages
+        # of the shop fail: then the shop changed its pages, and nothing is removed.
+        if unpriced and s["refreshed"] >= 50 and s["refreshed"] >= 0.3 * len(unpriced):
+            for p, o in unpriced:
+                if noprice.get(o["url"], TODAY) < TODAY:
+                    results.append(("gone", p, o, None, None))
+                    s["gone"] += 1
+                    noprice.pop(o["url"], None)
+                else:
+                    noprice[o["url"]] = TODAY
+        recent = (date.today() - timedelta(days=STALE_DAYS)).isoformat()
+        st["noprice"] = {u: d for u, d in noprice.items() if d >= recent}
 
         if polite.count < max_pages and polite.blocks < 2 and not polite.out_of_time():  # 2. discover new offers
             cand = discover(shop, cfg, polite, families, known_urls | set(st["nomatch"]), Targets(products, shop))

@@ -832,6 +832,131 @@
     "expires": "",
     "terms": ""
    }
+  },
+  {
+   "id": "geox",
+   "name": "Geox",
+   "type": "web",
+   "url": "https://www.geox.com/en-LV/",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "geox",
+   "note": "Zīmola Geox oficiālais interneta veikals Latvijai. Cenas nolasām no geox.com.",
+   "note_en": "Geox's official online shop for Latvia. Prices read from geox.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "liujo",
+   "name": "Liu Jo",
+   "type": "web",
+   "url": "https://www.liujo.com/lv/",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "liujo",
+   "note": "Zīmola Liu Jo oficiālais interneta veikals Latvijai. Cenas nolasām no liujo.com.",
+   "note_en": "Liu Jo's official online shop for Latvia. Prices read from liujo.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "pinko",
+   "name": "Pinko",
+   "type": "web",
+   "url": "https://www.pinko.com/en-eu",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "pinko",
+   "note": "Zīmola Pinko oficiālais interneta veikals Latvijai. Cenas nolasām no pinko.com.",
+   "note_en": "Pinko's official online shop for Latvia. Prices read from pinko.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "stevemadden",
+   "name": "Steve Madden",
+   "type": "web",
+   "url": "https://stevemadden.eu",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "stevemadden",
+   "note": "Zīmola Steve Madden oficiālais interneta veikals Latvijai. Cenas nolasām no stevemadden.eu.",
+   "note_en": "Steve Madden's official online shop for Latvia. Prices read from stevemadden.eu.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
+   "id": "armani",
+   "name": "Armani",
+   "type": "web",
+   "url": "https://www.armani.com/en-lv/",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "armani",
+   "note": "Zīmola Armani oficiālais interneta veikals Latvijai. Cenas nolasām no armani.com.",
+   "note_en": "Armani's official online shop for Latvia. Prices read from armani.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
   }
  ]
 }

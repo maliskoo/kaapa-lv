@@ -19,17 +19,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: |
-          case "$PROBE" in
-            markets) python engine/tools/markets.py ;;
-            "["*) case "$PROBE" in *'"base"'*) python engine/tools/probe.py ;; *) AY="$PROBE" python engine/tools/samples.py ;; esac ;;
-          esac
+      - run: python engine/tools/probe.py
         env:
           PROBE: ${{ github.event.inputs.probe }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: samples
-          path: samples
-          retention-days: 2
-          if-no-files-found: ignore
