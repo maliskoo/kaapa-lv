@@ -34,6 +34,13 @@ for t in TARGETS:
         maps += subs[:6]
     pages += t.get("pages", [])
     print("  product addresses:", len(pages))
+    if t.get("save"):  # keep the address list and a few raw pages as a run artifact, to write the shop's reading rules
+        os.makedirs("samples", exist_ok=True)
+        open(f"samples/{t['save']}.txt", "w").write("\n".join(pages))
+        for i, u in enumerate(pages[len(pages) // 12::max(1, len(pages) // 12)][:12]):
+            h = P.get(u)
+            if isinstance(h, str):
+                open(f"samples/{t['save']}-{i}.html", "w").write(f"<!-- {u} -->\n" + h)
     for u in (pages[len(pages) // 3:][:1] + pages[len(pages) // 2:][:1] + pages[-1:]):
         h = P.get(u)
         print("  PAGE", u, "allowed" if P.allowed(u) else "NOT ALLOWED", type(h).__name__, len(h) if isinstance(h, str) else h)
