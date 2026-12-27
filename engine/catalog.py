@@ -230,7 +230,7 @@ def make_product(r: dict, url: str, existing_ids: set, allow_unlisted: bool = Fa
     display = None
     if not brand and allow_unlisted and r.get("brand"):
         from quality import kind_of_texts
-        if kind_of_texts([r.get("name", ""), url]) not in (None, "jewellery", "watch", "glasses"):
+        if kind_of_texts([r.get("name", ""), url] + ([r.get("crumbs", "")] if r.get("model") else [])) not in (None, "jewellery", "watch", "glasses"):
             brand = N.norm_brand(r["brand"])
             raw = re.sub(r"\s+", " ", str(r["brand"])).strip()
             display = raw if not raw.isupper() or len(raw) <= 4 else raw.title()
@@ -252,6 +252,8 @@ def make_product(r: dict, url: str, existing_ids: set, allow_unlisted: bool = Fa
         rest = re.sub(r"\s+", " ", re.sub(r"[|,(].*$", "", rest)).strip(" -")
         if 3 < len(rest) <= 60:
             name = rest[:1].upper() + rest[1:]
+    if r.get("model"):  # the shop names only the brand; its reader built the name from the item's kind and the shop's code
+        name = r["model"][:60]
     if len(name) < 2 or len(name) > 60:
         return None, "unclear model name"
     fam = family(brand, name, cat)

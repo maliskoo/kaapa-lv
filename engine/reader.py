@@ -114,7 +114,8 @@ SHOPS = {
     "armani":   dict(base="https://www.armani.com", sitemaps=["https://www.armani.com/en-lv/sitemap_index.xml"], render="static", all_pages=True,
                      product=r"^https://www\.armani\.com/en-lv/(?:ea7|emporio-armani|armani-exchange)/[^?#]+-cod-[A-Z0-9]+-[A-Z0-9]+-[A-Z0-9]+/$"),
     # Boozt: Latvian-language section only (robots.txt disallows /lv/en/); pages carry size barcodes and Bestseller style numbers
-    "boozt":    dict(base="https://www.boozt.com", sitemaps=["https://www.boozt.com/lv/lv/sitemap.xml"],
+    # Since 27 Dec one page per 45 s (it answered 429 after a few pages at the usual pace); stops for the run after two refusals.
+    "boozt":    dict(delay=45, base="https://www.boozt.com", sitemaps=["https://www.boozt.com/lv/lv/sitemap.xml"],
                      product=r"^https://www\.boozt\.com/lv/lv/[a-z0-9-]+/[a-z0-9-]+_\d+(?:/\d+)?$", render="auto"),
     "aio":      dict(base="https://aio.lv", sitemaps=["https://aio.lv/export/sitemap.xml"],
                      product=r"^https://aio\.lv/(lv/|en/|ru/)?product--[^?#]+$", render="static"),
@@ -123,7 +124,10 @@ SHOPS = {
     "sportland": dict(base="https://sportland.lv", sitemaps=["https://sportland.lv/media/sitemap_LV.xml"],
                       product=r"^https://sportland\.lv/product/[^?#]+$", render="browser"),
     # shops found automatically: sitemaps from robots.txt, any page with schema.org Product data counts
-    "eiropasapavi": dict(base="https://eiropasapavi.lv", sitemaps="robots", render="auto"),
+    # Eiropas Apavi: product name = brand only; type, colour, sizes, gender and the shop's code are in the page text. Mostly own and
+    # small shoe brands nobody else sells ("unlisted": they may be listed without a barcode), for shoppers looking for shoes and bags
+    "eiropasapavi": dict(base="https://eiropasapavi.lv", sitemaps="robots", render="static", all_pages=True, unlisted=True, rules=2,
+                         product=r"^https://eiropasapavi\.lv/products/[^/?#]+-p\d+$"),
     # Eapavi and Modivo publish no sitemap: product links are read from their category pages (?p=2, 3, ...),
     # skipping filtered addresses (":" "%" "cena") that robots.txt asks robots to avoid.
     "eapavi":    dict(base="https://eapavi.lv", sitemaps=[], listing=r"^/c/[a-z0-9/_-]+$", render="static",
@@ -141,8 +145,10 @@ SHOPS = {
                       product=r"^https://www\.weekend\.lv/[a-z0-9-]+-\d{5,}\.html$", render="static",
                       api="magento_gql", api_id=r"-(\d{5,})\.html$"),
     "footshop":  dict(base="https://www.footshop.eu", sitemaps="robots", render="auto", path="/en/", all_pages=True),
-    "zalando":  dict(base="https://www.zalando.lv", sitemaps=[], delay=9,
-                     search=["https://www.zalando.lv/apavi/?q={q}", "https://www.zalando.lv/apgerbs/?q={q}"],
+    # Zalando answered "too many requests" after ~32 pages at one page per 9 s; since 27 Dec one page per 45 s, and it still
+    # stops for the run after two such answers. Every page has all size barcodes, so women's brands to compare come first.
+    "zalando":  dict(base="https://www.zalando.lv", sitemaps=[], delay=45, refresh=0.35,
+                     search=["https://www.zalando.lv/apavi/?q={q}", "https://www.zalando.lv/apgerbs/?q={q}"], women=True,
                      product=r"^https://www\.zalando\.lv/[a-z0-9-]+-[a-z0-9]{9}-[a-z0-9]{3}\.html$", render="static"),
 }
 
@@ -161,6 +167,12 @@ SEARCH_Q = {"af1": "nike air force 1 07", "dunk": "nike dunk low retro", "am90":
             "nb9060": "new balance 9060", "chuck70h": "converse chuck 70", "oldskool": "vans old skool", "gel1130": "asics gel-1130",
             "l501": "levis 501 original", "l511": "levis 511 slim", "ck90": "calvin klein jeans 90s straight", "nup": "1996 retro nuptse",
             "colp": "columbia puffect", "club": "nike club hoodie", "chase": "carhartt chase hoodie", "tref": "adidas trefoil hoodie"}
+
+
+# women's clothing other shops here list a lot (barcodes on both sides); a few of these per run, in turn
+WOMEN_Q = [f"{b} {k}" for k in ("kleita", "jaka", "džinsi", "bikses", "džemperis", "zābaki") for b in
+           ("ralph lauren", "karl lagerfeld", "michael kors", "hugo", "boss", "liu jo", "guess", "tommy hilfiger", "calvin klein", "only", "vero moda", "vila")]
+WOMEN_Q_PER_RUN = 14
 
 
 # ----------------------------------------------------------------------------- polite HTTP
@@ -526,7 +538,30 @@ def _brand_shop(r, html, url):
     return r
 
 
+def _eiropas(r, html):
+    """Eiropas Apavi: "EA" + "Preču veids: Rokassomas" + "Kods: 66956804" -> name "EA Rokassomas 66956804"."""
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S)
+    t = re.sub(r"(?:\|\s*)+", "|", re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "|", t))))
+    def field(k):
+        m = re.search(rf"\|{k}: ?\|([^|]{{1,60}})\|", t)
+        return m.group(1).strip() if m else ""
+    kind, code, brand = field("Preču veids"), field("Kods"), field("Zīmols") or r["brand"] or r["name"]
+    if not kind or not code:
+        return None
+    path = re.search(r"\|Sākums\|/\|Veikals\|/\|((?:[^|]{2,40}\|/\|)*[^|]{2,40})\|", t)
+    crumbs = [c for c in (path.group(1).split("|") if path else []) if c != "/"]
+    r.update(name=f"{brand} {kind} {code}", model=f"{kind} {code}", brand=brand, mpn=code, color=field("Krāsa") or r["color"],
+             crumbs=" > ".join(crumbs + [{"sievietēm": "Sievietēm", "vīriešiem": "Vīriešiem"}.get(field("Dzimums"), field("Dzimums"))]).strip(" >"))
+    sz = re.search(r"\|Izmērs\|((?:\d{2}(?:[.,]5)? ?\|)+)", t)
+    if sz:
+        r["sizes"] = {z.strip().replace(",", "."): True for z in sz.group(1).split("|") if z.strip()}
+    return r
+
+
 def parse_page(html, url, cat="shoes"):
+    if isinstance(html, str) and "//eiropasapavi.lv/" in (url or ""):
+        r = _parse_page(html, url, cat)
+        return _eiropas(r, html) if r else r
     if isinstance(html, str) and "www.pinko.com/" in (url or ""):
         return _pinko(html, url)
     r = _parse_page(html, url, cat)
@@ -1088,6 +1123,20 @@ def discover(shop, cfg, polite, families, seen, targets=None):
             found.setdefault(u, [])
     if cfg.get("listing"):
         found.update({u: [] for u in listing_urls(shop, cfg, polite, pat, seen, targets) if u not in found})
+    if cfg.get("women"):  # the shop's own search, best pages only; another part of the list each run
+        turn = int(time.time() // 18000) * WOMEN_Q_PER_RUN % len(WOMEN_Q)
+        for q in (WOMEN_Q + WOMEN_Q)[turn:turn + WOMEN_Q_PER_RUN]:
+            tpl = cfg["search"][0 if q.endswith("zābaki") else 1]
+            html = polite.get(tpl.format(q=urllib.request.quote(q)))
+            if not isinstance(html, str):
+                continue
+            hits = [cfg["base"] + h if h.startswith("/") else h for h in
+                    re.findall(r'"((?:https://www\.zalando\.lv)?/[a-z0-9-]+-[a-z0-9]{9}-[a-z0-9]{3}\.html)', html)]
+            hits = [u for u in dict.fromkeys(hits) if u not in seen and u not in found and pat.match(u)]
+            log(shop, f"search {q!r}: {len(hits)} new products")
+            for u in hits[:20]:
+                found[u] = []
+        return found
     for tpl in cfg.get("search", []):
         for fam, q in SEARCH_Q.items():
             if fam not in families:
@@ -1136,6 +1185,8 @@ def run(shops, max_pages):
         cfg = SHOPS[shop]
         polite = Polite(shop, cfg)
         st = state.setdefault(shop, {"nomatch": {}})
+        if cfg.get("rules") and st.get("rules") != cfg["rules"]:  # the shop is read another way now: pages set aside earlier get a new chance
+            st["nomatch"], st["rules"] = {}, cfg["rules"]
         cutoff = (date.today() - timedelta(days=30)).isoformat()
         st["nomatch"] = {u: d for u, d in st["nomatch"].items() if d >= cutoff}
         s = dict(refreshed=0, new=0, gone=0, failed=0, discovered=0, blocked=False, robots_ok=polite.ok)
@@ -1272,7 +1323,7 @@ def run(shops, max_pages):
                     s["same_shop"] = s.get("same_shop", 0) + 1
                     p = None
                 if p is None:  # not on kaapa yet: becomes a new product if it can be described exactly
-                    np_, reason = make_product(r, u, set(), allow_unlisted=bool(r.get("gtins")))
+                    np_, reason = make_product(r, u, set(), allow_unlisted=bool(r.get("gtins")) or bool(cfg.get("unlisted")))
                     if np_ is None:
                         s["skipped"] = s.get("skipped", 0) + 1
                         if s["skipped"] <= 3:
@@ -1372,7 +1423,7 @@ def finish(pj, products, all_results, stats, state, state_path):
             o.update(match=tier, why=why)
             all_results[i] = ("new", q, o, r, row)
         elif len(products) < MAX_PRODUCTS:
-            p, why_not = make_product(r, o["url"], ids, allow_unlisted=bool(r.get("gtins")))
+            p, why_not = make_product(r, o["url"], ids, allow_unlisted=bool(r.get("gtins")) or bool(SHOPS.get(o["shop"], {}).get("unlisted")))
             if p is None:
                 print(f"[{o['shop']}] merge could not add {(r.get('name') or '')[:60]!r}: {why_not}")  # the shop job could describe it but the merge cannot (rules changed meanwhile): skip, never stop the merge
                 all_results[i] = ("skip", None, o, r, row)

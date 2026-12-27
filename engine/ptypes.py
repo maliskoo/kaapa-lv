@@ -75,7 +75,7 @@ GROUPS = [  # how the filter shows them
 ]
 
 
-BRAND_NOISE = re.compile(r"sportland|mysport|sports ?direct|sportsdirect|intersport|sportisimo|https?|www|\blv\b|\bcom\b|\beu\b|"
+BRAND_NOISE = re.compile(r"\btf s\b|\btfs\b|\btf's\b|sportland|mysport|sports ?direct|sportsdirect|intersport|sportisimo|https?|www|\blv\b|\bcom\b|\beu\b|"
                          r"tommy jeans|calvin klein jeans|ck jeans|levi s|jack jones|g star raw|jeans co|true religion")
 SHOE_SIGNAL = re.compile(r"apavi|shoes?\b|sneaker|trainers?\b|boots?\b|zabak|kedas|sandal|iesluc|clog|crocs|loafer|kurpes|slides?\b|"
                          r"mules?\b|sniker|espadril|balerin|mokasin|tupele|\b1460\b|\b1461\b|chelsea|обув|кроссов|schuh")
