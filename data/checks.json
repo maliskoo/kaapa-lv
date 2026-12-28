@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-27",
-"count": 1107,
+"updated": "2026-12-28",
+"count": 1198,
 "items": [
 {
 "id": "campb",
@@ -48,9 +48,24 @@
 "name": "New Balance Puszābaki Classics H754LLB Brūns"
 },
 {
+"id": "adidas-firebird-black",
+"why": "price gap 39.95 to 80.00",
+"name": "adidas Firebird"
+},
+{
 "id": "adidas-tensaur-i-blue",
 "why": "price gap 14.20 to 28.99",
 "name": "adidas Tensaur Sport 2.0 C"
+},
+{
+"id": "adidas-handball-spezial-beige",
+"why": "price gap 44.00 to 88.49",
+"name": "adidas Handball Spezial"
+},
+{
+"id": "adidas-predator-league-black",
+"why": "price gap 30.00 to 60.99",
+"name": "adidas Predator League Fold-Over TongueID1322 Melns"
 },
 {
 "id": "nike-court-borough-low-recraft-white-3",
@@ -93,11 +108,6 @@
 "name": "Nike Revolution 7 (TDV) fb7691 500 Zils"
 },
 {
-"id": "converse-chuck-taylor-all-star-hi-a20148c-melns-shoes-black",
-"why": "price gap 38.45 to 79.99",
-"name": "Converse Chuck Taylor All Star Hi A20148C Melns"
-},
-{
 "id": "converse-snikeri-chuck-taylor-all-star-elements-boot-a22245c",
 "why": "price gap 52.20 to 109.99",
 "name": "Converse Snīkeri Chuck Taylor All Star Elements Boot A22245C Bēšs"
@@ -124,8 +134,8 @@
 },
 {
 "id": "puma-karmen-ii-l-shoes-white",
-"why": "price gap 39.00 to 79.95",
-"name": "PUMA Karmen II L"
+"why": "price gap 37.50 to 79.95",
+"name": "PUMA Snīkeri Karmen II L 397456 02 Balts"
 },
 {
 "id": "jack-jones-pavasara-rudens-sporta-dylan-jacket-green",
@@ -803,6 +813,11 @@
 "name": "ECCO MX"
 },
 {
+"id": "guess-jostas-latona-travel-twhb92-11080-melns-apparel-black",
+"why": "price gap 69.99 to 149.00",
+"name": "GUESS Jostas Latona Travel twhb92 11080 Melns"
+},
+{
 "id": "nike-snikeri-air-force-1-gs-ct3839-700-bruns-shoes-brown",
 "why": "odd model name",
 "name": "Nike Snīkeri Air Force 1 (GS) ct3839 700 Brūns"
@@ -811,6 +826,11 @@
 "id": "nike-snikeri-air-force-1-lv8-1-gs-hq1907-001-melns-shoes-bla",
 "why": "odd model name",
 "name": "Nike Snīkeri Air Force 1 LV8 1 (GS) hq1907 001 Melns"
+},
+{
+"id": "michael-kors-augstpapezu-kurpes-michael-40f6hnmp1d-melns-sho",
+"why": "price gap 65.40 to 119.99",
+"name": "Michael Kors Alina Flex"
 },
 {
 "id": "salomon-xa-cepure-apparel-black",
@@ -841,6 +861,11 @@
 "id": "jdy-new-erica-winter-jacket-black",
 "why": "price gap 28.25 to 54.99",
 "name": "JDY New Erica Winter"
+},
+{
+"id": "jordan-flight-court-shoes-white",
+"why": "price gap 59.95 to 129.99",
+"name": "Jordan Flight Court"
 },
 {
 "id": "liu-jo-janice-shoes-black",
@@ -1018,6 +1043,21 @@
 "name": "Nine West Nine West Garās CEO_BR_NW_25081_W_AW26 (3 PACK) Melns"
 },
 {
+"id": "ralph-lauren-lauren-pidzama-iln12545-balts-regular-fit-appar",
+"why": "price gap 80.99 to 149.00",
+"name": "Ralph Lauren Lauren Pidžama Ar Šortiem"
+},
+{
+"id": "ralph-lauren-lauren-pidzama-iln11684-balts-apparel-white",
+"why": "price gap 61.99 to 119.00",
+"name": "Ralph Lauren Signature"
+},
+{
+"id": "guess-bralette-krusturis-belle-o97c02-kbbt0-sarkans-apparel-",
+"why": "price gap 17.99 to 32.90",
+"name": "GUESS Bralette Krūšturis Belle o97c02 kbbt0 Sarkans"
+},
+{
 "id": "kappa-garas-wb-as-kappa-008-w-aw26-3-pack-balts-apparel-whit",
 "why": "odd model name",
 "name": "Kappa Garās WB_AS_KAPPA_008_W_AW26 (3 -Pack) Balts"
@@ -1098,9 +1138,9 @@
 "name": "Converse Chuck Taylor All Star Classic m7650 W Balts"
 },
 {
-"id": "converse-chuck-taylor-all-star-dainty-ox-564982c-melns-shoes",
-"why": "price gap 20.90 to 41.99",
-"name": "Converse Chuck Taylor All Star Dainty Ox 564982C Melns"
+"id": "guess-jostas-latona-travel-twhb92-11080-bruns-apparel-brown",
+"why": "price gap 72.99 to 149.00",
+"name": "GUESS Jostas Latona Travel twhb92 11080 Brūns"
 },
 {
 "id": "guess-v2yq16-kb3p2-melns-regular-fit-hoodie-black",
@@ -1151,6 +1191,11 @@
 "id": "vero-moda-kleita-sage-apparel-black",
 "why": "price gap 14.90 to 31.19",
 "name": "VERO MODA Kleita Sage"
+},
+{
+"id": "guess-sporta-octavia-apparel-black",
+"why": "price gap 52.99 to 109.00",
+"name": "GUESS Sporta Octavia"
 },
 {
 "id": "vero-moda-curve-kleita-tippe-apparel-red",
@@ -1418,6 +1463,11 @@
 "name": "Liu Jo Sniega Jane 01 sa4051 px002 Brūns"
 },
 {
+"id": "guess-jodi-hwdg97-69220-gaisi-zila-apparel-blue",
+"why": "price gap 76.99 to 164.91",
+"name": "GUESS Jodi hwdg97 69220 Gaiši Zila"
+},
+{
 "id": "calvin-klein-underwear-pidzamas-000qs6799e-peleks-regular-fi",
 "why": "price gap 20.94 to 52.00",
 "name": "Calvin Klein Heritage"
@@ -1498,14 +1548,9 @@
 "name": "Clara Barson Īsi Clara Barson WYL3395-4 Melns"
 },
 {
-"id": "converse-uz-pirksta-a20651c-peleks-apparel-grey",
-"why": "price gap 38.32 to 79.99",
-"name": "Converse Uz Pirksta A20651C Pelēks"
-},
-{
-"id": "converse-uz-pirksta-a20650c-melns-apparel-black",
-"why": "price gap 40.72 to 84.99",
-"name": "Converse Uz Pirksta A20650C Melns"
+"id": "vagabond-shoemakers-vagabond-shoemakers-balerinas-hermine-57-2",
+"why": "price gap 50.99 to 100.00",
+"name": "Vagabond Shoemakers Vagabond Shoemakers Balerīnas Hermine 5733-140-11 Bēšs"
 },
 {
 "id": "nike-snikeri-manoa-ltr-gs-bq5372-700-bruns-shoes-brown",
@@ -1626,6 +1671,11 @@
 "id": "calvin-klein-zidainu-ne-staigasanai-v0a3-83200-1904-gaisi-be",
 "why": "odd model name",
 "name": "Calvin Klein Zīdaiņu (ne Staigāšanai) V0A3-83200-1904 Gaiši Bēša"
+},
+{
+"id": "guess-somina-vezzola-smart-hmevzl-p2223-bess-apparel-beige",
+"why": "price gap 41.99 to 79.90",
+"name": "GUESS Somiņa Vezzola Smart HMEVZL p2223 Bēšs"
 },
 {
 "id": "reebok-snikeri-ceo-lea-d680l-dz-bruns-shoes-brown",
@@ -2043,6 +2093,11 @@
 "name": "ONLY Blush Vidukļa Vidusdaļa Uzliesmojis Fit"
 },
 {
+"id": "guess-w5ra1s-d5m44-tumsi-zils-regular-fit-jeans-navy",
+"why": "price gap 46.99 to 89.90",
+"name": "GUESS w5ra1s d5m44 Tumši Zils Regular Fit"
+},
+{
 "id": "vero-moda-flash-10300174-zils-skinny-fit-jeans-blue",
 "why": "price gap 23.50 to 44.99",
 "name": "VERO MODA Džinsa Flash"
@@ -2078,6 +2133,11 @@
 "name": "VERO MODA Flash"
 },
 {
+"id": "guess-meridian-ii-hwsg69-74050-bruns-apparel-brown",
+"why": "price gap 69.99 to 129.00",
+"name": "GUESS Meridian II hwsg69 74050 Brūns"
+},
+{
 "id": "herskind-herskind-bleizers-5508519-g-balts-regular-fit-appar",
 "why": "odd model name",
 "name": "Herskind Herskind Bleizers 5508519(G) Balts Regular Fit"
@@ -2086,6 +2146,11 @@
 "id": "only-dzinsa-blush-apparel-blue",
 "why": "price gap 18.80 to 49.99",
 "name": "ONLY Blush Vidukļa Vidusdaļa Izdilis Fit"
+},
+{
+"id": "jack-jones-urban-edge-hoodie-white",
+"why": "price gap 20.00 to 44.95",
+"name": "Jack & Jones Vienkrāsains Kapuce"
 },
 {
 "id": "sprandi-sprandi-ceo-cp91-25819-ch-melns-apparel-black",
@@ -2436,71 +2501,6 @@
 "id": "only-onlelanor-apparel-white",
 "why": "price gap 13.96 to 49.99",
 "name": "ONLY Elanor Garā Kleita"
-},
-{
-"id": "only-onlgigi-apparel-grey",
-"why": "price gap 14.90 to 33.74",
-"name": "ONLY Gigi Īsa Kleita"
-},
-{
-"id": "only-onliris-apparel-blue-navy",
-"why": "price gap 15.96 to 39.99",
-"name": "ONLY Iris Īsa Kleita"
-},
-{
-"id": "only-onlminnie-apparel-navy",
-"why": "price gap 15.96 to 44.99",
-"name": "ONLY Minnie Īsa Kleita"
-},
-{
-"id": "only-onlmirelda-apparel-brown",
-"why": "price gap 15.96 to 45.99",
-"name": "ONLY Oinlmirelda Midi Kleita"
-},
-{
-"id": "only-onlmolly-apparel-brown",
-"why": "price gap 9.96 to 29.99",
-"name": "ONLY Molly"
-},
-{
-"id": "only-onlmolly-apparel-blue",
-"why": "price gap 9.56 to 23.99",
-"name": "ONLY Molly"
-},
-{
-"id": "only-onlpalima-apparel-white",
-"why": "price gap 17.52 to 44.99",
-"name": "ONLY Palima Midi Kleita"
-},
-{
-"id": "only-onlserina-apparel-blue",
-"why": "price gap 16.03 to 32.99",
-"name": "ONLY Serina Īsa Kleita"
-},
-{
-"id": "only-onlstacy-mikasi-apparel-red",
-"why": "price gap 20.93 to 49.99",
-"name": "ONLY Stacy Garā Kleita"
-},
-{
-"id": "only-onlzilla-adele-apparel-black",
-"why": "price gap 11.96 to 39.99",
-"name": "ONLY Zilla Midi Kleita"
-},
-{
-"id": "only-svarki-apparel-blue-2",
-"why": "price gap 15.92 to 49.99",
-"name": "ONLY Elvira Īsie Svārki"
-},
-{
-"id": "only-onltanya-apparel-blue",
-"why": "price gap 11.16 to 22.74",
-"name": "ONLY Tanya Īsa Kleita"
-},
-{
-"id": "only-onlalithea-apparel-white",
-"why": "price gap 15.96 to 29.99",
-"name": "ONLY Alithea Garie Svārki"
 }
 ]
 }
