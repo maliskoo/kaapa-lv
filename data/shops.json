@@ -957,6 +957,31 @@
     "expires": "",
     "terms": ""
    }
+  },
+  {
+   "id": "liberi",
+   "name": "Liberi",
+   "type": "web",
+   "url": "https://liberi.lv",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "liberi",
+   "note": "Latvijas apavu un āra apģērbu interneta veikals (ECCO, Didriksons, Nike, Lenne, Reima u.c.). Cenas nolasām no liberi.lv.",
+   "note_en": "Latvian online shop for shoes and outdoor clothing (ECCO, Didriksons, Nike, Lenne, Reima and more). Prices read from liberi.lv.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
   }
  ]
 }

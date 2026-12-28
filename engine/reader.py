@@ -126,6 +126,11 @@ SHOPS = {
     # shops found automatically: sitemaps from robots.txt, any page with schema.org Product data counts
     # Eiropas Apavi: product name = brand only; type, colour, sizes, gender and the shop's code are in the page text. Mostly own and
     # small shoe brands nobody else sells ("unlisted": they may be listed without a barcode), for shoppers looking for shoes and bags
+    # Liberi (liberi.lv, SIA Liberi): shoes and outdoor clothing (ECCO, Didriksons, Nike, Columbia, Lenne, Reima, Viking), many for
+    # children. No JSON-LD: brand, name and price in the page's analytics block and size buttons, maker's code as "Artikuls"
+    # ("822434-51052" = ECCO style + colour), colour and gender in the page text. ~1,400 products in one sitemap.
+    "liberi":   dict(base="https://liberi.lv", sitemaps=["https://liberi.lv/sitemap.xml"], render="static", all_pages=True,
+                     product=r"^https://liberi\.lv/[a-z0-9-]+-a-[0-9A-Za-z-]+/$"),
     "eiropasapavi": dict(base="https://eiropasapavi.lv", sitemaps="robots", render="static", all_pages=True, unlisted=True, rules=2,
                          product=r"^https://eiropasapavi\.lv/products/[^/?#]+-p\d+$"),
     # Eapavi and Modivo publish no sitemap: product links are read from their category pages (?p=2, 3, ...),
@@ -559,7 +564,51 @@ def _eiropas(r, html):
     return r
 
 
+def _liberi(html, url, cat="shoes"):
+    """Liberi: no schema.org data. Sizes are radio buttons with their own price and stock ("data-price="64.64&euro;" ...
+    data-in-stock="2""), the maker's code is "Artikuls: 1-006412-0000", the brand and name sit in the h1."""
+    if not isinstance(html, str):
+        return None
+    h1 = re.search(r'<h1[^>]*>\s*<span class="product-detail__brand">([^<]+)</span>([^<]+)</h1>', html)
+    code = re.search(r'Artikuls:\s*</span>\s*<span>([^<]{3,40})</span>', html)
+    if not h1 or not code:
+        return None
+    r = dict(name="", brand=unescape(h1.group(1)).strip(), price=None, currency="EUR", image="", gtin="", gtins=[], mpn=code.group(1).strip(),
+             color="", sizes={}, in_stock=None, crumbs="")
+    r["name"] = re.sub(r"\s+", " ", f"{r['brand']} {unescape(h1.group(2))}").strip()
+    prices, stock = [], []
+    for m in re.finditer(r'<input class="visually-hidden" type="radio" name="variation"([^>]*)>\s*<label[^>]*>(.*?)</label>', html, re.S):
+        attrs = m.group(1)
+        p = re.search(r'data-price="([\d.,]+)', attrs)
+        n = re.search(r'data-in-stock="(\d+)"', attrs)
+        if not p:
+            continue
+        price, avail = _num(p.group(1).replace(",", ".")), bool(n and int(n.group(1)) > 0)
+        if price:
+            prices.append(price)
+            stock.append(avail)
+        size = re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()
+        s = N.norm_size(size, cat) if size else None
+        if s:
+            r["sizes"][s] = avail or r["sizes"].get(s, False)
+    if not prices:
+        return None
+    instock = [p for p, s in zip(prices, stock) if s]
+    r["price"], r["in_stock"] = round(min(instock or prices), 2), bool(instock)
+    col = re.search(r'<td>\s*Krāsa\s*</td>\s*<td[^>]*>([^<]{2,40})</td>', html)
+    r["color"] = unescape(col.group(1)).strip() if col else ""
+    crumbs = [unescape(c).strip() for c in re.findall(r'itemprop="name"[^>]*>([^<]+)<', html)]
+    r["crumbs"] = " > ".join(c for c in crumbs if c not in ("Sākums", "Jaunumi"))[:300]
+    meta = {k.lower(): unescape(v) for k, v in META_RE.findall(html)}
+    meta.update({k.lower(): unescape(v) for v, k in META_RE2.findall(html)})
+    img = meta.get("og:image", "")
+    r["image"] = re.sub(r"^http://", "https://", img) if img.startswith("http") else ""
+    return r
+
+
 def parse_page(html, url, cat="shoes"):
+    if "//liberi.lv/" in (url or ""):
+        return _liberi(html, url, cat)
     if isinstance(html, str) and "//eiropasapavi.lv/" in (url or ""):
         r = _parse_page(html, url, cat)
         return _eiropas(r, html) if r else r

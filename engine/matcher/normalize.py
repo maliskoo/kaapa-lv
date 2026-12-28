@@ -64,7 +64,7 @@ COLOR_WORDS = {
     "beige":  ["beige", "sand", "khaki", "camel", "stone", "taupe", "tan", "bēšs", "bess", "bēša"],
     "brown":  ["brown", "braun", "brūns", "brūna", "chocolate", "cognac", "mocha"],
     "green":  ["green", "grün", "zaļš", "zaļa", "leaf", "olive", "oliv", "sage", "forest", "mint"],
-    "red":    ["red", "rot", "sarkans", "sarkana", "burgundy", "bordeaux", "wine", "cherry"],
+    "red":    ["red", "rot", "sarkans", "sarkana", "burgundy", "bordeaux", "bordo", "wine", "cherry"],
     "pink":   ["pink", "rosa", "rozā", "rose", "blush", "fuchsia"],
     "yellow": ["yellow", "gelb", "dzeltens", "mustard", "lemon"],
     "orange": ["orange", "oranžs", "rust", "terracotta"],
@@ -149,6 +149,12 @@ STYLE_PATTERNS = {
     "dickies": re.compile(r"\b(DK0A[0-9A-Z]{4,8})\b()"),
     # Geox: style D16LQA + material 00081 + colour C0013, written "D16LQA00081C0013" (Geox's own shop) or
     # "D16LQA 00081 C0013" / "D6811D 43 C9999" (Eapavi, Modivo: material without its leading zeros); see parse_style_code
+    # Codes whose second half is the colour, written "822434-51052" / "822434 51052" by the shops (Liberi, MySport, Weekend):
+    # ECCO style (6) + colour (5); Didriksons style 50xxxx (6) + colour (3); Lenne style (5) + colour (3). The colour half is
+    # required, so a bare style number never joins two colours.
+    "ecco": re.compile(r"\b(\d{6})[-\s]?(\d{5})\b"),
+    "didriksons": re.compile(r"\b(50\d{4})[-\s](\d{3})\b"),
+    "lenne": re.compile(r"\b(2\d{4})[-\s](\d{3})\b"),
     "geox": re.compile(r"\b([A-Z][0-9][0-9A-Z]{4}[0-9A-Z]{5})(C[0-9A-Z]{4})\b"),
 }
 # Bestseller brands share one 8-digit style number (12293763 is a Jack & Jones jumper in every shop); the colour is separate.
