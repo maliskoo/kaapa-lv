@@ -40,12 +40,11 @@ def test_unknown_shade_with_a_neighbouring_colour_is_not_proof():
     assert proof.split_unproven([c, b])[1] == 0  # black is black
 
 
-def test_disjoint_barcodes_and_ambiguous_names():
+def test_disjoint_barcodes_and_names_alone():
     p = prod("s", "Spezial", "white", [o("aboutyou", "Spezial", g=CASH), o("modivo", "adidas Spezial", g=BROWN)], brand="adidas", cat="shoes")
     assert proof.split_unproven([p])[1] == 1
     p = prod("w", "Tensaur", "navy", [o("weekend", "adidas Tensaur"), o("aboutyou", "Tensaur")], brand="adidas", cat="shoes")
-    q = prod("w2", "Tensaur Switch", "navy", [o("modivo", "adidas Tensaur Switch", g=BROWN)], brand="adidas", cat="shoes")
-    assert proof.split_unproven([p])[1] == 0 and proof.split_unproven([p, q])[1] == 1
+    assert proof.split_unproven([p])[1] == 1  # a name and a rough colour prove nothing
 
 
 def test_only_page_gives_the_shade_name():
@@ -56,3 +55,11 @@ def test_only_page_gives_the_shade_name():
 def test_a_kind_of_shoe_is_not_a_model_name():
     p = prod("t", "Puszābaki", "navy", [o("weekend", "Tamaris puszābaki", mpn="12505641-827"), o("aboutyou", "Tamaris Puszābaki")], brand="Tamaris", cat="shoes")
     assert proof.split_unproven([p])[1] == 1
+
+
+def test_first_page_gets_the_proof_that_confirms_it():
+    p = prod("w", "Tensaur", "navy", [o("weekend", "a", g=["1", "2"]), o("aboutyou", "b", g=["2"])], brand="adidas", cat="shoes")
+    p["offers"][0].update(match="N", why="Read from the shop's page")
+    p["offers"][1].update(match="A", why="Same barcode 2")
+    assert proof.split_unproven([p])[1] == 0
+    assert (p["offers"][0]["match"], p["offers"][0]["why"]) == ("A", "Same barcode 2")

@@ -145,9 +145,10 @@ SHOPS = {
                       product=r"^https://www\.weekend\.lv/[a-z0-9-]+-\d{5,}\.html$", render="static",
                       api="magento_gql", api_id=r"-(\d{5,})\.html$"),
     "footshop":  dict(base="https://www.footshop.eu", sitemaps="robots", render="auto", path="/en/", all_pages=True),
-    # Zalando answered "too many requests" after ~32 pages at one page per 9 s; since 27 Dec one page per 45 s, and it still
+    # Zalando answered "too many requests" after ~32 pages at one page per 9 s; since 27 Dec one page per 45 s (236 pages in a run,
+    # none refused), since 28 Dec per 30 s; it still
     # stops for the run after two such answers. Every page has all size barcodes, so women's brands to compare come first.
-    "zalando":  dict(base="https://www.zalando.lv", sitemaps=[], delay=45, refresh=0.35,
+    "zalando":  dict(base="https://www.zalando.lv", sitemaps=[], delay=30, refresh=0.35,
                      search=["https://www.zalando.lv/apavi/?q={q}", "https://www.zalando.lv/apgerbs/?q={q}"], women=True,
                      product=r"^https://www\.zalando\.lv/[a-z0-9-]+-[a-z0-9]{9}-[a-z0-9]{3}\.html$", render="static"),
 }

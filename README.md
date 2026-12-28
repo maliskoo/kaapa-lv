@@ -16,7 +16,7 @@ Everything here is free: GitHub Pages hosts the site and GitHub Actions updates 
 | `data/history.json` | Lowest price per product per day (price history). |
 | `engine/pipeline.py` | The daily job: feeds → matching → offers, history, RSS, sitemap, product pages. |
 | `engine/snapshot.py` | The real-price snapshot collected 13 Dec 2026 from zalando.lv and ballzy.eu. |
-| `engine/matcher/` | Matching engine (EAN → article number → photo → name + colour). |
+| `engine/matcher/` | Matching engine (EAN → article number → photo); `engine/proof.py` keeps only proven offers together. |
 | `.github/workflows/daily.yml` | Runs the pipeline every morning, plus a weekly link check. |
 | `p/`, `feed.xml`, `sitemap.xml` | Generated: shareable product pages, real-discount RSS, sitemap. |
 
@@ -72,4 +72,4 @@ python3 engine/pipeline.py --feed sportland=salidzini=/path/to/feed.xml
 ## Automatic catalogue
 Every product page the reader can describe exactly (followed brand, sneakers/jeans/jackets/hoodies, colour,
 price, photo) becomes a kaapa product (`engine/catalog.py`). Other shops' pages for the same model join it by
-barcode, article number, or name + colour. About 60% of each day's pages re-check known prices; the rest find new products.
+barcode or article number. About 60% of each day's pages re-check known prices; the rest find new products.

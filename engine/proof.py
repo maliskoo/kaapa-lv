@@ -1,14 +1,14 @@
 """Which offers of a product are proven to be the same item, and which only look alike.
 
 27 Dec 2026, reported by Oskars: "ONLY Poptrash beige" joined Weekend's FOSSIL trousers with ONLY's Pure Cashmere ones: the same
-style number and both roughly beige, but another colour. A style number plus a rough colour, or a model name plus a rough colour,
-proves the item only when the brand has ONE shade / ONE model that fits. So every pair of offers needs a tie:
+style number and both roughly beige, but another colour. A style number plus a rough colour proves
+the item only when the brand has ONE shade that fits; a model name plus a rough colour proves nothing (28 Dec: a Jordan jacket sat with an
+adidas hoodie, "Essentials", black). So every pair of offers needs a tie:
 
   1. a shared barcode, or
   2. the same full article number where that number includes the colour (Nike, adidas, PUMA ...), or
   3. the same style number and the same shade name ("PURECASHMERE"), or
-  4. the same style number and rough colour, when the catalogue knows only one shade of it, or
-  5. the same model name and rough colour, when no other model of the brand with that name and colour exists.
+  4. the same style number and rough colour, when the catalogue knows only one shade of it.
 
 Never tied: both shops list barcodes (3+ each) and share none; both show a maker's number and it differs; both name the shade and
 it differs. Offers that are not tied to the product's first offer become products of their own (nothing is lost, only not compared).
@@ -18,18 +18,6 @@ import re
 from matcher import normalize as N
 import quality as Q
 from catalog import article_code, slug
-
-# fit and cut words shops add to a model name; they do not make another model
-FIT = {"regular", "slim", "fit", "loose", "relaxed", "comfort", "straight", "skinny", "box", "oversize", "wide", "tapered", "regulara", "piemerotiba",
-       "brivs", "taisni", "piemerots", "piegulums", "cropped", "standard", "classic", "women", "men", "kids", "junior", "sievietem", "viriesiem"}
-
-# words that only say what kind of thing it is: "Tamaris puszābaki" (boots) names no model, so it proves nothing
-KIND = set("""apavi zabaki puszabaki kurpes kedas snikeri sandales laivinas iesluceines ieslucenes cibas balerinas mokasini augstpapezu papezu isie garie garas gara
-ziemas vasaras rudens pavasara starpsezonu sporta brivalaika briva brivaa laika ikdienas izejamas klasiskas kleita svarki mini midi maxi bikses auduma dzinsi dzinsa jaka
-metelis mets veste bleizers zakete krekls krekli kreklkleita bluze topins tops dzemperis dzemperi dzempersveteris kapuci kardigans sorti legingi kombinezons soma somina
-mugursoma maks josta cepure salle cimdi zekes peldkostims vela apaksvela pidzama jacket coat dress skirt pants trousers jeans shirt tshirt hoodie sweater bag boots shoes
-sneakers sandals ar un no the with and tumsi gaisi melns balts zils bruns pelceks peleks bess zals rozs sarkans black white blue grey beige brown green pink red navy""".split())
-
 
 def code_of(p, o, brand):
     """The maker's number this offer itself shows (About You shows none; its numbers are its own)."""
@@ -54,15 +42,6 @@ def shade_of(o, brand):
 def same_shade(a, b):
     """"LIGHTGREYMELANGE" and a cut "LIGHTGREYMEL" are one shade; the shop's code field is short."""
     return a == b or (min(len(a), len(b)) >= 6 and (a.startswith(b) or b.startswith(a)))
-
-
-def name_key(p):
-    t = {w for w in slug(p.get("name") or "").split("-") if len(w) > 1 and not re.fullmatch(r"\d{5,}|[a-z]?\d+[a-z]{0,3}\d{2,}", w)}
-    try:
-        from pipeline import GENERIC
-    except ImportError:
-        GENERIC = set()
-    return frozenset(w for w in t if w not in FIT and w not in GENERIC and w not in N.STOP and w not in KIND)
 
 
 def barcode_groups(lists):
@@ -91,17 +70,15 @@ def near(col):
 
 
 class Catalogue:
-    """What else the brand has, to know when a rough colour or a model name is ambiguous."""
+    """What else the brand has, to know when a rough colour is ambiguous."""
 
     def __init__(self, products):
-        shades, self.names, self.cols = {}, {}, {}
+        shades, self.cols = {}, {}
         for p in products:
             b, col = N.norm_brand(p.get("brand", "")), N.norm_color(p.get("color") or "")[0]
-            key, codes = name_key(p), set()
             for o in p["offers"]:
                 c = code_of(p, o, b)
                 if c:
-                    codes.add(c)
                     if b in N.STYLE_ONLY:
                         e = shades.setdefault((b, c, col), ([], set()))
                         self.cols.setdefault((b, c), set()).add(col)
@@ -109,10 +86,6 @@ class Catalogue:
                             e[0].append(o["gtins"])
                         if shade_of(o, b):
                             e[1].add(shade_of(o, b))
-            proof = codes or (len(p.get("eans") or []) >= 3)
-            if proof:
-                kind = Q.anchor_kind(p) if p["offers"] else None
-                self.names.setdefault((b, col), []).append((key, p["id"], codes, kind))
         self.several = {k for k, (g, s) in shades.items() if len(barcode_groups(g)) > 1 or self._names(s) > 1}
 
     @staticmethod
@@ -123,16 +96,8 @@ class Catalogue:
                 out.append(a)
         return len(out)
 
-    def other_model(self, p, brand, col):
-        """Another item of the brand, in this colour, whose name holds every word of this one ("Poptrash", black: seven of them)."""
-        key = name_key(p)
-        if not key:
-            return True
-        kind = Q.anchor_kind(p)
-        return any(i != p["id"] and k and key <= k and (kind is None or kd is None or kd == kind) for k, i, _, kd in self.names.get((brand, col), ()))
 
-
-def tied(p, a, b, cat, brand, col, ambiguous_name):
+def tied(p, a, b, cat, brand, col):
     ga, gb = set(a.get("gtins") or []), set(b.get("gtins") or [])
     if ga & gb:
         return True
@@ -157,7 +122,7 @@ def tied(p, a, b, cat, brand, col, ambiguous_name):
         if named and not N.norm_color(re.sub(r"(BLACK|WHITE|NAVY|BLUE|GREY|GRAY|BROWN|BEIGE|GREEN|RED|PINK|PURPLE|YELLOW|ORANGE)", r" \1 ", named))[0]:
             return not ((cat.cols.get((brand, ca), set()) & near(col)) - {col})
         return True
-    return not ambiguous_name
+    return False
 
 
 def contradicts(p, a, b, brand):
@@ -176,7 +141,26 @@ def may_merge(p, q, cat):
     """Two products with the same article number and rough colour: one item only if some pair of their offers is tied."""
     brand, col = N.norm_brand(p.get("brand", "")), N.norm_color(p.get("color") or "")[0]
     pairs = [(a, b) for a in p["offers"] for b in q["offers"]]
-    return any(tied(p, a, b, cat, brand, col, True) for a, b in pairs) and not any(contradicts(p, a, b, brand) for a, b in pairs)
+    return any(tied(p, a, b, cat, brand, col) for a, b in pairs) and not any(contradicts(p, a, b, brand) for a, b in pairs)
+
+
+def label(p):
+    """Say what proves each offer: the page a product started from has no proof of its own until another shop's page confirms it."""
+    brand, n = N.norm_brand(p.get("brand", "")), 0
+    for o in p["offers"]:
+        if o.get("match") != "N":
+            continue
+        others = [x for x in p["offers"] if x is not o]
+        eans = sorted({e for x in others for e in (x.get("gtins") or [])} & set(o.get("gtins") or []))
+        c = code_of(p, o, brand)
+        if eans:
+            o.update(match="A", why=f"Same barcode {eans[0]}")
+        elif c and any(code_of(p, x, brand) == c for x in others):
+            o.update(match="B", why=f"Article number {c} in the shop's data")
+        else:
+            continue
+        n += 1
+    return n
 
 
 def split_unproven(products):
@@ -187,7 +171,6 @@ def split_unproven(products):
         if len(os_) < 2:
             continue
         brand, col = N.norm_brand(p.get("brand", "")), N.norm_color(p.get("color") or "")[0]
-        amb = cat.other_model(p, brand, col)
         left, groups = list(os_), []
         while left:
             comp = [left.pop(0)]
@@ -199,7 +182,7 @@ def split_unproven(products):
                         if barcodes_only:
                             ok = any(set(x.get("gtins") or []) & set(y.get("gtins") or []) for x in comp)
                         else:
-                            ok = any(tied(p, x, y, cat, brand, col, amb) for x in comp) and not any(contradicts(p, x, y, brand) for x in comp)
+                            ok = any(tied(p, x, y, cat, brand, col) for x in comp) and not any(contradicts(p, x, y, brand) for x in comp)
                         if ok:
                             comp.append(y)
                             left = [z for z in left if z is not y]
@@ -224,4 +207,7 @@ def split_unproven(products):
                      image=g[0].get("image") or p.get("image"), offers=g, eans=sorted({e for o in g for e in (o.get("gtins") or [])}))
             new.append(q)
             n += 1
+    for p in products + new:
+        if len(p["offers"]) > 1:
+            label(p)
     return products + new, n, lost
