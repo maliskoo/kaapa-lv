@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-29",
-"count": 1128,
+"count": 1163,
 "items": [
 {
 "id": "saik",
@@ -793,6 +793,11 @@
 "name": "Nike Snīkeri Air Force 1 LV8 1 (GS) hq1907 001 Melns"
 },
 {
+"id": "love-moschino-saulesbrilles-mol104-s-208541-melns-apparel-bl",
+"why": "price gap 53.99 to 99.90",
+"name": "Love Moschino Saulesbrilles MOL104/S 208541 Melns"
+},
+{
 "id": "aldo-augstpapezu-kurpes-aldo-stessy-3-0-14119477-bruns-shoes",
 "why": "price gap 48.99 to 94.90",
 "name": "Aldo Aldo Augstpapēžu Kurpes Stessy 3.0 14119477 Brūns"
@@ -1006,6 +1011,11 @@
 "id": "kappa-garas-wb-as-kappa-008-w-aw26-3-pack-zils-apparel-blue",
 "why": "odd model name",
 "name": "Kappa Garās WB_AS_KAPPA_008_W_AW26 (3 -Pack) Zils"
+},
+{
+"id": "tommy-hilfiger-uw0uw04525-tumsi-zils-relaxed-fit-apparel-nav",
+"why": "price gap 18.99 to 39.90",
+"name": "Tommy Hilfiger UW0UW04525 Tumši Zils Relaxed Fit"
 },
 {
 "id": "vero-moda-bleizers-jesmilo-10279700-peleks-regular-fit-appar",
@@ -1463,14 +1473,19 @@
 "name": "GUESS Snīkeri flfdu2 sue12 Brūns"
 },
 {
-"id": "tamaris-trapper-stila-1-25230-41-melns-shoes-black",
-"why": "price gap 45.44 to 86.99",
-"name": "Tamaris Sienamie"
-},
-{
 "id": "clara-barson-clara-barson-balerinas-wyl3395-7-melns-shoes-bl",
 "why": "price gap 15.99 to 29.99",
 "name": "Clara Barson Īsi Clara Barson WYL3395-4 Melns"
+},
+{
+"id": "keen-seanik-h2-w-1030384-peleks-apparel-grey",
+"why": "price gap 51.99 to 94.95",
+"name": "KEEN Seanik h2 W 1030384 Pelēks"
+},
+{
+"id": "keen-astoria-west-1023594-melns-apparel-black",
+"why": "price gap 60.99 to 110.00",
+"name": "KEEN Astoria West 1023594 Melns"
 },
 {
 "id": "timberland-clog-tb0a2psb7541-gaisi-bruna-shoes-brown",
@@ -1543,9 +1558,14 @@
 "name": "adidas St"
 },
 {
+"id": "geox-puszabaki-d-graisy-d46xff-00022-c6738-peleks-shoes-grey",
+"why": "price gap 60.99 to 129.95",
+"name": "Geox Puszābaki D Graisy d46xff 00022 c6738 Pelēks"
+},
+{
 "id": "reebok-garas-r0258-ss24-3-pack-balts-apparel-white",
 "why": "odd model name",
-"name": "Reebok Garās R0258-SS24 (3-pack) Balts"
+"name": "Reebok Garās R0258-SS24 (3-pack) Melns"
 },
 {
 "id": "calvin-klein-trapper-stila-lugged-mid-tc-tu-lth-hm0hm02267-m",
@@ -1713,9 +1733,19 @@
 "name": "ONLY Zazima"
 },
 {
+"id": "juicy-couture-juicy-couture-sporta-yuka-jcbbj225803-melns-wi",
+"why": "price gap 43.99 to 99.90",
+"name": "Juicy Couture Juicy Couture"
+},
+{
 "id": "juicy-couture-juicy-couture-sporta-layla-jcsebj001-roza-flar",
 "why": "price gap 41.99 to 89.90",
 "name": "Juicy Couture Layla"
+},
+{
+"id": "guess-sporta-v2yb15-kb3p2-roza-regular-fit-apparel-pink",
+"why": "price gap 49.45 to 89.90",
+"name": "GUESS Britney"
 },
 {
 "id": "vero-moda-auduma-jesmilo-10287363-gaisi-besa-regular-fit-app",
@@ -2471,36 +2501,6 @@
 "id": "vero-moda-million-augsa-apparel-black",
 "why": "price gap 12.99 to 24.99",
 "name": "VERO MODA Blūze Million 10334613 Melns Regular Fit"
-},
-{
-"id": "vero-moda-delilah-gara-kleita-apparel-blue",
-"why": "price gap 50.99 to 99.99",
-"name": "VERO MODA Vasaras Kleita Delillah 10338846 Gaiši Zila Regular Fit"
-},
-{
-"id": "vero-moda-elisa-augsts-viduklis-garie-svarki-apparel-white",
-"why": "price gap 21.90 to 54.99",
-"name": "VERO MODA Elisa"
-},
-{
-"id": "topshop-tsmia-isa-kleita-apparel-brown",
-"why": "price gap 34.90 to 74.99",
-"name": "Topshop Mia"
-},
-{
-"id": "topshop-tsmarya-augstceltne-garie-svarki-apparel-yellow",
-"why": "price gap 30.00 to 54.90",
-"name": "Topshop Topshop Svārki"
-},
-{
-"id": "vero-moda-sabrina-gara-kleita-apparel-pink",
-"why": "price gap 45.99 to 99.99",
-"name": "VERO MODA Kokteiļkleita Sabrina 10343819 Daudzkrāsains Regular Fit"
-},
-{
-"id": "vero-moda-melisa-gara-kleita-apparel-pink",
-"why": "price gap 14.90 to 49.99",
-"name": "VERO MODA Melisa"
 }
 ]
 }
