@@ -1,0 +1,8 @@
+@import url(node_modules/@fontsource/unbounded/latin-800.css);@import url(node_modules/@fontsource/unbounded/latin-ext-800.css);
+@import url(node_modules/@fontsource/inter-tight/latin-600.css);@import url(node_modules/@fontsource/inter-tight/latin-ext-600.css);
+@import url(node_modules/@fontsource/inter-tight/latin-500.css);@import url(node_modules/@fontsource/inter-tight/latin-ext-500.css);
+*{box-sizing:border-box;margin:0}html,body{width:100%;height:100%;overflow:hidden}
+body{font:600 34px/1.35 "Inter Tight";font-variant-numeric:tabular-nums;position:relative}
+.d{font-family:Unbounded;font-weight:800;letter-spacing:-.035em;line-height:1.04}
+.logo{position:absolute;height:52px;width:auto}.dark{filter:brightness(0)}
+canvas{position:absolute;inset:0;width:100%!important;height:100%!important}

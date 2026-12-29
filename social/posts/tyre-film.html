@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../studio.css"><style>
+body{color:#1D1F22;background:#FFC814}.logo{left:72px;top:236px}
+#h{position:absolute;left:72px;right:60px;top:330px;font-size:104px}
+#rows{position:absolute;left:72px;right:72px;top:868px}.w{display:flex;justify-content:space-between;align-items:center;height:98px;padding:0 32px;font-size:42px;border-radius:16px}.w b{font:800 42px Unbounded;letter-spacing:-.03em}.w.on{background:#1D1F22;color:#fff}.w.on b{color:#FFC814}
+.name{position:absolute;left:72px;right:72px;top:790px;font-size:38px}
+#e{position:absolute;left:72px;right:60px;top:330px}#e .d{font-size:236px}#e p{font-size:52px;line-height:1.25;margin-top:20px;max-width:850px}#u{display:inline-block;margin-top:44px;background:#1D1F22;color:#fff;font:800 46px Unbounded;letter-spacing:-.03em;padding:26px 38px;border-radius:20px}
+#src{position:absolute;left:72px;right:72px;top:1486px;font-size:27px;font-weight:500}
+</style><img class="logo dark" src="../../logo-white.svg"><div id="h" class="d"></div><div class="name" id="nm"></div><div id="rows"></div><div id="e"><div class="d" id="big"></div><p id="ep"></p><span id="u">kaapa.lv/riepas</span></div><div id="src"></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+window.ready=false;import {THREE,stage,tyre,seg,out,io,lerp,back} from '../lib3d.js';
+const D=await(await fetch('../data/tyre.json')).json(),$=s=>document.querySelector(s),eur=v=>v.toFixed(2).replace('.',',')+' €';
+$('#h').innerHTML='Viena riepa.<br>'+D.word+' cenas.';$('#nm').textContent=D.name;$('#rows').innerHTML=D.rows.map(r=>`<div class="w"><span>${r[0]}</span><b>${eur(r[1])}</b></div>`).join('');$('#big').textContent=D.four;$('#ep').textContent='ir starpība par četrām vienādām ziemas riepām.';$('#src').textContent=D.src;
+const S=stage(0xFFC814,{shadow:.28});S.shadow(-Math.PI/2,-2.08,0);const T=await tyre(D.size);S.s.add(T);const W=[...document.querySelectorAll('.w')];
+window.seek=t=>{const x=seg(t,0,1.35),px=lerp(-7.2,0,1-Math.pow(1-x,2.4)),wob=t>1.35?Math.sin((t-1.35)*9)*Math.exp(-(t-1.35)*4)*.05:0;
+ const z1=io(seg(t,1.55,2.5)),z2=io(seg(t,3.15,3.9)),z3=io(seg(t,7.3,8.0));
+ T.position.x=px;T.rotation.z=-px/2+wob;
+ const y=-lerp(lerp(lerp(.5,2.02,z1),.15,z2),0,z3);
+ S.c.position.set(lerp(lerp(1.5,.25,z1),1.2,z2),lerp(lerp(1.0,1.6,z1),lerp(.4,1.2,z3),z2),lerp(lerp(17.5,8.6,z1),lerp(21,17.5,z3),z2));
+ const tx=0,ty=lerp(lerp(1.25,1.0,z1),lerp(-3.3,2.55,z3),z2);S.c.lookAt(tx,ty,0);
+ T.rotation.z+=lerp(0,-Math.PI*2,io(seg(t,3.1,4.6)))+lerp(0,-Math.PI*2,io(seg(t,7.2,8.6)));
+ $('#h').style.opacity=1-seg(t,1.5,1.8);$('#h').style.transform=`translateY(${-60*seg(t,1.5,1.8)}px)`;
+ $('.logo').style.opacity=1-z1+z3;
+ $('#nm').style.opacity=seg(t,3.6,3.9)*(1-seg(t,7.2,7.4));
+ W.forEach((w,i)=>{const a=seg(t,3.8+i*.3,4.15+i*.3);w.style.opacity=a*(1-seg(t,7.15,7.4));w.style.transform=`translateX(${(1-out(a))*180}px)`;w.classList.toggle('on',i===0&&t>5.95)});
+ const e=seg(t,7.75,8.2);$('#e').style.opacity=e;$('#big').style.transform=`scale(${.8+.2*back(e)})`;$('#big').style.transformOrigin='0 50%';$('#src').style.opacity=seg(t,3.8,4.2)*(1-seg(t,7.1,7.3));S.draw()};
+seek(0);window.ready=true</script>

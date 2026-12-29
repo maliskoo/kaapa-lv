@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../studio.css"><style>body{background:#F9B9A8}svg{position:absolute;inset:0}</style><svg width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script type="module">window.ready=false;import {person,CAST,bubble,picBubble,priceTxt,dressIcon,pricePhone,phone,LOGO,INK,seg,lerp,io,out,back,cl} from '../people.js';
+const V=document.querySelector('svg'),S=Math.sin,talk=(t,a,b)=>t>a&&t<b?Math.abs(S(t*17))*.8+.1:0,blink=t=>(t%2.7)<.12;
+const flags=t=>{let s='<path d="M-20 250Q270 380 540 330T1100 230" fill="none" stroke="'+INK+'" stroke-width="6"/>';const c=['#7B4BC4','#FFC93C','#2F7F79','#fff','#C8364A'];for(let i=0;i<9;i++){const x=30+i*128,y=[272,308,332,342,336,322,302,278,254][i];s+=`<path d="M${x-40} ${y}L${x+40} ${y-(i>4?12:-8)}L${x+2} ${y+92+S(t*2+i)*6}Z" fill="${c[i%5]}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`}return s};
+const room=t=>`<rect x="-400" y="-400" width="1900" height="2000" fill="#F9B9A8"/><rect x="-400" y="1430" width="1900" height="900" fill="#B8573F"/><path d="M-400 1430H1500" stroke="${INK}" stroke-width="7"/>${flags(t)}<g transform="translate(540 1560)"><ellipse cx="0" cy="0" rx="420" ry="62" fill="#A34A35"/></g>`;
+window.seek=t=>{let s='',cam='';
+ // timing: 0-1 Elza walks in, 1-3.6 shows dress, 3.8-5 Zane in, 5-7.6 Zane talks, 7.6-9.6 close-up, 9.6-12.6 grandma, 12.6-15 end card
+ const wi=out(seg(t,0,1)),ex=lerp(-220,330,wi),step=wi<1?S(t*15)*34:0;
+ const zi=out(seg(t,3.7,4.7)),zx=lerp(1300,770,zi),zs=zi>0&&zi<1?S(t*15)*34:0;
+ const shock=seg(t,4.5,4.75),sad=seg(t,6.9,7.2),zoom=io(seg(t,7.5,8))*(1-io(seg(t,9.5,9.9)));
+ const z=1+zoom*1.15,ox=lerp(540,330,zoom),oy=lerp(960,1010,zoom);
+ const twirl=t>1&&t<3.3?S((t-1)*5)*26:0,eye=(t>8.2&&t<8.35)||(t>8.6&&t<8.75);
+ s+=room(t);
+ const gi=back(seg(t,9.7,10.3));
+ s+=person({...CAST.elza,x:ex,y:1570,s:1.55,sway:twirl,bob:wi<1?-Math.abs(S(t*15))*10:(t<3.4?-Math.abs(S(t*5))*6:0),feet:[[-34+step,0],[34-step,0]],
+  face:sad?{mouth:t>9.9?'o':zoom>.3?(eye?'wavy':'sad'):'sad',brow:'sad',eyes:'wide',look:t>9.9?[0,1]:zoom>.5?[0,.4]:[1,0]}:shock?{mouth:'o',brow:'up',eyes:'wide',look:[1,.6]}:{mouth:'grin',brow:'up',look:zi>0?[1,0]:[0,0],blink:blink(t)},
+  armL:t<3.5?[-128,-250+S(t*5)*14]:[-84,-240],armR:t<3.5?[150,lerp(-240,-470,back(seg(t,1,1.4)))]:sad?[60,-250]:[96,-240],tilt:sad?-6:S(t*3)*3,
+  over:zoom>.4?`<path d="M58 -${62-seg(t,8,9.4)*46}q-13 22 0 30q13 -8 0 -30Z" fill="#8FD6F5" stroke="${INK}" stroke-width="5"/>`:''});
+ if(zi>0)s+=person({...CAST.zane,x:zx,y:1570,s:1.55,flip:1,bob:zi<1?-Math.abs(S(t*15))*10:0,feet:[[-34+zs,0],[34-zs,0]],face:t<5.1?{mouth:'o',brow:'up',eyes:'wide',look:[1,.6]}:{mouth:t>5.2?'grin':'smile',brow:'up',look:[1,0],blink:blink(t+1)},armR:t>5.1?[140,-400+S(t*6)*12]:[92,-236],tilt:S(t*2.4)*3,sway:zs*.4});
+ s=`<g transform="translate(540 960) scale(${z}) translate(${-ox} ${-oy})">${s}</g>`;
+ if(t<3.7)s+=picBubble(300,330,640,250,dressIcon(110,120,.95)+priceTxt('99,99 €',215,150,84),430,650,seg(t,1.3,1.65));
+ if(t>5&&t<7.5)s+=picBubble(220,330,640,250,dressIcon(110,120,.95)+priceTxt('45,99 €',215,150,84),740,660,seg(t,5.1,5.45));
+ if(gi>0&&t<13.2){s+=`<g transform="translate(0 ${(1-gi)*900})">`+person({...CAST.omite,x:440,y:2260,s:2.5,face:{mouth:'smile',brow:'up',look:[-.6,-.4],blink:blink(t)},armR:[132,-392+S(t*5)*6],holdR:pricePhone(['45,99','99,99'],.9,8),armL:[-96,-230],tilt:S(t*3)*3})+'</g>';}
+ const e=io(seg(t,12.4,12.9));if(e>0)s+=`<circle cx="700" cy="1500" r="${e*2100}" fill="#9E1B32"/><g opacity="${out(seg(t,12.75,13.1))}">${LOGO(290,890,126)}</g>`;
+ V.innerHTML=s};seek(+(new URLSearchParams(location.search).get('t')||2));window.ready=true</script>

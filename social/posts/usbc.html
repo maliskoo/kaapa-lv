@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../studio.css"><style>
+body{background:#0B1220;color:#EAF1FF}.logo{left:64px;top:62px}#n{position:absolute;right:64px;top:68px;font-size:28px;color:#8FA3C9}
+h1{position:absolute;left:60px;top:170px;font-size:104px}p{position:absolute;left:64px;right:80px;font-size:42px;line-height:1.35;color:#C3D0EA}svg{position:absolute;left:0;top:0}
+text{font-family:Unbounded;font-weight:800;letter-spacing:-.03em;fill:#EAF1FF}
+</style><img class="logo" src="../../logo-white.svg"><div id="n"></div><h1 class="d"></h1><p></p><svg width="1080" height="1350"></svg><script>
+const k=+new URLSearchParams(location.search).get('s')||0,B='#1F6BDB',
+plug=(x,y,s=1,c='#D5DAE3')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 150V420" stroke="#22304E" stroke-width="54" stroke-linecap="butt"/><rect x="-84" y="0" width="168" height="250" rx="26" fill="#1A2742"/><rect x="-62" y="-104" width="124" height="112" rx="20" fill="${c}"/><rect x="-46" y="-92" width="92" height="14" rx="7" fill="#7F8796"/><rect x="-26" y="100" width="52" height="8" rx="4" fill="#31436B"/></g>`,
+bar=(y,w,l,v,c)=>`<text x="64" y="${y-26}" font-size="36" style="font-family:'Inter Tight';font-weight:600;letter-spacing:0;fill:#8FA3C9">${l}</text><rect x="64" y="${y}" width="952" height="92" rx="10" fill="#131E35"/><rect x="64" y="${y}" width="${w}" height="92" rx="10" fill="${c}"/><text x="64" y="${y+186}" font-size="82">${v}</text>`;
+const S=[
+{h:'Visi USB-C.<br>Visi dažādi.',p:'Trīs vadi izskatās vienādi. Viens lādē tikai telefonu, otrs darbina monitoru. Kā atšķirt?',pt:430,g:plug(230,850,1.05)+plug(540,790,1.05)+plug(850,850,1.05)},
+{h:'Ātrums',p:'50 GB video: teorētiski 14 minūtes vai 10 sekundes.',pt:1130,g:bar(440,14,'Lēnākais USB-C vads (USB 2.0)','480 Mb/s','#F0A35E')+bar(790,952,'USB4 vads','40 000 Mb/s',B)},
+{h:'Jauda',p:'Telefonam pietiek ar jebkuru. Jaudīgam datoram meklē uzrakstu 100 W vai 240 W.',pt:1080,g:bar(440,238,'Parasts vads','60 W','#F0A35E')+bar(790,952,'Jaudīgākais vads','240 W',B)},
+{h:'Attēls',p:'Daudzi lādēšanas vadi attēlu uz monitoru nesūta vispār. Ja vajag ekrānu, meklē aprakstā vārdu „video”, DisplayPort vai Thunderbolt.',pt:980,g:`<rect x="150" y="400" width="780" height="450" rx="22" fill="#1A2742"/><rect x="174" y="424" width="732" height="402" rx="8" fill="#050912"/><path d="M470 850h140l22 70H448z" fill="#1A2742"/><text x="540" y="652" text-anchor="middle" font-size="58" style="fill:#5F7096">Nav signāla</text>`},
+{h:'Pirms pērc,<br>pārbaudi trīs:',p:'Tas pats vads dažādos veikalos maksā dažādi. kaapa.lv/elektronika',pt:1130,g:[['W','jauda: 60, 100 vai 240'],['Gb/s','ātrums: 0,48 līdz 80'],['Video','vai sūta attēlu']].map((r,i)=>`<text x="64" y="${560+i*190}" font-size="84" style="fill:#5B9BFF">${r[0]}</text><text x="440" y="${552+i*190}" font-size="42" style="font-family:'Inter Tight';font-weight:600;letter-spacing:0">${r[1]}</text>`).join('')}][k];
+document.querySelector('h1').innerHTML=S.h;const p=document.querySelector('p');p.innerHTML=S.p;p.style.top=S.pt+'px';document.querySelector('svg').innerHTML=S.g;n.textContent=k?`${k+1} no 5`:'Velc tālāk';</script>

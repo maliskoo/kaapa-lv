@@ -1,0 +1,41 @@
+# kaapa on Instagram and Facebook
+
+Rule from Oskars (29 Dec 2026): several good posts every day, unique, not monotonous, about all three sections, never slop.
+
+## Formats that work (he said so)
+1. **3D films without words** (posts/*-film.html, "what really happens inside"): one surprising physical fact, shown, never told. No voice, no captions, no music bed. Only sounds that belong to things in the picture.
+2. **Cartoons with the cast** (people.js): Elza, Zane, Mārtiņš and Omīte, who always already has the better price. Films: no words, the joke must read from faces, prices and objects. Still comics may use speech bubbles.
+3. Graphics and carousels: one idea, one strong picture.
+No two neighbours in the grid may share a background colour or a format.
+
+## Not slop: checks before anything is scheduled (posts, site, e-mail, reports)
+Text
+- No "ne X, bet Y" / "nevis X, bet Y" contrast sentences, no lists of exactly three, no line-by-line staccato, no question glued to the end with a pointing finger, no "Saglabā, noderēs", no "Pazīstami?".
+- At most one emoji in a caption, most captions none. Two or three hashtags. No em-dashes.
+- One to three plain sentences that a person would send to a friend, with something concrete in them (a price and its date, a place, a number with a source). If the caption could sit under another brand's post, rewrite it.
+- Every caption opens differently from the previous five. Read log.json first.
+- Latvian must sound spoken. When unsure of a phrase, use a simpler one.
+Picture and film
+- Real proportions, real materials, contact shadows, things have weight. Nothing floats, melts or glows without a reason. No gradient backgrounds as decoration, no glass cards, no sparkles, no stock faces, no photorealistic people.
+- Look at every film frame by frame (strip.sh) and at full size before it goes out: cut-off heads, text touching edges, objects passing through each other, dead time over 2 seconds.
+- Silent test: someone who sees it without sound or caption must be able to say what happened.
+- No AI voice. Sounds: foley.py (CC0/public-domain recordings from Wikimedia Commons and Kenney, plus own synthesis). Never fetch sounds from sites that ask scripts not to (bigsoundbank.com does).
+Account
+- Only own work. Never repost, never copy another creator's film, never a brand's photos.
+- Skip a slot rather than post filler. Never the paid Boost.
+- Facts need a source; prices need shop and date; drawn products are called drawn.
+
+Why: readers name these as AI signs (Wikipedia "Signs of AI writing": negative parallelism, rule of three, em-dashes; pointing-finger questions and emoji rows in feeds), and since 30 April 2026 Instagram stops recommending accounts that mainly post unoriginal photos, carousels or reels.
+
+## Tools here
+- `render.py` (one frame or a film from posts/*.html), `strip.sh` (key frames side by side), `film.sh NAME SECONDS OUT.mp4 COVERSECOND` (full film with scene sounds and a cover frame), `foley.py` + data/NAME-sound.json (sounds), `lib3d.js` (three.js stage, tyre), `people.js` (cast, picture bubbles, price phone), `caps.js`/`voice.py` (captions and Latvian voice: tried, Oskars does not want them).
+- First run in a new clone: `cd social && npm i && pip install playwright scipy numpy` and Chrome at /usr/bin/google-chrome. A 20 s 3D film takes about 10 minutes to render on 2 cores: preview with strip.sh first, render once.
+- Good examples: posts/slapjums-film.html (worn tyre on a wet bend), posts/galvina-film.html (finger on a hard disk), posts/kleita-film.html and posts/cilnes-film.html (wordless cartoons), posts/comic-riepas.html.
+
+## Scheduling (Oskars' Chrome, Meta Business Suite, page Kaapa + kaapa_latvia)
+Ids: asset_id=1425989053939196, business_id=1186694733898536. Copy finished files to the session's home folder for upload.
+- **Picture or carousel**: open /latest/composer?asset_id=..&business_id=.., wait 8 s, run meta.js, click "Add photo/video" (147,238), `find` "kaapa file input", `file_upload`. Then `ced().focus()`, type the caption, blur, click `input[aria-label="Set date and time"]`, `kf('input[placeholder="gggg.mm.dd"]',0)` + ctrl+a + type 2027.01.09 + Tab, `kf('input[role=spinbutton]',0)` type hour, `,1)` minutes; the same with index 1 and 2,3 for Instagram; screenshot; `sav(...)`. A window "Your post is scheduled" follows: "Maybe later", never "Boost".
+- **Film**: /latest/reels_composer?asset_id=..&business_id=.., meta.js, "Pievienot video" (356,282), upload, wait 9 s, caption box (540,528), "Tālāk" (1273,650) twice, "Ieplānot" (422,160), same date fields, "Ieplānot" (1266,650).
+- **Change a caption**: open the post in /latest/content_calendar, read its ID, then /latest/composer/?asset_id=..&business_id=..&business_content_id=ID&ref=biz_tools_scheduled_fb_posts_tab_edit_composer&context_ref=CONTENT_CALENDAR (works for Instagram ids too).
+- Facebook gives this page only a few links a month: no web address in captions, it can be in the picture. Instagram can be planned at most about four weeks ahead.
+- After scheduling add the item to log.json (date, format, topic, background colour, first words of the caption) and push with `[skip ci]`.

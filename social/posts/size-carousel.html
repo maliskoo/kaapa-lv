@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../studio.css"><style>
+body{background:var(--bg);color:var(--fg)}.logo{left:72px;top:72px;z-index:3}#n{position:absolute;right:72px;top:80px;font-size:30px;z-index:3}
+#x{position:absolute;left:72px;right:60px;top:180px;z-index:3}#x .d{font-size:var(--f,112px)}#x p{font-size:44px;line-height:1.3;margin-top:24px;max-width:860px;font-weight:600}
+</style><img class="logo" src="../../logo-white.svg"><div id="n"></div><div id="x"><div class="d"></div><p></p></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+window.ready=false;import {THREE,stage,tyre} from '../lib3d.js';const k=+new URLSearchParams(location.search).get('s')||0;
+const Y='#FFC814',I='#1D1F22',P=[
+ {bg:Y,fg:I,h:'Ko tava riepa cenšas pateikt?',p:'Četras norādes uz sāna, kas izšķir visu. Saglabā, noderēs!',rot:.0,c:[0,.9,15.5],l:[0,2.0]},
+ {bg:'#ffffff',fg:I,f:250,h:'205',p:'Platums milimetros, no malas līdz malai.',hl:[0,3],rot:-.52,c:[0,1.7,6.4],l:[0,2.05]},
+ {bg:Y,fg:I,f:250,h:'55',p:'Sāna augstums procentos no platuma. Mazāks skaitlis nozīmē zemāku profilu.',hl:[4,6],rot:-.26,c:[0,1.7,6.4],l:[0,2.15]},
+ {bg:'#ffffff',fg:I,f:250,h:'R16',p:'Diska izmērs collās. Tam jāsakrīt precīzi.',hl:[7,10],rot:.1,c:[0,1.7,6.4],l:[0,2.05]},
+ {bg:Y,fg:I,f:250,h:'91T',p:'91: līdz 615 kg uz riepu. T: līdz 190 km/h. Nedrīkst mazāk, nekā norādīts auto dokumentos.',hl:[11,14],rot:.5,c:[0,1.7,6.4],l:[0,2.25]},
+ {bg:I,fg:'#fff',h:'Zini izmēru? Salīdzini cenas.',p:'kaapa.lv/riepas: 50 000 riepu sešos Latvijas veikalos.',rot:.0,c:[2.6,.6,15.5],l:[0,2.0],env:1}][k];
+document.body.style.cssText=`--bg:${P.bg};--fg:${P.fg};--f:${P.f||104}px`;if(P.bg!==I)document.querySelector('.logo').classList.add('dark');
+document.querySelector('.d').textContent=P.h;document.querySelector('p').textContent=P.p;n.textContent=k?`${k+1} no 6`:'Velc tālāk';
+const S=stage(P.bg,{shadow:P.bg===I?.5:.2,env:P.env||.6});S.shadow(-Math.PI/2,-2.08,0);const T=await tyre(undefined,undefined,P.hl);T.rotation.z=P.rot;S.s.add(T);S.c.position.set(...P.c);S.c.lookAt(P.l[0],P.l[1],0);S.draw();window.ready=true</script>

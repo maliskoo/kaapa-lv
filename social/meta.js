@@ -1,0 +1,7 @@
+// Pasted into the Meta Business Suite composer (javascript_tool) before a post is filled in. Never touches the paid "Boost".
+window.__oc=window.__oc||HTMLInputElement.prototype.click;
+HTMLInputElement.prototype.click=function(){if(this.type==='file'){this.id='kaapa-file';this.setAttribute('aria-label','kaapa file input');this.style.cssText='position:fixed;left:0;top:0;z-index:99999;display:block;opacity:1;width:200px;height:30px';if(!this.isConnected)document.body.append(this);return}return window.__oc.call(this)};
+window.kf=(sel,n)=>{const e=[...document.querySelectorAll(sel)][n];e.focus();e.select&&e.select();return 1}; // focus, then real typing
+window.ced=()=>[...document.querySelectorAll('div[contenteditable=true]')].filter(e=>e.getBoundingClientRect().width>200).at(-1); // caption box
+// save only when caption start, date text ("5. Janvāris") and times ("18:0:18:0", one pair per network) are right
+window.sav=(s,d,h)=>{const T=()=>[...document.querySelectorAll('input[role=spinbutton]')].map(e=>e.getAttribute('aria-valuenow')).join(':'),D=()=>[...document.querySelectorAll('input[placeholder="gggg.mm.dd"]')].map(e=>e.value).join('/');const ok=ced().innerText.startsWith(s)&&D().split('/').every(x=>x.includes(d))&&T()===h;if(ok)[...document.querySelectorAll('div[role=button]')].filter(b=>b.innerText.trim()==='Schedule').at(-1).click();return ok+' '+D()+' '+T()+' '+ced().innerText.slice(0,70)};
