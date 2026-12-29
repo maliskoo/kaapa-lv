@@ -12,6 +12,14 @@ for t in TARGETS:
     if not P.ok:
         continue
     print("crawl-delay:", P.delay, "| robots sitemaps:", (P.rp.site_maps() or [])[:12])
+    if t.get("only"):  # just these pages, kept whole
+        os.makedirs("samples", exist_ok=True)
+        for i, u in enumerate(t["only"]):
+            h = P.get(u)
+            print("  PAGE", i, u, "allowed" if P.allowed(u) else "NOT ALLOWED", len(h) if isinstance(h, str) else h)
+            if isinstance(h, str):
+                open(f"samples/{t['save']}-{i}.html", "w").write(f"<!-- {u} -->\n" + h)
+        continue
     maps = [m if m.startswith("http") else base + m for m in t.get("sitemaps", [])] or (P.rp.site_maps() or [])[:6]
     pages, seen = [], set()
     while maps and len(seen) < 10 and P.blocks < 2:
