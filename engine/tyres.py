@@ -24,7 +24,7 @@ OLD_YEARS = 3    # a tyre made this many calendar years ago or earlier is "old s
 TSHOPS = {
     "autoriepas": dict(name="Autoriepas.lv", base="https://autoriepas.lv"),
     "mmkriepas": dict(name="MMK Riepas", base="https://mmkriepas.lv"),
-    "amiriepas": dict(name="AMI Riepas", base="https://amiriepas.lv"),
+    "amiriepas": dict(name="AMI Riepas", base="https://amiriepas.lv", delay=10),   # 429 after 11 pages at 2 s: one page per 10 s, over two nights
     "riepucentrs": dict(name="Rīgas Riepu Centrs", base="https://www.rigasriepucentrs.lv"),
     "riepugaraza": dict(name="Riepu Garāža", base="https://www.riepugaraza.lv"),   # robots.txt: no ?page= lists, only the sitemap
     "riepubode": dict(name="Riepu Bode", base="https://riepubode.lv"),             # robots.txt asks for 5 s between pages
@@ -41,9 +41,11 @@ DOT = re.compile(r"\bDOT[\s:.-]*((?:19|20)\d{2}|\d{2})\b|\[((?:19|20)\d{2})(?:-(
 STUD = re.compile(r"\bar radz[eē]m\b|\bstudded\b|\bradžota?s?\b|\bspikes?\b|\bw/?studs\b|\bшип", re.I)
 NOSTUD = re.compile(r"m[iī]kstais|radžojam|radzojam|studd?able|friction|bez radz|nordic compound", re.I)
 RUNFLAT = re.compile(r"\brun[\s-]?flat\b|\brft\b|\brof\b|\bssr\b|\bzpt?\b|\bemt\b|\bdsst\b|\bhrs\b|\brsc\b|\bxrp\b", re.I)
-USED = re.compile(r"\blietot|\bused\b|\bdemo\b|atjaunot|\bretread|б/?у", re.I)
+USED = re.compile(r"tikai piekab|\blietot|\bused\b|\bdemo\b|atjaunot|\bretread|б/?у", re.I)
 MARKS = {"ao", "aoe", "ao1", "mo", "moe", "mo1", "mos", "n0", "n1", "n2", "n3", "n4", "n5", "nf0", "nd0", "na0", "na5", "jlr", "ro1", "ro2", "goe", "mgt",
-         "t0", "t1", "t2", "vol", "volvo", "acoustic", "poe"}
+         "t0", "t1", "t2", "vol", "volvo", "acoustic", "poe", "por", "nc0", "ne0", "v0", "r0", "l1", "mo1a", "ncs", "pncs", "seal", "inside"}
+TAIL_MARKS = MARKS | {"j", "l", "b", "k1", "lr"}   # single letters count only after the load and speed index
+SAME_MARK = {"mos": "mos", "volvo": "vol", "pncs": "ncs", "inside": "seal"}
 NOISE = re.compile(r"\b(?:xl|rf|reinf(?:orced)?|extra load|3pmsf|m\s*[+&]\s*s|fr|fp|mfs|rfp|rp|rpb|sfp|tl|tubeless|bsw|bl|zr|evc?|eu|"
                    r"\d{1,2}\s?pr|dot|new|jauna|riepas?|vasaras|ziemas|vissezonas|lrr|ohl?|owl|rwl|rbl|wsw)\b", re.I)
 
@@ -161,8 +163,8 @@ def tyre(title, brand="", model="", tail="", **extra):
     rf = extra.pop("rf", None)
     if rf is None:
         rf = True if RUNFLAT.search(text) else False
-    toks = re.findall(r"[a-z0-9]+", plain(marks_text))
-    mk = {t for t in toks if t in MARKS} | {t for t in re.findall(r"[a-z0-9]+", plain(raw))[1:] if t in MARKS}
+    toks = re.findall(r"[a-z0-9]+", re.sub(r"\([^)]*\)", " ", plain(marks_text).replace("mo-s", "mos")))
+    mk = {t for t in toks if t in (TAIL_MARKS if after else MARKS)} | {t for t in re.findall(r"[a-z0-9]+", plain(raw))[1:] if t in MARKS}
     if re.search(r"(?:^|\s)\(?\*\)?(?:\s|$)", marks_text):
         mk.add("star")
     m = clean_model(raw, brand)
@@ -176,7 +178,7 @@ def tyre(title, brand="", model="", tail="", **extra):
     if rf is not None:
         r["rf"] = int(rf)
     if mk:
-        r["mk"] = " ".join(sorted("mo1" if x == "mos" else "vol" if x == "volvo" else x for x in mk))
+        r["mk"] = " ".join(sorted({SAME_MARK.get(x, x) for x in mk}))
     r.update({k: v for k, v in extra.items() if v not in (None, "")})
     return r
 
@@ -344,7 +346,7 @@ def parse_mmkriepas(page):
         if s == "z" and alt and "vissezon" in plain(alt.group(1)):
             s = "a"
         par = re.findall(r">\s*([A-G]|\d{2}|-)\s*<", li.partition('product-card-parameters">')[2][:900].split("MMK_DYNAMIC")[0])
-        r = tyre(title, s=s, stud=True if "radz" in cat else None, u=x["productlink"], p=round(float(x["price"]), 2), q=x.get("stocklevel"),
+        r = tyre(title, s=s, stud="radz" in cat or bool(STUD.search(title)), u=x["productlink"], p=round(float(x["price"]), 2), q=x.get("stocklevel"),
                  e=lab(*par[:3]) if len(par) >= 3 else None, i=im.group(1) if im else None, t=title)
         if r:
             out.append(r)
@@ -462,13 +464,18 @@ LISTS = {
 }
 
 
-def walk(polite, start, fmt, parse, rows):
-    """All pages of one list. True when the end was reached."""
-    n, last, empty, raw = 1, 1, 0, 0
+def walk(polite, start, fmt, parse, rows, at=None):
+    """All pages of one list. True when the end was reached. at: {"page": n} remembers where a long list was left."""
+    n, last, empty, raw = (at or {}).get("page", 1), 1, 0, 0
+    last = n
     while n <= last:
+        if at is not None:
+            at["page"] = n
         if polite.blocks >= 2 or polite.out_of_time():
             return False
         page = polite.get(start + (fmt.format(n) if n > 1 else ""))
+        if isinstance(page, dict) and n > 1:
+            break                  # past the last page
         if not isinstance(page, str):
             raw += 1
             if raw > 5:
@@ -483,11 +490,13 @@ def walk(polite, start, fmt, parse, rows):
         for r in got:
             rows.setdefault(r["u"], r)
         empty = 0 if new else empty + 1
-        if empty >= 12:            # the shop keeps answering the same page (or only used tyres) from here on
+        if empty >= 12 and polite.shop == "riepucentrs":            # the shop keeps answering the same page (or only used tyres) from here on
             R.log(polite.shop, f"{start}: nothing new for 12 pages at {n} of {last}")
             if len(rows) > 200:
                 return True
         n += 1
+    if at is not None:
+        at["page"] = 1
     return True
 
 
@@ -497,7 +506,12 @@ def read(shop, out):
     state = load_state().get(shop, {})
     if polite.ok and shop in LISTS:
         starts, fmt, parse = LISTS[shop]
-        full = all([walk(polite, s, fmt, parse, rows) for s in starts])
+        if shop == "amiriepas":    # about 2,400 slow pages: goes on where the last run stopped, so its list is merged, not replaced
+            at = dict(state.get("at") or {"page": 1})
+            walk(polite, starts[0], fmt, parse, rows, at)
+            note["at"] = at
+        else:
+            full = all([walk(polite, s, fmt, parse, rows) for s in starts])
     elif polite.ok and shop == "riepubode":   # one list per size, the sizes other shops list most first; sizes left over come first next time
         want = Counter()
         for r in load_rows():
@@ -658,7 +672,7 @@ def build(rows, day=TODAY):
         for x in {o["k"] for o in offers}:
             pairs[x] += ns > 1
         e = Counter(r["e"] for r in g if r.get("e"))
-        im = next((r["i"] for k in ("riepubode", "mmkriepas", "amiriepas", "riepugaraza", "autoriepas", "riepucentrs") for r in g if r["k"] == k and r.get("i") and "no-image" not in r["i"]), "")
+        im = next((r["i"] for k in ("riepubode", "autoriepas", "amiriepas", "riepugaraza", "riepucentrs", "mmkriepas") for r in g if r["k"] == k and r.get("i") and "no-image" not in r["i"]), "")
         t = dict(id=i, b=a["b"], m=name, li=li, si=a["si"], s=s, f=flag, k=a.get("mk", ""), e=e.most_common(1)[0][0] if e else "", i=im, h=h[-60:],
                  o=[[shops.index(o["k"]), o["p"], o["u"], o.get("q") or 0, o.get("y") or 0, o["t"] if o["t"] != name else ""] for o in offers])
         sizes[(a["w"], a["h"], a["d"])].append({k: v for k, v in t.items() if v != ""})

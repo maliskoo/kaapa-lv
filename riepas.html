@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="theme-color" content="#FFC814"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riepu cenas Latvijas veikalos: salīdzini to pašu riepu | kaapa</title>
+<meta name="description" content="Izvēlies riepas izmēru un salīdzini cenas Latvijas riepu veikalos. Tas pats zīmols, modelis, izmērs, slodzes un ātruma indekss, lētākā cena pirmā.">
+<link rel="canonical" href="https://kaapa.lv/riepas.html"><meta property="og:title" content="Riepu cenas Latvijas veikalos | kaapa"><meta property="og:image" content="https://kaapa.lv/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sign:#FFC814;--sign2:#F2B600;--ink:#1D1F22;--rub:#2B2E33;--mute:#5E646C;--line:#DADDE1;--road:#F3F4F5;--ok:#12703F}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit}button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+/* header: a road sign */
+.top{background:var(--sign);position:relative;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px}
+.bar img{height:30px;width:auto;display:block;filter:brightness(0)}
+.bar nav{display:flex;gap:20px;font-weight:600;font-size:15px}.bar nav a{text-decoration:none;padding:8px 0}.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:34px;min-height:500px}
+.say{padding-bottom:44px;position:relative;z-index:1}
+h1{font:800 clamp(34px,5.2vw,64px)/1.02 Unbounded,sans-serif;letter-spacing:-.035em;margin:18px 0 0}
+.say>p{font-size:18px;margin:14px 0 26px;max-width:40ch}
+.secsw{display:inline-flex;background:rgba(29,31,34,.1);border-radius:999px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.secsw a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px}.secsw a[aria-current]{background:var(--ink);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ink);border:3px solid var(--ink);border-radius:14px;overflow:hidden;max-width:470px}
+.pick label{background:#fff;padding:10px 14px 8px;display:block;cursor:pointer;transition:background .2s}
+.pick label:focus-within,.pick label:hover{background:#FFF1C2}
+.pick span{display:block;font-size:13px;color:var(--mute)}
+.pick select{appearance:none;-webkit-appearance:none;border:0;background:none;width:100%;font:800 clamp(20px,2.6vw,28px)/1.25 Unbounded,sans-serif;letter-spacing:-.02em;padding:0;cursor:pointer;outline:0}
+.pick label:focus-within{box-shadow:inset 0 -4px 0 var(--ink)}
+.means{min-height:3em;margin:12px 0 0;font-size:15px;max-width:44ch}
+.pop{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-weight:600;font-size:15px}.pop button{border:0;background:none;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.tyre{align-self:end;justify-self:end;width:min(640px,54vw);margin:0 -90px -230px 0;aspect-ratio:1}
+.tyre svg{width:100%;height:100%;display:block;overflow:visible}
+#spin{transform-origin:400px 400px;transition:transform .9s cubic-bezier(.3,.9,.25,1)}
+#spin text{font:800 47px Unbounded,sans-serif;fill:#8B9097;letter-spacing:1px;transition:fill .3s}
+#spin text .on{fill:#fff}#spin tspan{transition:fill .3s}
+/* results */
+.tools{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:22px 0 14px;border-bottom:3px solid var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:4px 18px}.seg button{border:0;background:none;padding:8px 0;font-weight:600;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent}
+.seg button[aria-pressed=true]{color:var(--ink);border-color:var(--sign2)}.seg small{font-weight:400}
+.tools .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.tools select{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 12px;max-width:220px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+h2{font:800 clamp(20px,2.6vw,30px)/1.15 Unbounded,sans-serif;letter-spacing:-.025em;margin:34px 0 4px}
+.sum{color:var(--mute);margin:0 0 4px}
+.t{border-bottom:1px solid var(--line)}
+.t>button{display:grid;grid-template-columns:84px minmax(0,1fr) 210px 170px 24px;gap:18px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:12px 0;cursor:pointer}
+.t>button:hover b.n{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.pic{width:84px;height:84px;display:grid;place-items:center}.pic img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.pic svg{width:56px;height:56px;color:#A8ADB4}
+b.n{display:block;font-size:17px;line-height:1.3}
+.ix{display:block;font-size:14px;color:var(--mute);margin-top:2px}.ix strong{color:var(--ink);font-weight:600}
+.eu{display:flex;gap:14px;font-size:14px;color:var(--mute)}.eu span{display:grid;gap:1px}.eu i{font-style:normal;font-weight:700;font-size:16px;color:var(--ink)}
+.pr{text-align:right}.pr em{display:block;font:800 21px/1.15 Unbounded,sans-serif;font-style:normal;letter-spacing:-.02em}.pr small{font-size:14px;color:var(--mute)}.pr small.s{color:var(--ok);font-weight:600}
+.ch{width:12px;height:12px;border-right:2.5px solid;border-bottom:2.5px solid;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s;justify-self:center}
+.t[data-open] .ch{transform:rotate(-135deg) translate(-3px,-3px)}
+.more{padding:2px 0 26px 102px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px 48px}
+.more ol{list-style:none;margin:0;padding:0}
+.of{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 16px;align-items:center;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line)}
+.of b{font-weight:600}.of small{grid-column:1;color:var(--mute);font-size:14px}.of em{font:800 17px/1 Unbounded,sans-serif;font-style:normal;grid-row:1/span 2;grid-column:2}
+.of u{grid-row:1/span 2;grid-column:3;text-decoration:none;font-weight:700;font-size:14px;border-radius:8px;padding:9px 13px;border:1.5px solid var(--ink)}
+.of:hover u,li:first-child .of u{background:var(--ink);color:#fff}.of.old em{color:var(--mute)}
+.more h3{font-size:15px;margin:6px 0 4px}.more p{margin:0 0 10px;font-size:14.5px;color:var(--mute)}
+.pc{display:grid;grid-template-columns:auto 1fr;column-gap:8px}.pc svg{width:100%;height:90px;overflow:visible;display:block}.py{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--mute);line-height:1;text-align:right}
+.px{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:8px}
+.btn{display:block;margin:26px auto 0;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;padding:14px 24px;cursor:pointer}
+.none{padding:46px 0;max-width:52ch}.none b{display:block;font-size:20px;margin-bottom:4px}
+.how{background:var(--road);margin-top:64px;padding:44px 0 50px}.how .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 60px;margin-top:20px}.how h3{margin:0 0 4px;font-size:17px}.how p{margin:0;max-width:58ch}
+.shops{columns:2;column-gap:60px;list-style:none;margin:16px 0 0;padding:0}.shops li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid}.shops span{color:var(--mute);font-size:14.5px}
+footer{background:var(--sign);padding:44px 0 34px}footer img{width:min(420px,70vw);height:auto;filter:brightness(0);display:block}footer div div{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-weight:600}footer small{display:block;margin-top:18px;max-width:70ch}
+@media(max-width:860px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:20px}.say{padding-bottom:0}.tyre{width:118vw;max-width:640px;margin:14px -30vw -66vw auto;justify-self:center;margin-inline:-12vw}
+ .bar nav a:not(:first-child){display:none}
+ .t>button{grid-template-columns:58px minmax(0,1fr) auto;gap:4px 12px}.pic{width:58px;height:58px;grid-row:1/span 2}.eu{grid-column:2;grid-row:2;gap:12px}.eu span{display:block}.eu i{font-size:14px}.pr{grid-column:3;grid-row:1/span 2}.pr em{font-size:18px}.ch{display:none}
+ .more{grid-template-columns:1fr;padding-left:0}.tools .r{margin-left:0}.how .g{grid-template-columns:1fr}.shops{columns:1}
+}
+@media(prefers-reduced-motion:reduce){#spin,.ch{transition:none}}
+</style></head>
+<body data-nochips="1">
+<header class="top"><div class="wrap">
+<div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="about.html">Par kaapa</a><a href="#ka">Kā salīdzinām</a></nav></div>
+<div class="hero"><div class="say">
+<div class="secsw" role="navigation" aria-label="Sadaļa"><a href="./">Apģērbi un apavi</a><a href="elektronika.html">Elektronika</a><a href="riepas.html" aria-current="page">Riepas</a></div>
+<h1>Kāds izmērs uz tavas riepas?</h1>
+<p>Ievadi to šeit, un parādīsim, kurā Latvijas veikalā tā pati riepa maksā vismazāk.</p>
+<div class="pick" id="pick"><label data-p="w"><span>Platums</span><select id="w" aria-label="Riepas platums"></select></label><label data-p="h"><span>Profils</span><select id="h" aria-label="Riepas profils"></select></label><label data-p="d"><span>Disks</span><select id="d" aria-label="Diska izmērs"></select></label></div>
+<p class="means" id="means" aria-live="polite"></p>
+<div class="pop" id="pop" aria-label="Biežākie izmēri"></div>
+</div>
+<div class="tyre" aria-hidden="true"><svg viewBox="0 0 800 800"><defs><path id="arc" d="M400 400m-286 0a286 286 0 1 1 572 0a286 286 0 1 1-572 0"/><pattern id="tr" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 12 0" stroke="#1D1F22" stroke-width="5"/></pattern></defs>
+<g id="spin"><circle cx="400" cy="400" r="396" fill="#1D1F22"/><circle cx="400" cy="400" r="384" fill="none" stroke="#3B3F46" stroke-width="22" stroke-dasharray="17 9"/><circle cx="400" cy="400" r="366" fill="#2B2E33"/><circle cx="400" cy="400" r="354" fill="none" stroke="#3B3F46" stroke-width="2"/><circle cx="400" cy="400" r="258" fill="none" stroke="#3B3F46" stroke-width="2"/>
+<text><textPath href="#arc" startOffset="12%"><tspan data-k="w" id="tw">205</tspan><tspan data-k="h" id="th">/55</tspan><tspan data-k="d" id="td" dx="16">R16</tspan><tspan data-k="i" dx="16">91H</tspan></textPath></text>
+<text style="font-size:30px"><textPath href="#arc" startOffset="64%"><tspan>kaapa</tspan></textPath></text></g>
+<circle cx="400" cy="400" r="240" fill="#C9CDD2"/><circle cx="400" cy="400" r="240" fill="none" stroke="#9CA2A9" stroke-width="10"/><circle cx="400" cy="400" r="206" fill="#FFC814"/>
+<g fill="#C9CDD2"><g id="sp"><path d="M378 372 362 184h76l-16 188z"/></g><use href="#sp" transform="rotate(72 400 400)"/><use href="#sp" transform="rotate(144 400 400)"/><use href="#sp" transform="rotate(216 400 400)"/><use href="#sp" transform="rotate(288 400 400)"/></g><circle cx="400" cy="400" r="52" fill="#C9CDD2"/><circle cx="400" cy="400" r="20" fill="#9CA2A9"/></svg></div>
+</div></div></header>
+<main class="wrap">
+<h2 id="ttl">Meklējam cenas</h2><p class="sum" id="sum" aria-live="polite"></p>
+<div class="tools"><div class="seg" id="seg" role="group" aria-label="Sezona"></div><div class="r"><select id="brand" aria-label="Zīmols"></select><select id="sort" aria-label="Kārtot"><option value="cheap">Lētākās vispirms</option><option value="save">Lielākais ietaupījums</option><option value="quiet">Klusākās vispirms</option><option value="wet">Labākā saķere slapjumā</option></select><label class="chk"><input type="checkbox" id="multi"> Vairākos veikalos</label><label class="chk"><input type="checkbox" id="four"> Cena par 4</label></div></div>
+<div id="list"></div><button class="btn" id="load" hidden>Rādīt vēl</button>
+</main>
+<section class="how" id="ka"><div class="wrap"><h2 style="margin-top:0">Kad divas riepas ir viena un tā pati</h2>
+<div class="g"><div><h3>Sakrīt viss, kas rakstīts uz sāna</h3><p>Zīmols, modelis, izmērs, slodzes un ātruma indekss, radzes, run-flat un auto ražotāja atzīme, piemēram, AO vai MO. Ja kaut kas atšķiras, tā ir cita riepa.</p></div>
+<div><h3>Vecu riepu neslēpjam</h3><p>Ja veikals norāda ražošanas gadu, parādām to. Riepa, kas ražota pirms trim gadiem vai agrāk, netiek uzskatīta par lētāko piedāvājumu.</p></div>
+<div><h3>Tikai jaunas riepas</h3><p>Lietotas un atjaunotas riepas neiekļaujam, jo to stāvokli nevar salīdzināt pēc koda.</p></div>
+<div><h3>Cena par vienu riepu</h3><p>Ar PVN, bez piegādes un montāžas. Pirms pirkuma pārbaudi atlikumu un piegādes laiku veikalā.</p></div></div>
+<h2>Veikali</h2><ul class="shops" id="shops"></ul></div></section>
+<footer><div class="wrap"><img src="logo-white.svg" alt="kaapa" width="560" height="142"><div><a href="./">Apģērbi un apavi</a><a href="elektronika.html">Elektronika</a><a href="r/index.html">Riepas pēc izmēra</a><a href="about.html">Par kaapa</a><a href="privacy.html">Privātuma politika</a><a href="bot.html">Kā nolasām cenas</a></div><small>Cenas un sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small></div></footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const eur=v=>v.toFixed(2).replace(".",",")+"\u00a0€",YEAR=new Date().getFullYear(),OLD=YEAR-3;
+const LI={60:250,61:257,62:265,63:272,64:280,65:290,66:300,67:307,68:315,69:325,70:335,71:345,72:355,73:365,74:375,75:387,76:400,77:412,78:425,79:437,80:450,81:462,82:475,83:487,84:500,85:515,86:530,87:545,88:560,89:580,90:600,91:615,92:630,93:650,94:670,95:690,96:710,97:730,98:750,99:775,100:800,101:825,102:850,103:875,104:900,105:925,106:950,107:975,108:1000,109:1030,110:1060,111:1090,112:1120,113:1150,114:1180,115:1215,116:1250,117:1285,118:1320,119:1360,120:1400,121:1450,122:1500,123:1550,124:1600,125:1650,126:1700,127:1750,128:1800};
+const SI={J:100,K:110,L:120,M:130,N:140,P:150,Q:160,R:170,S:180,T:190,H:210,V:240,W:270,Y:300};
+const SE=[["z","Ziemas"],["zs","Ar radzēm"],["a","Vissezonas"],["v","Vasaras"]],SN={z:"ziemas",a:"vissezonas",v:"vasaras"};
+const TY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 6.500V10.500M17.200 10.300 13.500 11.500M15.200 16.500 12.900 13.200M8.800 16.500 11.100 13.200M6.800 10.300 10.500 11.500"/></svg>';
+let M=null,T=[],Z=[205,55,16],sea="",show=30,rows=[],tok=0;
+const m0=new Date().getMonth();
+const sk=t=>t.s==="z"&&(t.f||"").includes("s")?"zs":t.s||"";
+const of=t=>{const o=t.o.map(x=>({k:x[0],p:x[1],u:x[2],q:x[3],y:x[4],t:x[5]}));return o.sort((a,b)=>(a.y&&a.y<=OLD?1:0)-(b.y&&b.y<=OLD?1:0)||a.p-b.p)};
+const prep=t=>{t.of=of(t);t.fresh=t.of.filter(o=>!(o.y&&o.y<=OLD));if(!t.fresh.length)t.fresh=t.of;t.lo=t.fresh[0].p;t.n=new Set(t.of.map(o=>o.k)).size;const c={};t.fresh.forEach(o=>{if(!(o.k in c))c[o.k]=o.p});const v=Object.values(c);t.sv=v.length>1?Math.max(...v)-t.lo:0;return t};
+const day=d=>d.getDate()+". "+["janvārī","februārī","martā","aprīlī","maijā","jūnijā","jūlijā","augustā","septembrī","oktobrī","novembrī","decembrī"][d.getMonth()];
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+function opts(el,vals,v,f){el.innerHTML=vals.map(x=>`<option value="${x}"${x===v?" selected":""}>${f?f(x):x}</option>`).join("")}
+const near=(a,v)=>a.includes(v)?v:a.reduce((b,x)=>Math.abs(x-v)<Math.abs(b-v)?x:b,a[0]);
+function fill(){const S=M.sizes,u=a=>[...new Set(a)].sort((x,y)=>x-y);
+ const W=u(S.map(s=>s[0]));Z[0]=near(W,Z[0]);const H=u(S.filter(s=>s[0]===Z[0]).map(s=>s[1]));Z[1]=near(H,Z[1]);
+ const D=u(S.filter(s=>s[0]===Z[0]&&s[1]===Z[1]).map(s=>s[2]));Z[2]=near(D,Z[2]);
+ opts($("#w"),W,Z[0]);opts($("#h"),H,Z[1]);opts($("#d"),D,Z[2],x=>"R"+x);
+ $("#tw").textContent=Z[0];$("#th").textContent="/"+Z[1];$("#td").textContent="R"+Z[2]}
+const TXT={w:()=>`Platums ${Z[0]} mm no malas līdz malai.`,h:()=>`Profils ${Z[1]}: sāna augstums ir ${Z[1]}% no platuma, šeit ${Math.round(Z[0]*Z[1]/100)} mm.`,d:()=>`Disks ${Z[2]} collas. Riepa der tikai šāda izmēra diskam.`,"":()=>"Izmērs ir uz riepas sāna, piemēram, 205/55 R16 91H. Pēdējais skaitlis un burts ir slodze un ātrums."};
+const ROT={w:28,h:8,d:-14,"":4};
+function point(k){$("#spin").style.transform=`rotate(${ROT[k]}deg)`;document.querySelectorAll("#spin tspan[data-k]").forEach(t=>t.classList.toggle("on",!k||t.dataset.k===k));$("#means").textContent=TXT[k]()}
+async function load(push){const my=++tok;fill();point(document.activeElement?.closest?.("[data-p]")?.dataset.p||"");const z=Z.join("-");
+ if(push)history.replaceState(null,"","#"+z);store("kaapa-tyre",z);
+ $("#ttl").textContent=`${Z[0]}/${Z[1]} R${Z[2]} riepas`;$("#sum").textContent="Ielādējam cenas";
+ let d;try{const r=await fetch(`data/riepas/s/${z}.json?u=${encodeURIComponent(M.updated)}`);if(!r.ok)throw 0;d=await r.json()}catch(e){if(my===tok){$("#sum").textContent="";$("#seg").innerHTML="";$("#list").innerHTML='<div class="none"><b>Cenas neizdevās ielādēt</b>Pārbaudi internetu un izvēlies izmēru vēlreiz.</div>'}return}
+ if(my!==tok)return;T=d.t.map(prep);
+ const n=k=>T.filter(t=>sk(t)===k).length;if(!sea||!n(sea))sea=[(m0>=9||m0<=2)?"z":"v","z","a","v","zs"].find(n)||"";
+ const B={};T.forEach(t=>B[t.b]=(B[t.b]||0)+1);const cur=$("#brand").value;$("#brand").innerHTML='<option value="">Visi zīmoli</option>'+Object.keys(B).sort((a,b)=>a.localeCompare(b,"lv")).map(b=>`<option${b===cur?" selected":""}>${esc(b)}</option>`).join("");draw(1)}
+function draw(reset){if(reset)show=30;const b=$("#brand").value,mu=$("#multi").checked,so=$("#sort").value;
+ $("#seg").innerHTML=SE.map(([k,l])=>{const n=T.filter(t=>sk(t)===k).length;return n?`<button data-s="${k}" aria-pressed="${k===sea}">${l} <small>${n}</small></button>`:""}).join("");
+ const g=t=>(t.e||"").match(/^(.)(.)(\d+)?/)||[];
+ rows=T.filter(t=>sk(t)===sea&&(!b||t.b===b)&&(!mu||t.n>1));
+ rows.sort(so==="save"?(a,b)=>b.sv-a.sv||a.lo-b.lo:so==="quiet"?(a,b)=>(+g(a)[3]||99)-(+g(b)[3]||99)||a.lo-b.lo:so==="wet"?(a,b)=>((x,y)=>x<y?-1:x>y?1:0)((g(a)[2]||"-").replace("-","Z"),(g(b)[2]||"-").replace("-","Z"))||a.lo-b.lo:(a,b)=>a.lo-b.lo);
+ const c=rows.filter(t=>t.n>1).length;$("#sum").textContent=rows.length?`${rows.length} riepas, ${c} no tām vairākos veikalos. Cenas atjaunotas ${day(new Date(M.updated))}.`:"";
+ $("#list").innerHTML=rows.slice(0,show).map(row).join("")||'<div class="none"><b>Ar šādiem filtriem nekā nav</b>Izvēlies citu sezonu vai zīmolu, vai noņem atzīmi “Vairākos veikalos”.</div>';$("#load").hidden=rows.length<=show}
+const mul=()=>$("#four").checked?4:1;
+function row(t){const e=(t.e||"").match(/^(.)(.)(\d+)?/),L=parseInt(t.li),f=t.f||"",x=[f.includes("s")?"ar radzēm":"",f.includes("r")?"run-flat":"",f.includes("c")?"mikroautobusiem":"",t.k?"atzīme "+t.k.replace("star","★").toUpperCase():""].filter(Boolean).join(", ");
+ return`<div class="t" data-id="${esc(t.id)}"><button aria-expanded="false"><span class="pic">${t.i?`<img src="${esc(t.i)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:TY}</span><span><b class="n">${esc(t.b)} ${esc(t.m)}</b><span class="ix"><strong>${esc(t.li)}${esc(t.si)}</strong>, līdz ${LI[L]||"?"} kg un ${SI[t.si]||"?"} km/h${x?", "+esc(x):""}</span></span><span class="eu">${e?`${e[1]!=="-"?`<span>Degviela <i>${e[1]}</i></span>`:""}${e[2]!=="-"?`<span>Slapjumā <i>${e[2]}</i></span>`:""}${e[3]?`<span>Troksnis <i>${e[3]} dB</i></span>`:""}`:""}</span><span class="pr"><em>${eur(t.lo*mul())}</em>${t.sv>=1?`<small class="s">par ${eur(t.sv*mul())} lētāk</small>`:`<small>${t.n>1?t.n+" veikalos":esc(M.shops[t.fresh[0].k].name)}</small>`}</span><span class="ch"></span></button></div>`}
+function chart(t){const h=(t.h||[]).map(x=>[new Date(x[0]),x[1]]);if(h.length<2)return`<h3>Cenas vēsture</h3><p>Sākām pierakstīt ${h[0]?day(h[0][0]):"šodien"}. Līkne parādīsies, kad cena mainīsies.</p>`;
+ const v=h.map(x=>x[1]),a=Math.min(...v),b=Math.max(...v),t0=+h[0][0],t1=Math.max(Date.now(),t0+864e5),X=d=>(d-t0)/(t1-t0)*300,Y=p=>6+(b-p)/(b-a||1)*78;let p=`M0 ${Y(v[0])}`;for(let i=1;i<h.length;i++)p+=`H${X(+h[i][0])}V${Y(v[i])}`;p+="H300";
+ return`<h3>Zemākā cena</h3><div class="pc"><div class="py"><span>${eur(b)}</span><span>${eur(a)}</span></div><svg viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="Zemākās cenas vēsture"><path d="M0 6H300M0 84H300" stroke="#DADDE1"/><path d="${p}" fill="none" stroke="#1D1F22" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg><div class="px"><span>${h[0][0].toLocaleDateString("lv-LV",{day:"numeric",month:"numeric"})}</span><span>šodien</span></div></div>`}
+function more(t){return`<div class="more"><ol>${t.of.map(o=>`<li><a class="of${o.y&&o.y<=OLD?" old":""}" href="${esc(o.u)}" target="_blank" rel="noopener nofollow"><b>${esc(M.shops[o.k].name)}</b><small>${[yr(t,o),o.q?(o.q>=8?"8 un vairāk noliktavā":`${o.q} noliktavā`):""].filter(Boolean).join(", ")||"atlikumu skaties veikalā"}</small><em>${eur(o.p*mul())}</em><u>Uz veikalu</u></a></li>`).join("")}</ol><div>${chart(t)}${t.n>1?`<h3 style="margin-top:16px">Kāpēc tā ir tā pati riepa</h3><p>Veikalos sakrīt ${esc(t.b)} ${esc(t.m)}, izmērs ${Z[0]}/${Z[1]} R${Z[2]} un indekss ${esc(t.li)}${esc(t.si)}.</p>`:""}</div></div>`}
+function yr(t,o,i){if(o.y)return`ražota ${o.y}. gadā`;const d=t.of.filter(x=>x!==o&&(!x.y||x.y>=YEAR-1)).map(x=>x.p);return d.length&&o.p<.75*Math.min(...d)||t.of.some(x=>x.y&&x.y<=OLD&&o.p<x.p*1.15)?"ražošanas gads nav norādīts, pajautā veikalā":""}
+function toggle(el,force){const t=T.find(x=>x.id===el.dataset.id),b=el.querySelector("button"),o=el.hasAttribute("data-open");if(o&&!force){el.removeAttribute("data-open");b.setAttribute("aria-expanded","false");el.querySelector(".more").remove()}else if(!o){el.setAttribute("data-open","");b.setAttribute("aria-expanded","true");el.insertAdjacentHTML("beforeend",more(t))}}
+$("#list").addEventListener("click",e=>{const b=e.target.closest(".t>button");if(b)toggle(b.parentNode)});
+$("#list").addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.outerHTML=TY},true);
+$("#seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){sea=b.dataset.s;draw(1);$(`#seg [data-s=${sea}]`).focus()}});
+["#brand","#sort","#multi","#four"].forEach(s=>$(s).addEventListener("change",()=>draw(s!=="#four")));
+$("#load").onclick=()=>{show+=30;draw()};
+[["#w",0],["#h",1],["#d",2]].forEach(([s,i])=>$(s).addEventListener("change",e=>{Z[i]=+e.target.value;load(1)}));
+document.querySelectorAll("[data-p]").forEach(l=>{l.addEventListener("pointerenter",()=>point(l.dataset.p));l.addEventListener("focusin",()=>point(l.dataset.p));l.addEventListener("focusout",()=>point(""))});$("#pick").addEventListener("pointerleave",()=>point(document.activeElement?.closest?.("[data-p]")?.dataset.p||""));
+$("#pop").addEventListener("click",e=>{const b=e.target.closest("button");if(b){Z=b.dataset.z.split("-").map(Number);load(1)}});
+const fromHash=()=>{const m=/^#?(\d{3})-(\d{2})-(\d{2})$/.exec(location.hash);if(m)Z=m.slice(1).map(Number);return!!m};
+addEventListener("hashchange",()=>{if(M&&fromHash())load()});
+(async()=>{try{M=await(await fetch("data/riepas/sizes.json",{cache:"no-cache"})).json()}catch(e){}
+ if(!M||!M.sizes?.length){$("#ttl").textContent="Riepu cenas drīz būs šeit";$("#sum").textContent="Pirmās cenas parādīsies pēc nākamās nolasīšanas.";$(".tools").hidden=true;$("#pick").hidden=true;return}
+ if(!fromHash()){const s=/^(\d{3})-(\d{2})-(\d{2})$/.exec(store("kaapa-tyre")||"");if(s)Z=s.slice(1).map(Number)}
+ $("#pop").innerHTML=M.sizes.slice().sort((a,b)=>b[4]-a[4]||b[3]-a[3]).slice(0,5).map(s=>`<button data-z="${s[0]}-${s[1]}-${s[2]}">${s[0]}/${s[1]} R${s[2]}</button>`).join("");
+ $("#shops").innerHTML=M.shops.filter(s=>s.n).map(s=>`<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank">${esc(s.name)}</a><span>${s.n.toLocaleString("lv-LV")} riepas</span></li>`).join("");load()})();
+</script><script src="pages.js?v=9" defer></script></body></html>

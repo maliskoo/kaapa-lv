@@ -490,8 +490,9 @@ def write_sitemaps(urls, updated):
         m = re.fullmatch(r"sitemap-(\d+)\.xml", f)
         if m and int(m.group(1)) > len(parts):
             os.remove(os.path.join(ROOT, f))
-    if os.path.exists(os.path.join(ROOT, "sitemap-elektronika.xml")):
-        names.append("sitemap-elektronika.xml")
+    for extra in ("sitemap-elektronika.xml", "sitemap-riepas.xml"):
+        if os.path.exists(os.path.join(ROOT, extra)):
+            names.append(extra)
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         f.writelines(f"<sitemap><loc>{SITE}/{n}</loc><lastmod>{updated}</lastmod></sitemap>\n" for n in names)

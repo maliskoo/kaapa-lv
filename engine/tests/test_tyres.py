@@ -70,3 +70,10 @@ def test_old_stock_is_not_the_cheapest_and_typing_errors_go():
 def test_robots_wildcards():
     r = T.wildcard_rules("User-agent: *\nDisallow: *?page=\nDisallow: /cart\nAllow: /cart/help$\n\nUser-agent: other\nDisallow: /")
     assert not T.rule_ok(r, "https://x.lv/riepas?page=2") and T.rule_ok(r, "https://x.lv/riepas") and not T.rule_ok(r, "https://x.lv/cart") and T.rule_ok(r, "https://x.lv/cart/help")
+
+
+def test_marks_after_the_index():
+    a = row("m", "285/40R22 Pirelli SCORPION Winter 110W XL L FSL", s="z")
+    assert a["mk"] == "l" and a["m"] == "SCORPION Winter"
+    assert row("m", "245/45R18 Pirelli CINTURATO P7 (P7C2) 100W XL Seal Inside")["mk"] == "seal"
+    assert row("m", "185/60R15 Zeta Trailer Z1 94N TIKAI PIEKABĒM") is None
