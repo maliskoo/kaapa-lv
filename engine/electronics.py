@@ -751,7 +751,8 @@ def write_pages(rows, updated):
 <div class="offs">{rows_html}</div><a class="cta" href="../elektronika.html#e-{r["id"]}">Atvērt kaapa elektronikā, pievienot komplektam</a></div></div>
 {hl}{f'<h2>Vēl: {escape(sub.lower())}</h2><div class="rel">{rels}</div>' if rels else ""}</main>
 <footer><a href="../elektronika.html">kaapa elektronika</a><a href="../about.html">Par kaapa</a><a href="../privacy.html">Privātums</a>
-<p>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī. Piegādes cena nav ieskaitīta. Par pirkumiem caur saitēm kaapa var saņemt komisiju; tā neietekmē secību.</p></footer></body></html>"""
+<p>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī. Piegādes cena nav ieskaitīta. Par pirkumiem caur saitēm kaapa var saņemt komisiju; tā neietekmē secību.</p>
+<p>© 2027 kaapa. Visas tiesības aizsargātas. Zīmolu nosaukumi un preču foto pieder to īpašniekiem.</p></footer></body></html>"""
         fn = os.path.join(edir, r["id"] + ".html")
         keep.add(r["id"] + ".html")
         try:

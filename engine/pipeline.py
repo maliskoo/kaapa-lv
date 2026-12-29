@@ -576,7 +576,8 @@ def page_shell(title, desc, canon, body, ld=None, img=""):
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">{FONTS}{lds}<style>{PAGE_CSS}</style></head>
 <body><header><a href="../" aria-label="kaapa sākums"><img src="../logo-white.svg" alt="kaapa" width="111" height="28"></a><nav><a href="../#browse">Visas preces</a><a href="../k/index.html">Kategorijas</a></nav></header>
 <main>{body}</main><footer><a href="../">kaapa.lv</a><a href="../about.html">Par kaapa</a><a href="../privacy.html">Privātums</a><a href="https://www.instagram.com/kaapa_latvia/">Instagram</a>
-<p>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī. Par pirkumiem caur saitēm kaapa var saņemt komisiju; tā neietekmē secību.</p></footer></body></html>"""
+<p>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī. Par pirkumiem caur saitēm kaapa var saņemt komisiju; tā neietekmē secību.</p>
+<p>© 2027 kaapa. Visas tiesības aizsargātas. Zīmolu nosaukumi un preču foto pieder to īpašniekiem.</p></footer></body></html>"""
 
 
 def write_pages(live, updated):
@@ -888,7 +889,7 @@ def write_drops_page(deals, updated):
 <main><div class="how" data-x="none"><b>Seko automātiski</b>Iekopē šo adresi ziņu lasītājā (Feedly, Inoreader vai telefona lietotnē), un jaunie cenu kritumi parādīsies tur paši.<div class="r"><code>{SITE}/feed.xml</code><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('{SITE}/feed.xml').then(()=>this.textContent='Nokopēts')">Kopēt adresi</button></div></div>
 <div class="list" data-x="none">{cards or '<p>Šodien īstu atlaižu nav. Paskaties rīt.</p>'}</div></main>
 <footer class="pf"><div class="in"><img class="big" src="logo-white.svg" alt="kaapa" width="560" height="142"><div class="links"><a href="./">Sākums</a><a href="about.html">Par kaapa</a><a href="privacy.html">Privātuma politika</a><a href="feed.xml">RSS</a><a href="https://www.instagram.com/kaapa_latvia/">Instagram</a></div>
-<small>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small></div></footer><script src="pages.js?v=10" defer></script></body></html>'''
+<small>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small><small style="display:block;margin-top:10px">© 2027 kaapa. Visas tiesības aizsargātas. Zīmolu nosaukumi un preču foto pieder to īpašniekiem.</small></div></footer><script src="pages.js?v=10" defer></script></body></html>'''
     with open(os.path.join(ROOT, "cenu-kritumi.html"), "w", encoding="utf-8") as f:
         f.write(html)
 

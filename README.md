@@ -73,3 +73,6 @@ python3 engine/pipeline.py --feed sportland=salidzini=/path/to/feed.xml
 Every product page the reader can describe exactly (followed brand, sneakers/jeans/jackets/hoodies, colour,
 price, photo) becomes a kaapa product (`engine/catalog.py`). Other shops' pages for the same model join it by
 barcode or article number. About 60% of each day's pages re-check known prices; the rest find new products.
+
+## Rights
+© 2026-2027 Oskars Mališko, kaapa. All rights reserved, see `LICENSE`. The repository is public to serve the website, not to be reused.
