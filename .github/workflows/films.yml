@@ -1,0 +1,58 @@
+# Renders one kaapa film from social/blend in parallel parts. Run by hand; saves nothing in the repository, the frames are a short-lived artifact.
+name: kaapa film
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: "name of social/blend/s_NAME.py"
+        required: true
+      parts:
+        description: "JSON list of part numbers"
+        default: "[0,1,2,3,4,5]"
+      of:
+        description: "number of parts"
+        default: "6"
+      times:
+        description: "only these seconds (stills), empty = whole film"
+        default: ""
+permissions:
+  contents: read
+concurrency: kaapa-film-${{ github.event.inputs.scene }}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        part: ${{ fromJSON(github.event.inputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            social/blend
+            social/data
+            social/fonts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: social/blend/requirements.txt
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q -r social/blend/requirements.txt
+          nproc; lscpu | grep "Model name"
+      - run: python social/blend/run.py "$SCENE" farm "$PART" "$OF" $TIMES
+        env:
+          SCENE: ${{ github.event.inputs.scene }}
+          PART: ${{ matrix.part }}
+          OF: ${{ github.event.inputs.of }}
+          TIMES: ${{ github.event.inputs.times }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ github.event.inputs.scene }}-${{ matrix.part }}
+          path: social/out/fr-*
+          retention-days: 3
+          compression-level: 0

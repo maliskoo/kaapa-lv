@@ -1,0 +1,32 @@
+"""python3 blend/run.py SCENE still T [W H SAMPLES]  |  strip T1 T2 ...  |  film [FPS] [from,to]"""
+import sys, os, time, importlib, subprocess, logging
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kit import *
+name, mode, a = sys.argv[1], sys.argv[2], sys.argv[3:]; M = importlib.import_module("s_" + name)
+def quiet(p):
+    fd = os.dup(1); nul = os.open(os.devnull, os.O_WRONLY); os.dup2(nul, 1); e = os.dup(2); os.dup2(nul, 2)
+    try: render(p)
+    finally: os.dup2(fd, 1); os.dup2(e, 2); os.close(nul); os.close(fd); os.close(e)
+FPS = 25
+def drive(fps):                                                   # the pose follows Blender's own clock, so motion blur sees the movement inside a frame
+    global FPS; FPS = fps; bpy.context.scene.render.fps = fps
+    def h(sc, *_): M.frame(sc.frame_current_final / FPS)
+    bpy.app.handlers.frame_change_pre.clear(); bpy.app.handlers.frame_change_pre.append(h); r = bpy.context.scene.render; r.use_motion_blur = os.environ.get("BLUR", "1") == "1"; r.motion_blur_shutter = getattr(M, "SHUTTER", .5)
+def go(t):
+    f = t * FPS; bpy.context.scene.frame_set(int(f + 1e-6), subframe=0.)
+if mode == "still":
+    w, h, sp = (list(map(int, a[1:4])) + [1080, 1920, 96][len(a[1:4]):]); s = reset(w, h, sp); M.scene(); drive(25); go(float(a[0])); t = time.time(); quiet(f"{OUT}/{name}-{a[0]}.png"); print(name, a[0], round(time.time() - t, 1), "s")
+elif mode == "strip":
+    W, H = (360, 640) if "WH" not in os.environ else map(int, os.environ["WH"].split("x")); s = reset(W, H, int(os.environ.get("SPP", 16))); M.scene(); drive(25); fs = []; t0 = time.time()
+    for x in a: go(float(x)); p = f"/tmp/b-{name}-{x}.png"; quiet(p); fs.append(p)
+    subprocess.run(["montage", *fs, "-tile", os.environ.get("TILE", "x1"), "-geometry", "+4+4", "/tmp/strip.jpg"]); print(len(fs), "frames", round(time.time() - t0, 1), "s")
+elif mode == "farm":                                              # part i of n, every n-th frame, as very light JPEG
+    i0, n0 = int(a[0]), int(a[1]); fps = 25; s = reset(1080, 1920, getattr(M, "SPP", 40)); M.scene(); drive(fps); s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 98; d = f"{OUT}/fr-{name}"; os.makedirs(d, exist_ok=True); fr = [round(float(x) * fps) for x in a[2:]] or list(range(round(M.DUR * fps)))
+    for i in fr[i0::n0]: t0 = time.time(); s.frame_set(i); quiet(f"{d}/{i:04d}.jpg"); print(i, round(time.time() - t0, 1), "s", flush=True)
+else:
+    fps = int(a[0]) if a else 25; n = round(M.DUR * fps); lo, hi = map(int, a[1].split(",")) if len(a) > 1 else (0, n); s = reset(1080, 1920, getattr(M, "SPP", 40)); M.scene(); drive(fps); d = f"{OUT}/fr-{name}"; os.makedirs(d, exist_ok=True); t0 = time.time(); k = 0
+    for i in range(lo, min(hi, n)):
+        p = f"{d}/{i:04d}.png"
+        if os.path.exists(p) and os.path.getsize(p) > 1000: continue
+        bpy.context.scene.frame_set(i); quiet(p); k += 1
+        if k % 10 == 0: print(i, "/", n, round((time.time() - t0) / k, 1), "s a frame", flush=True)
+    print("done", flush=True)
