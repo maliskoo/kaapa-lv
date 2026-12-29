@@ -74,6 +74,11 @@ main{max-width:1180px!important}
 /* detail sheet */
 dialog.esh{border:0;padding:0;border-radius:30px;width:min(560px,94vw);max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(11,18,32,.45)}
 dialog.esh::backdrop{background:rgba(11,18,32,.55);backdrop-filter:blur(4px)}
+/* previous / next product: beside the card on wide screens, on the photo's edges on narrow ones */
+.pnav{position:absolute;top:50%;margin-top:-22px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;background:#fff;color:#16110f}
+.pnav.l{left:10px}.pnav.r{right:10px}.pnav[disabled]{opacity:0;pointer-events:none}.pnav:hover{background:#fff}
+.pnav svg,.fig .pnav svg{width:20px;height:20px}.pnav.side{display:none}
+#esh .pnav.side{display:grid;position:fixed;box-shadow:0 6px 20px rgba(11,18,32,.18)}@media(min-width:760px){#esh .pnav.side.l{left:calc(50% - 346px)}#esh .pnav.side.r{right:calc(50% - 346px)}}@media(max-width:759px){#esh .pnav.side{top:auto;bottom:18px;margin:0}}
 dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 @keyframes eup{from{opacity:0;transform:translateY(30px) scale(.98)}}
 .eshh{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:22px 22px 10px;align-items:center}
@@ -201,7 +206,7 @@ dialog.esh[open]{animation:eup .42s cubic-bezier(.32,.72,0,1)}
 <div id="esent"></div><div class="emoreb"><button id="emore" hidden></button></div>
 <div class="enone" id="eempty" hidden><b>Elektronikas cenas drīz būs šeit</b>Pirmās cenas parādīsies pēc nākamās cenu nolasīšanas, un lapa atjaunosies pati.</div>
 </main>
-<dialog class="esh" id="esh" aria-labelledby="esht"><button class="eshx" id="eshx" aria-label="Aizvērt">×</button><div id="eshc"></div></dialog>
+<dialog class="esh" id="esh" aria-labelledby="esht"><button class="eshx" id="eshx" aria-label="Aizvērt">×</button><button class="pnav side l" data-step="-1" aria-label="Iepriekšējā prece"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pnav side r" data-step="1" aria-label="Nākamā prece"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div id="eshc"></div></dialog>
 <button class="etray" id="etray" aria-label="Atvērt manu komplektu"><span class="ico">⚡</span><b></b><strong></strong><span class="go">Skatīt</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -397,7 +402,12 @@ const AUTO=PAGE*2;/* first batches load as you scroll, then a button: the footer
 new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&P.length&&shown<AUTO)more()},{rootMargin:"900px"}).observe($("#esent"));
 $("#emore").addEventListener("click",()=>{more();$("#emore").blur()});
 /* detail sheet */
-function open(i){const p=L[i];if(!p)return;const h=hi(p),n=shops(p);
+let at=-1;
+/* previous / next part in the list as it is filtered and sorted now */
+function step(d){if(at>=0&&L[at+d])open(at+d)}
+document.querySelectorAll("#esh .pnav").forEach(b=>b.addEventListener("click",()=>step(+b.dataset.step)));
+addEventListener("keydown",e=>{if($("#esh").open&&(e.key==="ArrowLeft"||e.key==="ArrowRight")&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();step(e.key==="ArrowLeft"?-1:1)}});
+function open(i){const p=L[i];if(!p)return;at=+i;document.querySelectorAll("#esh .pnav").forEach(b=>{b.disabled=!L[at+ +b.dataset.step]});const h=hi(p),n=shops(p);
  $("#eshc").innerHTML=`<div class="eshh"><div class="eimg">${p.image?`<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">${icon(p.sub,"ph0 alt")}`:icon(p.sub,"ph0")}</div>
  <div><small>${esc(p.brand)}, ${esc(SUBS[p.sub]||"")}</small><h2 id="esht">${esc(p.name)}</h2>${p.mpn?`<button class="ecode" data-code="${esc(p.mpn)}" title="Kopēt ražotāja kodu">${esc(p.mpn)}</button>`:""}</div></div>
  <div class="eshb"><div class="ehead"><h3>${n>1?`Cenas ${n} veikalos`:"Cena"}</h3><button class="eadd big${B.has(p.id)?" on":""}" data-add="${esc(p.id)}" aria-pressed="${B.has(p.id)}">${B.has(p.id)?"✓":"+"}</button></div>${p.offers.map(o=>`<a class="orow" href="${esc(o.url)}" target="_blank" rel="nofollow sponsored noopener"><span class="sn">${esc(SH[o.shop]||o.shop)}</span><em>${eur(o.price)}</em><span class="go">Uz veikalu</span><span class="bar"><i data-w="${Math.round(100*o.price/h)}"></i></span>${n>1?`<span class="mt">✓ ${o.m==="A"?"svītrkods sakrīt":"ražotāja kods sakrīt"}</span>`:""}${o.stock===false?'<span class="st">Nav noliktavā</span>':""}</a>`).join("")}

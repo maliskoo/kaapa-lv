@@ -402,7 +402,7 @@ dialog.pd{width:min(1120px,calc(100% - 32px));max-height:calc(100% - 32px);borde
 .arow button{min-height:46px;border:0;border-radius:14px;background:var(--car);color:#fff;font-weight:700;padding:0 16px}
 .alert p{margin:8px 0 0;font-size:13px;color:var(--mute)}
 </style>
-<dialog class="pd" id="pd" aria-label="Prece"><button class="xbtn" data-act="close" aria-label="Aizvērt">×</button><div class="pdin" id="pdin"></div></dialog>
+<dialog class="pd" id="pd" aria-label="Prece"><button class="xbtn" data-act="close" aria-label="Aizvērt">×</button><button class="pnav side l" data-act="step" data-v="-1" aria-label="Iepriekšējā prece"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pnav side r" data-act="step" data-v="1" aria-label="Nākamā prece"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pdin" id="pdin"></div></dialog>
 
 <style>
 dialog.pm{width:min(440px,calc(100% - 32px));border-radius:30px;overflow:hidden}
@@ -671,7 +671,7 @@ function renderFilters(){
 }
 // ---------- render: results
 function renderGrid(){
- const r=results(),n=r.length;
+ const r=results(),n=r.length;GRID=r.map(x=>x.p.id);
  $('#rtitle').textContent=photo?'Līdzīgākais tavam foto':F.q?`„${F.q}”: ${n} ${n%10===1&&n%100!==11?'rezultāts':'rezultāti'}`:F.sub?`${SUBN[F.sub]}, ${n}`:F.grp?`${GRPN[F.grp]}, ${n}`:F.cat?`${CATN[F.cat]}, ${n}`:`Visas preces, ${n}`;
  $('#fshow').textContent=`Rādīt ${n} ${n%10===1&&n%100!==11?'rezultātu':'rezultātus'}`;
  const act=[];
@@ -711,7 +711,12 @@ function all(live){const y=scrollY,b=$('#browse'),t0=b?b.getBoundingClientRect()
  if(live)scrollTo(0,y);else if(t0<0&&b)scrollTo(0,Math.max(0,b.getBoundingClientRect().top+scrollY-(($('header')||{}).offsetHeight||0)-8))}
 
 // ---------- product dialog
-function openProduct(id){const p=byId(id);if(!p)return;if(LISTMODE&&!p._full){fullOf(p).catch(()=>{p._full=true}).then(()=>openProduct(id));return}remember('v',id);cur=id;renderProduct();const d=$('#pd');if(!d.open)d.showModal();d.scrollTop=0;$('#pdin').scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0;$('#pdin').scrollTop=0});if(location.hash!=='#p-'+id)location.hash='p-'+id}
+let GRID=[],NAV=null;
+/* previous / next follow the list the product was opened from: the grid (with its filters and order) or a row */
+function navList(id,el){const row=el&&el.closest('#drow,#fyrow');NAV=row?[...row.querySelectorAll('[data-act=open]')].map(b=>b.dataset.id):GRID.includes(id)?GRID:NAV&&NAV.includes(id)?NAV:null}
+function navState(){const i=NAV?NAV.indexOf(cur):-1;document.querySelectorAll('#pd .pnav').forEach(b=>{b.disabled=i<0||!NAV[i+ +b.dataset.v]})}
+function step(d){const i=NAV?NAV.indexOf(cur):-1,id=i<0?null:NAV[i+d];if(!id)return;try{history.replaceState(null,'','#p-'+id)}catch(e){}openProduct(id)}
+function openProduct(id){const p=byId(id);if(!p)return;if(LISTMODE&&!p._full){fullOf(p).catch(()=>{p._full=true}).then(()=>openProduct(id));return}remember('v',id);cur=id;if(!NAV||!NAV.includes(id))navList(id);renderProduct();const d=$('#pd');if(!d.open)d.showModal();d.scrollTop=0;$('#pdin').scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0;$('#pdin').scrollTop=0});if(location.hash!=='#p-'+id)location.hash='p-'+id}
 function sizeLine(p){const m={};p.offers.forEach(o=>Object.entries(o.sizes||{}).forEach(([s,ok])=>{if(ok)(m[s]=m[s]||[]).push(shopOf(o).name)}));const ks=Object.keys(m).sort((a,b)=>parseFloat(a.replace(/[^0-9.]/g,''))-parseFloat(b.replace(/[^0-9.]/g,''))||a.localeCompare(b));
  return ks.length?`<p class="hint">Pēdējās pārbaudes laikā pieejamie izmēri: ${ks.map(k=>`<b style="color:var(--ink)">${esc(k)}</b>`).join(', ')}. Pirms pirkuma pārbaudi izmēru veikalā.</p>`:`<p class="hint">Izmēri un krājumi mainās katru stundu, tāpēc izmēru izvēlies veikalā.</p>`}
 // price axis: 3 to 5 round steps around the lowest and highest price ("40 €, 45 €, 50 €"), cents only when the step needs them
@@ -733,7 +738,7 @@ function renderProduct(){const p=byId(cur);if(!p)return;
  const best=offs[0];const max=Math.max(...offs.map(o=>o.price));
  const fav=D.fav.includes(p.id);const al=D.alerts.find(a=>a.id===p.id);const nowP=best.dd.total;
  $('#pdin').innerHTML=`${DEMO||DRAFT?`<div class="demo">${DRAFT?'Atlaižu kodu priekšskatījums no īpašnieka lapas. To redzi tikai tu.':'Atlaižu kodu piemēri priekšskatījumam. Tie nav īsti kodi.'}</div>`:''}
- <div class="dtop"><div class="fig">${pic(p)}<span class="tag">${p.offers.length} ${p.offers.length%10===1&&p.offers.length%100!==11?'veikals':'veikali'}</span><button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="Saglabāt">${heartSvg}</button></div>
+ <div class="dtop"><div class="fig">${pic(p)}<span class="tag">${p.offers.length} ${p.offers.length%10===1&&p.offers.length%100!==11?'veikals':'veikali'}</span><button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${fav}" aria-label="Saglabāt">${heartSvg}</button><button class="pnav l" data-act="step" data-v="-1" aria-label="Iepriekšējā prece"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pnav r" data-act="step" data-v="1" aria-label="Nākamā prece"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
  <div class="info"><div class="br">${esc(p.brand)}, ${SUBN[p.sub]||CATN[p.cat]}${p.style?', '+STYLEN[p.style].toLowerCase():''}</div><h2>${esc(p.name)}</h2><div class="code">${p.code?`Artikula nr. <b>${esc(p.code)}</b>, `:''}krāsa <b>${esc(col(p.color))}</b></div>
  <div class="best"><span class="p">${eur(nowP)}</span><span>lētākā cena, ${esc(shopOf(best).name)}</span>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<small>${esc([best.dd.saved?`ar kodu ${best.dd.pr.code} (−${eur(best.dd.saved)})`:'',best.dd.shipTxt].filter(Boolean).join(', '))||'Veikala cena'}</small><a class="bgo" href="${esc(affLink(best))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(best.shop)}">Uz veikalu ${esc(shopOf(best).name)} <span aria-hidden="true">→</span></a></div>
  ${(()=>{const hiD=Math.max(...offs.map(o=>o.dd.total));return nShopsOf(offs)>1&&hiD-nowP>=1?`<div class="savep">Ietaupi ${eur(hiD-nowP)}, salīdzinot ar dārgāko veikalu</div>`:''})()}${fam.length>1?`<div class="lab">Krāsa</div><div class="cols">${fam.map(f=>`<button data-act="open" data-id="${esc(f.id)}" aria-pressed="${f.id===p.id}" aria-label="${esc(col(f.color))}" title="${esc(col(f.color))}"><span style="background:${f.hex[0]}"></span></button>`).join('')}</div>`:''}
@@ -752,7 +757,7 @@ function renderProduct(){const p=byId(cur);if(!p)return;
  <form class="alert" id="aform"><h3>${al?'Cenu brīdinājums ieslēgts':'Cenu brīdinājums'}</h3><label for="atgt">Paziņot, kad cena nokrītas zem</label>
   <div class="arow"><div><input id="atgt" type="number" inputmode="decimal" min="1" step="1" value="${al?al.target:Math.floor(nowP*.9)}"></div><button type="submit">${al?'Mainīt':'Ieslēgt'}</button></div>
   <p>${al?`Sekojam kopš ${fmtD(new Date(al.ts))}. `:''}Kad cenas atjaunosies, rezultātu redzēsi sadaļā „Brīdinājumi”. Visiem cenu kritumiem vari sekot arī <a href="feed.xml">RSS plūsmā</a>.</p></form></div><div class="stick"><div><small>Lētākā cena</small><b>${eur(nowP)}</b><span>${esc(shopOf(best).name)}</span></div><a class="go" href="${esc(affLink(best))}" target="_blank" rel="noopener sponsored" data-act="go" data-id="${esc(p.id)}" data-shop="${esc(best.shop)}">Uz veikalu</a></div>`;
-}
+;navState()}
 
 // ---------- promo pop-up
 function openReport(pid){const p=pid?byId(pid):null,cats=p?RPT.pc:RPT.sc;
@@ -884,7 +889,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
  if(e.target===$('#pd')){$('#pd').close();return}if(e.target===$('#dr')){$('#dr').close();return}if(e.target===$('#pm')){$('#pm').close();return}if(e.target===$('#rp')){$('#rp').close();return}
  if(!b)return;const a=b.dataset.act,v=b.dataset.v,id=b.dataset.id;
  switch(a){
-  case 'open':if($('#dr').open)$('#dr').close();openProduct(id);break;
+  case 'open':if($('#dr').open)$('#dr').close();navList(id,b);openProduct(id);break;
+  case 'step':step(+v);break;
   case 'close':$('#pd').close();break;
   case 'fav':toggleFav(id);break;
   case 'go':{const s=SHOPS[b.dataset.shop];gcEvent('veikals/'+b.dataset.shop,(s?s.name:b.dataset.shop)+': '+(byId(id)?byId(id).brand+' '+byId(id).name:id));if(s&&promoOf(s)){e.preventDefault();openPromo(id,b.dataset.shop)}break}
@@ -925,11 +931,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'ck-save':setConsent($('#ck-pref').checked,$('#ck-ana').checked,$('#ck-mkt').checked);break;
   case 'ck-forget':D.fav=[];D.alerts=[];D.hist={q:[],v:[]};renderForYou();LS.del('kaapa-data');counts();all();toast('Tavas saglabātās preces un brīdinājumi izdzēsti');break;
  }});
-$('#pd').addEventListener('close',()=>{cur=null;if(location.hash.startsWith('#p-')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
+$('#pd').addEventListener('close',()=>{const c=cur&&document.querySelector(`#grid [data-act=open][data-id="${CSS.escape(cur)}"]`);if(c&&NAV===GRID){const b=c.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)c.scrollIntoView({block:'center'})}NAV=null;cur=null;if(location.hash.startsWith('#p-')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
 function route(){const h=location.hash;if(h.startsWith('#p-')&&byId(h.slice(3))){if(cur!==h.slice(3))openProduct(h.slice(3))}else if($('#pd').open)$('#pd').close()}
 addEventListener('hashchange',()=>{if(location.hash==='#promo-demo'){applyDemo();all();return}route()});
 $('#rpf').addEventListener('submit',sendReport);
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#filters').classList.remove('open');if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
+(()=>{let x=null,y=0;const d=$('#pd');d.addEventListener('touchstart',e=>{const f=e.target.closest('.fig');x=f&&e.touches.length===1?e.touches[0].clientX:null;y=e.touches[0].clientY},{passive:true});d.addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))step(dx<0?1:-1)},{passive:true})})();
+addEventListener('keydown',e=>{if($('#pd').open&&!$('#pm').open&&!$('#rp').open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);return}if(e.key==='Escape')$('#filters').classList.remove('open');if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
 
 function applyDemo(){if(DEMO)return;DEMO=true;const ex={zalando:{code:'PIEMERS10',text:'−10% precēm bez atlaides',percent:10,minSpend:50,expires:'',terms:'Tikai piemērs.'},ballzy:{code:'PIEMERS15',text:'−15% pirmajam pasūtījumam',percent:15,minSpend:null,expires:'',terms:'Tikai piemērs.'}};
  Object.entries(ex).forEach(([k,v])=>{if(SHOPS[k]&&!promoOf(SHOPS[k]))SHOPS[k].promo=v});toast('Rāda atlaižu kodu piemērus')}
@@ -1065,10 +1072,15 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
 .hero .pshort{display:none}
 .sbar .go svg{display:none;width:22px;height:22px}
 .soc{display:flex;gap:10px;margin-top:16px}.soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff}.soc a:hover{background:rgba(255,255,255,.24)}.soc svg{width:20px;height:20px}
-/* product photos: square frames, no letterboxing */
-#grid .ph,.drow .ph{aspect-ratio:1/1;overflow:hidden;background:#fff}
+/* product photos: the whole product is always visible (Oskars, 29 Dec) */
+#grid .ph,.drow .ph{aspect-ratio:4/5;overflow:hidden;background:#fff}
 #grid .ph>svg,.drow .ph>svg{width:100%;height:100%}
-#grid .ph img,.drow .ph img{object-fit:cover}
+#grid .ph img,.drow .ph img{object-fit:contain}
+/* previous / next product: beside the card on wide screens, on the photo's edges on narrow ones */
+.pnav{position:absolute;top:50%;margin-top:-22px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.86);color:#16110f}
+.pnav.l{left:8px}.pnav.r{right:8px}.pnav[disabled]{opacity:0;pointer-events:none}.pnav:hover{background:#fff}
+.pnav svg,.fig .pnav svg{width:20px;height:20px}.pnav.side{display:none}
+@media(min-width:1260px){.fig .pnav{display:none}#pd .pnav.side{display:grid;position:fixed;background:var(--bg);color:var(--ink)}#pd .pnav.side.l{left:calc(50% - 622px)}#pd .pnav.side.r{right:calc(50% - 622px)}}
 .dcard span.ph{padding:0;display:block}
 /* scroll rows without heavy scrollbars */
 .drow{scrollbar-width:none;padding-bottom:2px}.drow::-webkit-scrollbar{display:none}
@@ -1101,7 +1113,7 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
  .hart{padding:8px;border-radius:26px;animation:none}
  .hart .swap{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center}
  .hart .swap>.ph,.hart .swap>svg{border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:#fff}
- .hart .swap>.ph img{object-fit:cover}
+ .hart .swap>.ph img{object-fit:contain}
  .tags{padding:0;gap:5px}.tags div{padding:6px 10px;font-size:13px}.tags .nm{font-size:13px;padding:0 2px}
  .tags div.w b::after{font-size:11px}
  .hwm{width:120vw;right:-35vw;bottom:-6%;opacity:.07}
