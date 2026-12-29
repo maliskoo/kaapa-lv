@@ -75,3 +75,6 @@ addEventListener("touchmove",e=>{if(y0==null)return;const d=e.touches[0].clientY
 addEventListener("touchend",()=>{if(y0==null)return;y0=null;el.classList.remove("drag");
  if(ready){el.classList.add("go");el.style.transform="translateY(24px)";setTimeout(()=>location.reload(),380)}else hide()},{passive:true});
 })();
+
+/* copyright line on every page */
+(()=>{const f=document.querySelector('footer');if(f&&!f.textContent.includes('©')){const p=document.createElement('small');p.style.cssText='display:block;margin-top:10px';p.textContent='© 2027 kaapa. Visas tiesības aizsargātas. Zīmolu nosaukumi un preču foto pieder to īpašniekiem.';(f.querySelector('.in,.wrap,.w')||f).append(p)}})();

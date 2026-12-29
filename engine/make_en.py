@@ -61,6 +61,7 @@ PAIRS=[
 ('<h3>Your data</h3><ul><li><button data-act="ck-open">Cookie settings</button></li><li><button data-act="ck-forget">Delete my saved data</button></li><li><a href="privacy.html">Privacy policy</a></li></ul><p>Shop links can earn kaapa a commission. It never changes the order of prices.</p>',
  '<h3>Tavi dati</h3><ul><li><button data-act="ck-open">Sīkdatņu iestatījumi</button></li><li><button data-act="ck-forget">Dzēst manus saglabātos datus</button></li><li><a href="privacy.html">Privātuma politika</a></li></ul><p>Par pirkumiem, kas veikti, izmantojot saites uz veikaliem, kaapa var saņemt komisiju. Tā nekad neietekmē cenu secību.</p>'),
 ('<dialog class="pd" id="pd" aria-label="Product"><button class="xbtn" data-act="close" aria-label="Close">×</button>','<dialog class="pd" id="pd" aria-label="Prece"><button class="xbtn" data-act="close" aria-label="Aizvērt">×</button>'),
+('© 2027 kaapa. All rights reserved. Brand names and product photos belong to their owners.','© 2027 kaapa. Visas tiesības aizsargātas. Zīmolu nosaukumi un preču foto pieder to īpašniekiem.'),
 ('aria-label="Previous item"','aria-label="Iepriekšējā prece"'),('aria-label="Next item"','aria-label="Nākamā prece"'),
 ('aria-label="Saved items and alerts"><div class="drin"','aria-label="Saglabātie un brīdinājumi"><div class="drin"'),
 # ---- JS

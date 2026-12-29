@@ -30,7 +30,7 @@ def page(title, desc, path, body):
             f'<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}/r/{path}"><meta property="og:image" content="{SITE}/og.png">'
             f'<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">'
             f'<style>{CSS}</style></head><body data-nochips="1">{body}<footer><div class="w"><a href="../riepas.html">Riepas</a>, <a href="index.html">visi izmēri</a>, <a href="../about.html">par kaapa</a>. '
-            f'Cenas nolasām automātiski. Noteicošā ir cena veikalā norēķinu brīdī.</div></footer><script src="../pages.js?v=9" defer></script></body></html>')
+            f'Cenas nolasām automātiski. Noteicošā ir cena veikalā norēķinu brīdī.</div></footer><script src="../pages.js?v=10" defer></script></body></html>')
 
 
 def write(meta, sizes):

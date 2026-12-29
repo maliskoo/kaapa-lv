@@ -1,4 +1,7 @@
-<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="theme-color" content="#0B1220"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; connect-src 'self' https://kaapa.goatcounter.com; img-src 'self' data: blob: https:; form-action 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0B1220"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elektronikas cenas: datoru komponentes un aksesuāri | kaapa</title>
 <meta name="description" content="Salīdzini klēpjdatoru, telefonu, televizoru, datoru komponenšu un aksesuāru cenas Latvijas interneta veikalos. Tā pati detaļa pēc ražotāja koda vai svītrkoda, lētākā cena pirmā.">
 <link rel="canonical" href="https://kaapa.lv/elektronika.html"><meta property="og:image" content="https://kaapa.lv/og.png">
@@ -293,7 +296,7 @@ async function pdfBuild(btn){
  const label=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="Gatavo PDF…"}
  try{
  const load=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
- if(!window.jspdf)await load("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+ if(!window.jspdf)await load("pdf/jspdf.umd.min.js");
  const b64=async u=>{const a=new Uint8Array(await (await fetch(u)).arrayBuffer());let s="";for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
  const [rg,bd,ds,lg]=await Promise.all(["pdf/kaapa-pdf-regular.ttf","pdf/kaapa-pdf-bold.ttf","pdf/kaapa-pdf-display.ttf","pdf/logo-white.png"].map(b64));
  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4",compress:true});
@@ -464,7 +467,7 @@ fetch("data/elektronika/list.json",{cache:"no-cache"}).then(r=>r.ok?r.json():nul
  window.__upd=d&&d.updated;render()})
 })();
 </script>
-<script src="pages.js?v=8" defer></script><script>(()=>{const h=document.querySelector(".ph"),g=h&&h.querySelector(".eglow");if(!g||!matchMedia("(hover:hover)").matches)return;let f=0;h.addEventListener("pointermove",e=>{if(f)return;f=requestAnimationFrame(()=>{f=0;const r=h.getBoundingClientRect();g.style.setProperty("--gx",(e.clientX-r.left)+"px");g.style.setProperty("--gy",(e.clientY-r.top)+"px")})})})()</script>
+<script src="pages.js?v=10" defer></script><script>(()=>{const h=document.querySelector(".ph"),g=h&&h.querySelector(".eglow");if(!g||!matchMedia("(hover:hover)").matches)return;let f=0;h.addEventListener("pointermove",e=>{if(f)return;f=requestAnimationFrame(()=>{f=0;const r=h.getBoundingClientRect();g.style.setProperty("--gx",(e.clientX-r.left)+"px");g.style.setProperty("--gy",(e.clientY-r.top)+"px")})})})()</script>
 
 <script>(()=>{
 const box=document.getElementById("ebar");if(!box)return;const deck=box.querySelector(".deck"),lines=deck.querySelector(".lines");
