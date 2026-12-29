@@ -203,6 +203,7 @@ def clean_model(raw, brand):
     return " ".join(words).strip(" -+*/") + ("+" if words and words[-1].endswith("+") else "")
 
 
+ALLSEASON = re.compile(r"all.?season|4.?season|multi.?season|season.?proof|vissezon|all.?weather|a/s\b|cross ?climate|quatrac|vector|4s\b|all.?climate", re.I)
 CODE = re.compile(r"^[a-z]{1,3}\d{2,4}[a-z]{0,2}\d?$")
 
 
@@ -420,7 +421,10 @@ def parse_riepubode(page):
             if not name:
                 continue
         sl = slug.replace("-", " ")
-        r = tyre(text(z.group(1)), brand=text(b.group(1)), model=name, tail=sl.partition(re.sub(r"\D", "", text(z.group(1)).split()[0]))[2][:80], u=u.group(1), p=num(p.group(1)),
+        tail = sl.partition(re.sub(r"\D", "", text(z.group(1)).split()[0]))[2][:80]
+        van = re.match(r"\s*r\d{2}c?\s+(\d{4,6})[a-z]\b", tail)   # "109107t": the card shows only the first load index of a van tyre
+        two = van and (van.group(1)[:-3] + "/" + van.group(1)[-3:] if len(van.group(1)) == 6 else van.group(1)[:-2] + "/" + van.group(1)[-2:])
+        r = tyre(text(z.group(1)), brand=text(b.group(1)), model=name, tail=tail, li=two or None, u=u.group(1), p=num(p.group(1)),
                  q=int(q.group(1)) if q else None, dot=int(old.group(1)) if old else None, e=lab(*e[:3]) if len(e) >= 3 else None, i=im.group(1) if im else None, t=title)
         if r and r["p"]:
             r["sn"] = int("3pmsf" in sl.split())   # the list gives no season; the snow mark tells winter/all-season from summer
@@ -500,6 +504,14 @@ def walk(polite, start, fmt, parse, rows, at=None):
     return True
 
 
+def wanted(want, url):
+    m = re.search(r"/([^/]+)-(\d{5}r\d{2})c?-\d+$", url)
+    if not m:
+        return 0
+    name = re.sub(r"[^a-z0-9]", "", re.sub(r"-dot\d+", "", m.group(1)))
+    return want[m.group(2)] + min(want[name + m.group(2)], 5000)
+
+
 def read(shop, out):
     polite = Polite(shop, TSHOPS[shop])
     rows, full, note = {}, False, {}
@@ -543,11 +555,13 @@ def read(shop, out):
         no = {u: d for u, d in state.get("no", {}).items() if d > (date.today() - timedelta(days=12)).isoformat()}
         want = Counter()
         for r in load_rows():
-            want[f"{r['w']}{r['h']}r{r['d']}"] += r["k"] != shop
+            if r["k"] != shop:
+                want[f"{r['w']}{r['h']}r{r['d']}"] += 1
+                want[re.sub(r"[^a-z0-9]", "", plain(r["m"])) + f"{r['w']}{r['h']}r{r['d']}"] += 5000   # the very tyre another shop sells
         urls = [u for u in dict.fromkeys(urls) if u not in no]
         R.log(shop, f"{len(urls)} new tyres in the sitemap, {len(have)} known")
         left = len(urls)
-        for u in sorted(urls, key=lambda u: (have.get(u, ""), -max([want[k] for k in re.findall(r"\d{5}r\d{2}", u)] or [0]))):
+        for u in sorted(urls, key=lambda u: (have.get(u, ""), -wanted(want, u))):
             if polite.blocks >= 2 or polite.out_of_time():
                 break
             page = polite.get(u)
@@ -634,12 +648,17 @@ def outliers(offers):
 
 def build(rows, day=TODAY):
     shops = list(TSHOPS)
+    groups = group(rows)
+    vote = defaultdict(Counter)    # a model's season by all shops and sizes; MMK files many winter tyres under "all-season"
+    for r in rows:
+        if r.get("s") and not (r["k"] == "mmkriepas" and r["s"] == "a" and not ALLSEASON.search(r["m"])):
+            vote[(r["b"], r["_k"])][r["s"]] += 1
     old = {}
     for f in glob.glob(os.path.join(TDATA, "s", "*.json")):
         for t in json.load(open(f, encoding="utf-8"))["t"]:
             old[t["id"]] = t.get("h") or []
     sizes, ids, total, compared, pairs = defaultdict(list), set(), 0, 0, Counter()
-    for g in group(rows):
+    for g in groups:
         per = {}
         for r in sorted(g, key=lambda r: r["p"]):   # one offer per shop and age: the cheapest
             per.setdefault((r["k"], bool(r.get("y") and r["y"] <= date.today().year - OLD_YEARS)), r)
@@ -650,9 +669,9 @@ def build(rows, day=TODAY):
         name = a["m"]
         if name.isupper() and len(name) > 5:
             name = " ".join(w if re.search(r"\d", w) or len(w) <= 3 else w.capitalize() for w in name.split())
-        season = Counter(r["s"] for r in g if r.get("s"))
-        s = season.most_common(1)[0][0] if season else "z" if any(r.get("sn") for r in g) else "v" if any(r.get("sn") == 0 for r in g) else ""
-        if s == "z" and re.search(r"all.?season|4.?season|vissezon|all.?weather", name, re.I):
+        season = sum((vote[k] for k in {(r["b"], r["_k"]) for r in g}), Counter())
+        s = season.most_common(1)[0][0] if season else "z" if any(r.get("sn") for r in g) else "v" if any(r.get("sn") == 0 for r in g) else "z" if any(r.get("s") for r in g) else ""
+        if s == "z" and ALLSEASON.search(name):
             s = "a"
         flag = ("s" if any(r["_st"] == 1 for r in g) else "") + ("r" if any(r["_rf"] == 1 for r in g) else "") + ("c" if a["c"] else "")
         li = max((r["li"] for r in g), key=len)

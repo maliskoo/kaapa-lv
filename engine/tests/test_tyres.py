@@ -77,3 +77,9 @@ def test_marks_after_the_index():
     assert a["mk"] == "l" and a["m"] == "SCORPION Winter"
     assert row("m", "245/45R18 Pirelli CINTURATO P7 (P7C2) 100W XL Seal Inside")["mk"] == "seal"
     assert row("m", "185/60R15 Zeta Trailer Z1 94N TIKAI PIEKABĒM") is None
+
+
+def test_reading_order_prefers_tyres_others_sell():
+    w = T.Counter({"17565r14": 300, "hf20117565r14": 5000})
+    a = "https://www.riepugaraza.lv/riepas/vasaras-riepas/hifly/hf201-dot2025-17565r14-117857"
+    assert T.wanted(w, a) > T.wanted(w, a.replace("hf201", "other"))
