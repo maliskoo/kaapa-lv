@@ -83,3 +83,9 @@ def test_reading_order_prefers_tyres_others_sell():
     w = T.Counter({"17565r14": 300, "hf20117565r14": 5000})
     a = "https://www.riepugaraza.lv/riepas/vasaras-riepas/hifly/hf201-dot2025-17565r14-117857"
     assert T.wanted(w, a) > T.wanted(w, a.replace("hf201", "other"))
+
+
+def test_an_overpriced_leftover_does_not_inflate_the_saving():
+    import tyre_pages as P
+    assert [o[1] for o in P.usual([[0, 75], [1, 82], [2, 85], [3, 391]])] == [75, 82, 85]
+    assert [o[1] for o in P.usual([[0, 50], [1, 60]])] == [50, 60]

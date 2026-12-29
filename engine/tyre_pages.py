@@ -18,6 +18,12 @@ def eur(v):
     return f"{v:.2f}".replace(".", ",") + "\u00a0€"
 
 
+def usual(offers):
+    """Without leftovers priced far above the rest (over 1.6 times the middle price): they would only inflate the saving."""
+    mid = offers[(len(offers) - 1) // 2][1]
+    return [o for o in offers if o[1] <= 1.6 * mid]
+
+
 def page(title, desc, path, body):
     e = H.escape
     return (f'<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FFC814">'
@@ -40,8 +46,9 @@ def write(meta, sizes):
                 if not (o[4] and o[4] <= date.today().year - 3):
                     per.setdefault(o[0], o)
             if len(per) > 1:
-                p = sorted(per.values(), key=lambda o: o[1])
-                rows.append((p[-1][1] - p[0][1], t, p))
+                p = usual(sorted(per.values(), key=lambda o: o[1]))
+                if len(p) > 1:
+                    rows.append((p[-1][1] - p[0][1], t, p))
         if len(rows) < MIN_COMPARED:
             continue
         rows.sort(key=lambda x: -x[0])

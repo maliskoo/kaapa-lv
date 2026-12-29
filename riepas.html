@@ -118,7 +118,7 @@ let M=null,T=[],Z=[205,55,16],sea="",show=30,rows=[],tok=0;
 const m0=new Date().getMonth();
 const sk=t=>t.s==="z"&&(t.f||"").includes("s")?"zs":t.s||"";
 const of=t=>{const o=t.o.map(x=>({k:x[0],p:x[1],u:x[2],q:x[3],y:x[4],t:x[5]}));return o.sort((a,b)=>(a.y&&a.y<=OLD?1:0)-(b.y&&b.y<=OLD?1:0)||a.p-b.p)};
-const prep=t=>{t.of=of(t);t.fresh=t.of.filter(o=>!(o.y&&o.y<=OLD));if(!t.fresh.length)t.fresh=t.of;t.lo=t.fresh[0].p;t.n=new Set(t.of.map(o=>o.k)).size;const c={};t.fresh.forEach(o=>{if(!(o.k in c))c[o.k]=o.p});const v=Object.values(c);t.sv=v.length>1?Math.max(...v)-t.lo:0;return t};
+const prep=t=>{t.of=of(t);t.fresh=t.of.filter(o=>!(o.y&&o.y<=OLD));if(!t.fresh.length)t.fresh=t.of;t.lo=t.fresh[0].p;t.n=new Set(t.of.map(o=>o.k)).size;const c={};t.fresh.forEach(o=>{if(!(o.k in c))c[o.k]=o.p});const v=Object.values(c);const md=v.slice().sort((a,b)=>a-b)[(v.length-1)>>1],ok=v.filter(p=>p<=1.6*md);t.sv=v.length>1?Math.max(...ok)-t.lo:0;return t};
 const day=d=>d.getDate()+". "+["janvārī","februārī","martā","aprīlī","maijā","jūnijā","jūlijā","augustā","septembrī","oktobrī","novembrī","decembrī"][d.getMonth()];
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 function opts(el,vals,v,f){el.innerHTML=vals.map(x=>`<option value="${x}"${x===v?" selected":""}>${f?f(x):x}</option>`).join("")}

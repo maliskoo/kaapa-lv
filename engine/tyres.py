@@ -254,40 +254,7 @@ def link_models(keys):
 
 
 # ----------------------------------------------------------------------------- the shops
-class Polite(R.Polite):
-    """robots.txt with "*" and "$" in rules (Python's own reader takes them literally): the longest matching rule decides."""
-
-    def __init__(self, shop, cfg):
-        super().__init__(shop, cfg)
-        self.rules = []
-        if self.ok:
-            raw = super().get(cfg["base"] + "/robots.txt")
-            self.rules = wildcard_rules(raw if isinstance(raw, str) else "")
-
-    def allowed(self, url):
-        return super().allowed(url) and rule_ok(getattr(self, "rules", []), url)
-
-
-def wildcard_rules(txt):
-    rules, on, heads = [], False, False
-    for line in txt.splitlines():
-        k, _, v = line.split("#")[0].partition(":")
-        k, v = k.strip().lower(), v.strip()
-        if k == "user-agent":
-            on = (on if heads else False) or v == "*" or v.lower() in R.ROBOTS_UA.lower()
-            heads = True
-        elif k:
-            heads = False
-            if on and k in ("allow", "disallow") and v:
-                rx = "".join(".*" if ch == "*" else "$" if ch == "$" and i == len(v) - 1 else re.escape(ch) for i, ch in enumerate(v))
-                rules.append((len(v), k == "allow", re.compile(rx)))
-    return rules
-
-
-def rule_ok(rules, url):
-    path = re.sub(r"^https?://[^/]+", "", url) or "/"
-    hit = max(((n, a) for n, a, rx in rules if rx.match(path)), default=None)
-    return hit is None or hit[1]
+Polite, wildcard_rules, rule_ok = R.Polite, R.wildcard_rules, R.rule_ok
 
 
 def num(s):

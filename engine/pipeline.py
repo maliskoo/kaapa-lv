@@ -1034,6 +1034,10 @@ def main(argv=None):
     n_before = len([p for p in products if p["offers"]])
     products = merge_same_code(products)
     merged_code = n_before - len([p for p in products if p["offers"]])
+    from reader import SHOPS as READ
+    never = {k: re.compile(v["never"]) for k, v in READ.items() if v.get("never")}   # addresses the shop's robots.txt excludes
+    for p in products:
+        p["offers"] = [o for o in p["offers"] if not (o["shop"] in never and never[o["shop"]].search(o["url"]))]
     import proof
     products, n_split, n_lost = proof.split_unproven(products)
     print(f"split off {n_split} offers without proof that they are the same item ({n_lost} products are no longer compared)")

@@ -102,7 +102,7 @@ SHOPS = {
                      product=r"^https://www\.geox\.com/en-LV/[a-z0-9_-]+-[A-Z0-9]{16}\.html$"),
     # Liu Jo's own shop for Latvia (EUR, LV prices): one address per size ("...-TF6082MS63L22222XS.html"); one of them is read
     # per style and colour ("key"). No barcodes; the code is the one Modivo and Eapavi print ("TF6082 MS63L")
-    "liujo":    dict(base="https://www.liujo.com", sitemaps=["https://www.liujo.com/sitemap_index.xml"], render="static", all_pages=True,
+    "liujo":    dict(never=r"cart", base="https://www.liujo.com", sitemaps=["https://www.liujo.com/sitemap_index.xml"], render="static", all_pages=True,
                      product=r"^https://www\.liujo\.com/lv/[^/?#]+-[A-Z0-9]{16}(?:T\.U\.|[A-Z0-9]{1,3})\.html$", key=r"-([A-Z0-9]{16})(?:T\.U\.|[A-Z0-9]{1,3})\.html$"),
     # Pinko (Shopify): Latvia belongs to its /en-eu/ market (hreflang en-LV); barcodes per size in the page's product data
     "pinko":    dict(base="https://www.pinko.com", sitemaps=["https://www.pinko.com/sitemap.xml"], render="static", all_pages=True, sub=r"/en-eu/",
@@ -185,6 +185,28 @@ WOMEN_Q_PER_RUN = 14
 BUSY_LIMIT = 5
 
 
+def wildcard_rules(txt):
+    rules, on, heads = [], False, False
+    for line in txt.splitlines():
+        k, _, v = line.split("#")[0].partition(":")
+        k, v = k.strip().lower(), v.strip()
+        if k == "user-agent":
+            on = (on if heads else False) or v == "*" or v.lower() in ROBOTS_UA.lower()
+            heads = True
+        elif k:
+            heads = False
+            if on and k in ("allow", "disallow") and v:
+                rx = "".join(".*" if ch == "*" else "$" if ch == "$" and i == len(v) - 1 else re.escape(ch) for i, ch in enumerate(v))
+                rules.append((len(v), k == "allow", re.compile(rx)))
+    return rules
+
+
+def rule_ok(rules, url):
+    path = re.sub(r"^https?://[^/]+", "", url) or "/"
+    hit = max(((n, a) for n, a, rx in rules if rx.match(path)), default=None)
+    return hit is None or hit[1]
+
+
 class Polite:
     def __init__(self, shop, cfg):
         self.shop, self.cfg = shop, cfg
@@ -192,12 +214,14 @@ class Polite:
         self.delay, self.last, self.blocks, self.count = max(MIN_DELAY, cfg.get("delay", 0)), 0.0, 0, 0
         self.busy = 0  # 502/503/504 answers in a row: the shop is overloaded or limiting us
         self.deadline = time.time() + SHOP_BUDGET
-        self.ok = True
+        self.ok, self.rules = True, []
         # Fetch robots.txt with our own identity (Python's default one is refused by many shops).
         try:
             req = urllib.request.Request(cfg["base"] + "/robots.txt", headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=30) as r:
-                self.rp.parse(r.read().decode("utf-8", errors="replace").splitlines())
+                txt = r.read().decode("utf-8", errors="replace")
+                self.rp.parse(txt.splitlines())
+                self.rules = wildcard_rules(txt)   # "*" and "$" in rules, which Python's own reader takes literally
             cd = self.rp.crawl_delay(ROBOTS_UA)
             if cd:
                 self.delay = max(self.delay, float(cd))
@@ -212,7 +236,7 @@ class Polite:
             self.ok = False
 
     def allowed(self, url):
-        return self.ok and self.rp.can_fetch(ROBOTS_UA, url)
+        return self.ok and self.rp.can_fetch(ROBOTS_UA, url) and rule_ok(getattr(self, "rules", []), url)
 
     def out_of_time(self):
         return time.time() > self.deadline
