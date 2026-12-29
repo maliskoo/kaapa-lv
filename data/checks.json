@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-29",
-"count": 1163,
+"count": 1193,
 "items": [
 {
 "id": "saik",
@@ -743,6 +743,11 @@
 "name": "ASICS Gel-Pulse 17"
 },
 {
+"id": "roxy-erjpf03266-gaisi-besa-relaxed-fit-jacket-beige",
+"why": "price gap 33.99 to 64.90",
+"name": "Roxy ERJPF03266 Gaiši Bēša Relaxed Fit"
+},
+{
 "id": "tommy-hilfiger-bikini-apaksdala-uw0uw05293-sarkans-apparel-r",
 "why": "price gap 23.75 to 44.90",
 "name": "Tommy Hilfiger Bikini Biksītes"
@@ -791,6 +796,11 @@
 "id": "nike-snikeri-air-force-1-lv8-1-gs-hq1907-001-melns-shoes-bla",
 "why": "odd model name",
 "name": "Nike Snīkeri Air Force 1 LV8 1 (GS) hq1907 001 Melns"
+},
+{
+"id": "tommy-hilfiger-saulesbrilles-2349-s-208623-melns-apparel-bla",
+"why": "price gap 86.99 to 185.00",
+"name": "Tommy Hilfiger Saulesbrilles 2349/s 208623 Melns"
 },
 {
 "id": "love-moschino-saulesbrilles-mol104-s-208541-melns-apparel-bl",
@@ -1508,6 +1518,11 @@
 "name": "Armani Exchange XW000324 AF11902 uc001 Melns"
 },
 {
+"id": "altra-altra-olympus-7-al0a85ug-zils-shoes-blue",
+"why": "price gap 74.90 to 189.99",
+"name": "Altra Altra Olympus 7 AL0A85UG Zils"
+},
+{
 "id": "only-bluze-new-apparel-blue",
 "why": "price gap 16.00 to 29.99",
 "name": "ONLY Newlinagrace"
@@ -2103,6 +2118,11 @@
 "name": "VERO MODA Flash"
 },
 {
+"id": "armani-exchange-xw000132-af10863-mb001-tumsi-zils-regular-fi",
+"why": "price gap 65.99 to 125.00",
+"name": "Armani Exchange XW000132 AF10863 mb001 Tumši Zils Regular Fit"
+},
+{
 "id": "vero-moda-flash-10306823-zils-straight-fit-jeans-blue",
 "why": "price gap 20.99 to 44.99",
 "name": "VERO MODA Flash"
@@ -2481,26 +2501,6 @@
 "id": "vero-moda-billie-augstceltne-mucai-piemerots-jeans-blue",
 "why": "price gap 20.80 to 49.99",
 "name": "VERO MODA Džinsa Billie"
-},
-{
-"id": "vero-moda-idaline-jacket-green",
-"why": "price gap 36.00 to 69.99",
-"name": "VERO MODA Ziemas Idaline"
-},
-{
-"id": "vero-moda-awhanna-adit-kardiganu-apparel-navy",
-"why": "price gap 23.40 to 49.99",
-"name": "VERO MODA Kardigans Hanna"
-},
-{
-"id": "vero-moda-thilde-apparel-blue",
-"why": "price gap 13.90 to 34.99",
-"name": "VERO MODA Thilde"
-},
-{
-"id": "vero-moda-million-augsa-apparel-black",
-"why": "price gap 12.99 to 24.99",
-"name": "VERO MODA Blūze Million 10334613 Melns Regular Fit"
 }
 ]
 }
