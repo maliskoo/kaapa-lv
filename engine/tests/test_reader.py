@@ -281,3 +281,21 @@ def test_balticdata_table():
     assert key == "benq:9HLN7LATBE" and it["sub"] == "monitori"
     r2 = dict(r, name="FM Modulators Baseus T typed S-13 Black", brand="Baseus", mpn="CCMT000101", crumbs="Telefoni, Viedpulksteņi > FM Modulatori")
     assert E.describe("", r2, "https://www.balticdata.lv/lv/mobilie_telefoni_un_viedtalruni/fm-modulatori/fm-modulators-baseus-t-typed-s-13-black", "balticdata")[0] is None
+
+
+def test_proline_page():
+    """proline.lv (29 Dec 2026): JSON-LD Product with mpn, gtin12 and EUR price with VAT; Latvian /lv/shop/ addresses only."""
+    import re
+    import electronics as E
+    u = "https://proline.lv/lv/shop/12268628-13/verbatim/datorpele-verbatim-deluxe-grey.html"
+    assert re.match(E.ESHOPS["proline"]["product"], u)
+    assert not re.match(E.ESHOPS["proline"]["product"], u.replace("/lv/shop/", "/en/shop/"))
+    h = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Datorpele Verbatim Deluxe Grey",'
+         '"sku":"12268628","brand":{"@type":"Brand","name":"Verbatim"},"mpn":"49041V","gtin12":"023942490418","offers":{"@type":"Offer",'
+         '"price":"21.79","priceCurrency":"EUR","availability":"https://schema.org/InStock"}}</script>'
+         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
+         '{"@type":"ListItem","position":1,"name":"Sākums"},{"@type":"ListItem","position":2,"name":"Peles"}]}</script>')
+    r = E.parse(h, u)
+    assert r["price"] == 21.79
+    key, it = E.describe(h, r, u, "proline")
+    assert key == "verbatim:49041V" and it["sub"] == "peles" and it["eans"] == ["0023942490418"]

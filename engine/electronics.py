@@ -139,6 +139,11 @@ ESHOPS = {
     # brand and part filters drop.
     "multicore": dict(base="https://multicore.lv", sitemaps=["https://multicore.lv/sitemap.xml"],
                       product=r"^https://multicore\.lv/product/[^/?#]+$"),
+    # Proline (PROLINE BALTIC SIA, Latvian electronics shop): JSON-LD Product with maker code (mpn), EAN/UPC (gtin13/gtin12)
+    # and EUR price, delivery in Latvia; robots.txt allows all; sitemap index of 14 product parts of up to 40,000 addresses
+    # (Latvian /lv/shop/ pages only), read a part at a time
+    "proline": dict(base="https://proline.lv", sitemaps=["https://proline.lv/sitemap-index.xml"], child=r"sitemap-products-\d+\.xml",
+                    product=r"^https://proline\.lv/lv/shop/\d+-\d+/[^/?#]+/[^/?#]+\.html$", cache_urls=True),
     "ksenukai": dict(base="https://www.ksenukai.lv", product=r"^https://www\.ksenukai\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
                      seeds=r"^/c/datortehnika-preces-birojam(/[a-z0-9-]+)+$", mpn_label="Modelis"),
 }
@@ -647,7 +652,7 @@ def history(rows, day):
 
 
 SHOP_LV = {"m79": "M79", "euronics": "Euronics", "dateks": "Dateks.lv", "1a": "1a.lv", "rdveikals": "RD Electronics", "aio": "AIO.lv",
-           "itworkshop": "ITworkshop.lv", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto", "balticdata": "Baltic Data", "multicore": "Multicore"}
+           "itworkshop": "ITworkshop.lv", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto", "balticdata": "Baltic Data", "multicore": "Multicore", "proline": "Proline"}
 PAGE_CSS = """*{box-sizing:border-box;min-width:0}body{margin:0;background:#f3f6fc;color:#0B1220;font:16px/1.55 "Inter Tight",system-ui,sans-serif}
 header{background:linear-gradient(120deg,#0B1220,#13284f 70%,#1F6BDB);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 header a{color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}header nav{display:flex;gap:16px;font-size:14px}@media(max-width:520px){header nav a:last-child{display:none}}
