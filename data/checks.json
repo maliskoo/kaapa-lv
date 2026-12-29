@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-29",
-"count": 1097,
+"count": 1128,
 "items": [
 {
 "id": "saik",
@@ -1463,9 +1463,19 @@
 "name": "GUESS Snīkeri flfdu2 sue12 Brūns"
 },
 {
+"id": "tamaris-trapper-stila-1-25230-41-melns-shoes-black",
+"why": "price gap 45.44 to 86.99",
+"name": "Tamaris Sienamie"
+},
+{
 "id": "clara-barson-clara-barson-balerinas-wyl3395-7-melns-shoes-bl",
 "why": "price gap 15.99 to 29.99",
 "name": "Clara Barson Īsi Clara Barson WYL3395-4 Melns"
+},
+{
+"id": "timberland-clog-tb0a2psb7541-gaisi-bruna-shoes-brown",
+"why": "price gap 49.90 to 122.99",
+"name": "Timberland Clog TB0A2PSB7541 Gaiši Brūna"
 },
 {
 "id": "guess-snikeri-flpjhe-sue12-bess-shoes-beige",
@@ -1536,6 +1546,11 @@
 "id": "reebok-garas-r0258-ss24-3-pack-balts-apparel-white",
 "why": "odd model name",
 "name": "Reebok Garās R0258-SS24 (3-pack) Balts"
+},
+{
+"id": "calvin-klein-trapper-stila-lugged-mid-tc-tu-lth-hm0hm02267-m",
+"why": "price gap 104.99 to 189.00",
+"name": "Calvin Klein Trapper Stila Lugged Mid Tc Tu Lth HM0HM02267 Melns"
 },
 {
 "id": "guess-elvis-ny-hmelny-p4105-melns-apparel-black",
@@ -1851,6 +1866,11 @@
 "id": "vero-moda-auduma-vmamira-10250284-melns-regular-fit-apparel-",
 "why": "price gap 18.99 to 39.99",
 "name": "VERO MODA Amira Vidukļa Vidusdaļa"
+},
+{
+"id": "boss-auduma-50490051-tumsi-zils-regular-fit-apparel-navy",
+"why": "price gap 98.99 to 179.00",
+"name": "BOSS Auduma 50490051 Tumši Zils Regular Fit"
 },
 {
 "id": "vero-moda-auduma-wednesday-10301348-melns-regular-fit-appare",
@@ -2223,6 +2243,11 @@
 "name": "Reebok Classics Reverse Fleece Layer (Plus Size) ib4449 Brūns"
 },
 {
+"id": "vero-moda-parejas-fortuneaya-10289870-melns-regular-fit-jack",
+"why": "price gap 36.99 to 79.90",
+"name": "VERO MODA Pārejas Fortuneaya 10289870 Melns Regular Fit"
+},
+{
 "id": "guess-w4yi73-k8hm0-balts-boxy-fit-apparel-white",
 "why": "price gap 18.99 to 34.90",
 "name": "GUESS w4yi73 k8hm0 Balts Boxy Fit"
@@ -2438,6 +2463,11 @@
 "name": "VERO MODA Kardigans Hanna"
 },
 {
+"id": "vero-moda-thilde-apparel-blue",
+"why": "price gap 13.90 to 34.99",
+"name": "VERO MODA Thilde"
+},
+{
 "id": "vero-moda-million-augsa-apparel-black",
 "why": "price gap 12.99 to 24.99",
 "name": "VERO MODA Blūze Million 10334613 Melns Regular Fit"
@@ -2471,36 +2501,6 @@
 "id": "vero-moda-melisa-gara-kleita-apparel-pink",
 "why": "price gap 14.90 to 49.99",
 "name": "VERO MODA Melisa"
-},
-{
-"id": "topshop-tsmika-gara-kleita-apparel-black",
-"why": "price gap 29.90 to 64.99",
-"name": "Topshop Mika"
-},
-{
-"id": "topshop-tsmary-gara-kleita-apparel-purple",
-"why": "price gap 29.90 to 64.99",
-"name": "Topshop Topshop Kleita"
-},
-{
-"id": "vero-moda-felicia-gara-kleita-apparel-blue-2",
-"why": "price gap 49.99 to 99.99",
-"name": "VERO MODA Vakarkleita Felicia 10331377 Rozā Regular Fit"
-},
-{
-"id": "topshop-tsyvonne-midi-kleita-apparel-black",
-"why": "price gap 32.00 to 59.90",
-"name": "Topshop Yvonne"
-},
-{
-"id": "vero-moda-cbuttersia-isie-svarki-apparel-black",
-"why": "price gap 18.45 to 35.99",
-"name": "VERO MODA Curve Svārki Buttersia"
-},
-{
-"id": "vero-moda-cnerina-gara-kleita-apparel-blue",
-"why": "price gap 25.90 to 64.99",
-"name": "VERO MODA VMCNerina"
 }
 ]
 }
