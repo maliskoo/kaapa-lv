@@ -1,0 +1,76 @@
+# Tyre shops, once a night (its own queue, next to the daily price job). One job per shop: a slow shop holds nobody up.
+# By hand: Actions -> Run workflow; minutes and shops can be narrowed.
+name: kaapa tyres
+on:
+  schedule:
+    - cron: "23 18 * * *"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Reading minutes per shop"
+        default: "285"
+      shops:
+        description: "JSON list of shops"
+        default: '["autoriepas","mmkriepas","amiriepas","riepucentrs","riepugaraza","riepubode"]'
+permissions:
+  contents: write
+concurrency: kaapa-tyres
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        shop: ${{ fromJSON(github.event.inputs.shops || '["autoriepas","mmkriepas","amiriepas","riepucentrs","riepugaraza","riepubode"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            engine
+            data/riepas
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python engine/tyres.py --read ${{ matrix.shop }} --out reads/${{ matrix.shop }}.tjson
+        env:
+          READ_MINUTES: ${{ github.event.inputs.minutes || '285' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tyres-${{ matrix.shop }}
+          path: reads
+          retention-days: 3
+  update:
+    needs: read
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            engine
+            data/riepas
+            r
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tyres-*
+          path: reads
+      - run: python engine/tyres.py --apply reads
+      - name: Save
+        run: |
+          git config user.name "kaapa-bot"
+          git config user.email "kaapa-bot@users.noreply.github.com"
+          git add data/riepas
+          git add --sparse -A r sitemap-riepas.xml 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "Tyre prices $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash -X theirs && git push && exit 0
+            echo "save raced with another change, trying again ($i)"; sleep $((i * 10))
+          done
+          exit 1
