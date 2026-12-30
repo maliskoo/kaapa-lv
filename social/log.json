@@ -32,6 +32,12 @@
    "coral"
   ],
   [
+   "2026-12-31 13:00",
+   "film (clay)",
+   "bench",
+   "navy night"
+  ],
+  [
    "2026-12-31 14:30",
    "picture",
    "pile",
@@ -51,9 +57,9 @@
   ],
   [
    "2027-01-01 12:00",
-   "old film, to be replaced",
-   "ssd",
-   "midnight"
+   "film",
+   "flap",
+   "red"
   ],
   [
    "2027-01-01 15:00",
@@ -81,9 +87,9 @@
   ],
   [
    "2027-01-02 18:00",
-   "old film, to be replaced",
-   "rain",
-   "grey"
+   "film",
+   "stitch",
+   "light blue"
   ],
   [
    "2027-01-03 11:00",
@@ -211,7 +217,9 @@
   "same dress, two prices, cartoon",
   "Mārtiņš and winter tyres, comic",
   "23 browser tabs, cartoon",
-  "dress price tags, old film"
+  "dress price tags, old film",
+  "old SSD film (30 Dec)",
+  "old rain film (30 Dec)"
  ],
  "ready_unused": [
   "discount",
@@ -219,5 +227,16 @@
   "thisthat",
   "ram",
   "coin (posts/*.html)"
- ]
+ ],
+ "tiktok_youtube": {
+  "_": "published at once, same captions; TikTok @kaapa_latvia, YouTube @kaapa_latvia",
+  "2026-12-30": [
+   "key",
+   "zipper",
+   "valve",
+   "knit",
+   "stitch",
+   "bench"
+  ]
+ }
 }

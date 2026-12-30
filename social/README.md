@@ -1,6 +1,6 @@
 # kaapa on Instagram and Facebook
 
-Rule from Oskars (29 Dec 2026): several good posts every day, unique, not monotonous, about all three sections, never slop.
+Rule from Oskars (29 Dec 2026): several good posts every day, unique, not monotonous, about all four sections (clothing, electronics, tyres, beauty), never slop. Since 30 December also on TikTok and YouTube.
 
 ## The bar since 30 December 2026: Blender studio (blend/)
 Oskars, 30 Dec: "they must look of the highest quality, same with posts, spotless". Everything new is path-traced in Blender (`pip install bpy==5.3.1 pillow numpy scipy`, Python 3.13). The older three.js and SVG films are the past; do not go back to them for a main post.
@@ -12,13 +12,15 @@ Oskars, 30 Dec: "they must look of the highest quality, same with posts, spotles
 - What made these look real: true sizes and proportions, how the thing is actually built (teeth, spring, stitches, folds), uneven surfaces (roughness noise, dust in the corners, finger marks in clay), one strong side light, shallow focus, movement blur, a plain background.
 - Traps met: surfaces lying exactly in one plane flicker black (shift one by 0.03); cloth that folds under itself needs its edge handled by grid position, not by coordinate; AgX washes out strong yellow and blue (grade.py puts it back); fair swept-back hair with a red scarf looked like a politician.
 
-Pieces so far: zipper (jacket zip from inside), key (keyboard switch), knit (ladder in a jumper, crochet hook), valve (tyre valve and pump), velcro (hooks and loops), stills battery (AA cut open), tyre (peeled into layers), dot (tyre date), steps (one drive, three prices), jeans (W32 L34), adapter (charger label), pile (one pair of jeans, five shops).
+Look at close shots at full size before rendering: a fine groove on the ball in the sequins film read as a scratch and had to be rendered again.
+
+Pieces so far: stitch (sewing machine), sequin (two-colour sequins), snap (snap button), ice (studded tyre from under the ice), tilt (motion sensor in a phone), lipstick (spiral in the case), perfume (pump cut open), bench (clay, three prices), zipper (jacket zip from inside), key (keyboard switch), knit (ladder in a jumper, crochet hook), valve (tyre valve and pump), velcro (hooks and loops), stills battery (AA cut open), tyre (peeled into layers), dot (tyre date), steps (one drive, three prices), jeans (W32 L34), adapter (charger label), pile (one pair of jeans, five shops).
 Also made: stills tags, phone, fibres, puffer, sole, scale, thermos; films usbc, stitch, lock, flap, escalator, coin.
 Ideas not made yet: small pocket in jeans and the pocket watch, rubber hairs on a new tyre, barcode as a price chart, winter sipes closing on ice, washing machine and the sock, earbud taken apart, dress on five hangers.
 
 ## Formats that work (he said so)
 1. **3D films without words** (posts/*-film.html, "what really happens inside"): one surprising physical fact, shown, never told. No voice, no captions, no music bed. Only sounds that belong to things in the picture.
-2. **No cartoons.** Oskars, 30 Dec: "from now on, we get rid of them, compared to other posts, these look really bad". No drawn people, no drawn comics, no cast (Elza, Zane, Mārtiņš, Omīte). A clay test exists (blend/s_bench.py) and stays unscheduled unless he asks for it. He asked for the opposite mix: one high-quality 3D film a day and one 3D picture that explains something (he named the battery cutaway himself).
+2. **Clay stop-motion films** in the quality of blend/s_bench.py (he saw it on 30 Dec: "looks good - if like that - you can make these cartoons - this is good practise"). Drawn cartoons, comics and the old drawn cast stay out ("compared to other posts, these look really bad"). The main dish is still one high-quality 3D film a day and one 3D picture that explains something (he named the battery cutaway himself).
 3. Graphics and carousels: one idea, one strong picture.
 No two neighbours in the grid may share a background colour or a format.
 
@@ -53,6 +55,9 @@ Why: readers name these as AI signs (Wikipedia "Signs of AI writing": negative p
 Ids: asset_id=1425989053939196, business_id=1186694733898536. Copy finished files to the session's home folder for upload.
 - **Picture or carousel**: open /latest/composer?asset_id=..&business_id=.., wait 8 s, run meta.js, click "Add photo/video" (147,238), `find` "kaapa file input", `file_upload`. Then `ced().focus()`, type the caption, blur, click `input[aria-label="Set date and time"]`, `kf('input[placeholder="gggg.mm.dd"]',0)` + ctrl+a + type 2027.01.09 + Tab, `kf('input[role=spinbutton]',0)` type hour, `,1)` minutes; the same with index 1 and 2,3 for Instagram; screenshot; `sav(...)`. A window "Your post is scheduled" follows: "Maybe later", never "Boost".
 - **Film**: /latest/reels_composer?asset_id=..&business_id=.., meta.js, "Pievienot video" (356,282), upload, wait 9 s, caption box (540,528), "Tālāk" (1273,650) twice, "Ieplānot" (422,160), same date fields, "Ieplānot" (1266,650).
+- **TikTok** (@kaapa_latvia): films go out the day they are finished ("post now"). tiktok.com/tiktokstudio/upload?lang=en, make `input[type=file]` visible with aria-label "kaapa file input", `find` it, `file_upload` (origin https://www.tiktok.com), wait 9 s, close "Got it"/"Cancel", focus `[contenteditable=true]`, ctrl+a, Delete, type the caption with a space at the end, press "Post", look at the posts list ("under review" for a few minutes is normal). The AI switch stays off: Oskars, 30 Dec: "no label". Never "Promote".
+- **YouTube** (@kaapa_latvia, channel UCfLxcs9tqs8Mj5IyVDbKSyA): studio.youtube.com/channel/ID/videos/upload?d=ud, same trick with `input[name=Filedata]`, first `#textbox` is the title, second the description (caption without the title sentence, then "kaapa.lv: viena un tā pati prece vairākos veikalos." and the hashtags), radio VIDEO_MADE_FOR_KIDS_NOT_MFK, "Tālāk" three times, radio PUBLIC, "Publicēt".
+- **To Drafts**: /latest/posts/scheduled_posts, search the post's ID, tick it, the "..." in the side panel, "Move to Drafts", confirm. The "..." in the list row holds Download, not this.
 - **Change a caption**: open the post in /latest/content_calendar, read its ID, then /latest/composer/?asset_id=..&business_id=..&business_content_id=ID&ref=biz_tools_scheduled_fb_posts_tab_edit_composer&context_ref=CONTENT_CALENDAR (works for Instagram ids too).
 - Facebook gives this page only a few links a month: no web address in captions, it can be in the picture. Instagram can be planned at most about four weeks ahead.
 - After scheduling add the item to log.json (date, format, topic, background colour, first words of the caption) and push with `[skip ci]`.
