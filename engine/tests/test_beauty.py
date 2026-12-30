@@ -110,3 +110,30 @@ def test_build_keeps_shades_together(tmp_path, monkeypatch):
     assert ix["compared"] == 1 and ix["items"] == 2
     page_ = open(tmp_path / "s" / "maybelline-new-york-lifter-gel.html", encoding="utf-8").read()
     assert "no 6,20 €" in page_ and "\u2014" not in page_
+
+
+def test_names_split_where_the_latvian_description_starts():
+    for name, want in {"Nuxuriance Ultra Barojošs dienas krēms sausai ādai": ("Nuxuriance Ultra", "barojošs dienas krēms sausai ādai"),
+                       "SEBIACLEAR Serums taukainai, jutīgai ādai": ("SEBIACLEAR", "serums taukainai, jutīgai ādai"),
+                       "Jūrmala SPF 50 UVA+UVB sauļošanās aizsargbalzams": ("Jūrmala SPF 50 UVA+UVB", "sauļošanās aizsargbalzams"),
+                       "Micelārais ūdens Make-UP noņemšanai": ("Micelārais ūdens Make-UP noņemšanai", ""),
+                       "nomierinoša pēdu maska 1 pāris": ("Nomierinoša pēdu maska", ""),
+                       "EXPRESS BEAUTY Sejas maska ar pieniņu 2 x": ("EXPRESS BEAUTY", "sejas maska ar pieniņu"),
+                       "Dercos pretblaugznu šampūns": ("Dercos", "pretblaugznu šampūns"),
+                       "Studio Fix Concealer korektors": ("Studio Fix Concealer", "korektors")}.items():
+        assert B.split_type(name) == want, name
+    assert B.calm("BASE CASTOR OIL") == "Base Castor Oil" and B.calm("EAU THERMALE SPF50+") == "Eau Thermale SPF50+" and B.calm("Lash Clash") == "Lash Clash" and B.brand_show(["BEAUTY OF JOSEON"]) == "Beauty of Joseon"
+
+
+def test_two_shades_on_one_barcode_do_not_join():
+    assert not B.same_shade("Cardigan Chic", "Static Bling")
+    for a, b in (("Icegleam", "ICE GLEAM"), ("Universal", "Universelle"), ("1 Rose", "1 Cotton Candy"), ("01", "Black"), ("Stolen Glance", "Stole"), ("", "Black"), ("05 Le Rouge", "5")):
+        assert B.same_shade(a, b), (a, b)
+
+
+def test_a_section_that_names_two_kinds_is_settled_by_the_description():
+    assert B.kind(["Skaistums un ādas kopšana", "Sejas krēmi un serumi"], "nakts krēms") == "kremi" and B.kind(["Skaistums un ādas kopšana", "Sejas krēmi un serumi"], "koncentrāts") == "serumi"
+
+
+def test_a_short_code_with_a_second_check_digit_is_the_short_code():
+    assert B.ean("0000422469478") == "42246947" == B.ean("42246947") == B.ean("0000042246947")
