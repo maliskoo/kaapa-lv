@@ -38,13 +38,12 @@ def key():
     for i in range(5): hit(11.6 + .35 + .15 * i, i, .045, .04, .08, .66 * [1, .88, .95, .9, 1.05][i], -.1 + .05 * i)
     return {"dur": 14.4, "tail": .3, "drive": 1.0, "tracks": T}
 def bench():
-    T = [["wind", 0, 12.8, {"g": .11, "lp": 500, "in": .4, "out": .5}], ["room", 0, 12.8, {"g": .02}]]
-    for k in range(1, 3): T.append(["thud", round((2 * math.pi * k - 0) / 7.5, 2), {"g": .20, "lp": 900}])      # Zane's toe
-    T += [["file", 1.95, "sfx/cloth3.ogg", {"g": .20}], ["file", 3.02, "sfx/cloth1.ogg", {"g": .16}], ["thud", 3.40, {"g": .16, "lp": 700}]]
-    for k in range(3): T.append(["file", 3.75 + k * .60, f"sfx/cloth{2 + k % 3}.ogg", {"g": .07, "len": .4}])                # short legs swinging
-    T += [["file", 6.15, "sfx/cloth2.ogg", {"g": .30, "pan": -.2}], ["file", 6.35, "sfx/cloth4.ogg", {"g": .26}], ["file", 6.55, "sfx/creak1.ogg", {"g": .17, "len": .7}], ["slurp", 6.55, 7.45, {"g": .30, "pan": .2, "in": .03, "out": .06}]]
-    T += [["file", 7.50, "sfx/cloth1.ogg", {"g": .22, "pan": -.15}], ["file", 8.62, "sfx/cloth3.ogg", {"g": .20, "pan": -.1}], ["file", 9.75, "sfx/cloth2.ogg", {"g": .14}], ["file", 11.2, "sfx/cloth4.ogg", {"g": .12}], ["slurp", 11.65, 12.45, {"g": .42, "in": .03, "out": .06}]]
-    return {"dur": 12.8, "tail": .35, "drive": 1., "tracks": T}
+    # a snowy evening: wind, boots in snow, coats; recordings only
+    c = lambda a, b, r, v=((0, 0), (.4, 1), (1, 0)): ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 220, "lp": 3200, "in": .05, "out": .08, "v": [list(x) for x in v]}]
+    T = [["room", 0, 12.8, {"g": .008, "in": .4, "out": .5}], ["grain", 0, 12.8, Q + "wind-winter.ogg", {"r": .026, "lp": 1600, "size": .9, "in": .6, "out": .7, "v": [[0, .8], [.3, 1], [.6, .75], [.85, 1], [1, .8]]}]]
+    T += [hit(2 * math.pi * k / 7.5 - .03, "snow-step", .085, lp=3800) for k in (1, 2)] + [hit(3.38, "snow-step", .07, lp=3200), c(1.9, 2.6, .020), c(2.9, 3.4, .016)]
+    T += [c(3.75 + k * .6, 4.15 + k * .6, .010) for k in range(3)] + [c(6.1, 6.9, .024), c(7.45, 7.95, .018), c(8.55, 9.1, .016), c(9.7, 10.2, .012), c(11.15, 11.7, .014), hit(6.62, "sip", .045, lp=4600), hit(11.68, "sip", .045, lp=4600)]
+    return {"dur": 12.8, "tail": .4, "drive": 1., "abs": True, "gain": 2.2, "tracks": T}
 def knit():
     # recordings only and quiet: cloth sliding under a hand follows the hook, nothing clicks (sfx/real, see LICENSE.txt)
     T = [["room", 0, 14.6, {"g": .011, "in": .5, "out": .6}], ["file", .35, "sfx/real/jacket.ogg", {"g": 1, "r": .028, "hp": 140, "lp": 2400, "len": 2.7, "in": .5, "out": 1.1, "v": [[0, .3], [.4, 1], [1, .2]]}]]
