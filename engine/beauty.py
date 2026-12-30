@@ -788,7 +788,10 @@ def families(its, meta):
         if name.isupper() and len(name) > 6:
             name = name.capitalize()
         text = named["t"] or next((o["t"] for _, _, of in vs for o in of if o["t"]), "")
-        kinds = Counter(o["k"] for _, m, _ in vs for o in [m])
+        kinds = Counter(m["k"] for _, m, _ in vs)
+        who = Counter(o["k"] for _, _, of in vs for o in of if o["k"] in ("smarzas-viriesiem", "smarzas-sievietem"))
+        if who and set(kinds) == {"smarzas-unisex"}:   # one shop says for whom the perfume is, the other does not
+            kinds = who
         ident = slug(f"{brand} {name}") or "prece"
         while ident in used:
             m = re.search(r"-(\d+)$", ident)
