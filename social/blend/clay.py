@@ -50,7 +50,7 @@ class Person:
         """look: eyes shift sideways and up, lid 0 open to 1 shut, brow up, tilt: inner ends up = worried"""
         r = s.r; lx, lz = look
         for (e, sx, y), ld, b in zip(s.eyes, s.lids, s.brows):
-            x = sx * s.gap + lx * .16; z = .28 + lz * .13; yy = -math.sqrt(max(.01, 1 - (x / r) ** 2 - (z / r / 1.04) ** 2)) * r * .93; e.location = (x, yy * 1.005 - .02, z); e.scale = (1, 1, max(.12, 1 - lid * .9)); ld.location = (sx * s.gap, y * .90, .28 + lerp(.30, .05, lid)); ld.scale = (1, 1, 1.0)
+            x = sx * s.gap + lx * .16; z = .28 + lz * .13; yy = -math.sqrt(max(.01, 1 - (x / r) ** 2 - (z / r / 1.04) ** 2)) * r * .93; e.location = (x, yy * 1.005 - .02, z); e.scale = (1, 1, max(.12, 1 - lid * .9)); ld.location = (sx * s.gap, y * lerp(.86, .90, min(1., lid * 3)), .28 + lerp(.30, .05, lid)); ld.scale = (1, 1, 1.0)
             bz = .86 + brow * .22; f = lambda x_, z_: (x_, -math.sqrt(max(.01, 1 - (x_ / r) ** 2 - (z_ / r / 1.04) ** 2)) * r * .93 - .05, z_); i, o = sx * (s.gap - .30), sx * (s.gap + .34); b.at(f(i, bz + tilt * .16 - .02), f((i + o) / 2, bz + .09), f(o, bz - tilt * .14 - .04))
         P = []
         for k in range(5): u = k / 2 - 1; x = u * wide + skew * .1; z = mz + smile * .22 * (u * u) - smile * .10 + skew * .06 * u; y = -math.sqrt(max(.01, 1 - (x / (r * .98)) ** 2 - ((z + .1) / (r * 1.12)) ** 2)) * r * 1.01 - .03; P.append((x, y, z))

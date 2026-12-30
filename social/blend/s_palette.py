@@ -31,4 +31,4 @@ def scene():
     G.rotation_mode = "XYZ"; G.rotation_euler = (math.radians(-90), 0, math.radians(38)); G.location = (9.6, -9.6, .62)
     f = obj("floor", box(500, 500, .1), mat("floor", (.8, .8, .8), .9)); f.location.z = -1.07; f.is_shadow_catcher = True
     area((-22, 16, 26), (0, 0, 0), 16, 9800, (1, .97, .93)); area((22, 8, 14), (0, 0, 0), 14, 2600, (.93, .97, 1)); area((-4, -30, 26), (0, 0, 0), 20, 3600, (1, .98, .96)); S["cam"] = Cam(26)
-def frame(t): S["cam"].at((3.2, -27.5, 47.), (.6, 1.6, 0), 28.5, focus=(0, -1.5, 0), fstop=4.5, upv=(.10, 1, 0))
+def frame(t): S["cam"].at((3.2, -26.6, 47.), (.6, 2.5, 0), 28.5, focus=(0, -1.5, 0), fstop=4.5, upv=(.10, 1, 0))
