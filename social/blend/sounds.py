@@ -37,6 +37,41 @@ def key():
     hit(5.2 + 2.95, 0, .09, .25, .16, .66); T.append(["tick", 9.2 + .67, {"g": .42}]); T.append(["rub", 9.35, 10.6, {"g": .022, "lo": 1500, "hi": 5000}]); T.append(["thock", 11.45, {"g": .28, "f": 170}])
     for i in range(5): hit(11.6 + .35 + .15 * i, i, .045, .04, .08, .66 * [1, .88, .95, .9, 1.05][i], -.1 + .05 * i)
     return {"dur": 14.4, "tail": .3, "drive": 1.0, "tracks": T}
+def clip(t, n, r, a, d, lp, hp=140, **k):
+    """a piece of a recording at a written level: from second a, d seconds long"""
+    return ["file", round(t, 3), Q + n + ".ogg", {"g": 1, "r": r, "from": a, "len": d, "hp": hp, "lp": lp, "in": .012, "out": min(.14, d * .4), **k}]
+def rustle(a, b, r, v=((0, 0), (.4, 1), (1, 0)), lp=3000): return ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 220, "lp": lp, "in": .05, "out": .08, "v": [list(x) for x in v]}]
+def wash():
+    # wool, the dial's detents, the drum with its slosh, a small dog breathing; recordings only
+    c = rustle; T = [["room", 0, 13.2, {"g": .007, "in": .4, "out": .5}]]
+    T += [c(.0, .45, .016), c(.75, 1.15, .010), c(1.4, 2.2, .010, [(i / 12, abs(math.sin(i / 12 * .8 * 3.4 * 2))) for i in range(13)])]
+    for i, a in enumerate((2.93, 3.05, 3.15, 3.27)): T.append(clip(a, "dial-click", .030 - .002 * i, 0 if i % 2 else .24, .16, 6500))
+    T += [c(2.45, 2.75, .010), c(3.5, 3.85, .010), ["grain", 3.86, 5.74, Q + "washer.ogg", {"r": .034, "hp": 45, "lp": 3600, "size": .5, "in": .06, "out": .10, "v": [[0, .35], [.3, .8], [.8, 1], [1, .9]]}]]
+    T += [c(5.7, 6.1, .013), c(6.56, 6.92, .022, ((0, 0), (.5, 1), (.8, .5), (1, 0)), 3600), c(6.96, 7.38, .024, ((0, 0), (.5, 1), (.8, .5), (1, 0)), 3600), c(7.8, 8.2, .008), c(8.36, 9.0, .015)]
+    T += [["grain", 8.40, 10.22, Q + "dog-pant.ogg", {"r": .010, "hp": 160, "lp": 4200, "size": .7, "in": .25, "out": .05, "v": [[0, .4], [.35, .15], [.7, .2], [.75, 1], [1, 1]]}], ["grain", 10.26, 13.0, Q + "dog-pant.ogg", {"r": .016, "hp": 160, "lp": 4600, "size": 1.2, "in": .05, "out": .3, "v": [[0, 1], [1, .8]]}]]
+    n = 40; T.append(c(10.4, 13.0, .013, [(i / n, abs(math.cos(i / n * 2.6 * 2 * math.pi * 1.5)) * min(1, (n - i) / 6)) for i in range(n + 1)]))
+    for i in range(7): T.append(hit(9.70 + i * .242 if i < 3 else 10.30 + (i - 3) * .42, "sfx/cloth3", .010, lp=1400))          # the tail on the floor
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 2.7, "tracks": T}
+def parcel():
+    # a big empty box, packing paper, a cat; recordings only
+    c = rustle; T = [["room", 0, 13.2, {"g": .007, "in": .4, "out": .5}]]
+    T += [clip(.20, "box-thump", .036, 0, .60, 1800, 35), clip(.21, "box-rustle", .016, 0, .5, 5000), c(.55, 1.2, .012, [(i / 16, abs(math.sin(i / 16 * .65 * 2 * math.pi * 2.6))) for i in range(17)])]
+    T += [hit(.62 + i * .192, "sfx/cloth1", .018, lp=2600) for i in range(4)] + [clip(1.32, "box-rustle", .020, .02, .46, 5200), clip(1.66, "box-rustle", .020, .16, .46, 4800), clip(1.74, "box-knock", .020, 0, .35, 1500, 45), clip(2.08, "box-knock", .017, 0, .35, 1300, 45)]
+    T += [["grain", 2.42, 4.94, Q + "paper-crumple.ogg", {"r": .020, "hp": 200, "lp": 5200, "size": .5, "in": .05, "out": .06, "v": [[0, .3], [.15, 1], [.4, .6], [.6, 1], [.8, .55], [1, .8]]}]] + [clip(2.62 + i * .42, "box-knock", .020 + .004 * (i % 2), 0, .4, 1100, 45) for i in range(6)]
+    T += [["grain", 4.98, 5.75, Q + "paper-crumple.ogg", {"r": .020, "hp": 200, "lp": 5200, "size": .4, "in": .03, "out": .2, "v": [[0, 1], [.4, .5], [1, .1]]}], c(6.7, 7.0, .008), ["grain", 5.8, 7.4, Q + "cloth-slide.ogg", {"r": .008, "hp": 300, "lp": 2400, "in": .2, "out": .3}]]
+    T += [["grain", 8.0, 8.76, Q + "cloth-slide.ogg", {"r": .009, "hp": 700, "lp": 5200, "in": .06, "out": .08}], clip(8.74, "pen-down", .012, 0, .16, 3200)]
+    T += [c(9.75, 10.1, .010), clip(9.95, "box-rustle", .014, .1, .5, 4200), clip(10.62, "box-knock", .013, 0, .3, 1500, 45), clip(10.80, "box-knock", .013, 0, .3, 1400, 45), ["grain", 10.7, 13.05, Q + "purr.ogg", {"r": .026, "hp": 45, "lp": 2600, "size": 1.3, "in": .5, "out": .35, "v": [[0, .5], [.3, 1], [1, .9]]}]]
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 2.0, "tracks": T}
+def pen():
+    # one real spring click taken apart: down, then up; slowed down by keeping the clicks and letting the slide run long
+    import s_pen as P
+    T = [["room", 0, 14.4, {"g": .008, "in": .3, "out": .5}]]
+    for t in P.FAST: T += [clip(t + .075, "pen-down", .024, 0, .20, 7000), clip(t + .205, "pen-up", .026, 0, .22, 7000)]
+    for a, b, c_, d in P.SLOWP: T += [["grain", a + .1, b, Q + "usb-in.ogg", {"r": .006, "hp": 900, "lp": 4200, "size": .06, "in": .1, "out": .08}]]
+    T += [clip(4.86, "pen-down", .024, 0, .20, 5200), clip(6.16, "pen-up", .024, 0, .22, 5000), clip(7.93, "pen-down", .024, 0, .20, 5200), clip(9.36, "pen-up", .030, 0, .24, 6000), rustle(2.4, 3.4, .012, lp=2600)]
+    th = lambda t: keys(t, (11.6, .035), (11.9, .06), (14.1, .97), (14.4, .985)); n = 60; pos = lambda s: (-9.5 + 17. * s - 1.55 * math.sin(s * 28.9), -1.75 * math.cos(s * 28.9)); v = [math.dist(pos(th(11.62 + 2.7 * i / n + .02)), pos(th(11.62 + 2.7 * i / n - .02))) / .04 for i in range(n + 1)]; m = max(v)
+    T.append(["grain", 11.62, 14.32, Q + "paper-stroke.ogg", {"r": .018, "hp": 350, "lp": 6500, "size": .12, "in": .05, "out": .08, "v": [[i / n, round((x / m) ** .8, 3)] for i, x in enumerate(v)]}])
+    return {"dur": 14.4, "tail": .3, "drive": 1., "abs": True, "gain": 2.0, "tracks": T}
 def tube():
     # a bathroom: thin plastic, scissors, wet cream, a dressing gown; recordings only
     c = lambda a, b, r, v=((0, 0), (.4, 1), (1, 0)): ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 220, "lp": 3000, "in": .05, "out": .08, "v": [list(x) for x in v]}]

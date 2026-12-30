@@ -699,5 +699,455 @@
    "同じ色のチーク、2つの店で2つの値段",
    "12月30日、ラトビアではArmani Dolciのチーク「1 Rose」がDouglasで35.29ユーロ、Stockmannで46ユーロでした。"
   ]
+ },
+ "wash": {
+  "en": [
+   "What happens to a wool jumper at 90 degrees",
+   "Wool is washed at 30 degrees. Turn the dial to 90 and the jumper will only fit the dog."
+  ],
+  "zh-Hans": [
+   "羊毛衫用90度水洗会怎样",
+   "羊毛要用30度的水洗。把旋钮转到90度，这件毛衣就只能给狗穿了。"
+  ],
+  "hi": [
+   "90 डिग्री पर धोने से ऊनी स्वेटर का क्या होता है",
+   "ऊन को 30 डिग्री पर धोया जाता है। बटन 90 पर घुमा दिया तो स्वेटर सिर्फ कुत्ते को आएगा।"
+  ],
+  "es": [
+   "Qué le pasa a un jersey de lana a 90 grados",
+   "La lana se lava a 30 grados. Si giras el mando a 90, el jersey solo le servirá al perro."
+  ],
+  "ar": [
+   "ماذا يحدث لكنزة صوفية عند غسلها على 90 درجة",
+   "يُغسل الصوف على 30 درجة. إذا أدرت المفتاح إلى 90 فلن تناسب الكنزة إلا الكلب."
+  ],
+  "fr": [
+   "Ce qui arrive à un pull en laine lavé à 90 degrés",
+   "La laine se lave à 30 degrés. Tournez le bouton sur 90, et le pull n'ira plus qu'au chien."
+  ],
+  "bn": [
+   "৯০ ডিগ্রিতে ধুলে উলের সোয়েটারের কী হয়",
+   "উলের কাপড় ৩০ ডিগ্রিতে ধুতে হয়। ৯০-তে ঘোরালে সোয়েটারটি শুধু কুকুরের গায়েই লাগবে।"
+  ],
+  "pt": [
+   "O que acontece com um suéter de lã a 90 graus",
+   "Lã se lava a 30 graus. Se você girar o botão para 90, o suéter só vai servir no cachorro."
+  ],
+  "ru": [
+   "Что будет с шерстяным свитером при 90 градусах",
+   "Шерсть стирают при 30 градусах. Поверните ручку на 90, и свитер подойдёт только собаке."
+  ],
+  "id": [
+   "Apa yang terjadi pada sweter wol di suhu 90 derajat",
+   "Wol dicuci pada suhu 30 derajat. Kalau diputar ke 90, sweternya hanya akan muat untuk si anjing."
+  ],
+  "de": [
+   "Was mit einem Wollpullover bei 90 Grad passiert",
+   "Wolle wäscht man bei 30 Grad. Dreht man auf 90, passt der Pullover nur noch dem Hund."
+  ],
+  "ja": [
+   "ウールのセーターを90度で洗うとどうなる？",
+   "ウールは30度で洗います。90度に回してしまうと、着られるのは犬だけになります。"
+  ]
+ },
+ "parcel": {
+  "en": [
+   "She ordered one lipstick",
+   "One lipstick, a box the size of a wardrobe. At least the cat is happy."
+  ],
+  "zh-Hans": [
+   "她只买了一支口红",
+   "一支口红，却送来衣柜那么大的箱子。至少猫很开心。"
+  ],
+  "hi": [
+   "उसने बस एक लिपस्टिक मँगाई थी",
+   "एक लिपस्टिक और डिब्बा अलमारी जितना बड़ा। कम से कम बिल्ली तो खुश है।"
+  ],
+  "es": [
+   "Pidió un solo pintalabios",
+   "Un pintalabios en una caja del tamaño de un armario. Al menos el gato está contento."
+  ],
+  "ar": [
+   "طلبت أحمر شفاه واحدًا فقط",
+   "أحمر شفاه واحد في صندوق بحجم خزانة. على الأقل القط سعيد."
+  ],
+  "fr": [
+   "Elle a commandé un seul rouge à lèvres",
+   "Un rouge à lèvres, un carton grand comme une armoire. Au moins, le chat est content."
+  ],
+  "bn": [
+   "সে শুধু একটা লিপস্টিক অর্ডার করেছিল",
+   "একটা লিপস্টিক, আর বাক্সটা আলমারির সমান। বিড়ালটা অন্তত খুশি।"
+  ],
+  "pt": [
+   "Ela pediu só um batom",
+   "Um batom em uma caixa do tamanho de um armário. Pelo menos o gato está feliz."
+  ],
+  "ru": [
+   "Она заказала одну помаду",
+   "Одна помада, а коробка размером со шкаф. Зато кот доволен."
+  ],
+  "id": [
+   "Dia cuma pesan satu lipstik",
+   "Satu lipstik, kardusnya sebesar lemari. Setidaknya si kucing senang."
+  ],
+  "de": [
+   "Sie hat nur einen Lippenstift bestellt",
+   "Ein Lippenstift, ein Karton so groß wie ein Schrank. Wenigstens die Katze freut sich."
+  ],
+  "ja": [
+   "注文したのは口紅1本だけ",
+   "口紅1本に、たんすほど大きな箱。少なくとも猫は大喜びです。"
+  ]
+ },
+ "pen": {
+  "en": [
+   "How does a pen remember whether its tip is out?",
+   "Every click turns the yellow part by an eighth of a circle. One time it stops on a step and the tip stays out, the next time it drops into a slot and the tip goes in."
+  ],
+  "zh-Hans": [
+   "圆珠笔怎么“记住”笔尖是伸出还是收回？",
+   "每按一下，黄色零件就转八分之一圈。这一次它停在台阶上，笔尖伸出；下一次它滑进凹槽，笔尖就收回去。"
+  ],
+  "hi": [
+   "पेन को कैसे याद रहता है कि नोक बाहर है या अंदर?",
+   "हर क्लिक पर पीला हिस्सा गोले का आठवाँ भाग घूमता है। एक बार वह सीढ़ी पर रुकता है और नोक बाहर रहती है, अगली बार वह खाँचे में सरक जाता है और नोक अंदर चली जाती है।"
+  ],
+  "es": [
+   "¿Cómo recuerda el bolígrafo si la punta está fuera?",
+   "Con cada clic, la pieza amarilla gira un octavo de vuelta. Una vez se queda en un escalón y la punta sigue fuera; la siguiente cae en una ranura y la punta se esconde."
+  ],
+  "ar": [
+   "كيف يتذكر القلم إن كان رأسه في الخارج؟",
+   "مع كل نقرة تدور القطعة الصفراء ثُمن دورة. مرة تقف على درجة فيبقى الرأس خارجًا، وفي المرة التالية تنزلق في الشق فيدخل الرأس."
+  ],
+  "fr": [
+   "Comment un stylo se souvient-il que sa pointe est sortie ?",
+   "À chaque clic, la pièce jaune tourne d'un huitième de tour. Une fois elle s'arrête sur une marche et la pointe reste dehors, la fois suivante elle glisse dans une rainure et la pointe rentre."
+  ],
+  "bn": [
+   "কলম কীভাবে মনে রাখে তার মুখ বাইরে আছে কি না?",
+   "প্রতি ক্লিকে হলুদ অংশটি এক পাকের আট ভাগের এক ভাগ ঘোরে। একবার এটি ধাপে আটকায় আর মুখ বাইরে থাকে, পরের বার খাঁজে ঢুকে যায় আর মুখ ভেতরে চলে যায়।"
+  ],
+  "pt": [
+   "Como a caneta lembra se a ponta está para fora?",
+   "A cada clique, a peça amarela gira um oitavo de volta. Numa vez ela para em um degrau e a ponta fica para fora, na outra ela entra em uma canaleta e a ponta se recolhe."
+  ],
+  "ru": [
+   "Как ручка помнит, выдвинут ли стержень?",
+   "С каждым щелчком жёлтая деталь поворачивается на восьмую часть круга. Один раз она встаёт на ступеньку, и стержень остаётся снаружи, в следующий раз уходит в паз, и он прячется."
+  ],
+  "id": [
+   "Bagaimana pulpen ingat ujungnya sedang keluar atau tidak?",
+   "Setiap klik memutar bagian kuning seperdelapan lingkaran. Sekali ia berhenti di undakan dan ujungnya tetap keluar, berikutnya ia masuk ke alur dan ujungnya masuk."
+  ],
+  "de": [
+   "Woher weiß ein Kugelschreiber, ob die Mine draußen ist?",
+   "Mit jedem Klick dreht sich das gelbe Teil um eine Achteldrehung. Einmal bleibt es auf einer Stufe stehen und die Mine ist draußen, beim nächsten Mal rutscht es in eine Nut und sie verschwindet."
+  ],
+  "ja": [
+   "ノック式ボールペンはなぜ芯の出し入れを覚えているの？",
+   "ノックするたびに黄色い部品が8分の1回転します。段に止まると芯は出たまま、次は溝に入って芯が引っ込みます。"
+  ]
+ },
+ "usbc": {
+  "en": [
+   "Why USB-C fits both ways round",
+   "The contacts sit in two matching rows, so when you turn the plug over they still meet."
+  ],
+  "zh-Hans": [
+   "为什么USB-C正反都能插",
+   "触点分成两排，排列相同，所以把插头翻过来也照样对得上。"
+  ],
+  "hi": [
+   "USB-C दोनों तरफ से क्यों लग जाता है",
+   "संपर्क दो एक जैसी कतारों में होते हैं, इसलिए प्लग उलटने पर भी वे मिल जाते हैं।"
+  ],
+  "es": [
+   "Por qué el USB-C entra por los dos lados",
+   "Los contactos están en dos filas iguales, así que al girar el conector coinciden igual."
+  ],
+  "ar": [
+   "لماذا يدخل USB-C من الجهتين",
+   "توجد نقاط التوصيل في صفّين متطابقين، لذلك تتلاقى حتى عند قلب القابس."
+  ],
+  "fr": [
+   "Pourquoi l'USB-C se branche dans les deux sens",
+   "Les contacts forment deux rangées identiques : même retournée, la fiche tombe juste."
+  ],
+  "bn": [
+   "USB-C কেন দুই দিকেই লাগে",
+   "সংযোগগুলো দুটি একই রকম সারিতে থাকে, তাই প্লাগ উল্টালেও সেগুলো মিলে যায়।"
+  ],
+  "pt": [
+   "Por que o USB-C encaixa dos dois lados",
+   "Os contatos ficam em duas fileiras iguais, então, mesmo virando o plugue, eles coincidem."
+  ],
+  "ru": [
+   "Почему USB-C вставляется любой стороной",
+   "Контакты стоят в два одинаковых ряда, поэтому совпадают, даже если перевернуть штекер."
+  ],
+  "id": [
+   "Kenapa USB-C bisa dicolok bolak-balik",
+   "Kontaknya tersusun dalam dua baris yang sama, jadi tetap bertemu meski colokannya dibalik."
+  ],
+  "de": [
+   "Warum USB-C in beide Richtungen passt",
+   "Die Kontakte liegen in zwei gleichen Reihen, deshalb treffen sie auch dann, wenn man den Stecker umdreht."
+  ],
+  "ja": [
+   "USB-Cが裏表どちらでも挿せる理由",
+   "端子が同じ並びで2列あるので、裏返してもきちんと合います。"
+  ]
+ },
+ "tilt": {
+  "en": [
+   "How does a phone know you have turned it?",
+   "Inside is a tiny sensor with a moving silicon plate. When you turn the phone, the plate shifts downwards and the screen turns with it."
+  ],
+  "zh-Hans": [
+   "手机怎么知道自己被转过来了？",
+   "里面有一个很小的传感器，带着一片会移动的硅片。转动手机时，硅片往下偏，屏幕也跟着转。"
+  ],
+  "hi": [
+   "फोन को कैसे पता चलता है कि उसे घुमाया गया है?",
+   "अंदर एक छोटा सेंसर है जिसमें सिलिकॉन की हिलने वाली पट्टी होती है। फोन घुमाने पर पट्टी नीचे की ओर खिसकती है और स्क्रीन भी घूम जाती है।"
+  ],
+  "es": [
+   "¿Cómo sabe el móvil que lo has girado?",
+   "Dentro hay un sensor diminuto con una placa de silicio que se mueve. Al girar el móvil, la placa se desplaza hacia abajo y la pantalla gira con ella."
+  ],
+  "ar": [
+   "كيف يعرف الهاتف أنك أدرته؟",
+   "في داخله مستشعر صغير فيه صفيحة سيليكون متحركة. عند تدوير الهاتف تنزاح الصفيحة إلى الأسفل وتدور الشاشة معها."
+  ],
+  "fr": [
+   "Comment un téléphone sait-il qu'on l'a tourné ?",
+   "À l'intérieur, un minuscule capteur contient une plaque de silicium mobile. Quand on tourne le téléphone, la plaque se décale vers le bas et l'écran tourne avec elle."
+  ],
+  "bn": [
+   "ফোন কীভাবে বোঝে যে সেটা ঘোরানো হয়েছে?",
+   "ভেতরে একটি ছোট সেন্সরে নড়াচড়া করা সিলিকনের পাত থাকে। ফোন ঘোরালে পাতটি নিচের দিকে সরে যায় আর পর্দাও ঘুরে যায়।"
+  ],
+  "pt": [
+   "Como o celular sabe que foi virado?",
+   "Dentro há um sensor minúsculo com uma plaquinha de silício que se move. Quando você vira o celular, a plaquinha desce e a tela gira junto."
+  ],
+  "ru": [
+   "Откуда телефон знает, что его повернули?",
+   "Внутри крошечный датчик с подвижной кремниевой пластинкой. Когда телефон поворачивают, пластинка смещается вниз, и экран поворачивается вместе с ней."
+  ],
+  "id": [
+   "Bagaimana ponsel tahu kalau sedang diputar?",
+   "Di dalamnya ada sensor kecil dengan pelat silikon yang bisa bergerak. Saat ponsel diputar, pelat bergeser ke bawah dan layar ikut berputar."
+  ],
+  "de": [
+   "Woher weiß das Handy, dass du es gedreht hast?",
+   "Innen steckt ein winziger Sensor mit einem beweglichen Siliziumplättchen. Dreht man das Handy, rutscht das Plättchen nach unten und der Bildschirm dreht sich mit."
+  ],
+  "ja": [
+   "スマホはなぜ向きが変わったと分かる？",
+   "中の小さなセンサーに、動くシリコンの板があります。スマホを回すと板が下へずれ、画面も一緒に回ります。"
+  ]
+ },
+ "coin": {
+  "en": [
+   "Why does a shopping trolley need a coin?",
+   "The coin pushes two levers apart and the key comes free. Put the key back in, and it pushes the coin out again."
+  ],
+  "zh-Hans": [
+   "为什么超市推车要投硬币？",
+   "硬币把两根小杠杆顶开，钥匙就松开了。把钥匙插回去，它又会把硬币顶出来。"
+  ],
+  "hi": [
+   "शॉपिंग ट्रॉली में सिक्का क्यों डालना पड़ता है?",
+   "सिक्का दो लीवर को अलग करता है और चाबी छूट जाती है। चाबी वापस लगाने पर वह सिक्के को बाहर धकेल देती है।"
+  ],
+  "es": [
+   "¿Por qué el carrito de la compra necesita una moneda?",
+   "La moneda separa dos palancas y la llave queda libre. Al volver a meter la llave, esta empuja la moneda hacia fuera."
+  ],
+  "ar": [
+   "لماذا تحتاج عربة التسوق إلى قطعة نقدية؟",
+   "تدفع القطعة رافعتين فيتحرر المفتاح. وعند إعادة المفتاح يدفع القطعة إلى الخارج."
+  ],
+  "fr": [
+   "Pourquoi faut-il une pièce pour le chariot ?",
+   "La pièce écarte deux leviers et la clé se libère. Quand on remet la clé, elle repousse la pièce."
+  ],
+  "bn": [
+   "বাজারের ট্রলিতে কয়েন দিতে হয় কেন?",
+   "কয়েন দুটি লিভারকে সরিয়ে দেয়, তখন চাবি খুলে আসে। চাবি আবার ঢোকালে সেটি কয়েনটিকে বের করে দেয়।"
+  ],
+  "pt": [
+   "Por que o carrinho de compras precisa de uma moeda?",
+   "A moeda afasta duas alavancas e a chave se solta. Quando você recoloca a chave, ela empurra a moeda para fora."
+  ],
+  "ru": [
+   "Зачем тележке в магазине монета?",
+   "Монета раздвигает два рычажка, и ключ освобождается. Когда вставляешь ключ обратно, он выталкивает монету."
+  ],
+  "id": [
+   "Kenapa troli belanja butuh koin?",
+   "Koin mendorong dua tuas sehingga kuncinya lepas. Saat kunci dimasukkan lagi, koin terdorong keluar."
+  ],
+  "de": [
+   "Warum braucht der Einkaufswagen eine Münze?",
+   "Die Münze drückt zwei Hebel auseinander, und der Schlüssel wird frei. Steckt man ihn zurück, schiebt er die Münze wieder heraus."
+  ],
+  "ja": [
+   "ショッピングカートに硬貨が必要なのはなぜ？",
+   "硬貨が2つのレバーを押し広げると、鍵が外れます。鍵を差し戻すと、硬貨が押し出されます。"
+  ]
+ },
+ "escalator": {
+  "en": [
+   "Where do escalator steps go?",
+   "At the top they flatten out, slide under the floor, turn round a big gear and travel back down upside down."
+  ],
+  "zh-Hans": [
+   "自动扶梯的台阶都去哪了？",
+   "到了顶端，台阶变平，滑进地板下面，绕过大齿轮，再倒着回到下面。"
+  ],
+  "hi": [
+   "एस्केलेटर की सीढ़ियाँ कहाँ जाती हैं?",
+   "ऊपर पहुँचकर वे सपाट हो जाती हैं, फर्श के नीचे जाती हैं, बड़े गियर के चारों ओर घूमती हैं और उलटी होकर नीचे लौटती हैं।"
+  ],
+  "es": [
+   "¿Adónde van los peldaños de la escalera mecánica?",
+   "Arriba se aplanan, pasan por debajo del suelo, giran alrededor de una gran rueda dentada y vuelven a bajar boca abajo."
+  ],
+  "ar": [
+   "إلى أين تذهب درجات السلم المتحرك؟",
+   "في الأعلى تصبح مسطحة وتنزلق تحت الأرضية وتلتف حول ترس كبير، ثم تعود إلى الأسفل مقلوبة."
+  ],
+  "fr": [
+   "Où vont les marches de l'escalator ?",
+   "En haut, elles s'aplatissent, glissent sous le sol, contournent une grande roue dentée et redescendent la tête en bas."
+  ],
+  "bn": [
+   "চলন্ত সিঁড়ির ধাপগুলো কোথায় যায়?",
+   "ওপরে গিয়ে সেগুলো সমান হয়ে যায়, মেঝের নিচে ঢোকে, বড় গিয়ার ঘুরে উল্টো হয়ে আবার নিচে নামে।"
+  ],
+  "pt": [
+   "Para onde vão os degraus da escada rolante?",
+   "Lá em cima eles ficam planos, passam por baixo do piso, contornam uma grande engrenagem e descem de cabeça para baixo."
+  ],
+  "ru": [
+   "Куда деваются ступеньки эскалатора?",
+   "Наверху они становятся плоскими, уходят под пол, огибают большую шестерню и едут обратно вниз вверх ногами."
+  ],
+  "id": [
+   "Ke mana perginya anak tangga eskalator?",
+   "Di atas, anak tangga menjadi rata, masuk ke bawah lantai, memutari roda gigi besar, lalu turun lagi dalam posisi terbalik."
+  ],
+  "de": [
+   "Wohin verschwinden die Rolltreppenstufen?",
+   "Oben werden sie flach, gleiten unter den Boden, laufen um ein großes Zahnrad und fahren kopfüber wieder nach unten."
+  ],
+  "ja": [
+   "エスカレーターの段はどこへ行く？",
+   "上で平らになって床下に入り、大きな歯車を回って、逆さのまま下へ戻ります。"
+  ]
+ },
+ "lock": {
+  "en": [
+   "How a lock knows the right key",
+   "Inside are five little pins. The right key lifts each one to exactly the height it needs, and only then can the cylinder turn."
+  ],
+  "zh-Hans": [
+   "锁怎么认出对的钥匙",
+   "锁里有五根小销子。对的钥匙会把每一根都抬到刚好的高度，这时锁芯才能转动。"
+  ],
+  "hi": [
+   "ताला सही चाबी को कैसे पहचानता है",
+   "अंदर पाँच छोटी पिनें होती हैं। सही चाबी हर पिन को ठीक उतनी ऊँचाई तक उठाती है जितनी चाहिए, तभी सिलेंडर घूम पाता है।"
+  ],
+  "es": [
+   "Cómo reconoce la cerradura su llave",
+   "Dentro hay cinco pitones. La llave correcta levanta cada uno a la altura justa, y solo entonces gira el cilindro."
+  ],
+  "ar": [
+   "كيف يعرف القفل المفتاح الصحيح",
+   "في داخله خمسة مسامير صغيرة. يرفع المفتاح الصحيح كل واحد إلى الارتفاع المطلوب تمامًا، وعندها فقط تدور الأسطوانة."
+  ],
+  "fr": [
+   "Comment une serrure reconnaît sa clé",
+   "À l'intérieur, il y a cinq petites goupilles. La bonne clé soulève chacune juste à la bonne hauteur, et c'est seulement alors que le cylindre tourne."
+  ],
+  "bn": [
+   "তালা কীভাবে সঠিক চাবি চেনে",
+   "ভেতরে পাঁচটি ছোট পিন থাকে। সঠিক চাবি প্রতিটিকে ঠিক যতটা দরকার ততটা তোলে, তখনই সিলিন্ডার ঘোরে।"
+  ],
+  "pt": [
+   "Como a fechadura reconhece a chave certa",
+   "Dentro há cinco pininhos. A chave certa levanta cada um até a altura exata, e só então o cilindro gira."
+  ],
+  "ru": [
+   "Как замок узнаёт свой ключ",
+   "Внутри пять маленьких штифтов. Правильный ключ поднимает каждый ровно на нужную высоту, и только тогда цилиндр поворачивается."
+  ],
+  "id": [
+   "Bagaimana gembok mengenali kunci yang benar",
+   "Di dalamnya ada lima pin kecil. Kunci yang benar mengangkat setiap pin tepat setinggi yang dibutuhkan, baru silindernya bisa berputar."
+  ],
+  "de": [
+   "Woran ein Schloss den richtigen Schlüssel erkennt",
+   "Innen sitzen fünf kleine Stifte. Der richtige Schlüssel hebt jeden genau auf die passende Höhe, und erst dann lässt sich der Zylinder drehen."
+  ],
+  "ja": [
+   "錠前が正しい鍵を見分ける仕組み",
+   "中には5本の小さなピンがあります。正しい鍵はどのピンもぴったりの高さまで持ち上げ、そのときだけ筒が回ります。"
+  ]
+ },
+ "velcro": {
+  "en": [
+   "Why hook-and-loop tape is so loud",
+   "One side has tiny hooks, the other has loops. The noise is hundreds of loops being pulled off their hooks one after another."
+  ],
+  "zh-Hans": [
+   "魔术贴撕开时为什么那么响",
+   "一面是小钩子，另一面是小线圈。那声音是几百个线圈一个接一个从钩子上被扯下来。"
+  ],
+  "hi": [
+   "वेल्क्रो खोलने पर इतनी आवाज़ क्यों आती है",
+   "एक तरफ छोटे हुक होते हैं और दूसरी तरफ फंदे। आवाज़ सैकड़ों फंदों के एक-एक करके हुक से छूटने की होती है।"
+  ],
+  "es": [
+   "Por qué el velcro hace tanto ruido",
+   "Un lado tiene ganchitos y el otro, bucles. El ruido son cientos de bucles que se sueltan de los ganchos uno tras otro."
+  ],
+  "ar": [
+   "لماذا يصدر الشريط اللاصق ذو الخطافات صوتًا عاليًا",
+   "في أحد وجهيه خطافات صغيرة وفي الآخر حلقات. الصوت هو مئات الحلقات وهي تنفصل عن الخطافات واحدة تلو الأخرى."
+  ],
+  "fr": [
+   "Pourquoi le scratch fait autant de bruit",
+   "D'un côté de minuscules crochets, de l'autre des boucles. Le bruit, ce sont des centaines de boucles arrachées une à une des crochets."
+  ],
+  "bn": [
+   "ভেলক্রো খুললে এত শব্দ হয় কেন",
+   "এক পাশে ছোট হুক, অন্য পাশে ফাঁস। শত শত ফাঁস একটার পর একটা হুক থেকে ছাড়ে বলেই এই শব্দ।"
+  ],
+  "pt": [
+   "Por que o velcro faz tanto barulho",
+   "Um lado tem ganchinhos e o outro, argolinhas. O barulho são centenas de argolinhas se soltando dos ganchos, uma após a outra."
+  ],
+  "ru": [
+   "Почему липучка так трещит",
+   "С одной стороны крошечные крючки, с другой петельки. Треск возникает, когда сотни петелек одна за другой срываются с крючков."
+  ],
+  "id": [
+   "Kenapa perekat velcro begitu berisik",
+   "Satu sisi punya kait kecil, sisi lain punya ikal. Bunyinya berasal dari ratusan ikal yang lepas satu per satu dari kaitnya."
+  ],
+  "de": [
+   "Warum Klettverschluss so laut ist",
+   "Auf der einen Seite sitzen winzige Haken, auf der anderen Schlaufen. Das Geräusch entsteht, wenn Hunderte Schlaufen nacheinander von den Haken gerissen werden."
+  ],
+  "ja": [
+   "面ファスナーをはがす音が大きい理由",
+   "片面は小さなフック、もう片面はループです。何百ものループがフックから次々に外れるので、あの音がします。"
+  ]
  }
 }
