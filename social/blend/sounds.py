@@ -92,5 +92,14 @@ def escalator():
     T = [["room", 0, 14., {"g": .010, "in": .2, "out": .3}], ["file", 0, Q + "escalator.ogg", {"g": 1, "r": .022, "lp": 3800, "len": 13.4, "in": .3, "out": .8, "v": [[0, .5], [.2, .5], [.38, 1], [.9, 1], [1, .5]]}], ["grain", 0, 14., Q + "escalator.ogg", {"r": .012, "lp": 1800, "size": .30, "in": .2, "out": .2, "v": [[0, .5], [.25, .6], [.4, 1], [.9, 1], [1, .5]]}]]
     T += [hit(.24, "bag", .13, lp=6500, len=.35), hit(5.05, "bag", .10, lp=5500, out=.2)]
     return {"dur": 14., "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+def coin():
+    # coin lock of a shopping trolley: tray, coin, latch, chain
+    sl = lambda a, b, r, v: ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 700, "lp": 5200, "in": .04, "out": .05, "v": v}]
+    kx = lambda t: keys(t, (5.4, -50.), (6.3, -118.), (7.0, -118.), (8.6, -42.), (9.25, -26.5))
+    T = [["room", 0, 13.2, {"g": .010, "in": .4, "out": .5}], sl(.5, 1.65, .014, [[0, 0], [.45, 1], [1, .2]]), sl(2.6, 4.5, .018, [[0, 0], [.4, 1], [1, .1]]), sl(9.3, 10.6, .016, [[0, .1], [.5, 1], [1, .1]]), sl(11.05, 11.75, .016, [[0, .3], [.5, 1], [1, 0]])]
+    T += [hit(1.60, "coin-in", .11, lp=6500), hit(3.08, "sfx/metalClick", .06, lp=5000), hit(3.42, "sfx/metalLatch", .10, lp=5000), hit(4.60, "sfx/metalLatch", .15, lp=6000), hit(4.92, "chain-drop", .07, lp=6000)]
+    T += [ride(kx, 5.45, 6.45, "chain-soft", .020, lp=7000), ride(kx, 7.05, 9.2, "chain-soft", .018, lp=7000), hit(6.28, "chain-drop", .05, rate=.92, lp=5000)]
+    T += [hit(9.20, "key-in", .09, lp=6000), hit(10.10, "sfx/metalClick", .05, lp=5000), hit(10.92, "sfx/metalLatch", .17, rate=.95, lp=6000), hit(11.70, "coin-out", .09, lp=7000)]
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 3.0, "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")
