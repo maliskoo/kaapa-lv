@@ -1,6 +1,7 @@
 """Stop-motion clay film: the favourite jumper, the dial turned to 90, a jumper for a doll, and somebody it fits perfectly. No words. Unit 10 cm."""
 from clay import *
 from yarn import knit, fair
+from s_perfume import clear
 FPS = 12.5; DUR = 13.2; SPP = 48; S = {}; MX = 3.75; MY = .7                    # the washing machine: middle and front
 W_ = [(0., 0), (2.4, 1), (3.92, 2), (5.68, 3), (8.32, 4), (10.24, 5)]          # when each shot begins
 def shot(t): return [k for a, k in W_ if t >= a - 1e-4][-1]
@@ -62,7 +63,7 @@ def scene():
     # washing machine with a real hole behind the glass
     M = S["M"] = node(None, (MX, MY, 0)); en = claymat("#f3f1ec", .22, .18, .06, "enamel"); b_ = put(kneaded(box(5.5, 5.0, 6.5, .34, 5), .012, .35, 2.), en, M, (0, 2.5, 3.4)); cy = obj("x", lathe([(0, -4), (1.62, -4), (1.62, 4), (0, 4)], 90)); cy.rotation_euler = (math.pi / 2, 0, 0); cy.location = (0, 0, 2.95); cy.parent = M; bpy.context.view_layer.update(); mods(b_, ("BOOLEAN", {"object": cy, "operation": "DIFFERENCE", "solver": "EXACT"})); D.objects.remove(cy); shade(b_, 40)
     ch = grime(mat("chrome", (.80, .81, .82), .16, 1.), 3., .06); ri = obj("ring", lathe([(1.50, .06), (1.52, -.34), (1.70, -.46), (1.98, -.40), (2.08, -.20), (2.06, .06)], 120), ch, 60); ri.rotation_euler = (math.pi / 2, 0, 0); ri.location = (0, 0, 2.95); ri.parent = M; ri.data.transform(Matrix.Scale(-1, 4, (0, 0, 1))); rb = obj("rub", lathe([(1.36, .10), (1.40, -.10), (1.52, -.14), (1.60, .30), (1.50, .5)], 100), mat("rubber", "#4d5358", .55), 60); rb.rotation_euler = (math.pi / 2, 0, 0); rb.location = (0, .1, 2.95); rb.parent = M
-    g = mat("glass", (.92, .97, .97), .02, 0, Transmission_Weight=1., IOR=1.06); gb = obj("dome", lathe([(1.50, 0)] + [(1.50 * math.cos(a), -.55 * math.sin(a)) for a in np.linspace(.1, math.pi / 2 - .001, 20)], 90), g, 180); gb.rotation_euler = (math.pi / 2, 0, 0); gb.location = (0, -.10, 2.95); gb.parent = M; gb.data.transform(Matrix.Scale(-1, 4, (0, 0, 1))); hd = Limb(.17, ch, 4, None, M); hd.at((-1.92, -.42, 3.65), (-2.10, -.72, 3.25), (-2.10, -.72, 2.65), (-1.92, -.42, 2.25))
+    g = clear("glass", (.97, .99, .99), .0, 1.03, (.97, .98, .98)); gb = obj("dome", lathe([(1.50, 0)] + [(1.50 * math.cos(a), -.55 * math.sin(a)) for a in np.linspace(.1, math.pi / 2 - .001, 20)], 90), g, 180); gb.rotation_euler = (math.pi / 2, 0, 0); gb.location = (0, -.10, 2.95); gb.parent = M; gb.data.transform(Matrix.Scale(-1, 4, (0, 0, 1))); hd = Limb(.17, ch, 4, None, M); hd.at((-1.92, -.42, 3.65), (-2.10, -.72, 3.25), (-2.10, -.72, 2.65), (-1.92, -.42, 2.25))
     dr = S["drum"] = node(M, (0, .5, 2.95)); st = grime(mat("steel", (.62, .64, .66), .30, 1.), 4., .06); d_ = obj("drum", lathe([(1.60, 0), (1.60, 3.4), (0, 3.4)], 100), st, 40); d_.rotation_euler = (-math.pi / 2, 0, 0); d_.parent = dr; dk = mat("hole", "#101214", .7)
     hm = lathe([(0, 0), (.055, 0), (.055, .02), (0, .02)], 12); hm.materials.append(dk)
     for r in range(1, 7):
@@ -96,7 +97,7 @@ def scene():
     p.mits = [p.mitten(0, sk, .54), p.mitten(1, sk, .54)]; p.cuff = [put(kneaded(lathe([(.44, -.22), (.60, -.25), (.67, 0), (.61, .24), (.44, .22)], 40), .04, 2., i), cl) for i in (0, 1)]
     tr = claymat("#4a4238", .7, .5, .02, "trousers"); p.legs = [Limb(.74, tr, 4, [1.15, 1.05, .95, .9]) for _ in (0, 1)]; sl = claymat("#8a3b2e", .6, .4, .02, "slipper"); p.shoes = [put(ball(.66, 1.05, .46, 44, "slip", .04, i), sl) for i in (0, 1)]
     S["J"], S["Ja"] = jumper(mats, None); S["dog"] = Dog(1.75, -1.5, claymat("#efe4d2", .8, .6, .10, "dogfur"), claymat("#b5713c", .75, .6, .05, "dogear"), mats)
-    area((-12, -15, 17), (0, 0, 6), 8, 3700, (1., .93, .82)); area((13, -13, 9), (0, 0, 4), 10, 1300, (.86, .94, 1.)); area((2, 4.6, 17), (0, 2, 6), 7, 1100, (1., .95, .86)); S["lamp"] = area((MX, MY + 1.2, 4.35), (MX, MY + 2.2, 2.6), .9, 60, (1, .98, .94)); S["cam"] = Cam(28)
+    area((-12, -15, 17), (0, 0, 6), 8, 3700, (1., .93, .82)); area((13, -13, 9), (0, 0, 4), 10, 1300, (.86, .94, 1.)); area((2, 4.6, 17), (0, 2, 6), 7, 1100, (1., .95, .86)); S["lamp"] = area((MX, MY + 1.2, 4.35), (MX, MY + 2.6, 2.6), 1.6, 330, (1, .98, .94)); S["cam"] = Cam(28)
 def frame(t):
     t = math.floor(t * FPS + 1e-4) / FPS; k = shot(t); p, J, dog, M = S["p"], S["J"], S["dog"], S["M"]; A = lambda *q: keys(t, *q); rn = np.random.default_rng(int(round(t * FPS)) + 9); jit = lambda a=.009: float(rn.uniform(-a, a)); cam = S["cam"]; w = math.sin
     vis = lambda o, on: hide(o, not on); vis(dog.root, k >= 3 or k == 0 and False); vis(J, k in (0, 3, 4)); big = k == 0; blink = lambda *q: max([0.] + [1. - abs(t - x) / .10 for x in q if abs(t - x) < .10]); per = k in (0, 3, 4, 5); [vis(o, per) for o in (p.root, p.arms[0].o, p.arms[1].o, *p.mits, *p.cuff, *p.shoes, p.legs[0].o, p.legs[1].o)]
@@ -148,9 +149,9 @@ def frame(t):
     if k == 1:
         x = A((2.4, 1.), (2.72, 0.), (3.48, 0.), (3.8, 1.)); m = p.mits[1]; hide(m, False); c = Vector((MX + 1.35, MY - .80, 5.80)) + Vector((1.5, -1.4, -2.2)) * x; m.location = c; m.rotation_euler = (math.pi / 2 - .15, math.radians(th) * .35, 0); L = p.arms[1]; hide(L.o, False); L.at((c.x + 2.4, c.y - 3.4, c.z - 4.4), (c.x + 1.0, c.y - 1.8, c.z - 1.9), tuple(c + Vector((.15, -.25, -.28)))); q = L.s.points; a, b = Vector(q[-7].co[:3]), Vector(q[-2].co[:3]); hide(p.cuff[1], False); p.cuff[1].location = a.lerp(b, .5); p.cuff[1].rotation_euler = (b - a).to_track_quat("Z", "Y").to_euler()
     # --- camera
-    if k == 0: d = seg(t, 0, 2.4); cam.at((.6, -21.6 + .5 * d, 8.4), (-.62, 0, 7.05), 28, focus=(-1.4, -.9, 8.), fstop=1.0)
-    elif k == 1: cam.at((MX + .75, -7.2, 6.35), (MX + 1.16, MY, 5.86), 24, focus=(MX + 1.35, MY - .2, 5.95), fstop=.7)
+    if k == 0: d = seg(t, 0, 2.4); cam.at((.1, -22.4 + .5 * d, 8.4), (-1.12, 0, 7.0), 30, focus=(-1.4, -.9, 8.), fstop=1.0)
+    elif k == 1: cam.at((MX + 1.0, -8.0, 6.45), (MX + 1.46, MY, 5.84), 25, focus=(MX + 1.35, MY - .2, 5.95), fstop=.7)
     elif k == 2: d = seg(t, 3.92, 5.68); cam.at((MX - .5, -12.2 + .9 * d, 3.7), (MX - .04, MY, 3.02), 26, focus=(MX, MY + .3, 2.95), fstop=1.2)
-    elif k == 3: d = seg(t, 5.68, 8.32); cam.at((.6, -21.6 + 1.6 * d, 8.4), (-.62 - .4 * d, 0, 7.05 + .5 * d), 28, focus=(-1.4, -1., 7.8), fstop=1.0)
+    elif k == 3: d = seg(t, 5.68, 8.32); cam.at((.1, -22.4 + 1.8 * d, 8.4), (-1.12 - .2 * d, 0, 7.0 + .7 * d), 30, focus=(-1.4, -1., 7.8), fstop=1.0)
     elif k == 4: d = seg(t, 8.32, 10.24); cam.at((1.5, -16.2 + .5 * d, 3.5), (1.72, -1.5, 2.72), 26, focus=(1.75, -2.6, 3.4), fstop=.9)
     else: d = seg(t, 10.24, 13.2); cam.at((.5, -20.8 + 1.0 * d, 5.4), (.05, 0, 3.95), 27, focus=(.6, -1.9, 3.4), fstop=1.1)
