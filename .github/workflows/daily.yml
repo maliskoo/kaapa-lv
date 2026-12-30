@@ -119,6 +119,7 @@ jobs:
           else
             python engine/pipeline.py
           fi
+      - run: python engine/about.py || true   # numbers and examples on the information pages, all sections
       - name: Photo fingerprints for photo search
         continue-on-error: true   # photo search keeps the last good file if this step fails
         timeout-minutes: 30

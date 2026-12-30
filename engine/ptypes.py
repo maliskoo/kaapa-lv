@@ -97,6 +97,20 @@ def shoe_sizes(sizes) -> bool:
     return len(nums) >= 3 and sum(34 <= n <= 50 for n in nums) >= 0.8 * len(list(sizes))
 
 
+_NOUN = [("bikses", r"\b(?:sweat|track)?pants?\b|\btrousers?\b|\bjoggers?\b|\bbikses\b"), ("dzinsi", r"\bjeans\b|\bdzinsi\b"), ("sorti", r"\bshorts\b|\bsorti\b"), ("legingi", r"\bleggings?\b|\blegingi\b|\btights\b"),
+         ("tkrekli", r"\bt ?shirts?\b|\btee\b|\bt ?krekls\b"), ("dzemperi", r"\bhoodie\b|\bsweatshirt\b|\bdzemperis\b"), ("jakas", r"\bjacket\b|\bjaka\b|\bcoat\b|\bparka\b|\bmetelis\b"),
+         ("kleitas", r"\bdress\b|\bskirt\b|\bkleita\b|\bsvarki\b|\bskort\b|jumpsuit|kombinezon|playsuit"), ("", r"tracksuit|treninterp|\bset\b|komplekt|pyjama|pajama|pidzam|\bbriefs?\b|\bboxers?\b|apaksbiks|swim|peld|\bjosta\b|korigejos|bodij")]   # "" = words that keep the sorting as it was
+
+
+def named(name: str, typ: str) -> str:
+    """A product whose own name holds one garment word is that garment, whatever shelf a shop put it on ("... Cuffed Pants" listed among dresses)."""
+    if typ in ("vela", "treninterpi", "peldkostimi") or typ == "legingi" and "short" in name.lower():
+        return typ
+    t = " " + _norm(name) + " "
+    f = {k for k, rx in _NOUN if re.search(rx, t)}
+    return f.pop() or typ if len(f) == 1 else typ
+
+
 def type_and_style(cat: str, texts: list[str], sizes=None) -> tuple[str, str]:
     """("kedas", "casual") etc. from the broad category, the shops' titles/addresses and the sizes of one product."""
     t = BRAND_NOISE.sub(" ", " " + " ".join(_norm(x) for x in texts if x) + " ")

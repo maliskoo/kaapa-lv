@@ -38,6 +38,7 @@ from matcher import normalize as N  # noqa: E402
 from catalog import article_code, canon_brand  # noqa: E402
 import listpack
 import store  # noqa: E402
+import frame as FR  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
@@ -547,7 +548,7 @@ def write_site(products, updated):
     except Exception as e:  # a category page problem must never stop the daily save
         print("category pages failed:", e)
         kurls = []
-    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/cenu-kritumi.html", f"{SITE}/elektronika.html"] + kurls + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
+    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/ka-salidzinam.html", f"{SITE}/cenu-kritumi.html", f"{SITE}/elektronika.html", f"{SITE}/riepas.html", f"{SITE}/skaistums.html"] + kurls + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
     write_sitemaps(urls, updated)
     ping_indexnow(urls)
     deals = []
@@ -569,23 +570,6 @@ def write_site(products, updated):
     write_drops_page(deals[:60], updated)
 
 
-PAGE_CSS = """*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Inter Tight",system-ui,sans-serif;color:#16110f;background:#fff}
-a{color:inherit}header{background:#9e1b32;color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px}
-header img{height:26px;width:auto;display:block}header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;opacity:.9;margin-left:14px}
-main{max-width:960px;margin:0 auto;padding:22px max(5vw,16px) 40px}.crumb{font-size:13px;color:#7a706c}.crumb a{text-decoration:none}
-h1,h2{font-family:Unbounded,"Inter Tight",sans-serif;letter-spacing:-.02em;line-height:1.12;margin:8px 0}h1{font-size:clamp(24px,4.4vw,36px)}h2{font-size:20px;margin-top:34px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-top:12px}@media(max-width:720px){.top{grid-template-columns:1fr}}
-.fig{background:#f4f1ee;border-radius:18px;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center}.fig img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.price{background:#9e1b32;color:#fff;border-radius:16px;padding:16px 18px;margin:14px 0}.price b{font:800 32px/1 Unbounded,sans-serif}.price span{display:block;margin-top:6px;opacity:.85;font-size:14px}
-.save{display:inline-block;background:#e6f4ec;color:#17663a;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px}
-.offs{display:grid;gap:8px;margin-top:10px}.off{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:#f4f1ee;border-radius:12px;padding:12px 14px}
-.off.win{background:#16110f;color:#fff}.off .s{font-weight:700}.off small{display:block;opacity:.65;font-size:12px}.off b{font-size:18px;white-space:nowrap}
-.off a{background:#9e1b32;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 14px;white-space:nowrap}.off.win a{background:#fff;color:#16110f}
-.cols,.rel{display:flex;flex-wrap:wrap;gap:8px}.cols a,.rel a{border:1px solid #e8e2df;border-radius:999px;padding:7px 13px;text-decoration:none;font-size:14px}.rel a b{color:#9e1b32}
-.note{font-size:13px;color:#7a706c;background:#f4f1ee;border-radius:10px;padding:10px 12px;margin-top:22px}.cta{display:inline-block;margin-top:18px;background:#16110f;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:13px 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44vw),1fr));gap:10px;margin-top:12px}.grid a{display:block;text-decoration:none;background:#f4f1ee;border-radius:14px;padding:12px}
-.grid a b{display:block}.grid a span{font-size:13px;color:#7a706c}.grid a em{font-style:normal;color:#9e1b32;font-weight:800;display:block;margin-top:4px}
-footer{background:#16110f;color:#cfc8c4;padding:24px max(5vw,16px);font-size:13px}footer a{color:#fff;margin-right:14px}"""
 FONTS = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">'
 
 
@@ -598,11 +582,9 @@ def page_shell(title, desc, canon, body, ld=None, img=""):
     return f"""<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canon}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{escape(img or SITE + '/og.png')}">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">{FONTS}{lds}<style>{PAGE_CSS}</style></head>
-<body><header><a href="../" aria-label="kaapa sākums"><img src="../logo-white.svg" alt="kaapa" width="111" height="28"></a><nav><a href="../#browse">Visas preces</a><a href="../k/index.html">Kategorijas</a></nav></header>
-<main>{body}</main><footer><a href="../">kaapa.lv</a><a href="../about.html">Par kaapa</a><a href="../privacy.html">Privātums</a><a href="https://www.instagram.com/kaapa_latvia/">Instagram</a>
-<p>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī. Par pirkumiem caur saitēm kaapa var saņemt komisiju; tā neietekmē secību.</p>
-<p>© 2027 kaapa. Visas tiesības aizsargātas. Zīmolu nosaukumi un preču foto pieder to īpašniekiem.</p></footer></body></html>"""
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">{FONTS}{FR.CSS}{lds}</head>
+<body class="i-ap">{FR.mini_top("ap")}</div>
+<main>{body}</main>{FR.mini_foot("ap")}</body></html>"""
 
 
 def write_pages(live, updated):
@@ -653,7 +635,7 @@ def write_pages(live, updated):
         rows = "".join(f'<div class="off{" win" if i == 0 else ""}"><div><span class="s">{escape(SHOPNAMES.get(o["shop"], o["shop"]))}</span>'
                        f'<small>{"veikalā ir izpārdošana, cena var būt jau cita" if o.get("sale") else "pārbaudīts " + lvd(o.get("checked"))}</small></div><b>{eur(o["price"])}</b>'
                        f'<a href="{escape(o["url"])}" rel="nofollow sponsored noopener" target="_blank">Uz veikalu</a></div>' for i, o in enumerate(offs))
-        save = f'<span class="save">Starpība starp veikaliem: {eur(hi - lo)}</span>' if len(offs) > 1 and hi - lo >= 1 else ""
+        save = f'<span class="save">Citur līdz {eur(hi - lo)} dārgāk</span>' if len(offs) > 1 and hi - lo >= 1 else ""
         others = [x for x in fams.get((p["fam"], p["cat"]), []) if x["id"] != p["id"]]
         cols = "".join(f'<a href="{x["id"]}.html">{escape(colour_lv(x["color"]))}, no {eur(lowest(x))}</a>' for x in others[:12])
         key = (p["brand"], p["cat"])
@@ -670,7 +652,7 @@ def write_pages(live, updated):
         body = f"""<div class="crumb"><a href="../">kaapa</a> / <a href="../b/{brand_slug(p["brand"])}.html">{escape(p["brand"])}</a> / {escape(CAT_LV.get(p["cat"], p["cat"]))}</div>
 <div class="top"><div class="fig">{f'<img src="{escape(img)}" alt="{escape(full)}, {escape(cl)}" referrerpolicy="no-referrer">' if img else ''}</div><div>
 <h1>{escape(full)}</h1><div class="crumb">Krāsa: <b>{escape(cl)}</b>{f", artikula nr. <b>{escape(p['code'])}</b>" if p.get("code") else ""}</div>
-<div class="price"><b>{eur(lo)}</b><span>lētākā cena, {ns} Latvijā</span></div>{save}
+<div class="price"><b>{eur(lo)}</b><span>lētākā cena, {ns} Latvijā</span></div>{FR.axis([o["price"] for o in offs])}{save}
 <div class="offs">{rows}</div>
 <a class="cta" href="../#p-{p['id']}">Salīdzināt ar piegādi un atlaižu kodiem</a></div></div>
 {f'<h2>Citas krāsas</h2><div class="cols">{cols}</div>' if cols else ''}{f'<h2>Vēl {escape(p["brand"])} {escape(CAT_LV.get(p["cat"], "").lower())}</h2><div class="rel">{rels}</div>' if rels else ''}
@@ -748,14 +730,14 @@ def write_categories(live, updated):
 <p><a class="cta" href="../#browse">Meklēt un filtrēt pēc izmēra, krāsas un zīmola</a></p>
 <div class="grid kg">{cards}</div>
 <p class="note">Cenas un preču sasaisti kaapa veic automātiski, tāpēc retos gadījumos iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</p>"""
-        html = page_shell(title, desc, f"{SITE}/k/{slug}.html", body.replace('<div class="grid kg">', '<style>.kg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.kg a img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:8px}.kg em s{color:#7a706c;font-weight:400;margin-left:6px}</style><div class="grid kg">'))
+        html = page_shell(title, desc, f"{SITE}/k/{slug}.html", body)
         with open(os.path.join(kdir, f"{slug}.html"), "w", encoding="utf-8") as f:
             f.write(html)
         keep.add(f"{slug}.html")
         pages.append((g, t, name, len(rows), slug))
     order = {"women": 0, "men": 1, "kids": 2}
     pages.sort(key=lambda x: (order[x[0]], -x[3]))
-    hub = "".join(f'<h2>{GENDER_LV[g]}</h2><div class="grid">' + "".join(
+    hub = "".join(f'<h2>{GENDER_LV[g]}</h2><div class="hub">' + "".join(
         f'<a href="{slug}.html"><b>{escape(name)}</b><em>{n} salīdzinātas</em></a>' for gg, t, name, n, slug in pages if gg == g) + "</div>"
         for g in ("women", "men", "kids") if any(x[0] == g for x in pages))
     with open(os.path.join(kdir, "index.html"), "w", encoding="utf-8") as f:
@@ -890,31 +872,18 @@ def write_checks(live, updated):
 
 def write_drops_page(deals, updated):
     """cenu-kritumi.html: the RSS feed's content as a real page (browsers no longer style RSS files)."""
-    hwm = ""
-    try:
-        with open(os.path.join(ROOT, "pages-hero-mark.svg"), encoding="utf-8") as f:
-            hwm = f.read()
-    except OSError:
-        pass
     lvd = ".".join(reversed(updated.split("-"))) + "."
-    cards = "".join(f'''<a class="it" href="p/{escape(p["id"])}.html">{f'<img src="{escape(p["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">' if p.get("image") else '<img src="favicon.svg" alt="">'}
-<div><b>{escape(p["brand"] + " " + p["name"])}</b><small>{escape(colour_lv(p["color"]))}, {escape(SHOPNAMES.get(o["shop"], o["shop"]))}: {eur(o["price"])}, iepriekš {eur(o["ref"])}</small></div><span class="p">−{round(d * 100)}%</span></a>''' for d, p, o in deals)
+    cards = "".join(f'''<a href="p/{escape(p["id"])}.html"><span class="ph">{f'<img src="{escape(p["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">' if p.get("image") else ""}</span><small>{escape(p["brand"])}, {escape(colour_lv(p["color"]))}</small><b>{escape(p["name"])}</b>
+<span class="q"><strong>{eur(o["price"])}</strong><s>{eur(o["ref"])}</s><i>−{round(d * 100)}%</i></span><small>{escape(SHOPNAMES.get(o["shop"], o["shop"]))}</small></a>''' for d, p, o in deals)
     html = f'''<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cenu kritumi šodien: īstas atlaides | kaapa</title><meta name="description" content="Apģērbu un apavu īstas atlaides Latvijas veikalos: cenas zem veikala paša 30 dienu vidējās cenas. Atjaunots {lvd}">
 <link rel="canonical" href="{SITE}/cenu-kritumi.html"><link rel="alternate" type="application/rss+xml" title="kaapa.lv cenu kritumi" href="{SITE}/feed.xml"><meta property="og:image" content="{SITE}/og.png">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="pages.css?v=8">
-<style>body{{margin:0;font:16px/1.6 "Inter Tight",system-ui,sans-serif}}.how{{background:var(--card);border-radius:22px;padding:22px;margin:0 0 22px}}.how b{{font:800 18px/1.2 Unbounded,sans-serif;display:block;margin-bottom:6px}}
-.how .r{{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}}.how code{{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;user-select:all}}.how button{{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}}
-.list{{display:grid;gap:10px}}.it{{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 14px;text-decoration:none;color:inherit!important;font-weight:400!important;transition:transform .25s,box-shadow .25s}}
-.it:hover{{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08)}}.it img{{width:72px;height:72px;object-fit:contain;border-radius:12px;background:var(--card);mix-blend-mode:multiply}}
-.it b{{display:block;font-weight:700}}.it small{{color:var(--mute)}}.it .p{{font:800 15px/1 Unbounded,sans-serif;color:#fff;background:var(--car);border-radius:999px;padding:8px 12px;white-space:nowrap}}
-@media(max-width:560px){{.it{{grid-template-columns:56px minmax(0,1fr) auto}}.it img{{width:56px;height:56px}}}}</style></head>
-<body><header class="ph">{hwm}<div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="./">Sākums</a><a href="cenu-kritumi.html" aria-current="page">Cenu kritumi</a><a href="about.html">Par kaapa</a></nav></div>
-<div class="hd"><div class="kick">Atjaunots {lvd}</div><h1>Cenu kritumi šodien</h1><p class="lede">Tikai īstas atlaides: cena zem veikala paša 30 dienu vidējās vai iepriekšējās cenas.</p></div></header>
-<main><div class="how" data-x="none"><b>Seko automātiski</b>Iekopē šo adresi ziņu lasītājā (Feedly, Inoreader vai telefona lietotnē), un jaunie cenu kritumi parādīsies tur paši.<div class="r"><code>{SITE}/feed.xml</code><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('{SITE}/feed.xml').then(()=>this.textContent='Nokopēts')">Kopēt adresi</button></div></div>
-<div class="list" data-x="none">{cards or '<p>Šodien īstu atlaižu nav. Paskaties rīt.</p>'}</div></main>
-<footer class="pf"><div class="in"><img class="big" src="logo-white.svg" alt="kaapa" width="560" height="142"><div class="links"><a href="./">Sākums</a><a href="about.html">Par kaapa</a><a href="privacy.html">Privātuma politika</a><a href="feed.xml">RSS</a><a href="https://www.instagram.com/kaapa_latvia/">Instagram</a></div>
-<small>Cenas un preču sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small><small style="display:block;margin-top:10px">© 2027 kaapa. Visas tiesības aizsargātas. Zīmolu nosaukumi un preču foto pieder to īpašniekiem.</small></div></footer><script src="pages.js?v=10" defer></script></body></html>'''
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="frame.css?v=1"><link rel="stylesheet" href="info.css?v=1"></head>
+<body>{FR.top("cenu-kritumi.html")}
+<main><section class="o"><div class="w"><h1>Cenu kritumi šodien</h1><p class="lead">Tikai tās preces, kas maksā mazāk, nekā tas pats veikals prasīja iepriekš. Atjaunots {lvd}</p></div></section>
+<div class="w dr">{cards or '<p>Šodien īstu atlaižu nav. Paskaties rīt.</p>'}</div>
+<section class="s"><div class="w"><div class="sh"><h2>Saņem tos automātiski</h2></div><div class="sb"><p>Ja lieto ziņu lasītāju, piemēram, Feedly vai Inoreader, iekopē tajā šo adresi, un jaunie cenu kritumi parādīsies tur.</p><pre>{SITE}/feed.xml</pre><p><button class="bt" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('{SITE}/feed.xml').then(()=>this.textContent='Nokopēts')">Kopēt adresi</button></p></div></div></section></main>
+{FR.foot("apgerbi").replace('<li><button data-act="ck-open">Sīkdatņu iestatījumi</button></li><li><button data-act="ck-forget">Dzēst saglabātos datus</button></li><li><button data-act="report" data-v="">Ziņot par kļūdu</button></li>', "")}<script src="pages.js?v=12" defer></script></body></html>'''
     with open(os.path.join(ROOT, "cenu-kritumi.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -1096,7 +1065,7 @@ def main(argv=None):
     print(f"split off {n_split} offers without proof that they are the same item ({n_lost} products are no longer compared)")
     ACTIONS["unproven"] = n_split
     ACTIONS.update(nameRule=dropped, wrongKind=wrong_kind, collectionName=weak, mergedBarcode=merged_ean, mergedArticle=merged_code)
-    from ptypes import type_and_style, GROUPS, gender
+    from ptypes import type_and_style, named, GROUPS, gender
     shoe_types = set(GROUPS[0][1])
     fix = {"jakas": "jacket", "dzemperi": "hoodie", "dzinsi": "jeans"}
     for p in products:  # practical type (kedas, šorti, ...) and style (sport / casual) for browsing
@@ -1105,6 +1074,8 @@ def main(argv=None):
         texts = [p.get("name", ""), p.get("brand", "")] + [o.get("title", "") for o in p["offers"]] + [o.get("url", "") for o in p["offers"]] + [o.get("crumbs", "") for o in p["offers"]]
         sizes = {k for o in p["offers"] for k in (o.get("sizes") or {})}
         p["sub"], p["style"] = type_and_style(p["cat"], texts, sizes)
+        if p["sub"] not in shoe_types:
+            p["sub"] = named(p.get("name", ""), p["sub"])
         if p["cat"] == "apparel":  # an item the broad sorting left among "other": put it where people look for it
             p["cat"] = "shoes" if p["sub"] in shoe_types else fix.get(p["sub"], "apparel")
         p["gender"] = gender(texts, sizes, p["cat"])

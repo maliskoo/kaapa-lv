@@ -12,6 +12,7 @@ import glob
 import json
 import os
 import re
+import frame as FR
 import sys
 import time
 import unicodedata
@@ -999,7 +1000,9 @@ def compact(f, hist):
     return out
 
 
-def build(day=TODAY):
+def build(day=None):
+    if not day:                                                   # the date on the pages is the day prices were really read
+        day = max((r["d"] for s in BSHOPS for r in load_rows(s) if r.get("d")), default=TODAY)
     its, meta, odd = items(day)
     hist = history(its, day)
     fams = families(its, meta)
@@ -1058,13 +1061,6 @@ def apply(folder):
 
 
 # ----------------------------------------------------------------------------- a page per compared product, for search engines
-PAGE_CSS = """*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#201318;font:16px/1.5 "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}a{color:inherit}
-header{background:#F7B7C6;padding:16px max(4vw,16px);display:flex;justify-content:space-between;align-items:center;gap:16px}header img{height:28px;filter:brightness(0);display:block}header nav{display:flex;gap:18px;font-weight:600;font-size:15px}header nav a{text-decoration:none}
-main{max-width:980px;margin:0 auto;padding:22px max(4vw,16px) 40px}.cr{font-size:14px;color:#6E5A62}.top{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;margin-top:14px}.top>img{width:260px;height:260px;object-fit:contain}
-h1{font:800 clamp(24px,3.4vw,36px)/1.12 Unbounded,sans-serif;letter-spacing:-.03em;margin:0 0 6px}h2{font:800 20px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;margin:34px 0 8px}.t{color:#6E5A62;margin:0 0 16px}
-table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid #EADDE1;vertical-align:middle}th{font-size:14px;color:#6E5A62;font-weight:400}td b{font-size:17px}td i{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:8px}
-.lo{font-weight:700}ul{columns:2 260px;padding:0;list-style:none}li{padding:6px 0;break-inside:avoid}footer{padding:26px max(4vw,16px) 40px;color:#6E5A62;font-size:14px;max-width:980px;margin:0 auto}footer a{margin-right:16px}
-@media(max-width:680px){.top{grid-template-columns:1fr}header nav a:last-child{display:none}table,tbody,tr{display:block}thead{display:none}tr{border-bottom:1px solid #EADDE1;padding:10px 0}td{display:inline-block;border:0;padding:2px 14px 2px 0}td:first-child{display:block;font-weight:600}}"""
 
 
 def eur(v):
@@ -1107,14 +1103,12 @@ def write_pages(fams, day):
         html = f"""<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F7B7C6">
 <title>{escape(title)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{escape(title)}"><meta property="og:image" content="{escape(img or SITE + '/og.png')}">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script><style>{PAGE_CSS}</style></head><body data-nochips="1">
-<header><a href="../" aria-label="kaapa sākums"><img src="../logo-white.svg" alt="kaapa"></a><nav><a href="../skaistums.html">Skaistumkopšana</a><a href="../about.html">Par kaapa</a></nav></header>
-<main><div class="cr"><a href="../skaistums.html">Skaistumkopšana</a> / <a href="../skaistums.html#{f["k"]}">{escape(names[f["k"]])}</a></div>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>{FR.CSS}</head><body class="i-sk">{FR.mini_top("sk")}</div>
+<main><div class="cr"><a href="../skaistums.html">Skaistums</a> / <a href="../skaistums.html#{f["k"]}">{escape(names[f["k"]])}</a></div>
 <div class="top">{f'<img src="{escape(img)}" alt="{escape(full)}" width="260" height="260" referrerpolicy="no-referrer">' if img else "<span></span>"}<div><h1>{escape(full)}</h1><p class="t">{escape(f["t"])}</p>
-<p>Lētākā cena <b>{eur(lo)}</b>, pārbaudīta {lvd} Katrā rindā ir viens un tas pats svītrkods, tātad tas pats tonis un tilpums.</p><p><a href="../skaistums.html#p-{f["id"]}">Atvērt kaapa sarakstā</a></p></div></div>
+<div class="price"><b>{eur(lo)}</b><span>lētākā cena, pārbaudīta {lvd}</span></div><p>Katrā rindā zemāk ir viens svītrkods, tātad viens un tas pats tonis un tilpums.</p><p><a class="cta" href="../skaistums.html#p-{f["id"]}">Atvērt kaapa sarakstā</a></p></div></div>
 <h2>Cenas pa toņiem un tilpumiem</h2><table><thead><tr><th>Tonis, tilpums</th><th colspan="4">Veikali, lētākais pirmais</th></tr></thead><tbody>{rows}</tbody></table>
-{f"<h2>{escape(names[f['k']])}: vēl</h2><ul>{rels}</ul>" if rels else ""}</main>
-<footer><a href="../skaistums.html">Skaistumkopšana</a><a href="../privacy.html">Privātuma politika</a><p>Cenas un sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī. Piegāde nav ieskaitīta.</p><p>© 2027 kaapa. Visas tiesības aizsargātas. Zīmolu nosaukumi un preču foto pieder to īpašniekiem.</p></footer></body></html>"""
+{f"<h2>{escape(names[f['k']])}: vēl</h2><ul>{rels}</ul>" if rels else ""}</main>{FR.mini_foot("sk")}</body></html>"""
         fn = f'{f["id"]}.html'
         keep.add(fn)
         p = os.path.join(sdir, fn)

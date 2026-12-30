@@ -11,7 +11,7 @@ p{margin:0 0 1em}a{color:var(--car);text-underline-offset:3px;text-decoration-th
 code{font:inherit;font-weight:600}
 .lead{font-size:clamp(18px,1.7vw,23px);line-height:1.5}
 /* opening */
-.o{padding:clamp(40px,6vw,88px) 0 clamp(30px,4vw,56px)}.o .w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 24px;align-items:end}
+.o{background:#f7ebe7;padding:clamp(36px,5vw,76px) 0 clamp(40px,5vw,72px)}.o .w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 24px;align-items:end}
 .o h1{grid-column:1/9}.o .lead{grid-column:9/-1;margin:0}
 /* a section: heading on the left, matter on the right */
 .s{padding:clamp(44px,6vw,88px) 0}.s>.w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 24px}.s>.w>h2,.s>.w>.sh{grid-column:1/6}.s>.w>.sb{grid-column:6/-1}
@@ -20,6 +20,7 @@ code{font:inherit;font-weight:600}
 .s+.s{padding-top:0}
 @media(max-width:860px){.o h1,.o .lead,.s>.w>h2,.s>.w>.sh,.s>.w>.sb{grid-column:1/-1}}
 /* four sections as pictures */
+.ov{background:linear-gradient(#f7ebe7 clamp(90px,17vw,230px),#fff 0)}.o+.s,.o+.nc{padding-top:clamp(40px,5vw,72px)!important}.o+.dr{padding-top:clamp(30px,4vw,56px)}
 .pn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pn a{color:inherit;text-decoration:none;display:block}
 .pn .im{display:block;overflow:hidden;border-radius:10px;aspect-ratio:4/5;background:var(--c)}.pn img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 @media(hover:hover){.pn a:hover img{transform:scale(1.035)}.pn a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}}
@@ -57,5 +58,11 @@ code{font:inherit;font-weight:600}
 .pf{padding:0 0 clamp(18px,2.2vw,28px)}.pf .w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}.pf .im{grid-column:1/6;border-radius:10px;overflow:hidden;background:var(--c);aspect-ratio:4/5}.pf .im img{display:block;width:100%;height:100%;object-fit:cover}.pf .tx{grid-column:7/-1;align-self:center;padding:18px 0}
 .pf h2 span{display:block;font:600 19px/1.4 "Inter Tight",sans-serif;letter-spacing:0;color:var(--mute);margin-bottom:8px}.pf h2+p{margin-top:18px}.pf h3{margin:26px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}.pf ul{list-style:none;margin:0;padding:0}.pf li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.45}.pf .go{display:inline-block;margin-top:20px;font-weight:600}
 @media(max-width:860px){.pf .im,.pf .tx{grid-column:1/-1}.pf .im{aspect-ratio:1}.pf .im img{object-position:50% 70%}.pf .tx{padding:0 0 34px}}
-.rb{background:#f7f3f1}.rb .s{padding:clamp(44px,6vw,88px) 0}
-pre{margin:14px 0;padding:16px 18px;background:#f7f3f1;border-radius:10px;font:500 16px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow:auto}
+.rb{background:#fbf4f1}.rb .s{padding:clamp(44px,6vw,88px) 0}
+pre{margin:14px 0;padding:16px 18px;background:#fbf4f1;border-radius:10px;font:500 16px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow:auto}
+/* price drops */
+.dr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,42vw),1fr));gap:30px 16px}.dr a{display:flex;flex-direction:column;color:inherit;text-decoration:none}.dr .ph{display:block;background:#f0eeec;border-radius:8px;aspect-ratio:4/5;overflow:hidden;isolation:isolate;margin-bottom:10px}.dr img{width:100%;height:100%;object-fit:contain;mix-blend-mode:darken}
+.dr small{font-size:15px;color:var(--mute);line-height:1.35}.dr b{font-weight:600;line-height:1.3;font-size:17px}.dr .q{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:6px}.dr strong{font-size:19px}.dr s{font-size:15px;color:var(--mute)}.dr i{font-style:normal;font-weight:700;color:var(--car);margin-left:auto}@media(max-width:560px){.dr s{display:none}}.dr a:hover b{text-decoration:underline;text-underline-offset:3px}
+/* 404 */
+.nf{background:#f7ebe7;min-height:min(76vh,760px);display:flex;align-items:center;padding:clamp(40px,6vw,88px) 0}.nf>.w{width:100%}.nf .lead{margin:20px 0 28px;max-width:44ch}
+button.bt{border:0;cursor:pointer;font-family:inherit}
