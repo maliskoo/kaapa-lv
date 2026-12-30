@@ -626,7 +626,7 @@ def write_pages(live, updated):
             {"@type": "ListItem", "position": 2, "name": p["brand"], "item": f'{SITE}/b/{brand_slug(p["brand"])}.html'},
             {"@type": "ListItem", "position": 3, "name": full, "item": canon}]}
         rows = "".join(f'<div class="off{" win" if i == 0 else ""}"><div><span class="s">{escape(SHOPNAMES.get(o["shop"], o["shop"]))}</span>'
-                       f'<small>pārbaudīts {lvd(o.get("checked"))}</small></div><b>{eur(o["price"])}</b>'
+                       f'<small>{"veikalā ir izpārdošana, cena var būt jau cita" if o.get("sale") else "pārbaudīts " + lvd(o.get("checked"))}</small></div><b>{eur(o["price"])}</b>'
                        f'<a href="{escape(o["url"])}" rel="nofollow sponsored noopener" target="_blank">Uz veikalu</a></div>' for i, o in enumerate(offs))
         save = f'<span class="save">Starpība starp veikaliem: {eur(hi - lo)}</span>' if len(offs) > 1 and hi - lo >= 1 else ""
         others = [x for x in fams.get((p["fam"], p["cat"]), []) if x["id"] != p["id"]]

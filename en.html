@@ -530,7 +530,7 @@ function door(o){const s=shopOf(o),pr=promoOf(s);let v=o.price,saved=0;if(promoA
  return{total:Math.round((v+ship)*100)/100,saved,ship,shipTxt,pr}}
 function realDisc(o){return o.ref&&o.price<o.ref?Math.round((1-o.price/o.ref)*100):0}
 function affLink(o){const s=shopOf(o),l=(s.affiliate||{}).link;return l?l.replace('{url}',encodeURIComponent(o.url)):o.url}
-function fresh(o){if(o.inStock===false)return['old','Sold out at the last check'];if(o.how==='search')return['old','Seen in search results, check today\'s price'];if(!o.checked)return['old','Date unknown'];const d=pd(o.checked),age=Math.round((pd(today)-d)/864e5);return[age>7?'old':'',`Checked ${age<=0?'today':age===1?'yesterday':fmtD(d)}`]}
+function fresh(o){if(o.inStock===false)return['old','Sold out at the last check'];if(o.how==='search')return['old','Seen in search results, check today\'s price'];if(o.sale)return['old','The shop is having a sale, the price may have changed'];if(!o.checked)return['old','Date unknown'];const d=pd(o.checked),age=Math.round((pd(today)-d)/864e5);return[age>7?'old':'',`Checked ${age<=0?'today':age===1?'yesterday':fmtD(d)}`]}
 
 // ---------- drawings (brand-neutral packshots)
 function photoOf(p){return p.image||(p.offers.find(o=>o.image)||{}).image||''}

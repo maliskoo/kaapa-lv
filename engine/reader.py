@@ -1648,6 +1648,22 @@ def fix_by_barcodes(p):
     first = p["offers"][0] if p["offers"] else None
     p["eans"] = sorted({e for o in p["offers"] if o is first or o.get("match") in ("A", "B") for e in (o.get("gtins") or [])})
 
+def mark_sale(products, all_results, state):
+    """A shop-wide sale is on: its offers not read since it began say so on the site ("sale": 1) until they are."""
+    on = {sh: set(st["sale"].get("read") or []) for sh, st in state.items() if isinstance(st, dict) and (st.get("sale") or {}).get("day") == TODAY}
+    for kind, _, o, *_ in all_results:
+        if kind in ("new", "refresh") and o and o.get("shop") in on:
+            on[o["shop"]].add(page_no(o["url"]))
+    n = 0
+    for p in products if on else []:
+        for o in p["offers"]:
+            if o["shop"] in on and page_no(o["url"]) not in on[o["shop"]]:
+                o["sale"] = 1
+                n += 1
+    if on:
+        print(f"shop-wide sale at {', '.join(on)}: {n} offers not read since it began are marked")
+
+
 def finish(pj, products, all_results, stats, state, state_path):
     """Applies read results to the catalogue and writes products.json and the reader state."""
 
@@ -1709,6 +1725,7 @@ def finish(pj, products, all_results, stats, state, state_path):
         if o.get("price") and r["price"] != o["price"] and o.get("ref") and r["price"] >= o["ref"]:
             o["ref"] = None
         o.update(price=r["price"], checked=TODAY, how="reader", title=r["name"] or o.get("title", ""), crumbs=r.get("crumbs") or o.get("crumbs", ""))
+        o.pop("sale", None)
         if r["in_stock"] is not None:
             o["inStock"] = r["in_stock"]
         if r["sizes"]:
@@ -1734,6 +1751,7 @@ def finish(pj, products, all_results, stats, state, state_path):
         if r.get("gtins") and (o is p["offers"][0] or o.get("match") in ("A", "B")):
             p["eans"] = sorted(set(p.get("eans") or []) | set(r["gtins"]))
 
+    mark_sale(products, all_results, state)
     for p in products:  # barcodes once a multi-colour page is re-read: rebuilt from the offers, so other colours' ones go
         if any(o.get("colourfix") for o in p["offers"]):
             fix_by_barcodes(p)

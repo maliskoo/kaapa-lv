@@ -359,5 +359,7 @@ def test_shop_wide_sale_rereads_prices_read_today(tmp_path, monkeypatch):
     assert 260 <= len(asked) <= 300 and len(set(asked)) == len(asked)
     assert all(next(o["price"] for o in P[f"nike-shoe-{i}"]["offers"] if o["shop"] == "sa") == 40 for i in range(1050, 1100))   # compared items: all
     assert st["sale"]["day"] == T and len(st["sale"]["read"]) == len(asked)
+    marked = [p for p in P.values() if any(o.get("sale") for o in p["offers"])]                      # the rest say on the site that a sale is on
+    assert len(marked) == 1100 - len(asked) and all(o["price"] == 80 for p in marked for o in p["offers"] if o["shop"] == "sa")
     again, _, st2 = go(40, {"sa": st})
     assert not set(again) & set(asked) and len(st2["sale"]["read"]) == len(asked) + len(again)

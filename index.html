@@ -532,7 +532,7 @@ function door(o){const s=shopOf(o),pr=promoOf(s);let v=o.price,saved=0;if(promoA
  return{total:Math.round((v+ship)*100)/100,saved,ship,shipTxt,pr}}
 function realDisc(o){return o.ref&&o.price<o.ref?Math.round((1-o.price/o.ref)*100):0}
 function affLink(o){const s=shopOf(o),l=(s.affiliate||{}).link;return l?l.replace('{url}',encodeURIComponent(o.url)):o.url}
-function fresh(o){if(o.inStock===false)return['old','Pēdējās pārbaudes laikā izpārdots'];if(o.how==='search')return['old','Redzēts meklēšanas rezultātos, pārbaudi šodienas cenu'];if(!o.checked)return['old','Datums nav zināms'];const d=pd(o.checked),age=Math.round((pd(today)-d)/864e5);return[age>7?'old':'',`Pārbaudīts ${age<=0?'šodien':age===1?'vakar':fmtD(d)}`]}
+function fresh(o){if(o.inStock===false)return['old','Pēdējās pārbaudes laikā izpārdots'];if(o.how==='search')return['old','Redzēts meklēšanas rezultātos, pārbaudi šodienas cenu'];if(o.sale)return['old','Veikalā ir izpārdošana, cena var būt jau cita'];if(!o.checked)return['old','Datums nav zināms'];const d=pd(o.checked),age=Math.round((pd(today)-d)/864e5);return[age>7?'old':'',`Pārbaudīts ${age<=0?'šodien':age===1?'vakar':fmtD(d)}`]}
 
 // ---------- drawings (brand-neutral packshots)
 function photoOf(p){return p.image||(p.offers.find(o=>o.image)||{}).image||''}
