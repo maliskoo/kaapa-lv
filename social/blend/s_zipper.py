@@ -1,7 +1,7 @@
 """How a zip closes: outside, then into the slider, teeth hooking in, the wedge parting them again. 1 unit = one tooth step."""
 from kit import *
 import numpy as np
-DUR = 15.0; SPP = 40
+DUR = 15.0; SPP = 34
 P = 1.0; S0 = {}
 def g(v):                                   # how far each side has moved outwards, v = steps above the slider's throat
     k = .30; w = .47 * k * math.log(1 + math.exp(min(60, (v - .30) / k))); return 6.2 * (1 - math.exp(-w / 6.2))
@@ -51,8 +51,9 @@ def scene():
             uv = m.uv_layers["UVMap"].data; idx = np.empty(len(m.loops), "i4"); m.loops.foreach_get("vertex_index", idx); co = np.stack([X[idx], Y[idx]], 1).astype("f4"); uv.foreach_set("uv", co.ravel())
             if kind == "tape": Z = .16 * np.exp(-((X - 1.65) / .22) ** 2) * 1.0
             else:
-                fl = pco if side > 0 else pco.reshape(ny, nx, 3)[::-1].reshape(-1, 3) * (1, -1, 1); x_ = fl[:, 0] / 21.8 * 21.8; X, Y, Z = x0 + x_, fl[:, 1] + (0 if side > 0 else -2.9), np.maximum(fl[:, 2], .0) * 1.0 + .32 - .5 * np.exp(-x_ / .25)
+                fl = pco if side > 0 else pco.reshape(ny, nx, 3)[::-1].reshape(-1, 3) * (1, -1, 1); x_ = fl[:, 0] / 21.8 * 21.8; X, Y, Z = x0 + x_, fl[:, 1] + (0 if side > 0 else -2.9), np.maximum(fl[:, 2], .0) * 1.0 + .32 - .5 * np.exp(-np.tile(np.arange(nx) * 21.8 / (nx - 1), ny) / .25)
                 Xf = X.reshape(ny, nx)
+            if kind == "panel": sb = o.modifiers.new("sub", "SUBSURF"); sb.levels = sb.render_levels = 1
             if kind == "tape": so = o.modifiers.new("s", "SOLIDIFY"); so.thickness = .22; so.offset = 0
             S0["strips"].append((m, side, X, Y, Z))
     li = grid(120, 200, "lining"); lo_ = obj("lining", li, cloth("lin", "#3a0710", .3)); u, v = np.meshgrid(np.linspace(-1, 1, 120), np.linspace(-1, 1, 200)); u, v = u.ravel() * 17, v.ravel() * 40; S0["lining"] = (li, u, v, -4.2 + .5 * np.sin(u * .8 + 1.5 * np.sin(v * .23)) + .35 * np.sin(v * .5 + u * .3)); setv(li, np.stack([u, v, S0["lining"][3]], 1)); uvl = li.uv_layers["UVMap"].data

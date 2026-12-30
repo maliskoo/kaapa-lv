@@ -1,2 +1,4 @@
 Sounds by Kenney (kenney.nl), CC0 1.0, via github.com/zuujis-cc0/opengameart-kenney-sound-effect
 crowd.ogg: 'Shopping mall less crowded', Wikimedia Commons, public domain
+
+key-d1..d6.ogg, key-u1..u3.ogg: single strokes cut from "Typing - Model F 122 1984.ogg" and "Typing - Model M 1986.ogg", Wikimedia Commons, CC0.

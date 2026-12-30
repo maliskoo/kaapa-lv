@@ -19,6 +19,10 @@ elif mode == "strip":
     W, H = (360, 640) if "WH" not in os.environ else map(int, os.environ["WH"].split("x")); s = reset(W, H, int(os.environ.get("SPP", 16))); M.scene(); drive(25); fs = []; t0 = time.time()
     for x in a: go(float(x)); p = f"/tmp/b-{name}-{x}.png"; quiet(p); fs.append(p)
     subprocess.run(["montage", *fs, "-tile", os.environ.get("TILE", "x1"), "-geometry", "+4+4", "/tmp/strip.jpg"]); print(len(fs), "frames", round(time.time() - t0, 1), "s")
+elif mode == "draft":                                             # small moving preview, every second frame: /tmp/d-SCENE.mp4
+    s = reset(270, 480, 8); M.scene(); drive(25); s.render.use_motion_blur = False; d = f"/tmp/d-{name}"; os.makedirs(d, exist_ok=True); lo, hi = [float(x) for x in a[0].split(",")] if a else (0, M.DUR); t0 = time.time()
+    for k, i in enumerate(range(round(lo * 25), round(hi * 25), 2)): s.frame_set(i); quiet(f"{d}/{k:04d}.png")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "12.5", "-i", f"{d}/%04d.png", "-pix_fmt", "yuv420p", "-crf", "18", f"/tmp/d-{name}.mp4"]); print("draft", k + 1, "frames", round(time.time() - t0), "s")
 elif mode == "farm":                                              # part i of n, every n-th frame, as very light JPEG
     i0, n0 = int(a[0]), int(a[1]); fps = 25; s = reset(1080, 1920, getattr(M, "SPP", 40)); M.scene(); drive(fps); s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 98; d = f"{OUT}/fr-{name}"; os.makedirs(d, exist_ok=True); fr = [round(float(x) * fps) for x in a[2:]] or list(range(round(M.DUR * fps)))
     for i in fr[i0::n0]: t0 = time.time(); s.frame_set(i); quiet(f"{d}/{i:04d}.jpg"); print(i, round(time.time() - t0, 1), "s", flush=True)

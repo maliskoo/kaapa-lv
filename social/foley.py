@@ -58,12 +58,24 @@ def crickets(d, o):
     return norm(x)
 def key(d, o): t = T(.07); return norm(bp(nz(.07), 1500, 8000) * np.exp(-t * 210) + .6 * np.sin(2 * np.pi * rng.uniform(190, 260) * t) * np.exp(-t * 95) + .5 * np.roll(bp(nz(.07), 2500, 9000) * np.exp(-t * 300), N(.028)))
 def tick(d, o): t = T(.04); return norm(bp(nz(.04), 2200, 7000) * np.exp(-t * 330) + np.sin(2 * np.pi * 1900 * t) * np.exp(-t * 260))
+def tooth(d, o):   # one metal zip tooth clicking into the next
+    t = T(.06); v = o.get("s", 1.) * rng.uniform(.94, 1.07); x = sum(a * np.sin(2 * np.pi * f * v * rng.uniform(.985, 1.015) * t + rng.random() * 6) * np.exp(-t * q) for f, a, q in ((1150, .35, 190), (2480, 1, 230), (4120, .8, 330), (6350, .5, 460), (8900, .3, 700))); return norm(x * np.minimum(1, t / .0003) + bp(nz(.06), 1800, 9000) * np.exp(-t * 900) * 1.3 + bp(nz(.06), 250, 900) * np.exp(-t * 130) * .5)
+def rub(d, o):   # cloth tape drawn through metal, or yarn over a hook
+    x = bp(nz(d), o.get("lo", 700), o.get("hi", 5200), 1) * (.35 + .65 * np.abs(bp(nz(d), 20, 90, 1) * 9).clip(0, 1.6)); return norm(x) * ramp(d, o.get("v", [[0, 0], [.2, 1], [.8, 1], [1, 0]]))
+def ring(d, o):   # small piece of metal set down: bright, short, a little ring
+    t = T(.8); f0 = o.get("f", 2300) * rng.uniform(.97, 1.03); x = sum(a * np.sin(2 * np.pi * f0 * m * t + rng.random() * 6) * np.exp(-t * q) for m, a, q in ((1, 1, 13), (1.51, .5, 17), (2.27, .7, 22), (3.42, .45, 30), (4.9, .3, 44))); return norm(x * np.minimum(1, t / .0005) + bp(nz(.8), 1500, 9000) * np.exp(-t * 420) * 1.4 + bp(nz(.8), 150, 500) * np.exp(-t * 60) * .5)
+def snap(d, o):   # plastic part letting go
+    t = T(.12); x = bp(nz(.12), 900, 7000) * np.exp(-t * 260) + .8 * np.sin(2 * np.pi * (o.get("f", 520) * t + 40 * np.exp(-t * 60))) * np.exp(-t * 62) + .4 * np.roll(bp(nz(.12), 1500, 9000) * np.exp(-t * 420), N(.011)); return norm(x)
+def thock(d, o):   # soft low body of a keyboard under the click
+    t = T(.12); f = o.get("f", 210) * rng.uniform(.95, 1.06); return norm(np.sin(2 * np.pi * f * t) * np.exp(-t * 46) + .5 * np.sin(2 * np.pi * f * 2.35 * t) * np.exp(-t * 74) + bp(nz(.12), 300, 1400) * np.exp(-t * 110) * .7)
+def pluck(d, o):   # a wool stitch letting go: dull, short, a trace of pitch
+    t = T(.11); f = o.get("f", 300) * rng.uniform(.9, 1.12); return norm(bp(nz(.11), 350, 2600) * np.exp(-t * 95) + .55 * np.sin(2 * np.pi * (f * t + 5 * np.exp(-t * 45))) * np.exp(-t * 58))
 def pop(d, o): return norm(bubble(o.get("f", 420), .11))
 def load(path):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout; return np.frombuffer(r, np.float32).astype(float)
 if __name__ == "__main__":
     film, out, S = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])); D = S["dur"]; L = np.zeros(N(D) + SR * 6); R = L.copy(); wet = L.copy()
-    long = {"rain", "tyres", "engine", "flow", "grass", "jet", "spin", "scrape", "whoosh", "hum", "wind", "crickets", "splash"}
+    long = {"rain", "tyres", "engine", "flow", "grass", "jet", "spin", "scrape", "whoosh", "hum", "wind", "crickets", "splash", "rub"}
     for tr in S["tracks"]:
         k = tr[0]; o = tr[-1] if isinstance(tr[-1], dict) else {}; at = tr[1]
         if k == "file":

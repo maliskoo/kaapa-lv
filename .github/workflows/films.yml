@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 8
       matrix:
         part: ${{ fromJSON(github.event.inputs.parts) }}
     steps:
