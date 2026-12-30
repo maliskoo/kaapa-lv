@@ -36,7 +36,7 @@ def scene():
         for _ in range(190):
             y = yc + rng.uniform(-.44, .44) * PT; zf, zb = float(prof(np.array(y), True)), float(prof(np.array(y), False)); z = rng.uniform(zb * .74, zf * .78); L = min(1.15, .35 + .30 * (zf - zb)); F.append(tuft((CUT + rng.uniform(-1.9, .02), y, z), 130, L * rng.uniform(.75, 1.05)))
         yy = np.linspace(yc - PT * .40, yc + PT * .40, 60); xx = np.linspace(CUT - 6, CUT - 1.7, 6); zf = prof(yy, True) * .62; zb = prof(yy, False) * .62; a = np.concatenate([np.stack([yy, zf], 1), np.stack([yy, zb], 1)[::-1]]); V = [[(x, p[0], p[1]) for p in a] for x in xx] + [[(CUT - 1.65, yc + (p[0] - yc) * .02, p[1] * .02) for p in a]]; fast(np.array(V), lattice(7, 120)[:, ::-1], "core", core)
-    P = np.concatenate(F); k = P.shape[0]; zf, zb = surf(P[..., 0], P[..., 1], True) - .06, surf(P[..., 0], P[..., 1], False) + .06; g = np.clip((P[..., 0] - CUT) / .5, 0, 1); P[..., 2] = np.clip(P[..., 2], np.minimum(zb, 0) - .15 * g, np.maximum(zf, 0) + .2 * g); tubes(P, np.linspace(.0075, .0035, P.shape[1])[None] * np.ones((k, 1)), "fill", dn, 3)
+    P = np.concatenate(F); k = P.shape[0]; zf, zb = surf(P[..., 0], P[..., 1], True) - .20, surf(P[..., 0], P[..., 1], False) + .16; g = np.clip((P[..., 0] - CUT) / .5, 0, 1); P[..., 2] = np.clip(P[..., 2], np.minimum(zb, 0) - .15 * g, np.maximum(zf, 0) + .2 * g); tubes(P, np.linspace(.0075, .0035, P.shape[1])[None] * np.ones((k, 1)), "fill", dn, 3)
     # one down cluster and one feather beside the jacket
     c = np.array(S.setdefault("cl", (5.6, -7.6, 1.5))); P = np.concatenate([tuft(c + rng.normal(size=3) * .10, 40, 1.75, .40, 14) for _ in range(60)]); tubes(P, np.linspace(.0062, .0026, 14)[None] * np.ones((len(P), 1)), "clus", dn, 5)
     s = np.linspace(0, 1, 60); R = np.stack([-2.4 + 3.6 * s, -8.9 + 1.0 * s + .75 * np.sin(s * 2.2), 1.6 + 1.1 * np.sin(s * 3.0)], 1); tube(R.tolist(), .055, "quill", m=quill, res=5, taper=(1.15 - s * .95).tolist()); Bq = []; T = np.gradient(R, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
@@ -47,5 +47,5 @@ def scene():
     Bq = np.concatenate(Bq); tubes(Bq, np.linspace(.019, .008, 9)[None] * np.ones((len(Bq), 1)), "barbs", barb, 5)
     f = obj("wall", box(300, 300, .1), mat("wall", (.8, .8, .8), .9)); f.location.z = -2.9; f.is_shadow_catcher = True
     area((-24, 22, 24), (-3, 0, 0), 9, 9000, (1, .97, .94)); area((34, 10, 10), (3, -2, 0), 16, 6200, (.93, .97, 1)); L = area((10, -26, 14), (0, 0, 0), 14, 1500, (1, .95, .95)); L.data.use_shadow = False; S["cam"] = Cam(22)
-def frame(t): S["cam"].at((37, -1.0, 41), (.9, -.4, .6), 24., focus=(CUT, 0, 1.6), fstop=2.2, upv=(0, 1, 0))
+def frame(t): S["cam"].at((37, -3.3, 41), (.9, -2.7, .6), 24., focus=(CUT, 0, 1.6), fstop=2.2, upv=(0, 1, 0))
 def marks(): return where([(-2, PT * 1.5, 2.6), (CUT + .3, PT * 1.5, 1.0), (CUT + .35, PT * .5, -1.2), (1.5, 0, .1), S["cl"], (1.6, -7.6, 4.)])

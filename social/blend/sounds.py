@@ -88,5 +88,9 @@ def flap():
     for (r, c), L in P.items():
         for t, a, b in L: T.append(hit(t + fl * .92 - .028, f"card{R.randint(1, 7)}", round(.018 * R.uniform(.5, 1.25), 4), rate=round(R.uniform(1.0, 1.35), 2), lp=6500, pan=round((c - 5) * .07, 2), room=.18))
     return {"dur": 12., "tail": .35, "drive": 1., "abs": True, "gain": 3.4, "tracks": T}
+def escalator():
+    T = [["room", 0, 14., {"g": .010, "in": .2, "out": .3}], ["file", 0, Q + "escalator.ogg", {"g": 1, "r": .022, "lp": 3800, "len": 13.4, "in": .3, "out": .8, "v": [[0, .5], [.2, .5], [.38, 1], [.9, 1], [1, .5]]}], ["grain", 0, 14., Q + "escalator.ogg", {"r": .012, "lp": 1800, "size": .30, "in": .2, "out": .2, "v": [[0, .5], [.25, .6], [.4, 1], [.9, 1], [1, .5]]}]]
+    T += [hit(.24, "bag", .13, lp=6500, len=.35), hit(5.05, "bag", .10, lp=5500, out=.2)]
+    return {"dur": 14., "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")

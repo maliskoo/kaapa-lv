@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../studio.css"><style>
+body{margin:0;width:1320px;height:550px;overflow:hidden;position:relative;background:var(--b);color:var(--i)}
+.s{position:absolute;left:70px;top:36px;font:700 88px/1 'Inter Tight';letter-spacing:-.02em}.p{position:absolute;left:62px;top:146px;font:800 248px/1 Unbounded;letter-spacing:-.055em;white-space:nowrap}.p i{font:800 120px/1 Unbounded;font-style:normal;letter-spacing:0;margin-left:26px}
+.d{position:absolute;left:70px;bottom:40px;font:500 54px/1.2 'Inter Tight'}
+</style><div class="s" id="s"></div><div class="p" id="p"></div><div class="d" id="d"></div><script>
+window.ready=false;const q=JSON.parse(new URLSearchParams(location.search).get('d')),$=i=>document.getElementById(i),r=document.documentElement.style;r.setProperty('--b',q.b);r.setProperty('--i',q.i);$('s').textContent=q.s;$('p').innerHTML=q.p+'<i>€</i>';$('d').textContent=q.d;
+(async()=>{await document.fonts.load('700 92px "Inter Tight"','āžļ a');await document.fonts.load('800 250px Unbounded','0123456789,€');await document.fonts.ready;window.ready=true})()</script>

@@ -6,3 +6,4 @@ key-d1..d6.ogg, key-u1..u3.ogg: single strokes cut from "Typing - Model F 122 19
 real/: clips from the FSD50K dataset (Fonseca et al., huggingface.co/datasets/Fhrozen/FSD50k), only sounds that their authors put on Freesound under CC0 1.0. File: Freesound number
 cloth-slide 14186 | jacket 97171 | zip 51176 | zip-slow, zip-stop 392065 | velcro-long 142645 | velcro-soft 125063 | air, air-end 140036 | usb-in 265755
 key-in, key-teeth, key-turn, key-turn2 422262 | bolt 128178 | lock-rattle 164649 | sew-stop, sew-start 133048 | card1..7 319154
+escalator 276436 | bag 199418
