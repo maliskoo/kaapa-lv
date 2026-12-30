@@ -4,12 +4,12 @@ import numpy as np
 DUR = 1; SPP = 100; SIZE = (1080, 1350); S = {}; LN = 28.6
 # half widths of a right sole, inner and outer side, from heel to toe
 _y = np.array([0, .6, 1.6, 3.4, 6, 9, 12, 15, 18, 20.6, 22.8, 24.8, 26.4, 27.6, 28.3, 28.6]); _in = np.array([0, 1.85, 2.72, 3.2, 3.2, 2.75, 2.35, 2.75, 3.7, 4.35, 4.45, 4.15, 3.4, 2.4, 1.35, 0]); _out = np.array([0, 1.9, 2.82, 3.35, 3.5, 3.6, 3.75, 4.3, 4.95, 5.05, 4.65, 3.95, 3.0, 2.0, 1.1, 0])
-def sm(a, y): from scipy.interpolate import PchipInterpolator as P; return P(_y, a)(y)
+def sm(a, y): from scipy.interpolate import PchipInterpolator as P; return np.sqrt(np.maximum(P(_y, a ** 2)(y), 0))      # squares, so that heel and toe end round
 def rock(y): return 1.9 * np.clip((y - 18.5) / 10.1, 0, 1) ** 2.1 + .55 * np.clip((4.5 - y) / 4.5, 0, 1) ** 2      # toe and heel lift
 def slab(name, m, inset, bot, top, e=4.2, ny=420, na=220, shape=None):
     """closed body between bot(y, u) and top(y, u); u: -1 inner edge .. 1 outer edge"""
     t = (1 - np.cos(np.linspace(0, np.pi, ny))) / 2; y = inset + (LN - 2 * inset) * t; ys = _y[0] + (y - inset) / (LN - 2 * inset) * LN; wi, wo = np.maximum(sm(_in, ys) - inset * np.minimum(1, sm(_in, ys) / 1.5), .002), np.maximum(sm(_out, ys) - inset * np.minimum(1, sm(_out, ys) / 1.5), .002)
-    a = np.linspace(0, 2 * np.pi, na, endpoint=False); c, s = np.cos(a), np.sin(a); cu, cv = np.sign(c) * np.abs(c) ** (2 / e), np.sign(s) * np.abs(s) ** (2 / e); Y = np.repeat(y[:, None], na, 1); U = np.repeat(cu[None], ny, 0); X = np.where(U > 0, U * wo[:, None], U * wi[:, None]); b, tp = bot(Y, U), top(Y, U); end = np.clip(np.minimum(t, 1 - t) / .012, 0, 1)[:, None] ** .5; mid = (b + tp) / 2; Z = mid + (tp - b) / 2 * cv[None] * end
+    a = np.linspace(0, 2 * np.pi, na, endpoint=False); c, s = np.cos(a), np.sin(a); cu, cv = np.sign(c) * np.abs(c) ** (2 / e), np.sign(s) * np.abs(s) ** (2 / e); Y = np.repeat(y[:, None], na, 1); U = np.repeat(cu[None], ny, 0); X = np.where(U > 0, U * wo[:, None], U * wi[:, None]); b, tp = bot(Y, U), top(Y, U); mid = (b + tp) / 2; Z = mid + (tp - b) / 2 * cv[None]
     if shape is not None: X, Y, Z = shape(X, Y, Z, U, cv[None])
     X = X * (1 + 0); return fast(np.stack([X, Y - LN / 2, Z], -1).reshape(-1, 3), lattice(ny, na), name, m)
 def cloth(m, sc, k, c2=None, dist=.03):
@@ -47,5 +47,5 @@ def scene():
     lg = obj("logo", text("kaapa", 1.25, "kaapa-pdf-display.ttf", .03, .004), mat("ink", "#fff3ea", .8)); lg.rotation_euler = (0, 0, math.pi / 2); lg.location = (.15, -8.6, G["ins"] + .48)
     f = obj("floor", box(300, 300, .1), mat("floor", (.8, .8, .8), .9)); f.location.z = -1.9; f.is_shadow_catcher = True
     area((-34, -30, 44), (0, 0, 6), 24, 16500, (1, .97, .92)); area((40, -14, 26), (0, 0, 6), 26, 6500, (.92, .96, 1)); L = area((10, 40, 30), (0, 0, 8), 24, 5200, (1, 1, 1)); S["cam"] = Cam(28)
-def frame(t): S["cam"].at((44, -40, 40.), (1.2, .9, 7.6), 32.5, focus=(3, -3, 9), fstop=4.5)
+def frame(t): S["cam"].at((44, -40, 40.), (1.9, 1.5, 7.9), 35., focus=(3, -3, 9), fstop=4.5)
 def marks(): z = S["z"]; return where([(4, 5, z["ins"] + .6), (4.2, 5, z["strob"] + .1), (3.4, 4, z["plate"] + .1), (5, 2, z["foam"] + 1.2), (4, -6, z["out"]), (0, 0, 0)])
