@@ -2,6 +2,19 @@
 
 Rule from Oskars (29 Dec 2026): several good posts every day, unique, not monotonous, about all three sections, never slop.
 
+## The bar since 30 December 2026: Blender studio (blend/)
+Oskars, 30 Dec: "they must look of the highest quality, same with posts, spotless". Everything new is path-traced in Blender (`pip install bpy==5.3.1 pillow numpy scipy`, Python 3.13). The older three.js and SVG films are the past; do not go back to them for a main post.
+
+- `blend/kit.py` helpers, `blend/clay.py` clay puppets, one file per piece: `s_NAME.py` with `scene()` and `frame(t)`. `sounds.py NAME` writes the sound plan from the same curves that move the picture, `foley.py` turns it into sound.
+- Look first, small: `WH=450x800 SPP=16 BLUR=0 TILE=4x python3 run.py NAME strip 1.0 3.2 7.5` (one contact sheet, /tmp/strip.jpg), then `python3 run.py NAME draft [from,to]` (small moving preview), then the full render.
+- Stills: `python3 run.py NAME still 0` (1080x1350, 5 to 6 minutes here), `grade.py NAME`, text on top with posts/macro.html. Type: Unbounded 800 for the headline, Inter Tight 600 for the rest, two sizes, no boxes, no shadows behind text.
+- Films: workflow "kaapa film" (`gh workflow run "kaapa film" -f scene=NAME -f parts="[0,1,2,3,4]" -f of=5`), frames come back as artifacts for 3 days. A frame takes 2 to 3 minutes, so a 15-second film is about 15 machine hours. **Prices come first:** never start a film while "kaapa daily prices" is waiting or running, one film at a time, five parts at most. On 30 Dec two films at once held up a price run for over an hour.
+- What made these look real: true sizes and proportions, how the thing is actually built (teeth, spring, stitches, folds), uneven surfaces (roughness noise, dust in the corners, finger marks in clay), one strong side light, shallow focus, movement blur, a plain background.
+- Traps met: surfaces lying exactly in one plane flicker black (shift one by 0.03); cloth that folds under itself needs its edge handled by grid position, not by coordinate; AgX washes out strong yellow and blue (grade.py puts it back); fair swept-back hair with a red scarf looked like a politician.
+
+Pieces so far: zipper (jacket zip from inside), key (keyboard switch), knit (ladder in a jumper, crochet hook), bench (clay cartoon, same boots three prices), stills dot (tyre date), jeans (W32 L34), adapter (charger label), pile (one pair of jeans, five shops).
+Ideas not made yet: tyre valve cut open, winter sipes closing on ice, how a needle makes a lockstitch, what is inside a shoe heel, USB-C plug from inside, phone screen layers, dress on five hangers, Omīte at the tyre shop, Mārtiņš and the parcel locker.
+
 ## Formats that work (he said so)
 1. **3D films without words** (posts/*-film.html, "what really happens inside"): one surprising physical fact, shown, never told. No voice, no captions, no music bed. Only sounds that belong to things in the picture.
 2. **Cartoons with the cast** (people.js): Elza, Zane, Mārtiņš and Omīte, who always already has the better price. Films: no words, the joke must read from faces, prices and objects. Still comics may use speech bubbles.
