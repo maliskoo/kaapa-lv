@@ -51,7 +51,9 @@ def wash():
     T += [["grain", 8.40, 10.22, Q + "dog-pant.ogg", {"r": .010, "hp": 160, "lp": 4200, "size": .7, "in": .25, "out": .05, "v": [[0, .4], [.35, .15], [.7, .2], [.75, 1], [1, 1]]}], ["grain", 10.26, 13.0, Q + "dog-pant.ogg", {"r": .016, "hp": 160, "lp": 4600, "size": 1.2, "in": .05, "out": .3, "v": [[0, 1], [1, .8]]}]]
     n = 40; T.append(c(10.4, 13.0, .013, [(i / n, abs(math.cos(i / n * 2.6 * 2 * math.pi * 1.5)) * min(1, (n - i) / 6)) for i in range(n + 1)]))
     for i in range(7): T.append(hit(9.70 + i * .242 if i < 3 else 10.30 + (i - 3) * .42, "sfx/cloth3", .010, lp=1400))          # the tail on the floor
-    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 2.7, "tracks": T}
+    # what a man and a small dog would really let out, no words: a start at the tiny jumper, a sigh, one bark, a chuckle
+    T += [clip(5.98, "man-gasp", .026, 0, .44, 6500), clip(7.50, "man-sigh", .013, 0, 1.15, 5000), clip(9.72, "dog-bark", .030, 0, .55, 6000), clip(10.95, "man-laugh", .024, 0, 1.45, 5500)]
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.8, "tracks": T}
 def parcel():
     # a big empty box, packing paper, a cat; recordings only
     c = rustle; T = [["room", 0, 13.2, {"g": .007, "in": .4, "out": .5}]]
@@ -61,7 +63,9 @@ def parcel():
     T += [["grain", 4.98, 5.75, Q + "paper-crumple.ogg", {"r": .020, "hp": 200, "lp": 5200, "size": .4, "in": .03, "out": .2, "v": [[0, 1], [.4, .5], [1, .1]]}], c(6.7, 7.0, .008), ["grain", 5.8, 7.4, Q + "cloth-slide.ogg", {"r": .008, "hp": 300, "lp": 2400, "in": .2, "out": .3}]]
     T += [["grain", 8.0, 8.76, Q + "cloth-slide.ogg", {"r": .009, "hp": 700, "lp": 5200, "in": .06, "out": .08}], clip(8.74, "pen-down", .012, 0, .16, 3200)]
     T += [c(9.75, 10.1, .010), clip(9.95, "box-rustle", .014, .1, .5, 4200), clip(10.62, "box-knock", .013, 0, .3, 1500, 45), clip(10.80, "box-knock", .013, 0, .3, 1400, 45), ["grain", 10.7, 13.05, Q + "purr.ogg", {"r": .026, "hp": 45, "lp": 2600, "size": 1.3, "in": .5, "out": .35, "v": [[0, .5], [.3, 1], [1, .9]]}]]
-    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 2.0, "tracks": T}
+    # a small gasp as she tips in, a sigh over the one tiny lipstick, the cat says hello, she giggles
+    T += [clip(1.98, "woman-gasp", .030, 0, .36, 7000), clip(6.18, "woman-sigh", .015, 0, 1.0, 6000), clip(10.42, "cat-trill", .026, 0, .82, 6000), clip(11.55, "woman-giggle", .028, 0, .52, 7000)]
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def pen():
     # one real spring click taken apart: down, then up; slowed down by keeping the clicks and letting the slide run long
     import s_pen as P

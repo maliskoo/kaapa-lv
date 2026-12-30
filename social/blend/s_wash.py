@@ -2,7 +2,7 @@
 from clay import *
 from yarn import knit, fair
 from s_perfume import clear
-FPS = 12.5; DUR = 13.2; SPP = 48; S = {}; MX = 3.75; MY = .7                    # the washing machine: middle and front
+FPS = 12.5; DUR = 13.2; SPP = 26; S = {}; MX = 3.75; MY = .7                    # the washing machine: middle and front
 W_ = [(0., 0), (2.4, 1), (3.92, 2), (5.68, 3), (8.32, 4), (10.24, 5)]          # when each shot begins
 def shot(t): return [k for a, k in W_ if t >= a - 1e-4][-1]
 def hide(o, h): [setattr(q, "hide_render", h) for q in [o, *o.children_recursive]]
@@ -154,4 +154,4 @@ def frame(t):
     elif k == 2: d = seg(t, 3.92, 5.68); cam.at((MX - .5, -12.2 + .9 * d, 3.7), (MX - .04, MY, 3.02), 26, focus=(MX, MY + .3, 2.95), fstop=1.2)
     elif k == 3: d = seg(t, 5.68, 8.32); cam.at((.1, -22.4 + 1.8 * d, 8.4), (-1.12 - .2 * d, 0, 7.0 + .7 * d), 30, focus=(-1.4, -1., 7.8), fstop=1.0)
     elif k == 4: d = seg(t, 8.32, 10.24); cam.at((1.5, -16.2 + .5 * d, 3.5), (1.72, -1.5, 2.72), 26, focus=(1.75, -2.6, 3.4), fstop=.9)
-    else: d = seg(t, 10.24, 13.2); cam.at((.5, -20.8 + 1.0 * d, 5.4), (.05, 0, 3.95), 27, focus=(.6, -1.9, 3.4), fstop=1.1)
+    else: d = seg(t, 10.24, 13.2); cam.at((.5, -24.2 + 1.2 * d, 6.3), (-.15, 0, 4.75), 27, focus=(.6, -1.9, 3.6), fstop=1.1)

@@ -1,6 +1,6 @@
 """Stop-motion clay film: a parcel as big as a cupboard, a dive into the packing paper, one lipstick at the bottom, and the cat who gets the best part: the box. No words. Unit 10 cm."""
 from clay import *
-FPS = 12.5; DUR = 13.2; SPP = 48; S = {}; BW, BD, BH = 5.9, 4.9, 6.3; T_ = .16
+FPS = 12.5; DUR = 13.2; SPP = 26; S = {}; BW, BD, BH = 5.9, 4.9, 6.3; T_ = .16
 W_ = [(0., 0), (2.40, 1), (4.96, 2), (7.60, 3), (9.28, 4)]
 def shot(t): return [k for a, k in W_ if t >= a - 1e-4][-1]
 def hide(o, h): [setattr(q, "hide_render", h) for q in [o, *o.children_recursive]]
