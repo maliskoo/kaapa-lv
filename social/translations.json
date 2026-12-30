@@ -1249,5 +1249,55 @@
    "スマホの画面に白い点は一つもない",
    "あるのは赤と緑と青だけ。全部が一緒に光ると、目には白く見えます。"
   ]
+ },
+ "eink": {
+  "en": [
+   "How an e-reader writes its letters",
+   "The screen is full of tiny capsules with white and black particles. A small voltage lifts one kind or the other to the top."
+  ],
+  "zh-Hans": [
+   "电子书阅读器是怎么写字的",
+   "屏幕里有许多微小的胶囊，装着白色和黑色的颗粒。加上电压，其中一种就会升到表面。"
+  ],
+  "hi": [
+   "ई-रीडर अक्षर कैसे लिखता है",
+   "स्क्रीन में नन्हे कैप्सूल होते हैं जिनमें सफ़ेद और काले कण होते हैं। बिजली इनमें से एक तरह के कणों को ऊपर ले आती है।"
+  ],
+  "es": [
+   "Cómo escribe las letras un lector de libros electrónicos",
+   "La pantalla está llena de cápsulas diminutas con partículas blancas y negras. La corriente sube a la superficie unas u otras."
+  ],
+  "ar": [
+   "كيف يكتب قارئ الكتب الإلكترونية الحروف",
+   "في الشاشة كبسولات صغيرة جدًا فيها جسيمات بيضاء وسوداء، والجهد الكهربائي يرفع هذه أو تلك إلى السطح."
+  ],
+  "fr": [
+   "Comment une liseuse écrit ses lettres",
+   "L'écran est rempli de minuscules capsules avec des particules blanches et noires. Le courant fait monter les unes ou les autres."
+  ],
+  "bn": [
+   "ই-রিডার কীভাবে অক্ষর লেখে",
+   "পর্দায় থাকে খুব ছোট ছোট ক্যাপসুল, তাতে সাদা আর কালো কণা। বিদ্যুৎ এদের একটি দলকে ওপরে তুলে আনে।"
+  ],
+  "pt": [
+   "Como um leitor de e-books escreve as letras",
+   "A tela é cheia de cápsulas minúsculas com partículas brancas e pretas. A corrente leva umas ou outras para cima."
+  ],
+  "ru": [
+   "Как электронная книга пишет буквы",
+   "В экране крошечные капсулы с белыми и чёрными частицами. Ток поднимает наверх одни или другие."
+  ],
+  "id": [
+   "Bagaimana pembaca e-book menulis huruf",
+   "Layarnya penuh kapsul mungil berisi partikel putih dan hitam. Listrik mengangkat salah satunya ke atas."
+  ],
+  "de": [
+   "Wie ein E-Reader Buchstaben schreibt",
+   "Im Bildschirm stecken winzige Kapseln mit weißen und schwarzen Teilchen. Eine Spannung hebt die einen oder die anderen nach oben."
+  ],
+  "ja": [
+   "電子書籍リーダーはどうやって文字を書くのか",
+   "画面には白と黒の粒が入った小さなカプセルが並んでいます。電圧をかけると、どちらか一方が上に集まります。"
+  ]
  }
 }
