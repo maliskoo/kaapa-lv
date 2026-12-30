@@ -16,6 +16,8 @@ Look at close shots at full size before rendering: a fine groove on the ball in 
 
 Pieces so far: stitch (sewing machine), sequin (two-colour sequins), snap (snap button), ice (studded tyre from under the ice), tilt (motion sensor in a phone), lipstick (spiral in the case), perfume (pump cut open), bench (clay, three prices), zipper (jacket zip from inside), key (keyboard switch), knit (ladder in a jumper, crochet hook), valve (tyre valve and pump), velcro (hooks and loops), stills battery (AA cut open), tyre (peeled into layers), dot (tyre date), steps (one drive, three prices), jeans (W32 L34), adapter (charger label), pile (one pair of jeans, five shops).
 Also made: stills tags, phone, fibres, puffer, sole, scale, thermos; films usbc, stitch, lock, flap, escalator, coin.
+Added 30 Dec, evening: still denier (tights under a magnifier, 20, 40 and 80 DEN).
+Not allowed: the wash-care symbols from clothing labels (tub, iron, triangle). GINETEX holds them as trademarks and with copyright and asks for a licence.
 Ideas not made yet: small pocket in jeans and the pocket watch, rubber hairs on a new tyre, barcode as a price chart, winter sipes closing on ice, washing machine and the sock, earbud taken apart, dress on five hangers.
 
 ## Formats that work (he said so)
