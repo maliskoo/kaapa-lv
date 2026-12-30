@@ -4,11 +4,14 @@ body{margin:0;width:1080px;height:1350px;overflow:hidden;position:relative;backg
 h1{position:absolute;margin:0;left:60px;top:58px;width:960px;font:800 66px/1.04 Unbounded;letter-spacing:-.045em}
 .c{position:absolute;transform:translateX(-50%);text-align:center;font-size:31px;font-weight:600;line-height:1.18;white-space:nowrap}.c b{display:block;font:800 40px/1.1 Unbounded;letter-spacing:-.04em}
 svg{position:absolute;inset:0}#m{-webkit-mask-size:1080px 1350px;mask-size:1080px 1350px}
+h1 small{display:block;margin-top:16px;font:600 30px/1.2 'Inter Tight';letter-spacing:0}
 </style><h1 id="h"></h1><svg id="a" width="1080" height="1350"></svg><img id="im"><div id="m"><svg id="b" width="1080" height="1350"></svg></div><div id="t"></div><script>
 window.ready=false;const K={
  dot:{bg:'#FFC814',ink:'#111111',on:'#FFC814',h:'Riepas dzimšanas diena',img:'dot',top:252,c:[{x:.0,t:'<b>35.</b> nedēļa'},{x:0,t:'<b>2024.</b> gads'}]},
- jeans:{bg:'#D9E4F0',ink:'#14203A',on:'#F4E3CB',h:'Džinsu izmērs centimetros',img:'jeans',top:262,c:[{x:0,t:'viduklis <b>81 cm</b>'},{x:0,t:'kājas iekšpuse <b>86 cm</b>'}]}};
+ jeans:{bg:'#D9E4F0',ink:'#14203A',on:'#F4E3CB',h:'Džinsu izmērs centimetros',img:'jeans',top:262,c:[{x:0,t:'viduklis <b>81 cm</b>'},{x:0,t:'kājas iekšpuse <b>86 cm</b>'}]},
+ adapter:{bg:'#1F6BDB',ink:'#FFFFFF',on:'#9CC4FF',h:'Rezerves lādētājs <br>klēpjdatoram',img:'adapter',top:1085,up:1,tc:'#FFFFFF',c:[{x:0,t:'<b>volti</b> jāsakrīt'},{x:0,t:'<b>ampēri</b> var būt vairāk'}]},
+ pile:{bg:'#F4C6C3',ink:'#2A1218',on:'#fff',h:'Vienas džinsas, <br>pieci veikali',sub:'Vero Moda Tessa, cenas 2026. gada 29. decembrī',img:'pile',top:0,c:[]}};
 const q=new URLSearchParams(location.search),k=K[q.get('k')],P=JSON.parse(q.get('p')||'[]'),r=document.documentElement.style,$=i=>document.getElementById(i);
-r.setProperty('--bg',k.bg);r.setProperty('--ink',k.ink);$('h').textContent=k.h;const src='../out/'+k.img+'-final.png';$('m').style.webkitMaskImage=`url(${src})`;
-k.c.forEach((c,i)=>{const [px,py]=P[i],dx=+(q.get('dx')||0)*(i?1:-1),x=px*1080+dx,d=document.createElement('div');d.className='c';d.innerHTML=c.t;d.style.left=x+'px';d.style.top=k.top+'px';$('t').append(d);const y0=k.top+d.offsetHeight+12,l=s=>`<path d="M${x} ${y0}L${px*1080} ${py*1350}" stroke="${s}" stroke-width="3" fill="none"/>`;$('a').innerHTML+=l(k.ink);$('b').innerHTML+=l(k.on)});
+r.setProperty('--bg',k.bg);r.setProperty('--ink',k.ink);$('h').innerHTML=k.h;if(k.sub)$('h').insertAdjacentHTML('beforeend','<small>'+k.sub+'</small>');$('t').style.cssText='position:absolute;inset:0;color:'+(k.tc||k.ink);const src='../out/'+k.img+'-final.png';$('m').style.webkitMaskImage=`url(${src})`;
+k.c.forEach((c,i)=>{const [px,py]=P[i],dx=+(q.get('dx')||0)*(i?1:-1),x=px*1080+dx,d=document.createElement('div');d.className='c';d.innerHTML=c.t;d.style.left=x+'px';d.style.top=k.top+'px';$('t').append(d);const y0=k.up?k.top-10:k.top+d.offsetHeight+12,l=s=>`<path d="M${x} ${y0}L${px*1080} ${py*1350}" stroke="${s}" stroke-width="3" fill="none"/>`;$('a').innerHTML+=l(k.ink);$('b').innerHTML+=l(k.on)});
 $('im').onload=()=>window.ready=true;$('im').src=src;</script>

@@ -48,5 +48,15 @@ def bench():
     T += [["file", 6.15, "sfx/cloth2.ogg", {"g": .30, "pan": -.2}], ["file", 6.35, "sfx/cloth4.ogg", {"g": .26}], ["file", 6.55, "sfx/creak1.ogg", {"g": .17, "len": .7}], ["slurp", 6.55, 7.45, {"g": .30, "pan": .2, "in": .03, "out": .06}]]
     T += [["file", 7.50, "sfx/cloth1.ogg", {"g": .22, "pan": -.15}], ["file", 8.62, "sfx/cloth3.ogg", {"g": .20, "pan": -.1}], ["file", 9.75, "sfx/cloth2.ogg", {"g": .14}], ["file", 11.2, "sfx/cloth4.ogg", {"g": .12}], ["slurp", 11.65, 12.45, {"g": .42, "in": .03, "out": .06}]]
     return {"dur": 12.8, "tail": .35, "drive": 1., "tracks": T}
+def knit():
+    T = [["room", 0, 14.6, {"g": .02, "in": .3, "out": .4}], ["file", 0., "sfx/cloth1.ogg", {"g": .10}]]; TOP, LOW = 21, -5
+    for j in range(TOP, LOW - 1, -1):                       # the same start times as drop() in s_knit.py
+        n = TOP - j; t = .55 + (n * .10 if n < 9 else .9 + (n - 9) * .12) + ((LOW + 3 - j) * .16 if j <= LOW + 2 else 0); g = .26 + .34 * min(1, n / 9)
+        T.append(["pluck", round(t + .03, 3), {"g": g * R.uniform(.8, 1.1), "f": R.uniform(250, 360), "pan": R.uniform(-.1, .1)}])
+    P = [(5.2, 0), (6.35, 1), (7.3, 2), (8.05, 3), (8.65, 4)]; at = lambda r: next((a + (r - n) * (b - a) for (a, n), (b, _) in zip(P, P[1:]) if r < n + 1), 8.65 + (r - 4) * .36)
+    for n in range(14):
+        a, b = at(n + .36), at(n + .70); T += [["rub", round(a, 3), round(b, 3), {"g": .10, "lo": 500, "hi": 3600}], ["pluck", round(b, 3), {"g": .30 * R.uniform(.85, 1.1), "f": R.uniform(190, 260)}], ["tick", round(at(n + .33), 3), {"g": .07, "lp": 5000}]]
+    T += [["file", 3.95, "sfx/cloth3.ogg", {"g": .08}], ["file", 12.35, "sfx/cloth2.ogg", {"g": .16}], ["file", 13.2, "sfx/cloth4.ogg", {"g": .10}]]
+    return {"dur": 14.6, "tail": .3, "drive": 1., "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")

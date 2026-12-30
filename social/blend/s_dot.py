@@ -19,7 +19,7 @@ def scene():
     nx, ny = 700, 900; me = grid(nx, ny, "side"); U, V = np.meshgrid(np.linspace(-15, 15, nx), np.linspace(-5.6, 5.6, ny)); U, V = U.ravel(), V.ravel(); fine = .0035 * np.sin(V * 2 * np.pi / .055) * (np.abs(V) < 2.3)
     hat = .035 * np.clip(np.sin((U + V * .55) * 2 * np.pi / .16) * 2, -1, 1) * ((V > 2.75) & (V < 3.75)); lug = -.0 * U; setv(me, put(np.stack([U, V, fine + hat + lug], 1))); obj("side", me, rb)
     T = lambda s, size, u, v, d=.055, tr=1.06, f="LiberationSansNarrow-Bold.ttf", al="CENTER": add(text(s, size, f, d, .010, tr, align=al), rb, u, v)
-    T("DOT  9A2L", .74, -1.75, .35); T("205/55 R16 91H", 1.02, 7.0, -1.35 - 1.9, .06)
+    T("DOT  9A2L", .70, -1.42, .35); T("205/55 R16 91H", 1.02, 7.0, -1.35 - 1.9, .06)
     T("TREADWEAR 340  TRACTION A  TEMPERATURE A", .27, 1.0, -1.05, .035, 1.12); T("STANDARD LOAD   MAX PERMISSIBLE INFLATION 350 kPa (51 PSI)", .25, 2.4, -1.72, .035, 1.12); T("TUBELESS", .34, 6.5, 1.72, .04, 1.2); T("RADIAL", .34, -2.2, 1.72, .04, 1.2); T("OUTSIDE", .62, 6.2, 4.55, .05, 1.3)
     # raised oval round the date
     el = lambda a, b_, w: [((a + s * w) * math.copysign(abs(math.cos(t)) ** .8, math.cos(t)), (b_ + s * w) * math.copysign(abs(math.sin(t)) ** .8, math.sin(t))) for s in (0,) for t in np.linspace(0, 2 * math.pi, 120, endpoint=False)]

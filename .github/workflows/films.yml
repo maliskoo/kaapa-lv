@@ -1,4 +1,4 @@
-# Renders one kaapa film from social/blend in parallel parts. Run by hand; saves nothing in the repository, the frames are a short-lived artifact.
+# Renders one kaapa film from social/blend in parallel parts. Run by hand, one scene at a time and never while "kaapa daily prices" is waiting or reading: GitHub gives this account about 20 machines at once and prices come first. Saves nothing in the repository, the frames are a short-lived artifact.
 name: kaapa film
 on:
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 5
       matrix:
         part: ${{ fromJSON(github.event.inputs.parts) }}
     steps:
