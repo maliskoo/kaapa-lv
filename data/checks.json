@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-29",
-"count": 1193,
+"updated": "2026-12-30",
+"count": 1216,
 "items": [
 {
 "id": "saik",
@@ -953,6 +953,11 @@
 "name": "G-Star RAW Puszābaki CEO-CI12-KOSTA-02(III)CH Tumši Pelēka"
 },
 {
+"id": "ea7-emporio-armani-jostas-emporio-armani-7x000637-af27659-uc",
+"why": "price gap 32.50 to 64.90",
+"name": "EA7 Emporio Armani Jostas Emporio Armani 7X000637 AF27659 uc001 Melns"
+},
+{
 "id": "kappa-garas-wb-as-kappa-009-z-aw26-3-pack-violets-apparel-pu",
 "why": "odd model name",
 "name": "Kappa Garās WB_AS_KAPPA_009_Z_AW26(3 -Pack) Violets"
@@ -1006,6 +1011,11 @@
 "id": "ralph-lauren-lauren-pidzama-iln11684-balts-apparel-white",
 "why": "price gap 61.99 to 119.00",
 "name": "Ralph Lauren Signature"
+},
+{
+"id": "guess-bralette-krusturis-belle-o97c02-kbbt0-sarkans-apparel-",
+"why": "price gap 17.99 to 32.90",
+"name": "GUESS Belle"
 },
 {
 "id": "kappa-garas-wb-as-kappa-008-w-aw26-3-pack-balts-apparel-whit",
@@ -1358,6 +1368,11 @@
 "name": "Nike Snīkeri Revolution 6 NN (Tdv) dd1094 003 Melns"
 },
 {
+"id": "clarks-isi-meare-walla-26183785-bess-shoes-beige",
+"why": "price gap 62.99 to 130.00",
+"name": "Clarks Īsi Meare Walla. 26183785 Bēšs"
+},
+{
 "id": "ralph-lauren-lauren-naktskrekls-iln32305-balts-apparel-white",
 "why": "price gap 53.99 to 109.00",
 "name": "Ralph Lauren Lauren Naktskrekls"
@@ -1386,6 +1401,11 @@
 "id": "guess-jodi-hwdg97-69220-gaisi-zila-apparel-blue",
 "why": "price gap 76.99 to 164.91",
 "name": "GUESS Jodi hwdg97 69220 Gaiši Zila"
+},
+{
+"id": "calvin-klein-underwear-korigejosas-velas-apaksdala-lv00qf817",
+"why": "price gap 33.99 to 69.90",
+"name": "Calvin Klein Underwear Figūru Koriģējošas"
 },
 {
 "id": "hugo-bleizers-atana-2-50516447-melns-regular-fit-apparel-bla",
@@ -1833,6 +1853,11 @@
 "name": "Calvin Klein Smooth LV047E304G Bēšs Regular Fit"
 },
 {
+"id": "roxy-seaside-view-erjdp03308-zils-straight-leg-jeans-blue",
+"why": "price gap 31.99 to 59.90",
+"name": "Roxy Seaside View ERJDP03308 Zils Straight Leg"
+},
+{
 "id": "only-madison-15282980-zils-wide-leg-jeans-blue",
 "why": "price gap 25.99 to 49.99",
 "name": "ONLY Džinsa Madison"
@@ -1876,6 +1901,11 @@
 "id": "only-madison-15363267-zils-wide-leg-jeans-blue",
 "why": "price gap 28.99 to 54.99",
 "name": "ONLY Džinsa Madison"
+},
+{
+"id": "ea7-emporio-armani-emporio-armani-8ntt67-tjdqz-1200-melns-sk",
+"why": "price gap 49.99 to 94.90",
+"name": "EA7 Emporio Armani Emporio Armani 8ntt67 TJDQZ 1200 Melns Skinny Fit"
 },
 {
 "id": "calvin-klein-smooth-k20k205338-balts-regular-fit-apparel-whi",
@@ -2061,6 +2091,11 @@
 "id": "only-blush-15223514-zils-flared-fit-jeans-blue",
 "why": "price gap 26.99 to 49.99",
 "name": "ONLY Blush Vidukļa Vidusdaļa Uzliesmojis Fit"
+},
+{
+"id": "gant-4800101-tumsi-zils-slim-fit-hoodie-navy",
+"why": "price gap 70.99 to 149.00",
+"name": "GANT 4800101 Tumši Zils Slim Fit"
 },
 {
 "id": "vero-moda-ar-augstu-apkakli-fatima-10335036-violets-regular-",
@@ -2358,6 +2393,11 @@
 "name": "Nike NP"
 },
 {
+"id": "calvin-klein-kleita-apparel-white",
+"why": "price gap 78.99 to 149.95",
+"name": "Calvin Klein Ikdienas Kleita LV044F012G Écru Regular Fit"
+},
+{
 "id": "only-caralberthe-apparel-black",
 "why": "price gap 16.40 to 39.99",
 "name": "ONLY Alberthe Īsie Svārki"
@@ -2461,46 +2501,6 @@
 "id": "vero-moda-vmmolly-apparel-black",
 "why": "price gap 16.00 to 29.99",
 "name": "VERO MODA Molly"
-},
-{
-"id": "vero-moda-vmmymilo-apparel-grey",
-"why": "price gap 19.90 to 39.99",
-"name": "VERO MODA Mymilo Īsa Kleita"
-},
-{
-"id": "vero-moda-vmsummer-apparel-white",
-"why": "price gap 15.90 to 39.99",
-"name": "VERO MODA Summer Īsa Kleita"
-},
-{
-"id": "vero-moda-vmtinna-apparel-white",
-"why": "price gap 16.90 to 34.99",
-"name": "VERO MODA Tinna Īsa Kleita"
-},
-{
-"id": "vero-moda-vmnatty-apparel-blue",
-"why": "price gap 16.90 to 34.99",
-"name": "VERO MODA Natty Vidukļa Vidusdaļa Midi Svārki"
-},
-{
-"id": "jack-jones-jpstkane-bradley-apparel-grey",
-"why": "price gap 16.00 to 29.99",
-"name": "Jack & Jones Jpstkane Bradley"
-},
-{
-"id": "jack-jones-klasiskas-apparel-grey",
-"why": "price gap 30.00 to 59.90",
-"name": "Jack & Jones Burkānu Fit Klasiskas"
-},
-{
-"id": "vero-moda-awhanna-isa-kleita-apparel-red",
-"why": "price gap 27.90 to 59.99",
-"name": "VERO MODA Trikotāžas Kleita Hanna"
-},
-{
-"id": "vero-moda-billie-augstceltne-mucai-piemerots-jeans-blue",
-"why": "price gap 20.80 to 49.99",
-"name": "VERO MODA Džinsa Billie"
 }
 ]
 }
