@@ -1,0 +1,7 @@
+{"dur":12.6,"tail":0.3,"drive":1.0,"abs":true,"gain":2.2,"tracks":[["room",0,12.6,{"g":0.008,"in":0.4,"out":0.5}],
+["file",0.10,"sfx/real/cloth-slide.ogg",{"g":1,"r":0.012,"from":0.4,"len":1.2,"hp":220,"lp":5200,"in":0.2,"out":0.5}],
+["file",1.98,"sfx/real/jacket.ogg",{"g":1,"r":0.022,"from":0.6,"len":1.1,"hp":160,"lp":4600,"in":0.05,"out":0.4}],
+["file",4.08,"sfx/cloth1.ogg",{"g":0.050,"lp":2600}],["file",4.45,"sfx/cloth3.ogg",{"g":0.030,"lp":2400}],
+["file",6.08,"sfx/real/cloth-slide.ogg",{"g":1,"r":0.017,"from":2.2,"len":1.1,"hp":180,"lp":3800,"in":0.06,"out":0.4}],
+["file",8.08,"sfx/real/jacket.ogg",{"g":1,"r":0.016,"from":4.2,"len":1.0,"hp":140,"lp":2600,"in":0.08,"out":0.4}],
+["file",10.18,"sfx/real/sequins.ogg",{"g":1,"r":0.020,"from":0.3,"len":2.2,"hp":600,"lp":7800,"in":0.05,"out":0.8}]]}
