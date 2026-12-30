@@ -30,13 +30,58 @@ def code_of(p, o, brand):
     return re.sub(r"[^A-Z0-9]", "", c.upper())
 
 
+def colour_code(o, brand):
+    """The maker's colour code next to a style number ("211380-001", "MW0MW33787-DW5"), only from the shop's code field or a
+    Sportland address: in a title the next word may be anything."""
+    if brand not in N.STYLE_ONLY or Q.owner(o["shop"]) in ("aboutyou", "zalando"):
+        return ""
+    t = str(o.get("mpn") or "") or (re.sub(r"[?#].*", "", o.get("url") or "").rstrip("/").split("/")[-1] if o["shop"] == "sportland" else "")
+    return re.sub(r"[^A-Z0-9]", "", (N.parse_style_code(brand, re.sub(r"[_/.]", " ", t))[1] or "").upper())
+
+
 def shade_of(o, brand):
     """The shade name: Weekend writes it after the style number ("15115847-FOSSIL4516519"), Bestseller's own shops on the page."""
+    s = colour_code(o, brand)
+    if s:
+        return s
     s = o.get("shade") or ""
     if not s and o["shop"] == "weekend" and brand in N.STYLE_ONLY:
         m = re.search(r"\d{6,}-([A-Z][A-Z ]{2,}?)\d*(?:-|$)", str(o.get("mpn") or "").upper())
         s = m.group(1) if m else ""
     return re.sub(r"[^A-Z]", "", str(s).upper())
+
+
+# Brands whose number carries the colour ("CW2288-111", "505356-J05"): nothing else has to agree
+COLOUR_IN_CODE = {"nike", "jordan", "puma", "levis", "new balance", "geox", "ecco", "didriksons", "lenne", "rieker", "remonte", "skechers", "champion",
+                  "icepeak", "luhta", "rukka"}
+
+
+def exact_code(p, o, brand):
+    """The number (with the shade name where the number names only the style) that proves the item and its colour alone, or ""."""
+    c = code_of(p, o, brand)
+    if not c:
+        return ""
+    if brand in N.STYLE_ONLY:
+        s = shade_of(o, brand)
+        return f"{c}-{s}" if len(s) >= 5 or s and s == colour_code(o, brand) else ""
+    return c if brand in COLOUR_IN_CODE and N.parse_style_code(brand, re.sub(r"[_/.]", " ", f'{o.get("mpn") or ""} {o.get("title") or ""} {o.get("url") or ""}'))[1] else ""
+
+
+# L-Fashion gives a number to another item some seasons later, and shops leave the season digit out: 78266 100 is the shoe "Almonte"
+# and the sandal "Anluu". For these the model's name has to be the same too; words that say what kind of thing it is do not count.
+NAME_TOO = {"icepeak", "luhta", "rukka"}
+PLAIN = set("""icepeak luhta rukka jacket women womens men mens boys girls kids junior unisex bikses black softshell blue cepure ziemas pavasara rudens dark krekls
+jaka sieviesu virsjaka nagu metelis parka pants sporta viriesu flisa cimdi pargajieniem apavi trousers grey green midlayer shirt polo pargajienu
+pink briva laika zabaki winter termo rokassoma shorts light navy olive yellow orange pirkstaini beanie kleita tops sleposanas coat pusgaras sandales boots
+padded zekes veste shoes sorti white puszabaki termozekes soma base layer standarta bluze legingi plum peldbikses bernu anthracite apkakle vilnas beige
+mugursoma burgundy starpsezonas svarki running dunu zip brown vest gloves lead merino zenu lavender socks komplekts biksesvarki plecu regular slim relaxed
+long short piegriezums funkcionala jauniesu meitenu baltic print tights fleece hood hooded wool down cotton termobikses termokrekls termotops adijums dzemperis
+pirkstainiem duraini adita adits aditi planas plans sieviete virietis with without midi sportswear outdoor waterproof""".split())
+
+
+def model_agrees(a, b):
+    wa, wb = ({w for w in re.findall(r"[a-z]{4,}", N.norm_text(o.get("title") or ""))} - PLAIN for o in (a, b))
+    return bool(wa & wb)
 
 
 def same_shade(a, b):
@@ -104,10 +149,12 @@ def tied(p, a, b, cat, brand, col):
     if len(ga) >= 3 and len(gb) >= 3:
         # the full article number (colour included) outranks: shops list different size runs of one item
         ca, cb = code_of(p, a, brand), code_of(p, b, brand)
-        return bool(ca and ca == cb and brand not in N.STYLE_ONLY)
+        return bool(ca and ca == cb and brand not in N.STYLE_ONLY and (brand not in NAME_TOO or model_agrees(a, b)))
     ca, cb = code_of(p, a, brand), code_of(p, b, brand)
     if ca and cb:
         if ca != cb and not (min(len(ca), len(cb)) >= 5 and (ca.startswith(cb) or cb.startswith(ca))):
+            return False
+        if brand in NAME_TOO and not model_agrees(a, b):
             return False
         if brand not in N.STYLE_ONLY:
             return True

@@ -221,35 +221,60 @@ def drop_other_codes(p):
     return n
 
 
+def two_items_of_one_shop(p, q):
+    """The same shop sells both under its own addresses, with barcodes that have nothing in common: two items, whatever the number says."""
+    for a in p["offers"]:
+        for b in q["offers"]:
+            if a["shop"] == b["shop"] and a.get("url") != b.get("url"):
+                ga, gb = set(a.get("gtins") or []), set(b.get("gtins") or [])
+                if ga and gb and not ga & gb:
+                    return True
+    return False
+
+
 def merge_same_code(products):
-    """One product per item: two kaapa products with the same article code, brand, kind and colour become one."""
+    """One product per item: two kaapa products with the same article code, brand, kind and colour become one.
+    The rough colour ("grey" here, "beige" there) is only asked when the number does not say the colour itself: a full article
+    number (Nike, PUMA, Didriksons ...) and a style number with the maker's shade name ("15357234" BIRCH) already do."""
+    import proof
+    import quality as Q
     groups = {}
     for p in products:
         if not p["offers"]:
             continue
+        brand = N.norm_brand(p.get("brand", ""))
+        grp = "shoes" if p.get("cat") == "shoes" else (Q.group_of(Q.anchor_kind(p)) or "clothes")
         for c in article_codes(p):
-            grp = "shoes" if p.get("cat") == "shoes" else (__import__("quality").group_of(__import__("quality").anchor_kind(p)) or "clothes")
-            groups.setdefault((c, N.norm_brand(p.get("brand", "")), grp, N.norm_color(p.get("color", ""))[0]), []).append(p)
+            groups.setdefault((c, brand, grp, N.norm_color(p.get("color", ""))[0]), []).append(p)
+        for o in p["offers"]:
+            exact = proof.exact_code(p, o, brand)
+            if exact:
+                groups.setdefault((exact, brand, grp, "exact"), []).append(p)
     gone, merged = set(), 0
-    import proof
     cat = proof.Catalogue(products)
     for key, ps in groups.items():
         ps = list({id(p): p for p in ps if id(p) not in gone}.values())
         if len(ps) < 2 or not key[3]:
             continue
         ps.sort(key=lambda p: (-len({o["shop"] for o in p["offers"]}), p["id"]))
-        keep = ps[0]
-        for other in ps[1:]:
-            if not proof.may_merge(keep, other, cat):
-                continue  # same style number and rough colour, but another shade
-            have = {o["shop"]: o for o in keep["offers"]}
-            for o in other["offers"]:
-                if o["shop"] not in have:
-                    o = dict(o, match="B", why=f"Article number {key[0]} in the shop's data")
-                    keep["offers"].append(o)
-                    have[o["shop"]] = o
-            gone.add(id(other))
-            merged += 1
+        while len(ps) > 1:  # every product may start a group: the first one may be another shade of the same style
+            keep, rest = ps[0], []
+            for other in ps[1:]:
+                if not proof.may_merge(keep, other, cat) or two_items_of_one_shop(keep, other):
+                    rest.append(other)  # same style number and rough colour, but another shade
+                    continue
+                have = {o["shop"]: o for o in keep["offers"]}
+                if key[3] == "exact" and any(o["shop"] in have and o["url"] != have[o["shop"]]["url"] for o in other["offers"]):
+                    rest.append(other)  # the shop lists it twice: nothing to gain, and one listing would be lost
+                    continue
+                for o in other["offers"]:
+                    if o["shop"] not in have:
+                        o = dict(o, match="B", why=f"Article number {key[0]} in the shop's data")
+                        keep["offers"].append(o)
+                        have[o["shop"]] = o
+                gone.add(id(other))
+                merged += 1
+            ps = rest
     if merged:
         print(f"merged {merged} products that had the same article number and colour")
     return [p for p in products if id(p) not in gone]
@@ -1029,7 +1054,7 @@ def main(argv=None):
     for p in products:  # products made before a brand's code format was known get their maker's code from trusted listings
         if p["offers"] and not p.get("code"):
             texts = [x for o in p["offers"] if o is p["offers"][0] or o.get("match") in ("A", "B")
-                     for x in (o.get("mpn", ""), o.get("title", ""), o.get("url", ""))]
+                     for x in ("" if Q.owner(o["shop"]) in ("aboutyou", "zalando") else o.get("mpn", ""), o.get("title", ""), o.get("url", ""))]
             c = article_code(N.norm_brand(p.get("brand", "")), *texts)
             if c:
                 p["code"] = c

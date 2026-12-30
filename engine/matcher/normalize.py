@@ -112,7 +112,8 @@ STYLE_PATTERNS = {
     # Levi's: 00501-0114  (lot 501, finish 0114)
     "levis":  re.compile(r"\b(\d{5})[-\s]?(\d{4})\b"),
     # New Balance: ML574EVG / U9060GRY – model letters+digits, colour suffix letters
-    "new balance": re.compile(r"\b([A-Z]{1,2}\d{3,4})([A-Z]{2,4})\b"),
+    # also "U740NW2", "U19063EN", "NWB480SA": colour with a digit in it; "W880V7" is a model and its version, without the colour
+    "new balance": re.compile(r"\b(?![A-Z]{1,3}\d{3,4}V\d{1,2}\b)((?:[A-Z]{1,2}|NWB)\d{3,4}(?=[A-Z]{2})|[UMW]\d{3,4}(?=[A-Z0-9]{0,2}[A-Z]))([A-Z]{2,4}|[A-Z0-9]{3})\b"),
     # The North Face: NF0A3C8D + colour code JK3
     "the north face": re.compile(r"\b(NF0A[0-9A-Z]{4})[-\s]?([0-9A-Z]{3})?\b"),
     "jordan": re.compile(r"\b([A-Z]{2}\d{4})[-\s]?(\d{3})\b"),
@@ -156,6 +157,28 @@ STYLE_PATTERNS = {
     "didriksons": re.compile(r"\b(50\d{4})[-\s](\d{3})\b"),
     "lenne": re.compile(r"\b(2\d{4})[-\s](\d{3})\b"),
     "geox": re.compile(r"\b([A-Z][0-9][0-9A-Z]{4}[0-9A-Z]{5})(C[0-9A-Z]{4})\b"),
+    # 30 Dec: brands sold by Weekend, MySport, Sportland, Liberi (codes) and Modivo/Eapavi (code in the title)
+    # Rieker / Remonte: article (5) + colour (2): "N6352-25", Modivo "CEO-Y07A8-01"
+    "rieker": re.compile(r"(?<![A-Z0-9])((?=(?:[A-Z]*\d){3})[A-Z0-9]{5})-(\d{2})(?![A-Z0-9])"),
+    "remonte": re.compile(r"(?<![A-Z0-9])((?=(?:[A-Z]*\d){3})[A-Z0-9]{5})-(\d{2})(?![A-Z0-9])"),
+    # Skechers: style (5-6, width letter) + colour (2-4 letters): "303654L/BKMT", Sportland "117624_blk" ("Zils" is a Latvian colour word)
+    "skechers": re.compile(r"\b(\d{5,6}[A-Z]{0,2})[-\s]+(?!ZILS\b)([A-Z]{2,4})\b"),
+    # Champion: article + colour (2 letters, 3 digits): "222006-KK001", Eapavi "S11544-CHA-WW001", Sportland "118917_gs509"
+    "champion": re.compile(r"\b([A-Z]?\d{5,6})[-\s](?:CHA[-\s])?([A-Z]{2}\d{3})\b"),
+    # L-Fashion (Icepeak, Luhta, Rukka): article (5) + fabric (3) + colour (3); brought to one form in parse_style_code
+    "icepeak": re.compile(r"\bLF(\d{8})-(\d{3})\b"), "luhta": re.compile(r"\bLF(\d{8})-(\d{3})\b"), "rukka": re.compile(r"\bLF(\d{8})-(\d{3})\b"),
+    # the number names one item with its colour
+    "birkenstock": re.compile(r"\b(\d{6,7})\b()"),
+    "dr. martens": re.compile(r"\b(?:DM)?(\d{8})\b()"),
+    "reebok": re.compile(r"\b(100\d{6}|RK[A-Z0-9]{7,11}|[A-Z]{2}\d{4}|[A-Z]\d{5})\b()"),
+    # style, colour apart: Modivo and Eapavi print only the style, the others both ("2089631-839", "211380-001", "1162011-MVR")
+    "columbia": re.compile(r"\b([A-Z]{2}\d{4}|[12]\d{6})(?:[-\s](\d{3}))?\b"),
+    "jack wolfskin": re.compile(r"\b([1-9]\d{6}|A\d{5})(?:[-\s]([A-Z]?\d{3,4}))?\b"),
+    "crocs": re.compile(r"\b(1\d{4}|2[01]\d{4})(?:[-\s]([0-9A-Z]{3}))?\b"),
+    "hoka": re.compile(r"\b(1\d{6})F?(?:[-\s]([A-Z]{2,5}))?\b"),
+    "gant": re.compile(r"\b([1-9]\d{6,7})(?:[-\s]G?(\d{2,3}))?\b"),
+    "ugg": re.compile(r"\b(1\d{6})[A-Z]?(?:[-\s]([A-Z]{3,4}))?\b"),
+    "lacoste": re.compile(r"\b(\d{2}[A-Z]{3}\d{4}|[A-Z]{2}\d{4})(?:[-\s]([0-9A-Z]{3}))?\b"),
 }
 # Bestseller brands share one 8-digit style number (12293763 is a Jack & Jones jumper in every shop); the colour is separate.
 for _b in ("jack & jones", "only", "only & sons", "vero moda", "selected", "selected homme", "selected femme", "vila", "pieces", "noisy may",
@@ -165,7 +188,8 @@ for _b in ("jack & jones", "only", "only & sons", "vero moda", "selected", "sele
 STYLE_ONLY = {"the north face", "tommy hilfiger", "calvin klein", "guess", "carhartt wip", "dickies", "jack & jones", "only", "only & sons",
               "vero moda", "selected", "selected homme", "selected femme", "vila", "pieces", "noisy may", "name it", "jjxx", "object", "yas",
               "y.a.s", "jdy", "only play", "mamalicious", "vero moda curve", "only carmakoma", "asics", "converse", "tamaris", "desigual", "liu jo", "pinko",
-              "ea7", "ea7 emporio armani", "emporio armani", "armani exchange", "steve madden"}
+              "ea7", "ea7 emporio armani", "emporio armani", "armani exchange", "steve madden",
+              "columbia", "jack wolfskin", "crocs", "hoka", "gant", "ugg", "lacoste", "under armour"}
 # The code has two halves (style + fabric) and shops write other items with one half the same: "XW003170 AF18853" is a sweatshirt,
 # "XW001848 AF18853" trousers; "AF6099 E1065" and "AF6099 E1168" are two bags. Only the whole code names the item.
 WHOLE_CODE = {"liu jo", "pinko", "ea7", "ea7 emporio armani", "emporio armani", "armani exchange", "guess"}
@@ -194,6 +218,10 @@ def parse_style_code(brand: str, *texts: str | None) -> tuple[str | None, str | 
         # width digit(s) + style (5) + season (2) [+ colour (3)] -> "T2541147" (+ colour)
         blob = re.sub(r"\b1[-\s]+(?:1[-\s]+)?(\d{5})[-\s]+(\d{2})\b", r"T\1\2", blob)
         blob = re.sub(r"\b1{1,2}(\d{5})(\d{2})[-\s]+(\d{3})\b", r"T\1\2-\3", blob)
+    if brand in ("icepeak", "luhta", "rukka"):  # Liberi "2-50004-553I-618", Weekend "354078339I-990" / "54060542IO-990", MySport "54004 542 390"
+        # the single digit in front is the season; the fabric stays, one number comes in two fabrics (Argonia 542, Athens 543)
+        blob = re.sub(r"\b(?:\d-?)?(\d{5})-?(\d{3})[A-Z]{1,2}-(\d{3})\b", r"LF\1\2-\3", blob)
+        blob = re.sub(r"\b\d?(\d{5}) (\d{3}) (\d{3})\b", r"LF\1\2-\3", blob)
     pat = STYLE_PATTERNS.get(brand)
     if pat:
         m = pat.search(blob)
