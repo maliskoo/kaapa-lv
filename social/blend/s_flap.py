@@ -1,10 +1,10 @@
-"""A split-flap board looks a price up: the same boots in four shops, dear to cheap, then the name. One mesh for every flap; pictures of letters come from one atlas. Unit: one letter is 1 wide."""
+"""A split-flap board looks a price up: the same shoes in three shops, dear to cheap, then the name. One mesh for every flap; pictures of letters come from one atlas. Unit: one letter is 1 wide."""
 from kit import *
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 DUR = 12.; SPP = 40; S = {}; NC, NR = 11, 11; W, H = .92, 1.42; PX, PY = 1.0, 1.66; FPS_ = 25
 CH = " AĀBCČDEĒFGHIĪJKĶLĻMNŅOPRSŠTUŪVZŽ0123456789,.€-"; COL = 8; ROW = math.ceil(len(CH) / COL); CW, CHH = 230, 355
-MAIN = ["LIU JO", "JANE 01", "30.12.", "", "ZALANDO", "   159,00 €", "LIU JO", "   159,00 €", "MODIVO", "    79,99 €", ""]
+MAIN = ["ADIDAS", "SAMBA OG", "30.12.", "", "MODIVO", "   111,99 €", "SPORTLAND", "    96,00 €", "ZALANDO", "    83,95 €", ""]   # IE5836, read in the shops on 30 Dec
 END = ["", "", "", "", "", "   KAAPA", "", "", "", "", ""]
 START = END                                   # so that the last frame runs into the first
 HOT = {9}
