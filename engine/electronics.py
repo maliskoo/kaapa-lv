@@ -16,6 +16,7 @@ import glob
 import json
 import os
 import re
+import statistics
 import urllib.parse
 import sys
 import threading
@@ -248,6 +249,8 @@ def describe(html, r, url, shop=""):
     brand = canon(r.get("brand"), r.get("name"))
     if not brand:
         return None, "brand not covered"
+    if USED.search(str(r.get("name") or "")) or "/atjaunotas-preces/" in url:
+        return None, "used or refurbished"
     crumbs, where = r.get("crumbs"), url
     if ESHOPS.get(shop, {}).get("leaf_only"):  # the shop's top sections are broad ("Telefoni, Viedpulksteņi" holds FM modulators)
         crumbs, where = str(crumbs or "").split(" > ")[-1], url.rstrip("/").rsplit("/", 1)[-1].replace("_", " ")
@@ -267,6 +270,25 @@ def describe(html, r, url, shop=""):
     key = f"{brand.lower()}:{norm_mpn(mpn)}" if norm_mpn(mpn) else f"ean:{eans[0]}"
     name = re.sub(r"\s+", " ", unescape(r.get("name") or "")).strip()[:120]
     return key, dict(brand=brand, name=name, sub=sub, mpn=mpn, eans=eans, image=r.get("image") or "")
+
+
+# Second-hand and opened goods carry the new item's codes (Multicore: "... 650 W - USED, REFURBISHED, MISSING ..."; Proline has a
+# whole section of them) and must not be compared with new ones.
+USED = re.compile(r"\bUSED\b|(?i:refurbish|\brenewed\b|\batjaunot[asi]|\blietot[asi]\b|\bopen[- ]box\b|\bb-stock\b)")
+
+
+def same_item(it, html, r, url, shop=""):
+    """Is a known offer's page still about the same part? Shops reuse addresses (Multicore's /94220_leduro-led-panel was joined
+    to a Goobay cable reel): when the page's codes are all different from the part's own, it is another product now."""
+    key, d = describe(html, r, url, shop)
+    if key is None:
+        return True  # no codes to judge by
+    mine, theirs = norm_mpn(it.get("mpn")), norm_mpn(d["mpn"])
+    known = set(it.get("eans") or [])
+    eans = set(d["eans"]) | set(upc_forms(d["eans"]))
+    if (mine and mine == theirs) or eans & known:
+        return True
+    return not ((mine and theirs) or (eans and known))
 
 
 def _inline_refs(html):
@@ -491,6 +513,10 @@ def read_shop(shop, items, state, results, stats):
         r = parse(html, o["url"])
         if not r:
             s["failed"] += 1
+            continue
+        if not same_item(items[k], html, r, o["url"], shop):  # let go of it now; the next run reads the page as a new offer
+            results.append(dict(k="gone", key=k, shop=shop, url=o["url"]))
+            s["changed"] = s.get("changed", 0) + 1
             continue
         results.append(dict(k="price", key=k, shop=shop, url=o["url"], price=r["price"], stock=r.get("in_stock")))
         s["refreshed"] += 1
@@ -773,12 +799,45 @@ def write_pages(rows, updated):
     return len(comp)
 
 
+LOW_DOUBT = {"balticdata": 0.45, "multicore": 0.45}  # shops seen keeping old prices for goods no longer on their shelf
+
+
+def shown_offers(offers):
+    """The offers a comparison may rest on, cheapest first. Checked 30 Dec 2026 on the 90 biggest price gaps:
+    - used, refurbished and opened goods are never shown;
+    - out of stock goods are left out while another shop has the part (Master Foto lists 95% of its parts as special orders
+      at old prices); when nobody has it, one shop is shown and nothing is compared;
+    - a price far below the other shops' middle price, at shops known to keep old prices (memory kits at 1/6 of today's
+      price), is left out, and so is a price over 4 times the others' (placeholders: earbuds for 2,328.95 against 111)."""
+    offers = sorted((o for o in offers if not USED.search(o.get("title") or "") and "/atjaunotas-preces/" not in o["url"]), key=lambda o: o["price"])
+    if not offers:
+        return []
+    live = [o for o in offers if o.get("stock") is not False]
+    if not live:
+        return [o for o in offers if o["shop"] == offers[0]["shop"]]
+    while True:
+        best = {}
+        for o in live:
+            best.setdefault(o["shop"], o["price"])
+        if len(best) < 2:
+            return live
+        mid = lambda sh: statistics.median(v for k, v in best.items() if k != sh)
+        low = [(v / mid(k), k) for k, v in best.items() if mid(k) >= 20 and v < LOW_DOUBT.get(k, 0) * mid(k)]
+        high = [(mid(k) / v, k) for k, v in best.items() if v >= 50 and v > 4 * mid(k)]
+        if not low and not high:
+            return live
+        bad = min(low or high)[1]
+        live = [o for o in live if o["shop"] != bad]
+
+
 def build(pj=None):
     """data/elektronika/list.json: what the page shows (one row per part, cheapest first within it)."""
     pj = pj or load()
     rows = []
     for p in pj["products"]:
-        offers = sorted(p["offers"], key=lambda o: o["price"])
+        offers = shown_offers(p["offers"])
+        if not offers:
+            continue
         if p["sub"] in DEVICES and ACCESSORY.search(p["name"]):  # a mount or case filed under its device's category
             p["sub"] = sub_of(p["name"])
             if not p["sub"]:
