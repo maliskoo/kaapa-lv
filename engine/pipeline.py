@@ -912,6 +912,41 @@ def ping_indexnow(urls):
         print(f"IndexNow: not sent ({e})")
 
 
+def record_history(products, hist, day):
+    """The day's lowest price of every product, among all offers the page shows. Counting only the offers read today
+    (as until 30 Dec 2026) made the price jump whenever the cheapest shop's turn to be read was another day."""
+    for p in products:
+        prices = [o["price"] for o in p["offers"] if o.get("price") and o.get("inStock") is not False] or [o["price"] for o in p["offers"] if o.get("price")]
+        if not prices:
+            continue
+        h = hist.setdefault(p["id"], [])
+        if h and h[-1][0] == day:
+            h[-1][1] = min(prices)
+        else:
+            h.append([day, min(prices)])
+
+
+def clean_history(hist, before="2026-12-31", longest=3):
+    """Takes out what the old counting left behind: a rise of at most three points that falls back to exactly the same price."""
+    n = 0
+    for h in hist.values():
+        i = 1
+        while i < len(h) - 1:
+            base = h[i - 1][1]
+            if h[i][1] <= base:
+                i += 1
+                continue
+            j = i
+            while j < len(h) and h[j][1] > base:
+                j += 1
+            if j < len(h) and h[j][1] == base and j - i <= longest and h[j - 1][0] < before:
+                for q in range(i, j):
+                    h[q][1] = base
+                n += 1
+            i = j
+    return n
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--check-links", action="store_true")
@@ -950,15 +985,7 @@ def main(argv=None):
     if refreshed:
         pj["updated"] = TODAY
         pj["source"] = "feeds"
-    if refreshed or any(o.get("checked") == TODAY for p in products for o in p["offers"]):
-        for p in products:
-            fresh = [o["price"] for o in p["offers"] if o.get("checked") == TODAY]
-            if fresh:
-                s = hist.setdefault(p["id"], [])
-                if s and s[-1][0] == TODAY:
-                    s[-1][1] = min(fresh)
-                else:
-                    s.append([TODAY, min(fresh)])
+    read_today = bool(refreshed) or any(o.get("checked") == TODAY for p in products for o in p["offers"])
     dropped = 0
     for p in products:  # every run: a name-only match that the current rules reject leaves the product (another model or generation)
         if len(p["offers"]) < 2:
@@ -1059,6 +1086,9 @@ def main(argv=None):
     pj["products"] = products
     pj["built"] = BUILT
     live = {p["id"] for p in products}
+    if read_today:  # after all the cleaning above, so that a removed wrong match leaves no price behind
+        record_history(products, hist, TODAY)
+    print(f"price history: {clean_history(hist)} false one-to-three-day jumps taken out")
     hist = {k: v[-180:] for k, v in hist.items() if k in live}  # half a year per product is enough for "30-day" and trends
     store.save(DATA, pj)
     with open(os.path.join(DATA, "history.json"), "w", encoding="utf-8") as f:

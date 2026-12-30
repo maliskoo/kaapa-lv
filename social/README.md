@@ -32,7 +32,7 @@ Picture and film
 - Real proportions, real materials, contact shadows, things have weight. Nothing floats, melts or glows without a reason. No gradient backgrounds as decoration, no glass cards, no sparkles, no stock faces, no photorealistic people.
 - Look at every film frame by frame (strip.sh) and at full size before it goes out: cut-off heads, text touching edges, objects passing through each other, dead time over 2 seconds.
 - Silent test: someone who sees it without sound or caption must be able to say what happened.
-- No AI voice. Sounds: foley.py (CC0/public-domain recordings from Wikimedia Commons and Kenney, plus own synthesis). Never fetch sounds from sites that ask scripts not to (bigsoundbank.com does).
+- No AI voice. **Sound rule (Oskars, 30 Dec): realistic, never loud or annoying.** Only recordings of the real thing: `sfx/real` (cut from FSD50K, CC0 clips only, list in sfx/LICENSE.txt), Kenney foley and Wikimedia CC0. No synthetic clicks, plucks or beeps; the only made sounds left are quiet room air and a phone's buzz. In `sounds.py` levels are written out (`"abs": True`, RMS `r`), a whole film sits near -30 LUFS, sewing machine near -27. `grain` stretches a recording to follow a movement. New clips: huggingface.co/datasets/Fhrozen/FSD50k, check the licence field is publicdomain/zero. Never fetch from sites that ask scripts not to (bigsoundbank.com does). `blend/resound.sh SCENE` puts new sound on a finished film.
 Account
 - Only own work. Never repost, never copy another creator's film, never a brand's photos.
 - Skip a slot rather than post filler. Never the paid Boost.
