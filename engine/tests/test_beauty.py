@@ -15,6 +15,13 @@ def test_barcodes_in_one_form():
     assert B.ean12("000003014964") == "30149649" and B.ean12("0") is None
 
 
+def test_american_codes_at_douglas_are_whole():
+    assert B.ean12("192608260969") == "0192608260969" and B.ean12("020714001230") in ("0020714001230", None, B.ean("020714001230"))
+    assert B.ean12("327487251957") == B.ean("3274872519" + "57" + B.ean12("327487251957")[-1])     # Givenchy: the check digit is added
+    nyx = [dict(e="", z=z) for z in ("800897003135", "800897827106", "800897836610")]                # Italian-looking, but every one is a whole code
+    assert all(B.upc_ok(r["z"]) for r in nyx) and [r["e"] for r in B.settle_upc(nyx)] == ["0" + r["z"] for r in nyx]
+
+
 def test_kinds_from_the_shops_own_sections():
     k = B.kind
     assert k(["Dekoratīvā kosmētika", "Acis", "Skropstu tušas"], "", "woman") == "skropstu-tusa"

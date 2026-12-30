@@ -154,13 +154,38 @@ def ean(v):
     return None if d[0] == "2" or d.startswith("02") or d.startswith("04") else d  # the shop's own in-store codes
 
 
-def ean12(v):
-    """Douglas prints a barcode without its check digit: compute it."""
+def upc_ok(d):
+    return len(d) == 12 and ean(d) is not None
+
+
+def ean12(v, upc=None):
+    """Douglas prints 12 digits: a European barcode without its check digit, or a whole American one (which has 12).
+    upc: True or False when it is known which; None = guess from the first digit (America starts with 0 or 1)."""
     d = re.sub(r"\D", "", str(v or ""))
     if not 7 <= len(d) <= 12 or set(d) <= {"0"}:
         return None
     d = d.zfill(12)
-    return ean(d + str(-sum(int(c) * (3 if i % 2 else 1) for i, c in enumerate(d)) % 10))
+    full = ean(d + str(-sum(int(c) * (3 if i % 2 else 1) for i, c in enumerate(d)) % 10))
+    if upc is None:
+        upc = upc_ok(d) and (d[0] in "01" and not d.startswith("00000") or full is None)
+    return ean(d) if upc and upc_ok(d) else full
+
+
+def settle_upc(rows):
+    """One maker's codes share their first six digits. When all of several such codes are whole American ones, that is what
+    they are (by chance one in ten would look so, three in a row one in a thousand)."""
+    maker = defaultdict(set)
+    for r in rows:
+        if r.get("z"):
+            maker[r["z"][:6]].add(r["z"])
+    for r in rows:
+        z = r.get("z")
+        if z and not z.startswith("00000"):
+            ok = [upc_ok(x) for x in maker[z[:6]]]
+            e = ean12(z, all(ok) if len(ok) > 2 else False if not all(ok) else None)
+            if e:
+                r["e"] = e
+    return rows
 
 
 def plain(s):
@@ -294,16 +319,17 @@ def douglas_items(html):
 
 def douglas_row(d, url, img, vol, path):
     none = lambda x: "" if (x or "").lower() in ("none", "undefined") else tidy(x)
-    e, price = ean12(d.get("second_id")), float(d.get("price") or 0)
+    z = re.sub(r"\D", "", str(d.get("second_id") or "")).zfill(12)
+    e, price = ean12(z), float(d.get("price") or 0)
     name, cat = none(d.get("master_name")) or none(d.get("name")), re.sub(r"\s*\(\d+\)$", "", none(d.get("main_category")))
     if not e or not price or WORN.search(fold(f'{name} {d.get("classification") or ""} {d.get("variant_name") or ""}')):
         return None
-    kd = kind([path, cat], f'{none(d.get("classification"))} {name}')
+    kd = kind([path, none(d.get("classification"))], "") or kind([path, cat], f'{none(d.get("classification"))} {name}')
     if not kd:
         return None
-    q = amount(none(d.get("size"))) or amount(vol)
+    q = next((a for a in (amount(none(d.get("size"))), amount(vol)) if a and a[1] != "gab"), None)
     shade = none(d.get("color")) or none(d.get("variant_name"))
-    return dict(e=e, b=none(d.get("brand")), n=strip_brand(name, d.get("brand") or ""), t=none(d.get("classification")), v="" if amount(shade) and not shade_of(shade) else shade_of(shade), q=show_amount(q), k=kd,
+    return dict(e=e, z=z, b=none(d.get("brand")), n=strip_brand(name, d.get("brand") or ""), t=none(d.get("classification")).replace(" | ", ", "), v="" if amount(shade) and not shade_of(shade) else shade_of(shade), q=show_amount(q), k=kd,
                 g=f'd{d.get("master_id") or d.get("id")}', u=url, p=round(price, 2), i=img, s=0 if d.get("status") and "vail" not in d["status"] else 1, d=TODAY)
 
 
@@ -343,7 +369,7 @@ def split_type(name):
 def product_of(html):
     """schema.org Product of the page -> (product dict, section path)."""
     blocks = ld_blocks(html)
-    for m in re.finditer(r'\{"type":"application/ld\+json","children":("(?:[^"\\]|\\.)*")\}', html):   # Euroaptieka hands it to the browser as text
+    for m in re.finditer(r'"type":"application/ld\+json","children":("(?:[^"\\]|\\.)*")', html):   # Euroaptieka hands it to the browser as text
         try:
             d = json.loads(json.loads(m.group(1)))
         except ValueError:
@@ -684,7 +710,7 @@ def items(day=TODAY):
     cut = (date.fromisoformat(day) - timedelta(days=KEEP_DAYS)).isoformat()
     by, meta, odd = defaultdict(dict), {}, 0
     for shop in BSHOPS:
-        for r in load_rows(shop):
+        for r in settle_upc(load_rows(shop)):
             meta.setdefault(r["e"], dict(r, shop=shop))   # also when that shop has sold out: the shades stay together
             if not r.get("s") or r["d"] < cut:
                 continue
