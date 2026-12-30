@@ -68,10 +68,42 @@ def test_pharmacy_page():
     assert B.shop_page(page("benu", "Krēms sāpēm 50 g", "X", 5, ["Bezrecepšu medikamenti", "Sāpēm"], "8594021370713"), "https://www.benu.lv/p/x", "benu") == []
 
 
+EURO = (r'<script>push([1,"{\"product\":{\"price\":{\"price\":%d,\"regularPrice\":%d,\"pricePerUnit\":null},\"otherOptions\":{\"isNew\":false},'
+        r'\"discount\":{\"promoUrls\":[],\"isPercentage\":false,\"amountDiscountText\":\"\",\"promoTitle\":\"%s\",\"isLoyalty\":%s,\"isCoupon\":%s,\"isSale\":false},\"metaData\":{}}}"])</script>')
+
+
+def test_euroaptieka_price_for_everybody():
+    basket = "Iepērkoties vismaz 9 EUR vērtībā."
+    assert B.euro_price(EURO % (1199, 1199, "", "false", "null")) == (11.99, None)
+    assert B.euro_price(EURO % (1650, 2538, basket, "false", "false")) == (16.5, None)                # Avène Anti-Redness: a discount for everybody
+    assert B.euro_price(EURO % (3117, 5668, basket, "true", "false")) == (56.68, 31.17)               # Uriage Age Lift: only for members of the club
+    assert B.euro_price(EURO % (5474, 7299, "Iepērkoties virs 29 EUR un ievadot kodu: BRINUMS", "false", "true")) == (72.99, None)   # only with a code
+    assert B.euro_price(EURO % (500, 800, basket, "false", "false")) == (8.0, None)                   # alone it does not reach the 9 euros
+    assert B.euro_price("<b>12,90</b>") is None
+
+
+def test_internetaptieka_sale_price():
+    d = [{"@type": "Product", "name": "Eucerin Hyaluron-Filler nakts krēms sejai, 50 ml", "gtin13": "4005800382802", "offers": {"price": 67.99, "priceCurrency": "EUR"}, "brand": {"name": "Eucerin"}},
+         {"@type": "BreadcrumbList", "itemListElement": [{"name": "Kosmētika"}, {"name": "Sejas krēmi"}]}]
+    page = '<meta property="product:price:amount" content="%s"><script type="application/ld+json">' + json.dumps(d) + "</script><p>%s</p>"
+    read = lambda h: B.shop_page(h, "https://internetaptieka.lv/lv/eucerin", "internetaptieka")
+    r = read(page % ("47.59", "<span>Cena ar atlaidi:</span> <b>47,59€</b> Iepriekšējā cena: 67,99€ (30% atlaide)"))
+    assert r[0]["p"] == 47.59 and r[0]["pv"] == B.BSHOPS["internetaptieka"]["pv"]
+    assert read(page % ("67.99", "67,99€"))[0]["p"] == 67.99                                          # no discount
+    assert read(page % ("47.59", "Cena ar atlaidi: 50,00€")) == []                                    # tag and text disagree: not believed
+
+
+def test_rows_read_the_old_way_are_not_read(tmp_path, monkeypatch):
+    f = tmp_path / "x.jsonl"
+    f.write_text('{"e":"1","p":67.99}\n{"e":"2","p":47.59,"pv":2}\n', encoding="utf-8")
+    monkeypatch.setattr(B, "rows_path", lambda shop: str(f))
+    assert [r["e"] for r in B.load_rows("internetaptieka")] == ["2"] and [r["e"] for r in B.load_rows("benu")] == ["1"]
+
+
 def test_euroaptieka_writes_cents():
     d = [{"@type": "Product", "name": "EUCERIN roku krēms 5% UreaRepair, 75 ml", "gtin13": "4005800000003", "offers": {"price": 1290, "priceCurrency": "EUR"}, "brand": {"name": "EUCERIN"}},
          {"@type": "BreadcrumbList", "itemListElement": [{"name": "Ādas un matu kosmētika"}, {"name": "Ķermeņa kopšana"}, {"name": "Roku krēmi"}]}]
-    h = '<b>12,90 €</b><script>push([0,{"type":"application/ld+json","children":%s}])</script>' % json.dumps(json.dumps(d))
+    h = '<b>12,90 €</b><script>push([0,{"type":"application/ld+json","children":%s}])</script>' % json.dumps(json.dumps(d)) + EURO % (1290, 1290, "", "false", "null")
     r = B.shop_page(h, "https://www.euroaptieka.lv/p/eucerin", "euroaptieka")
     assert r[0]["p"] == 12.9 and r[0]["k"] == "rokam"
     assert B.shop_page(h.replace("12,90", "129,00"), "https://www.euroaptieka.lv/p/eucerin", "euroaptieka") == []      # the page shows another price: not believed

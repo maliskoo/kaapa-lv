@@ -36,9 +36,10 @@ BSHOPS = {   # the order is also whose names are used first
     # Stockmann: ~8,900 beauty products in one list (start=, sz=); the page names the barcode, every shade's picture carries its own
     "stockmann": dict(name="Stockmann", base="https://www.stockmann.lv"),
     # the pharmacies' beauty shelves: schema.org Product with gtin13 (Euroaptieka writes the price in cents)
-    "euroaptieka": dict(hold=True, name="Euroaptieka", base="https://www.euroaptieka.lv", maps=["/sitemap/products.xml"], product=r"^/p/[^/?#]+$"),
+    # pv: which way of reading the price a row must carry; rows read the old way (without the sale price) count as not read
+    "euroaptieka": dict(pv=2, name="Euroaptieka", base="https://www.euroaptieka.lv", maps=["/sitemap/products.xml"], product=r"^/p/[^/?#]+$"),
     "benu": dict(name="BENU Aptieka", base="https://www.benu.lv", maps=["/sitemap.xml"], sub=r"/products/", product=r"^/p/[^/?#]+$"),
-    "internetaptieka": dict(hold=True, name="Internetaptieka", base="https://internetaptieka.lv", maps=["/sitemap/sitemap.xml"], sub=r"/products-lv", product=r"^/(?:lv/)?[^/?#]+$"),
+    "internetaptieka": dict(pv=2, name="Internetaptieka", base="https://internetaptieka.lv", maps=["/sitemap/sitemap.xml"], sub=r"/products-lv", product=r"^/(?:lv/)?[^/?#]+$"),
     # Tradehouse: hair and nail professionals' shop; the barcode is the end of the picture's file name; robots.txt asks for 25 s a page
     "tradehouse": dict(name="Tradehouse", base="https://tradehouse.lv", maps=["/sitemap/products.xml"], product=r"^/products/\d+-[^?#]+\?lang=lv$"),
 }
@@ -473,6 +474,42 @@ def offer_of(p):
     return off, price
 
 
+NEEDS_CARD, NEEDS_CODE = re.compile(r"lojalit|klub|karte|karti|biedr"), re.compile(r"\bkods?\b|\bkodu\b|kupon|promo ?kod")
+
+
+def euro_price(html):
+    """Euroaptieka: schema.org has the regular price; what is paid is in the page's own data, in cents -> (price for everybody, card price or None), None = unreadable."""
+    t = re.sub(r'\\+"', '"', html)
+    m = re.search(r'"price":\{"price":(\d+),"regularPrice":(\d+)', t)
+    if not m:
+        return None
+    now, full = int(m.group(1)) / 100, int(m.group(2)) / 100
+    if now >= full:
+        return now, None
+    d = re.compile(r'"discount":\{(.*?)"metaData"', re.S).search(t, m.end(), m.end() + 6000)
+    if not d:
+        return None
+    d = d.group(1)
+    said = fold(" ".join(re.findall(r'"(?:amountDiscountText|badgeText|promoTitle|promoTooltip|promoDesc|visibleLabel)":"([^"]*)"', d)))
+    if re.search(r'"isCoupon":(?!null|false)', d) or NEEDS_CODE.search(said):
+        return full, None                # only with a code from an advertisement
+    if '"isLoyalty":true' in d or NEEDS_CARD.search(said):
+        return full, now if now >= 9 else None
+    return (now if now >= 9 else full), None   # the shop's discounts begin at a basket of 9 euros
+
+
+def inta_price(html, full):
+    """Internetaptieka: schema.org has the price before the discount; the page's own price tag and its text have what is paid. None = they disagree."""
+    tags = [t for t in re.findall(r"<meta\b[^>]*>", html) if re.search(r'(?:property|name|itemprop)="(?:product:price(?::amount)?|product:sale_price:amount|og:price:amount|price)"', t)]
+    got = {float(m.group(1).replace(",", ".")) for m in (re.search(r'content="(\d+(?:[.,]\d+)?)', t) for t in tags) if m}
+    now = min(got) if got else None
+    sale = re.search(r"Cena ar atlaidi:?\s*(\d+[.,]\d\d)", re.sub(r"\s+", " ", re.sub(r"<[^>]+>|&nbsp;", " ", html)))
+    sale = float(sale.group(1).replace(",", ".")) if sale else None
+    if now is None or now > full + .005 or now < full - .005 and sale is not None and abs(sale - now) > .005:
+        return None
+    return now
+
+
 def shop_page(html, url, shop):
     """A product page of a shop that describes its product with schema.org -> rows ([] = not for us, None = unreadable)."""
     p, crumbs = product_of(html)
@@ -497,9 +534,15 @@ def shop_page(html, url, shop):
     extra = {}
     if shop == "euroaptieka":      # "price":190 is 1,90; believed only when the page also shows it so
         euros, cents = divmod(int(round(price)), 100)
-        if price != int(price) or not re.search(rf"(?<!\d){euros}[.,]{cents:02d}(?!\d)", html):
+        got = euro_price(html)
+        if price != int(price) or not re.search(rf"(?<!\d){euros}[.,]{cents:02d}(?!\d)", html) or not got:
             return []
-        price = euros + cents / 100
+        price = got[0]
+        extra["cp"] = got[1]
+    if shop == "internetaptieka":
+        price = inta_price(html, price)
+        if not price:
+            return []
     if shop == "tradehouse":
         m = re.search(r"_(\d{13})\.(?:png|jpe?g|webp)", img, re.I)
         code = ean(m.group(1)) if m else None
@@ -513,6 +556,10 @@ def shop_page(html, url, shop):
     stock = "out" not in str(off.get("availability") or "").lower()
     base = dict(b=brand, n=short[:90], t=typ[:90], v="", q=show_amount(amount(name) or amount(p.get("size"))) or extra.get("q", ""), k=kd, g=path, u=path, p=round(price, 2), i=img, s=1 if stock else 0, d=TODAY,
                 c=" > ".join(crumbs)[:160])   # the section is kept, so that better rules for kinds reach what is already read
+    if BSHOPS[shop].get("pv"):
+        base["pv"] = BSHOPS[shop]["pv"]
+    if extra.get("cp"):
+        base.update(cp=round(extra["cp"], 2), cc="*klienta karti")
     if shop == "stockmann":
         return stockmann_rows(html, base, code, off, img)
     return [dict(e=code, **base)] if code else []
@@ -576,7 +623,8 @@ def rows_path(shop):
 
 def load_rows(shop):
     try:
-        return [json.loads(x) for x in open(rows_path(shop), encoding="utf-8") if x.strip()]
+        rows = [json.loads(x) for x in open(rows_path(shop), encoding="utf-8") if x.strip()]
+        return [r for r in rows if r.get("pv") == BSHOPS[shop].get("pv")]
     except OSError:
         return []
 
