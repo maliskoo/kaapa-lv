@@ -9,7 +9,9 @@ def quiet(p):
 FPS = 25
 def drive(fps):                                                   # the pose follows Blender's own clock, so motion blur sees the movement inside a frame
     global FPS; FPS = fps; bpy.context.scene.render.fps = fps
-    def h(sc, *_): M.frame(sc.frame_current_final / FPS)
+    def h(sc, *_):
+        try: M.frame(sc.frame_current_final / FPS)
+        except Exception: import traceback; traceback.print_exc(); os._exit(1)      # Blender itself would carry on with a wrong picture
     bpy.app.handlers.frame_change_pre.clear(); bpy.app.handlers.frame_change_pre.append(h); r = bpy.context.scene.render; r.use_motion_blur = os.environ.get("BLUR", "1") == "1"; r.motion_blur_shutter = getattr(M, "SHUTTER", .5)
 def go(t):
     f = t * FPS; bpy.context.scene.frame_set(int(f + 1e-6), subframe=0.)
