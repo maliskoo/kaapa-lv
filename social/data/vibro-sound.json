@@ -1,0 +1,1 @@
+{"dur":13,"tail":0.1,"drive":1.0,"abs":true,"gain":2.0,"tracks":[["room",0,13,{"g":0.006,"in":0.3,"out":0.4}],["file",0,"sfx/real/vibro.ogg",{"g":1,"r":0.012,"hp":55,"lp":7000}]]}
