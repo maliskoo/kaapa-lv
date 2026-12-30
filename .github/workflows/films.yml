@@ -3,21 +3,21 @@ name: kaapa film
 on:
   workflow_dispatch:
     inputs:
-      scene:
-        description: "name of social/blend/s_NAME.py"
+      scenes:
+        description: 'JSON list of social/blend/s_NAME.py, done one after another: ["bench","knit"]'
         required: true
       parts:
         description: "JSON list of part numbers"
-        default: "[0,1,2,3,4,5]"
+        default: "[0,1,2,3,4]"
       of:
         description: "number of parts"
-        default: "6"
+        default: "5"
       times:
         description: "only these seconds (stills), empty = whole film"
         default: ""
 permissions:
   contents: read
-concurrency: kaapa-film-${{ github.event.inputs.scene }}
+concurrency: kaapa-film
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -26,6 +26,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
+        scene: ${{ fromJSON(github.event.inputs.scenes) }}
         part: ${{ fromJSON(github.event.inputs.parts) }}
     steps:
       - uses: actions/checkout@v4
@@ -45,14 +46,14 @@ jobs:
           nproc; lscpu | grep "Model name"
       - run: python social/blend/run.py "$SCENE" farm "$PART" "$OF" $TIMES
         env:
-          SCENE: ${{ github.event.inputs.scene }}
+          SCENE: ${{ matrix.scene }}
           PART: ${{ matrix.part }}
           OF: ${{ github.event.inputs.of }}
           TIMES: ${{ github.event.inputs.times }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ github.event.inputs.scene }}-${{ matrix.part }}
+          name: ${{ matrix.scene }}-${{ matrix.part }}
           path: social/out/fr-*
           retention-days: 3
           compression-level: 0

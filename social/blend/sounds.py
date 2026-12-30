@@ -58,5 +58,13 @@ def knit():
         a, b = at(n + .36), at(n + .70); T += [["rub", round(a, 3), round(b, 3), {"g": .10, "lo": 500, "hi": 3600}], ["pluck", round(b, 3), {"g": .30 * R.uniform(.85, 1.1), "f": R.uniform(190, 260)}], ["tick", round(at(n + .33), 3), {"g": .07, "lp": 5000}]]
     T += [["file", 3.95, "sfx/cloth3.ogg", {"g": .08}], ["file", 12.35, "sfx/cloth2.ogg", {"g": .16}], ["file", 13.2, "sfx/cloth4.ogg", {"g": .10}]]
     return {"dur": 14.6, "tail": .3, "drive": 1., "tracks": T}
+def valve():
+    T = [["room", 0, 14.4, {"g": .02, "in": .3, "out": .4}]]
+    for a, b in ((.35, 1.75), (12.7, 13.8)):                       # plastic cap on a brass thread
+        T.append(["rub", a, b, {"g": .13, "lo": 900, "hi": 5200, "v": [[0, 0], [.3, 1], [.7, 1], [1, 0]]}]); T += [["tick", round(t, 3), {"g": .06 * R.uniform(.7, 1.2), "lp": 4500}] for t, _ in cross(lambda t: keys(t, (a, 0.), (b, 5.2)), a, b, .5)]
+    T += [["snap", 1.78, {"g": .20, "f": 700}], ["rub", 2.76, 3.7, {"g": .035, "lo": 500, "hi": 2600}], ["rub", 6.0, 6.7, {"g": .10, "lo": 250, "hi": 1500, "v": [[0, 0], [.6, 1], [1, .2]]}], ["thock", 6.70, {"g": .42, "f": 230}], ["ring", 6.72, {"g": .10, "f": 1700}]]
+    T += [["hiss", 6.62, 9.72, {"g": .34, "v": [[0, 0], [.03, 1.], [.08, .78], [1, .72]], "in": .01, "out": .02}], ["hiss", 9.70, 10.32, {"g": .30, "v": [[0, .72], [.60, .8], [.80, 1.5], [1, 0]], "in": .01, "out": .02}], ["tick", 10.31, {"g": .42}], ["ring", 10.32, {"g": .10, "f": 3100}], ["snap", 10.44, {"g": .22, "f": 420}]]
+    T += [["rub", 11.72, 12.5, {"g": .03, "lo": 500, "hi": 2600}], ["thock", 12.74, {"g": .16, "f": 420}], ["thock", 13.80, {"g": .26, "f": 330}]]
+    return {"dur": 14.4, "tail": .3, "drive": 1., "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")
