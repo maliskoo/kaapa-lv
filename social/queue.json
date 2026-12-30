@@ -1,31 +1,25 @@
 {
- "_": "Films being rendered on GitHub (workflow 'kaapa film'). When frames are in: finish.sh, look at every frame strip, listen by numbers (about -30 LUFS), schedule with the caption of the same key in captions.json, move the line to log.json. The three old films are moved to Drafts first.",
+ "_": "Films being rendered on GitHub (workflow 'kaapa film'). When frames are in: finish.sh, look at every frame strip, listen by numbers (about -30 LUFS), schedule with the caption of the same key in captions.json, move the line to log.json. The three old films are moved to Drafts first. Two queues: lane empty (stitch, usbc, coin, escalator, lock, velcro) and lane -2 (snap, ice, 15 machines).",
  "posts": [
   [
    "2027-01-01 12:00",
    "film",
-   "valve",
-   "yellow",
+   "flap",
+   "red, prices of 30 Dec, do not post after 5 Jan",
    "replaces ssd"
   ],
   [
    "2027-01-02 18:00",
    "film",
-   "zipper",
-   "carmine and brass",
+   "ice",
+   "ice blue",
    "replaces rain"
-  ],
-  [
-   "2027-01-03 18:00",
-   "film",
-   "flap",
-   "red, prices of 30 Dec, do not post after 5 Jan"
   ],
   [
    "2027-01-06 18:00",
    "film",
-   "stitch",
-   "",
+   "snap",
+   "green on pink",
    "replaces hdd"
   ],
   [
@@ -37,23 +31,29 @@
   [
    "2027-01-09 18:00",
    "film",
+   "stitch",
+   ""
+  ],
+  [
+   "2027-01-10 18:00",
+   "film",
    "coin",
    "periwinkle"
   ],
   [
-   "2027-01-10 18:00",
+   "2027-01-11 18:00",
    "film",
    "escalator",
    ""
   ],
   [
-   "2027-01-11 18:00",
+   "2027-01-12 18:00",
    "film",
    "lock",
    ""
   ],
   [
-   "2027-01-12 18:00",
+   "2027-01-13 18:00",
    "film",
    "velcro",
    "lilac"
