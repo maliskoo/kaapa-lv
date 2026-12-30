@@ -49,5 +49,5 @@ def scene():
     ln = mat("line", "#ffffff", .6)
     area((-9, 9, 11), (0, 0, 0), 4.5, 1500, (1, .96, .90)); area((9, 3, 9), (0, 0, 0), 7, 420, (.92, .95, 1)); area((0, -9, 13), (0, 0, 0), 8, 300, (1, 1, 1)); S["cam"] = Cam(30)
     S["pt"] = [(RX - RW / 2, Y0 + LEN, .11), (RX - RW / 2, Y0, .11), (RX + RW / 2 - .5, Y0 + LEN, .11), (DX + 1.1, Y0 + LEN - 1.2, .3)]
-def frame(t): S["cam"].at((.15, -2.2, 25.), (.0, .55, 0), 26.5, focus=(0, 0, .1), fstop=3.)
+def frame(t): S["cam"].at((.15, -1.1, 25.), (.0, 1.72, 0), 31.6, focus=(0, 0, .1), fstop=3.)
 def marks(): return where(S["pt"])

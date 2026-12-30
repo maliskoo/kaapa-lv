@@ -107,5 +107,14 @@ def snap():
     T = [["room", 0, 12.4, {"g": .010, "in": .4, "out": .5}], sl(.2, 1.02, .027, [[0, 0], [.4, 1], [1, .3]]), sl(1.5, 2.6, .022, [[0, 0], [.4, 1], [1, 0]]), sl(3.5, 5.0, .014, [[0, 0], [.8, 1], [1, .6]]), sl(5.08, 5.6, .027, [[0, 1], [1, 0]]), sl(6.05, 7.7, .017, [[0, 0], [.3, 1], [1, .5]]), sl(8.74, 9.12, .024, [[0, 1], [1, .3]]), sl(9.8, 10.75, .022, [[0, 0], [.5, 1], [1, 0]]), sl(11.64, 12.3, .027, [[0, 1], [.7, .7], [1, 0]])]
     for t, n, g in ((1.045, "snap-in", .11), (5.055, "snap-out", .10), (7.765, "snap-in", .12), (8.70, "snap-out", .10), (9.17, "snap-in2", .07), (11.60, "snap-out", .10)): T.append(hit(t, n, g, lp=9000)); T.append(hit(t + .012, "sfx/handleSmallLeather", .035, lp=1800))
     return {"dur": 12.4, "tail": .3, "drive": 1., "abs": True, "gain": 3.0, "tracks": T}
+def ice():
+    # studded tyre on ice: near and bright on top, dull and close from under the ice, one stud breaking in, rolling off
+    g = lambda a, b, n, r, v, **k: ["grain", a, b, Q + n + ".ogg", {"r": r, "in": .05, "out": .08, "v": v, **k}]
+    T = [["room", 0, 13.6, {"g": .010, "in": .4, "out": .5}], ["wind", 0, 13.6, {"g": .010, "in": .6, "out": .6}]]
+    T += [g(.0, 2.9, "ice-crunch", .020, [[0, .25], [.7, .8], [1, 1]], size=.30, lp=5200), g(.0, 2.9, "ice-ticks", .022, [[0, .2], [.7, .8], [1, 1]], size=.42, lp=9000)]
+    T += [g(2.9, 7.7, "ice-crunch", .024, [[0, .5], [.3, 1], [.7, 1], [1, .4]], size=.34, lp=1500), g(2.9, 7.7, "ice-ticks", .024, [[0, .4], [.3, 1], [.7, 1], [1, .3]], size=.46, lp=4200)]
+    T += [g(7.75, 8.75, "ice-crunch", .012, [[0, .2], [.6, 1], [1, .2]], size=.3, lp=3500), hit(8.27, "ice-crack", .105, lp=9000), hit(8.36, "ice-split", .042, lp=6500), g(8.6, 10.7, "ice-crunch", .007, [[0, .6], [.5, .4], [1, .7]], size=.36, lp=1600), hit(10.98, "ice-split", .030, rate=1.1, lp=5000), g(10.8, 11.7, "ice-ticks", .008, [[0, .3], [.4, 1], [1, .6]], size=.4, lp=7000)]
+    T += [g(11.7, 13.55, "ice-crunch", .019, [[0, 1], [1, .25]], size=.30, lp=5000), g(11.7, 13.55, "ice-ticks", .022, [[0, 1], [1, .3]], size=.42, lp=9000)]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 2.9, "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")
