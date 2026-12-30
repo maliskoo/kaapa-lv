@@ -101,5 +101,11 @@ def coin():
     T += [ride(kx, 5.45, 6.45, "chain-soft", .020, lp=7000), ride(kx, 7.05, 9.2, "chain-soft", .018, lp=7000), hit(6.28, "chain-drop", .05, rate=.92, lp=5000)]
     T += [hit(9.20, "key-in", .09, lp=6000), hit(10.10, "sfx/metalClick", .05, lp=5000), hit(10.92, "sfx/metalLatch", .17, rate=.95, lp=6000), hit(11.70, "coin-out", .09, lp=7000)]
     return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 3.0, "tracks": T}
+def snap():
+    # snap button: closed, opened slowly, closed, twice quickly, opened; the clicks are one small metal switch recorded close
+    sl = lambda a, b, r, v: ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 500, "lp": 4600, "in": .04, "out": .06, "v": v}]
+    T = [["room", 0, 12.4, {"g": .010, "in": .4, "out": .5}], sl(.2, 1.02, .027, [[0, 0], [.4, 1], [1, .3]]), sl(1.5, 2.6, .022, [[0, 0], [.4, 1], [1, 0]]), sl(3.5, 5.0, .014, [[0, 0], [.8, 1], [1, .6]]), sl(5.08, 5.6, .027, [[0, 1], [1, 0]]), sl(6.05, 7.7, .017, [[0, 0], [.3, 1], [1, .5]]), sl(8.74, 9.12, .024, [[0, 1], [1, .3]]), sl(9.8, 10.75, .022, [[0, 0], [.5, 1], [1, 0]]), sl(11.64, 12.3, .027, [[0, 1], [.7, .7], [1, 0]])]
+    for t, n, g in ((1.045, "snap-in", .11), (5.055, "snap-out", .10), (7.765, "snap-in", .12), (8.70, "snap-out", .10), (9.17, "snap-in2", .07), (11.60, "snap-out", .10)): T.append(hit(t, n, g, lp=9000)); T.append(hit(t + .012, "sfx/handleSmallLeather", .035, lp=1800))
+    return {"dur": 12.4, "tail": .3, "drive": 1., "abs": True, "gain": 3.0, "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")
