@@ -11,7 +11,7 @@ on:
         default: "285"
       shops:
         description: "JSON list of shops"
-        default: '["notino","makeup","douglas","drogas"]'
+        default: '["douglas","stockmann","euroaptieka","benu","internetaptieka","tradehouse"]'
 permissions:
   contents: write
 concurrency: kaapa-beauty
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shop: ${{ fromJSON(github.event.inputs.shops || '["notino","makeup","douglas","drogas"]') }}
+        shop: ${{ fromJSON(github.event.inputs.shops || '["douglas","stockmann","euroaptieka","benu","internetaptieka","tradehouse"]') }}
     steps:
       - uses: actions/checkout@v4
         with:

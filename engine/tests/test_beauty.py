@@ -32,46 +32,6 @@ def test_sizes_and_shades():
     assert B.same_amount((7, "ml"), (7.2, "ml")) and not B.same_amount((50, "ml"), (100, "ml"))
 
 
-NOTINO = """<script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"item":{"@id":"/","name":"Sākumlapa"}},{"item":{"name":"Dekoratīvā kosmētika"}},{"item":{"name":"Lūpas"}},{"item":{"name":"Lūpu spīdumi"}}]}</script>
-<script id="__APOLLO_STATE__" type="application/json">%s</script>"""
-
-
-def notino(**over):
-    def v(i, e, shade, price, state="CanBeBought", **k):
-        return dict(webId=i, eanCode=e, name="Lifter Gel", variantName="Lūpu eļļa spožam mirdzumam", additionalInfo=f"(tonis) {shade} 6,6 ml", gender="woman",
-                    url=f"/maybelline-new-york/lifter-gel/p-{i}/", attributes=dict(Shade=dict(name=shade), VoucherDiscount=dict(code="sale", discountedPrice=round(price * .8, 2))),
-                    parameters=dict(amount=6.6, package="6,6", unit="ml"), price=dict(value=price, currency="EUR"), colors=["#FDC0A4"],
-                    media=dict(mainImage=dict(src=f"maybelline/{e}_01-o/x.jpg")), availability=dict(state=state), **k)
-    st = {"CatalogProduct:1": dict(url="/maybelline-new-york/lifter-gel/", brand={"__ref": "Brand:1"}, variants=[{"__ref": "CatalogVariant:1"}, {"__ref": "CatalogVariant:2"}]),
-          "Brand:1": dict(name="MAYBELLINE NEW YORK"), "CatalogVariant:1": v(1, "3600531720995", "003 Passion Juice", 7.1), "CatalogVariant:2": v(2, "3600531721022", "006 Strawberry Shake", 6.7, "Unavailable"),
-          "CatalogVariant:9": v(9, "3600531721039", "a related product", 1.0)}
-    return NOTINO % json.dumps(st)
-
-
-def test_notino_every_shade_with_the_shelf_price_and_the_code_beside_it():
-    rows = B.notino_page(notino(), "https://www.notino.lv/maybelline-new-york/lifter-gel/")
-    assert [r["e"] for r in rows] == ["3600531720995", "3600531721022"]     # the related product is not this page's
-    a, b = rows
-    assert a["p"] == 7.1 and a["cp"] == 5.68 and a["cc"] == "SALE" and a["h"] == "#fdc0a4" and a["k"] == "lupu-spidumi" and a["v"] == "003 Passion Juice"
-    assert a["s"] == 1 and b["s"] == 0
-
-
-def makeup(variants, gtin="8011003993802", out=()):
-    p = dict(id=4146, brand=dict(title="Versace"), title="Versace Bright Crystal", subTitle="tualetes ūdens", variants=variants, notAvailableVariants=list(out), media=[],
-             breadcrumbs=[dict(title="MAKEUP", link="/"), dict(title="Parfimērija", link="/categorys/3/"), dict(title="Sieviešu parfimērija", link="/categorys/324237/")])
-    q = json.dumps(json.dumps({"queries": [{"queryKey": ["shop", "product", 4146], "state": {"data": p}}]}))
-    price = next((v["price"]["current"] for v in variants if v.get("isDefault")), 0)
-    return f'<meta itemProp="gtin13" content="{gtin}"/><meta itemProp="price" content="{price}"/><script>window.__staticQueryClientHydrationData = JSON.parse({q})</script>'
-
-
-def test_makeup_barcode_belongs_to_the_variant_shown_first():
-    v = lambda t, p, d=False: dict(title=t, price=dict(current=p), inStock=True, isDefault=d)
-    r = B.makeup_page(makeup([v("30 ml", 46.22, True), v("50 ml", 57.32), v("90 ml", 76.22)]), "https://makeup.lv/product/4146/")
-    assert len(r) == 1 and r[0]["e"] == "8011003993802" and r[0]["p"] == 46.22 and r[0]["q"] == "30 ml" and r[0]["n"] == "Bright Crystal" and r[0]["k"] == "smarzas-sievietem"
-    assert B.makeup_page(makeup([v("30 ml", 46.22), v("50 ml", 57.32)]), "https://makeup.lv/product/4146/") == []     # nothing says whose barcode it is
-    assert B.makeup_page(makeup([v("30 ml (testeris)", 30, True)]), "https://makeup.lv/product/4146/") == []
-
-
 DOUGLAS = """<div class="plist"><div class="product_element lv"><a href="https://www.douglas.lv/lv/katalogs/isadora-the-build-up-extra-volume-mascara/?item=65830" ><img class="product-photo" src="https://media.douglas.lv/cache/images/35.webp"/>
 <span class="colors clearfix"><span class="color" data-variant-color="65830" style="background: #1A1A1C"></span><span class="color" data-variant-color="65831" style="background: #40292A"></span></span><span class="volume">10 ml</span></a><a data-id="65830"></a></div>
 <a class="page" href="?page=2">2</a><a class="page" href="?page=112">112</a><script>x={"availability_status":"Available","backfill":"no","brand":"ISADORA","cart_entry":undefined,"classification":"Skropstu tuša | kuplinoša","color":"Super Black","delivery_mode":undefined,"id":"65830","interaction":"view",
@@ -86,31 +46,60 @@ def test_douglas_list():
     assert shades == [("65831", "/lv/katalogs/isadora-the-build-up-extra-volume-mascara/?item=65831", "#40292a")]
 
 
-def test_drogas_page():
-    h = """<script type="application/ld+json">[{"@type":"Product","name":"L`OREAL PARIS Volume Million Lashes Panorama skropstu tuša, Black, 9.9ml","brand":{"name":"L`OREAL PARIS"},"image":"https://media.drogas.lv/x.png","offers":{"price":9.39,"availability":"inStock"}}]</script>
-    <script>{"displayUnit":"l","ean":"0000030149649","egiftCard":false}</script>"""
-    r = B.drogas_page(h, "https://www.drogas.lv/lv/kosmetika/acim/skropstu-tusas/loreal-paris-volume/p/BP_540062")
-    assert r[0]["e"] == "30149649" and r[0]["p"] == 9.39 and r[0]["k"] == "skropstu-tusa" and r[0]["q"] == "9,9 ml"
+def page(shop, name, brand, price, crumbs, gtin="", image="", body="", **offer):
+    ld = {"@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": c} for i, c in enumerate(["Sākums", *crumbs])]},
+                     {"@type": "Product", "name": name, "brand": {"@type": "Brand", "name": brand}, "gtin13": gtin, "image": [image], "offers": {"price": price, "priceCurrency": "EUR", "availability": "https://schema.org/InStock", **offer}}]}
+    return f'<script type="application/ld+json">{json.dumps(ld)}</script>{body}'
+
+
+def test_pharmacy_page():
+    h = page("benu", "LA ROCHE-POSAY Effaclar Duo+ M krēms, 40 ml", "LA ROCHE-POSAY", 19.99, ["E - APTIEKA", "Skaistums un ādas kopšana", "Sejas kopšana", "Krēmi"], "3337875863377")
+    r = B.shop_page(h, "https://www.benu.lv/p/effaclar", "benu")
+    assert r[0]["e"] == "3337875863377" and r[0]["k"] == "kremi" and r[0]["n"] == "Effaclar Duo+ M" and r[0]["t"] == "krēms" and r[0]["q"] == "40 ml" and r[0]["p"] == 19.99
+    h = page("benu", "HERBADENT mutes skalojamais līdzeklis 400ml", "HERBADENT", 13.99, ["Higiēna", "Mutes higiēna"], "8594021370713")
+    assert B.shop_page(h, "https://www.benu.lv/p/herbadent", "benu") == []
+    assert B.shop_page(page("benu", "Krēms sāpēm 50 g", "X", 5, ["Bezrecepšu medikamenti", "Sāpēm"], "8594021370713"), "https://www.benu.lv/p/x", "benu") == []
+
+
+def test_euroaptieka_writes_cents():
+    d = [{"@type": "Product", "name": "EUCERIN roku krēms 5% UreaRepair, 75 ml", "gtin13": "4005800000003", "offers": {"price": 1290, "priceCurrency": "EUR"}, "brand": {"name": "EUCERIN"}},
+         {"@type": "BreadcrumbList", "itemListElement": [{"name": "Ādas un matu kosmētika"}, {"name": "Ķermeņa kopšana"}, {"name": "Roku krēmi"}]}]
+    h = '<b>12,90 €</b><script>push([0,{"type":"application/ld+json","children":%s}])</script>' % json.dumps(json.dumps(d))
+    r = B.shop_page(h, "https://www.euroaptieka.lv/p/eucerin", "euroaptieka")
+    assert r[0]["p"] == 12.9 and r[0]["k"] == "rokam"
+    assert B.shop_page(h.replace("12,90", "129,00"), "https://www.euroaptieka.lv/p/eucerin", "euroaptieka") == []      # the page shows another price: not believed
+
+
+def test_stockmann_shades_and_card_prices():
+    sw = "".join(f'<span data-attr-value="{n}" class=" color-value swatch-item {c}" style="background-image: url(https://images.stockmann.com/products/x/550x734/{e}.jpg)"></span>' for n, e, c in
+                 (("06 ROSE HAZE", "3614274254372", "selectable"), ("10 STARDUST LOVE", "3614274254389", "unselectable")))
+    crumbs = ["Kosmētika", "Dekoratīvā kosmētika", "Sejai", "Vaigu sārtumi"]
+    h = page("stockmann", "Make Me Blush Bold Blurring Blush vaigu sārtums", "Yves Saint Laurent", "56.00", crumbs, body='<div class="prices">Original Price 56,00 €</div>' + sw)
+    r = B.shop_page(h, "https://www.stockmann.lv/lv-lv/ysl/1.html", "stockmann")
+    assert [(x["e"], x["v"], x["s"]) for x in r] == [("3614274254372", "06 Rose Haze", 1), ("3614274254389", "10 Stardust Love", 0)] and r[0]["k"] == "vaigiem" and r[0]["t"] == "vaigu sārtums"
+    assert B.shop_page(h.replace("Original Price", "sākot no Original Price"), "https://www.stockmann.lv/lv-lv/ysl/1.html", "stockmann") == []   # shades at different prices
+    h = page("stockmann", "Happy Maska auduma maska", "KOCOSTAR", "2.30", ["Kosmētika", "Ādas kopšana", "Sejas kopšana", "Maskas"], "3337875863377", body='<div class="prices">Pastāvīgā Klienta cena 2,30 € Norm. 2,90 €</div>', priceSpecification={"price": "2.90"})
+    r = B.shop_page(h, "https://www.stockmann.lv/lv-lv/koc/2.html", "stockmann")
+    assert r[0]["p"] == 2.9 and r[0]["cp"] == 2.3 and r[0]["k"] == "sejas-maskas"       # everybody's price first, the card's beside it
 
 
 def test_a_wrong_barcode_does_not_join():
     o = lambda shop, b, q, p: dict(shop=shop, b=b, q=q, p=p)
-    assert len(B.agree([o("notino", "Versace", "30 ml", 46), o("makeup", "Versace", "30 ml", 44)])) == 2
-    assert B.agree([o("notino", "Versace", "30 ml", 46), o("makeup", "Versace", "90 ml", 76)])[0]["shop"] == "notino"
-    assert {x["shop"] for x in B.agree([o("notino", "Givenchy", "50 ml", 80), o("makeup", "Versace", "50 ml", 44), o("douglas", "VERSACE", "50 ml", 60)])} == {"makeup", "douglas"}
-    assert len(B.agree([o("notino", "Nivea", "", 2), o("drogas", "NIVEA", "", 12)])) == 1
+    assert len(B.agree([o("douglas", "Versace", "30 ml", 46), o("stockmann", "Versace", "30 ml", 44)])) == 2
+    assert B.agree([o("douglas", "Versace", "30 ml", 46), o("stockmann", "Versace", "90 ml", 76)])[0]["shop"] == "douglas"
+    assert {x["shop"] for x in B.agree([o("douglas", "Givenchy", "50 ml", 80), o("stockmann", "Versace", "50 ml", 44), o("benu", "VERSACE", "50 ml", 60)])} == {"stockmann", "benu"}
+    assert len(B.agree([o("douglas", "Nivea", "", 2), o("benu", "NIVEA", "", 12)])) == 1
 
 
 def test_build_keeps_shades_together(tmp_path, monkeypatch):
     monkeypatch.setattr(B, "BDATA", str(tmp_path / "data" / "skaistums"))
-    rows = B.notino_page(notino(), "https://www.notino.lv/maybelline-new-york/lifter-gel/")
-    B.save_rows("notino", rows)
-    other = dict(rows[1], g="/product/9/", u="/product/9/", p=5.9, s=1, b="Maybelline New York")   # sold out at Notino, in stock at MAKEUP
-    B.save_rows("makeup", [other, dict(rows[0], g="/product/8/", u="/product/8/", p=6.2, b="Maybelline New York")])
+    r = lambda e, g, p, v="", s=1, b="MAYBELLINE NEW YORK": dict(e=e, b=b, n="Lifter Gel", t="lūpu spīdums", v=v, q="6,6 ml", k="lupu-spidumi", g=g, u="/" + g, p=p, i="", s=s, d=B.TODAY)
+    B.save_rows("douglas", [r("3600531720995", "d1", 7.1, "003 Passion Juice"), r("3600531721022", "d1", 6.7, "006 Strawberry Shake", 0)])
+    B.save_rows("stockmann", [r("3600531721022", "x", 5.9, b="Maybelline New York"), r("3600531720995", "y", 6.2, b="Maybelline New York")])   # one shade sold out at Douglas
     B.build()
     f = json.load(open(tmp_path / "data/skaistums/c/lupu-spidumi.json", encoding="utf-8"))
     assert len(f) == 1 and f[0]["b"] == "Maybelline New York" and f[0]["n"] == "Lifter Gel" and [len(x[5]) for x in f[0]["x"]] == [2, 1]
     ix = json.load(open(tmp_path / "data/skaistums/index.json", encoding="utf-8"))
     assert ix["compared"] == 1 and ix["items"] == 2
-    page = open(tmp_path / "s" / "maybelline-new-york-lifter-gel.html", encoding="utf-8").read()
-    assert "no 6,20 €" in page and "—" not in page
+    page_ = open(tmp_path / "s" / "maybelline-new-york-lifter-gel.html", encoding="utf-8").read()
+    assert "no 6,20 €" in page_ and "\u2014" not in page_

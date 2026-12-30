@@ -2,7 +2,7 @@
 
 One item is one barcode (EAN): the same shade in the same size. Names are never used to join shops, only to catch a wrong
 barcode: when two shops print the same code but the brand or the size disagrees, the offer that stands alone is left out.
-Shades and sizes of one product are shown together (a "family": Notino's product page, or Douglas's master product).
+Shades and sizes of one product are shown together (a "family": Douglas's master product or one Stockmann page).
 
   python engine/beauty.py --read SHOP --out reads/SHOP.bjson    read one shop
   python engine/beauty.py --apply reads                         merge what was read and build data/skaistums
@@ -29,16 +29,22 @@ KEEP_DAYS = 14     # an offer not seen for this long leaves
 NO_DAYS = 30       # a page without a usable barcode is not opened again for this long
 SITE = "https://kaapa.lv"
 
-BSHOPS = {
-    # Notino: five product sitemaps by type; every shade or size on a page has its own barcode, price and colour
-    "notino": dict(name="Notino", base="https://www.notino.lv", link="https://www.notino.lv"),
-    # MAKEUP: category pages list 36 items with prices; the item's own page adds the barcode of the variant shown first
-    "makeup": dict(name="MAKEUP", base="https://makeup.lv", link="https://makeup.lv"),
-    # Douglas: category pages carry the barcode without its last (check) digit, which is computed
-    "douglas": dict(name="Douglas", base="https://www.douglas.lv", link="https://www.douglas.lv"),
-    # Drogas: the item's own page carries the barcode; lists with ?page= are not for robots (robots.txt), the sitemap is
-    "drogas": dict(name="Drogas", base="https://www.drogas.lv", link="https://www.drogas.lv"),
+BSHOPS = {   # the order is also whose names are used first
+    # Douglas: category pages carry the barcode without its last (check) digit, which is computed; shade pages one by one
+    "douglas": dict(name="Douglas", base="https://www.douglas.lv"),
+    # Stockmann: ~8,900 beauty products in one list (start=, sz=); the page names the barcode, every shade's picture carries its own
+    "stockmann": dict(name="Stockmann", base="https://www.stockmann.lv"),
+    # the pharmacies' beauty shelves: schema.org Product with gtin13 (Euroaptieka writes the price in cents)
+    "euroaptieka": dict(name="Euroaptieka", base="https://www.euroaptieka.lv", maps=["/sitemap/products.xml"], product=r"^/p/[^/?#]+$"),
+    "benu": dict(name="BENU Aptieka", base="https://www.benu.lv", maps=["/sitemap.xml"], sub=r"/products/", product=r"^/p/[^/?#]+$"),
+    "internetaptieka": dict(name="Internetaptieka", base="https://internetaptieka.lv", maps=["/sitemap/sitemap.xml"], sub=r"/products-lv", product=r"^/(?:lv/)?[^/?#]+$"),
+    # Tradehouse: hair and nail professionals' shop; the barcode is the end of the picture's file name; robots.txt asks for 25 s a page
+    "tradehouse": dict(name="Tradehouse", base="https://tradehouse.lv", maps=["/sitemap/products.xml"], product=r"^/products/\d+-[^?#]+\?lang=lv$"),
 }
+for _s in BSHOPS.values():
+    _s["link"] = _s["base"]
+# Asked on 30 Dec 2026 and refused our reader: Notino (403 on product pages), Drogas, Apotheka, Loverte, Eurokos, Beautyway (403), MAKEUP (empty pages).
+# They are left alone; their prices can only come through an affiliate feed.
 
 # ----------------------------------------------------------------------------- what the section covers
 def fold(s):
@@ -89,8 +95,8 @@ KINDS = [  # id, group, name, words; within the shop's own group the first match
 KIND = {k: (g, n, re.compile(fold(rx))) for k, g, n, rx in KINDS}
 TOP = [  # the shop's own section -> our group
     ("smarzas", r"smarž|parfim|parfīm|smarzas"),
-    ("mati", r"^mati|matu|\bmati\b"),
-    ("grims", r"dekorat|make ?up|grims|kosmetika (acim|lupam|sejai|nagiem)|\bacis\b|\blūpas\b|\bnagi\b|\bnagiem\b"),
+    ("mati", r"\bmati\b|\bmatu\b|\bmatiem\b"),
+    ("grims", r"dekorat|make ?up|grims|kosmetika (acim|lupam|sejai|nagiem)|\bacis\b|\blūpas\b|\bnagi\b|\bnagiem\b|skropst|acu ēn|lūpu krās|vaigu|tonāl|pūder"),
     ("kermenis", r"ķermen|kermen|vanna|roku|kāju|dezodor"),
     ("seja", r"sej|ādas kopš|dermo"),
 ]
@@ -98,7 +104,7 @@ TOP = [(g, re.compile(fold(rx))) for g, rx in TOP]
 # Not beauty, or not a new full product: left out by the shop's section or the name
 OUT = re.compile(fold(r"erotik|erotisk|vibrat|dildo|lubrik|seksa|\bseks|masturb|prezerv|intīmpre|intīma higi|uztura bagāt|diētisk|zobu|mutes dobum|zobiem|"
                       r"dzīvniek|suņiem|kaķiem|\bsvece|aromātisk\w* (svec|nūj|lamp)|mājas (aromāt|smarž)|difuzor|gaisa atsvaid|auto smarž|matu (žāvēt|fēn|taisnot|griežam)|"
-                      r"\bfēn[sui]\b|lokšķēr|epilator|skuvekl|\bautiņ|rotaļ|apģērb|higiēniskās|tampon|inkontinen"))
+                      r"\bfēn[sui]\b|lokšķēr|epilator|skuvekl|\bautiņ|rotaļ|apģērb|higiēniskās|tampon|inkontinen|\bbērn|zīdaiņ|intīm|medikament|\bzāles\b|dzīvniek"))
 WORN = re.compile(fold(r"\btester|paraug|\bsample|bojāt\w* (iepak|kast)|bez (kast|iepak)|\bdemo\b|\bvial\b|atlējum"))
 MOVE = [("dezodoranti", r"dezodor|antiperspir"), ("dusai", r"dušas|dušai|vannas"), ("kermena-kremi", r"ķermeņa (losjon|krēm|pien|eļļ|sviest|sprej)|losjon")]   # scented care filed under perfume
 MOVE = [(k, re.compile(fold(rx))) for k, rx in MOVE]
@@ -110,10 +116,9 @@ def kind(crumbs, text, gender=""):
     text, last, path = fold(text), crumbs[-1] if crumbs else "", " > ".join(crumbs)
     if OUT.search(path + " " + text):
         return None
-    top = crumbs[0] if crumbs else ""
-    if re.search(r"viries|dermo|mate |bern|jaunum", top) or not top:
-        top = path
-    group = next((g for g, rx in TOP if rx.search(top)), None) or next((g for g, rx in TOP if rx.search(path)), None)
+    group = "grims" if re.search(r"dekorat|make ?up|grims|meikap", path) else next((g for c in crumbs[::-1] for g, rx in TOP if rx.search(c)), None)
+    if group is None:
+        return None
     if group == "smarzas":
         for k, rx in MOVE:
             if rx.search(last) or rx.search(text):
@@ -127,7 +132,7 @@ def kind(crumbs, text, gender=""):
         return "lupu-balzami"
     for where in (last, text):   # the section's own name is surer than the description
         for k, g, _, _ in KINDS:
-            if (g == group or group is None and g != "smarzas") and where and KIND[k][2].search(where):
+            if g == group and where and KIND[k][2].search(where):
                 return k
     return None
 
@@ -264,160 +269,6 @@ def ld_blocks(html):
     return [d for d in out if isinstance(d, dict)]
 
 
-def crumbs_of(html):
-    for d in ld_blocks(html):
-        if d.get("@type") == "BreadcrumbList":
-            names = []
-            for x in d.get("itemListElement") or []:
-                it = x.get("item")
-                names.append(tidy(x.get("name") or (it.get("name") if isinstance(it, dict) else "")))
-            return [n for n in names if n and n.lower() not in ("sākumlapa", "sākums", "home", "makeup", "drogas")]
-    return []
-
-
-def notino_page(html, url):
-    """Every shade and size of one product page -> rows."""
-    m = re.search(r'__APOLLO_STATE__"[^>]*>(.*?)</script>', html, re.S)
-    if not m:
-        return None
-    try:
-        st = json.loads(m.group(1))
-    except ValueError:
-        return None
-    prod = next((v for k, v in st.items() if k.startswith("CatalogProduct:")), None)
-    if not prod:
-        return None
-    path = prod.get("url") or re.sub(r"^https?://[^/]+", "", url)
-    mine = {x.get("__ref") for x in prod.get("variants") or [] if isinstance(x, dict) and x.get("__ref")}
-    brand = (st.get((prod.get("brand") or {}).get("__ref", ""), {}) or {}).get("name") or ""
-    if not brand:
-        ld = next((d for d in ld_blocks(html) if d.get("@type") == "Product"), {})
-        brand = (ld.get("brand") or {}).get("name") or ""
-    crumbs, rows = crumbs_of(html), []
-    for k, v in st.items():
-        if not k.startswith("CatalogVariant:") or (mine and k not in mine):
-            continue
-        e, price = ean(v.get("eanCode")), (v.get("price") or {}).get("value")
-        info = v.get("additionalInfo") or ""
-        if not e or not price or (v.get("price") or {}).get("currency", "EUR") != "EUR" or WORN.search(fold(info + " " + str(v.get("additionalText") or ""))):
-            continue
-        par, att = v.get("parameters") or {}, v.get("attributes") or {}
-        q = amount(f'{par.get("package") or par.get("amount") or ""} {par.get("unit") or ""}') or amount(info)
-        sub = tidy(v.get("variantName") or prod.get("annotation"))
-        kd = kind(crumbs, f'{sub} {v.get("name") or ""}', v.get("gender") or prod.get("gender") or "")
-        if not kd:
-            continue
-        ok = (v.get("availability") or {}).get("state") == "CanBeBought"
-        img = ((v.get("media") or {}).get("mainImage") or {}).get("src") or ""
-        r = dict(e=e, b=tidy(brand), n=strip_brand(v.get("name") or prod.get("collection") or "", brand), t=sub, v=tidy((att.get("Shade") or {}).get("name")) or shade_of(info),
-                 q=show_amount(q), k=kd, g=path, u=v.get("url") or path, p=round(float(price), 2), i=f"https://cdn.notinoimg.com/order_2k/{img}" if img else "", s=1 if ok else 0, d=TODAY)
-        hexes = [h for h in v.get("colors") or [] if re.fullmatch(r"#[0-9A-Fa-f]{6}", str(h))]
-        if len(hexes) == 1:
-            r["h"] = hexes[0].lower()
-        vd = att.get("VoucherDiscount") or {}
-        if vd.get("code") and vd.get("discountedPrice") and 0 < vd["discountedPrice"] < price:
-            r["cp"], r["cc"] = round(float(vd["discountedPrice"]), 2), str(vd["code"]).upper()[:20]
-        rows.append(r)
-    return rows
-
-
-def hydration(html):
-    """MAKEUP keeps the page's data in window.__staticQueryClientHydrationData = JSON.parse("...")."""
-    m = re.search(r'__staticQueryClientHydrationData\s*=\s*JSON\.parse\(("(?:[^"\\]|\\.)*")\)', html)
-    if not m:
-        return []
-    try:
-        return json.loads(json.loads(m.group(1))).get("queries") or []
-    except ValueError:
-        return []
-
-
-def _find(o, test):
-    stack = [o]
-    while stack:
-        x = stack.pop()
-        if isinstance(x, dict):
-            if test(x):
-                return x
-            stack += list(x.values())[::-1]
-        elif isinstance(x, list):
-            stack += x[::-1]
-    return None
-
-
-def makeup_page(html, url):
-    """MAKEUP: the page's one barcode belongs to the variant shown first; the other sizes and shades have none, so only that one counts."""
-    pid = re.search(r"/product/(\d+)/", url)
-    m = re.search(r'itemProp="gtin13"\s+content="(\d{8,14})"', html, re.I)
-    e = ean(m.group(1)) if m else None
-    p = _find([q.get("state", {}).get("data") for q in hydration(html)], lambda x: isinstance(x.get("variants"), list) and "notAvailableVariants" in x and str(x.get("id")) == (pid and pid.group(1)))
-    if not p:
-        return None
-    vs = p.get("variants") or []
-    v = next((x for x in vs if x.get("isDefault")), vs[0] if len(vs) == 1 else None)
-    price = ((v or {}).get("price") or {}).get("current")
-    meta = re.search(r'itemProp="price"\s+content="([\d.]+)"', html, re.I)
-    if not e or not v or not price or not v.get("inStock", True) or (meta and abs(float(meta.group(1)) - price) > 0.01):
-        return []
-    title, vt, brand = p.get("title") or "", tidy(v.get("title")), (p.get("brand") or {}).get("title") or ""
-    if WORN.search(fold(f"{title} {vt}")):
-        return []
-    crumbs = [tidy(c.get("title")) for c in p.get("breadcrumbs") or [] if str(c.get("link") or "").startswith("/categorys/")]
-    kd = kind(crumbs, f'{p.get("subTitle") or ""} {title}')
-    if not kd:
-        return []
-    q = amount(vt)
-    img = ((v.get("media") or {}).get("url")) or next((x.get("url") for x in p.get("media") or [] if x.get("url")), "")
-    return [dict(e=e, b=tidy(brand), n=strip_brand(title, brand), t=tidy(p.get("subTitle")), v="" if q and not shade_of(vt) else shade_of(vt), q=show_amount(q or amount(title)), k=kd,
-                 g=f"/product/{pid.group(1)}/", u=f"/product/{pid.group(1)}/", p=round(float(price), 2), i=img or "", s=1, d=TODAY, nv=len(vs))]
-
-
-def makeup_list(html):
-    """A MAKEUP category page -> ([{id, price, amount, brand}], how many are in stock in the whole category)."""
-    for q in hydration(html):
-        if "products" in (q.get("queryKey") or []):
-            pg = ((q.get("state") or {}).get("data") or {}).get("pages") or []
-            if not pg:
-                continue
-            out = []
-            for x in pg[0].get("products") or []:
-                pr = x.get("price") or {}
-                if not x.get("inStock") or not pr.get("current"):
-                    continue
-                m = re.search(r"([\d.]+)\s*/\s*100\s*(ml|g)", str(pr.get("unit") or ""))
-                a = (round(pr["current"] / float(m.group(1)) * 100, 1), m.group(2)) if m and float(m.group(1)) else None
-                out.append(dict(id=str(x.get("id")), p=round(float(pr["current"]), 2), a=a, b=(x.get("brand") or {}).get("title") or ""))
-            return out, int(pg[0].get("availableCount") or 0)
-    return [], 0
-
-
-def makeup_menu(html):
-    """The leaf categories under the sections we cover, in the shop's own order."""
-    data = next((q["state"]["data"] for q in hydration(html) if "menu" in (q.get("queryKey") or [])), None)
-    want, out = {"2419": 1, "20273": 1, "3": 1, "20272": 1, "321073": 1}, []
-
-    def cid(x):
-        m = re.search(r"/categorys/(\d+)/$", str(x.get("link") or x.get("url") or ""))
-        return m.group(1) if m else None
-
-    def leaves(x, top):
-        kids = [c for key, val in x.items() if isinstance(val, list) for c in val if isinstance(c, dict) and (c.get("title") or c.get("name"))]
-        name = str(x.get("title") or x.get("name") or "")
-        if re.search(r"jaunum|izpārdoš|komplekti|aksesu|instrument|fēni|bērniem|profesion|sveces|lampas|difuzor|aromāt|atomaiz|dekors|mākslīg|ierīces|bundle|\bnews\b", name, re.I) and x is not top:
-            return
-        if kids and x is not top or x is top:
-            for c in kids:
-                leaves(c, top)
-        if (not kids or x is not top) and cid(x) and cid(x) not in out:
-            out.append(cid(x))
-    items = data if isinstance(data, list) else list((data or {}).values())
-    for t in want:
-        for x in items:
-            if isinstance(x, dict) and cid(x) == t:
-                leaves(x, x)
-    return out or list(want)
-
-
 DG_KEY = re.compile(r'"([a-z_]+)":(?:"((?:[^"\\]|\\.)*)"|([\d.]+)|undefined|null)')
 
 
@@ -483,37 +334,116 @@ def douglas_list(html, path):
     return rows, shades, max(pages, default=1)
 
 
-def drogas_page(html, url):
-    ld = next((d for d in ld_blocks(html) if d.get("@type") == "Product"), None)
-    if not ld:
-        return None
-    code = re.search(r"/p/(BP_\d+)", url)
-    found = [ean(x) for x in re.findall(r'\\?"ean\\?":\s*\\?"(\d{8,14})\\?"', html)]
-    found = [x for x in dict.fromkeys(found) if x]
-    off = ld.get("offers") or {}
+def split_type(name):
+    """"Studio Fix Concealer korektors" -> ("Studio Fix Concealer", "korektors"): shops here put the kind of product, in Latvian, last."""
+    m = re.match(r"^(.*?[A-Z0-9)\]+!%’].*?)\s+([a-zāčēģīķļņšūž][^A-Z0-9]*)$", name)
+    return (m.group(1).strip(" ,-"), m.group(2).strip(" ,-")) if m and len(m.group(1)) > 2 else (name, "")
+
+
+def product_of(html):
+    """schema.org Product of the page -> (product dict, section path)."""
+    blocks = ld_blocks(html)
+    for m in re.finditer(r'\{"type":"application/ld\+json","children":("(?:[^"\\]|\\.)*")\}', html):   # Euroaptieka hands it to the browser as text
+        try:
+            d = json.loads(json.loads(m.group(1)))
+        except ValueError:
+            continue
+        blocks += d if isinstance(d, list) else [d]
+    p = next((d for d in blocks if d.get("@type") == "Product" or isinstance(d.get("@type"), list) and "Product" in d["@type"]), None)
+    names = []
+    for d in blocks:
+        if d.get("@type") == "BreadcrumbList" and not names:
+            for x in d.get("itemListElement") or []:
+                it = x.get("item")
+                names.append(tidy(x.get("name") or (it.get("name") if isinstance(it, dict) else "")))
+    names = [n for n in names if n and fold(n) not in ("sakumlapa", "sakums", "home", "e aptieka", "e   aptieka", "produktiem", "e-veikals", "nachalo", "galvena")]
+    if p and names and plain(names[-1]) == plain(p.get("name")):
+        names = names[:-1]
+    return p, names
+
+
+def offer_of(p):
+    off = p.get("offers") or {}
     off = off[0] if isinstance(off, list) and off else off
+    off = off if isinstance(off, dict) else {}
     try:
-        price = float(off.get("price") or 0)
+        price = float(off.get("price") or off.get("lowPrice") or 0)
     except (TypeError, ValueError):
         price = 0
-    if not found or not price or not code:
+    return off, price
+
+
+def shop_page(html, url, shop):
+    """A product page of a shop that describes its product with schema.org -> rows ([] = not for us, None = unreadable)."""
+    p, crumbs = product_of(html)
+    path = url.replace(BSHOPS[shop]["base"], "")
+    if not p:
+        r = R.parse_page(html, url, "clothing") if shop == "tradehouse" else None
+        if not r:
+            return None
+        p = dict(name=r["name"], brand=dict(name=r.get("brand") or ""), image=r.get("image") or "", offers=dict(price=r["price"], priceCurrency=r.get("currency") or "EUR", availability="InStock" if r.get("in_stock") is not False else "OutOfStock"))
+        crumbs = [c.strip() for c in (r.get("crumbs") or "").split(">") if c.strip()]
+    off, price = offer_of(p)
+    name = tidy(p.get("name"))
+    if not price or str(off.get("priceCurrency") or "EUR") != "EUR" or WORN.search(fold(name)):
         return []
-    brand = ld.get("brand")
-    brand = brand.get("name") if isinstance(brand, dict) else brand
-    name = tidy(ld.get("name"))
-    crumbs = crumbs_of(html) or [x.replace("-", " ") for x in re.sub(r"^https?://[^/]+/lv/", "", url).split("/")[:-3]]
-    crumbs = [c for c in crumbs if plain(c) != plain(name)]
-    if WORN.search(fold(name)):
-        return []
+    brand = p.get("brand")
+    brand = tidy(brand.get("name") if isinstance(brand, dict) else brand)
+    img = p.get("image")
+    img = img[0] if isinstance(img, list) and img else img
+    img = img.get("url") if isinstance(img, dict) else img
+    img = img if isinstance(img, str) else ""
+    code = next((c for c in (ean(p.get(k)) for k in ("gtin13", "gtin", "gtin14", "gtin12", "gtin8")) if c), None)
+    extra = {}
+    if shop == "euroaptieka":      # "price":190 is 1,90; believed only when the page also shows it so
+        euros, cents = divmod(int(round(price)), 100)
+        if price != int(price) or not re.search(rf"(?<!\d){euros}[.,]{cents:02d}(?!\d)", html):
+            return []
+        price = euros + cents / 100
+    if shop == "tradehouse":
+        m = re.search(r"_(\d{13})\.(?:png|jpe?g|webp)", img, re.I)
+        code = ean(m.group(1)) if m else None
+        crumbs = [tidy(x) for x in re.findall(r'<a[^>]+href="/products/categories/[^"]*"[^>]*>\s*([^<]{3,60}?)\s*</a>', html)][-4:] or crumbs
+        q0 = re.search(r"Tilpums,\s*(ml|g)\s*<[^>]*>(?:\s*<[^>]*>)*\s*(\d+(?:[.,]\d+)?)\s*<", html)
+        extra["q"] = show_amount(amount(f"{q0.group(2)} {q0.group(1)}")) if q0 else ""
     kd = kind(crumbs, name)
     if not kd:
         return []
-    img = ld.get("image")
-    img = img[0] if isinstance(img, list) and img else img
-    path = re.sub(r"^https?://[^/]+", "", url)
-    bare = AMOUNT.sub("", strip_brand(name, brand or "")).strip(" ,")
-    return [dict(e=found[0], b=tidy(brand), n=bare[:90], t="", v="", q=show_amount(amount(name)), k=kd, g=path, u=path, p=round(price, 2), i=img if isinstance(img, str) else "",
-                 s=0 if "out" in str(off.get("availability") or "").lower() else 1, d=TODAY)]
+    short, typ = split_type(AMOUNT.sub("", strip_brand(name, brand)).strip(" ,-"))
+    stock = "out" not in str(off.get("availability") or "").lower()
+    base = dict(b=brand, n=short[:90], t=typ[:90], v="", q=show_amount(amount(name) or amount(p.get("size"))) or extra.get("q", ""), k=kd, g=path, u=path, p=round(price, 2), i=img, s=1 if stock else 0, d=TODAY)
+    if shop == "stockmann":
+        return stockmann_rows(html, base, code, off, img)
+    return [dict(e=code, **base)] if code else []
+
+
+def stockmann_rows(html, base, code, off, img):
+    """The page's own barcode is "manufacturerSKU"; each shade's picture is named after that shade's barcode."""
+    m = re.search(r'manufacturerSKU"[^>]*>.{0,200}?<td[^>]*>\s*(\d{8,14})\s*<', html, re.S)
+    code = code or (ean(m.group(1)) if m else None)
+    top = html[html.find('class="prices"'):][:2500] if 'class="prices"' in html else ""
+    if "Pastāvīgā Klienta cena" in unescape(top):     # the lower price is only for holders of the shop's card
+        spec = off.get("priceSpecification") or {}
+        spec = spec[0] if isinstance(spec, list) and spec else spec
+        full = float((spec or {}).get("price") or 0)
+        if full <= base["p"]:
+            return []
+        base.update(cp=base["p"], cc="*klienta karti", p=round(full, 2))
+    if re.search(r"sākot no", unescape(top)):         # shades at different prices: the page does not say which is which
+        return []
+    rows = {}
+    for x in re.finditer(r'data-attr-value="([^"]+)"[^>]*class="[^"]*color-value([^"]*)"[^>]*style="background-image:\s*url\(([^)]+)\)', html):
+        f = re.search(r"/(\d{12,13})\.(?:jpg|png|webp)", x.group(3))
+        e = ean(f.group(1)) if f else None
+        if e and e not in rows:
+            rows[e] = dict(e=e, **dict(base, v=shade_of(x.group(1)).title() if x.group(1).isupper() else shade_of(x.group(1)), i=x.group(3).strip("'\" "), s=0 if "unselectable" in x.group(2) else base["s"]))
+    if code and code not in rows and not rows:
+        rows[code] = dict(e=code, **base)
+    if not rows:
+        f = re.search(r"/(\d{12,13})\.(?:jpg|png|webp)", img)
+        if f and ean(f.group(1)):
+            rows[ean(f.group(1))] = dict(e=ean(f.group(1)), **base)
+    return list(rows.values())
 
 
 # ----------------------------------------------------------------------------- reading
@@ -568,113 +498,6 @@ class Book:
     def rows(self):
         cut = (date.today() - timedelta(days=KEEP_DAYS)).isoformat()
         return [r for p in self.pages.values() for r in p.values() if (r.get("d") or "") >= cut]
-
-
-def read_notino(P, book, st, other, brands):
-    base, no = BSHOPS["notino"]["base"], st.setdefault("no", {})
-    lists = []
-    for name in ("makeup", "plet", "parfemy", "vlasy", "telo"):
-        raw = P.get(f"{base}/export/sitemap/sitemap_detail_{name}_lv.xml")
-        urls = [unescape(u).replace(base, "") for u in re.findall(r"<loc>\s*([^<\s]+)", raw)] if isinstance(raw, str) else []
-        R.log("notino", f"sitemap {name}: {len(urls)}")
-        lists.append(urls)
-    seen = {g: max(r["d"] for r in p.values()) for g, p in book.pages.items() if p}
-    popular = lambda u: bool(set(re.split(r"[/-]", u.strip("/").split("/")[0])) & brands)
-    fresh = []
-    for want in (True, False):  # known brands first; the types take turns so that every shelf grows
-        left = [[u for u in urls if u not in seen and u not in no and popular(u) is want] for urls in lists]
-        while any(left):
-            for q, n in zip(left, (5, 3, 3, 1, 1)):
-                fresh += q[:n]
-                del q[:n]
-    live = {u for urls in lists for u in urls}
-    hot = sorted((g for g, p in book.pages.items() if p and seen[g] < TODAY and any(e in other for e in p)), key=lambda g: seen[g])
-    cold = sorted((g for g in seen if seen[g] < TODAY and g not in set(hot)), key=lambda g: seen[g])
-    R.log("notino", f"to check again: {len(hot)} compared, {len(cold)} other; not read yet: {len(fresh)}")
-    stop_hot = time.time() + R.SHOP_BUDGET * .5
-    cut = (date.today() - timedelta(days=KEEP_DAYS - 4)).isoformat()
-    urgent = [g for g in cold if seen[g] <= cut]
-    for part, end in ((hot, stop_hot), (urgent, time.time() + R.SHOP_BUDGET * .8), (fresh, None), (hot, None), (cold, None)):
-        for g in part:
-            if P.blocks >= 2 or P.out_of_time() or (end and time.time() > end):
-                break
-            if seen.get(g) == TODAY:
-                continue
-            html = P.get(base + g)
-            if isinstance(html, dict):
-                book.pages.pop(g, None)
-                book.stats["gone"] += 1
-                no[g] = TODAY
-                continue
-            rows = notino_page(html, base + g) if isinstance(html, str) else None
-            if rows is None:
-                book.stats["failed"] += 1
-                if book.stats["failed"] <= 3 and isinstance(html, str):
-                    R.log("notino", f"no product data on {g}: {len(html)} characters")
-                continue
-            seen[g] = TODAY
-            book.put(g, rows)
-            if not rows:
-                no[g] = TODAY
-            elif rows[0]["g"] != g:  # the page now calls itself something else
-                book.pages.pop(g, None)
-                book.put(rows[0]["g"], rows)
-                no[g] = TODAY
-    st["known"], st["listed"] = len(seen), len(live)
-
-
-def read_makeup(P, book, st, other, brands):
-    base, no = BSHOPS["makeup"]["base"], st.setdefault("no", {})
-    first = P.get(base + "/categorys/2419/")
-    cats = makeup_menu(first) if isinstance(first, str) else []
-    R.log("makeup", f"categories: {len(cats)}")
-    listed, stop = {}, time.time() + R.SHOP_BUDGET * .45
-    queue = [(c, 0) for c in cats]
-    while queue and P.blocks < 2 and not P.out_of_time() and time.time() < stop:
-        c, off = queue.pop(0)  # the first page of every category, then the second of every category ...: popular items first
-        html = P.get(f"{base}/categorys/{c}/" + (f"offset-{off}/" if off else ""))
-        items, total = makeup_list(html) if isinstance(html, str) else ([], 0)
-        book.stats["lists"] += 1
-        new = [x for x in items if x["id"] not in listed]
-        for x in new:
-            listed[x["id"]] = x
-        if items and new and off + 36 < total:
-            queue.append((c, off + 36))
-    R.log("makeup", f"category pages: {book.stats['lists']}, items in stock: {len(listed)}, pages left for next time: {len(queue)}")
-    again = []
-    for pid, x in listed.items():
-        g = f"/product/{pid}/"
-        for r in book.pages.get(g, {}).values():
-            q = amount(r["q"])
-            if abs(x["a"][0] / q[0] - 1) < .03 if x["a"] and q else r.get("nv") == 1:   # the list shows the same size as last time
-                r["p"], r["d"], r["s"] = x["p"], TODAY, 1
-                book.stats["checked"] += 1
-            elif r["d"] < TODAY:
-                again.append((r["e"] not in other, r["d"], g))
-    again += [(r["e"] not in other, r["d"], g) for g, p in book.pages.items() for r in p.values() if g.split("/")[2] not in listed and r["d"] < TODAY]
-    known = lambda b: bool(set(plain(b).split()) & brands)
-    fresh = [f"/product/{i}/" for i, x in listed.items() if f"/product/{i}/" not in book.pages and f"/product/{i}/" not in no]
-    fresh.sort(key=lambda g: not known(listed[g.split("/")[2]]["b"]))
-    R.log("makeup", f"to open: {len(again)} again, {len(fresh)} new")
-    half = time.time() + (P.deadline - time.time()) * .4
-    for part, end in (([g for _, _, g in sorted(again)], half), (fresh, None)):
-        for g in part:
-            if P.blocks >= 2 or P.out_of_time() or (end and time.time() > end):
-                break
-            html = P.get(base + g)
-            if isinstance(html, dict):
-                book.pages.pop(g, None)
-                book.stats["gone"] += 1
-                continue
-            rows = makeup_page(html, base + g) if isinstance(html, str) else None
-            if rows is None:
-                book.stats["failed"] += 1
-                if book.stats["failed"] <= 3 and isinstance(html, str):
-                    R.log("makeup", f"no product data on {g}: {len(html)} characters")
-                continue
-            book.put(g, rows)
-            if not rows:
-                no[g] = TODAY
 
 
 def read_douglas(P, book, st, other, brands):
@@ -734,43 +557,89 @@ def read_douglas(P, book, st, other, brands):
         keep(r)
 
 
-def read_drogas(P, book, st, other, brands):
-    base, no = BSHOPS["drogas"]["base"], st.setdefault("no", {})
-    maps, urls, seen_maps = ["https://www.drogas.lv/lv/sitemap.xml"], [], set()
-    while maps and len(seen_maps) < 40:
-        m = maps.pop(0)
-        if m in seen_maps:
-            continue
-        seen_maps.add(m)
-        raw = P.get(m)
-        locs = [unescape(x) for x in re.findall(r"<loc>\s*([^<\s]+)", raw)] if isinstance(raw, str) else []
-        maps += [x for x in locs if ".xml" in x and "/ru/" not in x]
-        urls += [x.replace(base, "") for x in locs if re.search(r"/lv/.+/p/BP_\d+$", x)]
-    urls = [u for u in dict.fromkeys(urls) if not re.search(r"zobu|mutes|higien|bern|majai|partika|veselib|tehnika|dzivniek", u)]
+WORDS = re.compile(r"krem|serum|sampun|shampoo|balzam|balm|mask|losjon|lotion|gel|zelej|micel|tonik|tonis|tonal|puder|powder|tusa|lup|lip|skropst|uzac|brow|ella|oil|pien|ziep|dus|vann|dezodor|smarz|parf|tualetes|"
+                   r"spf|saules|sun|kondicion|matu|mati|hair|sejas|face|acu|acim|eye|nagu|nail|ota|korektor|sarkt|sartum|bronz|sprej|mist|skrub|piling|peel|cream|cleans|attir|mazgas|esenc|essence|ampul")
+
+
+def read_pages(shop, P, book, st, other, brands, urls=None, whole=False):
+    """Product pages in turn: compared ones again first, then new ones (known brands first), then the rest."""
+    base, cfg, no = BSHOPS[shop]["base"], BSHOPS[shop], st.setdefault("no", {})
+    if urls is None:
+        maps, urls, done = list(cfg["maps"]), [], set()
+        while maps and len(done) < 80 and P.blocks < 2:
+            m = maps.pop(0)
+            m = m if m.startswith("http") else base + m
+            if m in done:
+                continue
+            done.add(m)
+            raw = P.get(m)
+            locs = [unescape(x) for x in re.findall(r"<loc>\s*([^<\s]+)", raw)] if isinstance(raw, str) else []
+            maps += [x for x in locs if ".xml" in x and re.search(cfg.get("sub", "."), x)]
+            urls += [x.replace(base, "") for x in locs if ".xml" not in x and re.match(cfg["product"], x.replace(base, ""))]
+        urls = [u for u in dict.fromkeys(urls) if WORDS.search(u) or set(re.split(r"[/_-]", u)) & brands]
     seen = {g: max(r["d"] for r in p.values()) for g, p in book.pages.items() if p}
-    R.log("drogas", f"product addresses: {len(urls)}, read before: {len(seen)}")
+    if whole:   # the shop's own list was read to the end: what is not in it is gone
+        live = set(urls)
+        for g in [g for g in seen if g not in live]:
+            book.stats["gone"] += 1
+            del book.pages[g], seen[g]
+    popular = lambda u: len(set(re.split(r"[/_-]", u)) & brands)
+    fresh = sorted((u for u in urls if u not in seen and u not in no), key=lambda u: -min(2, popular(u)))
     hot = sorted((g for g, p in book.pages.items() if p and seen[g] < TODAY and any(e in other for e in p)), key=lambda g: seen[g])
-    fresh = sorted((u for u in urls if u not in seen and u not in no), key=lambda u: not re.search(r"kosmetik|sejas|smarz|parf|matu|kermen", u))
-    cold = sorted((g for g in seen if seen[g] < TODAY and g not in set(hot)), key=lambda g: seen[g])
-    for g in hot + fresh + cold:
-        if P.blocks >= 2 or P.out_of_time():
+    hs = set(hot)
+    cold = sorted((g for g in seen if seen[g] < TODAY and g not in hs), key=lambda g: seen[g])
+    cut = (date.today() - timedelta(days=KEEP_DAYS - 4)).isoformat()
+    R.log(shop, f"addresses: {len(urls)}; to check again: {len(hot)} compared, {len(cold)} other; not read yet: {len(fresh)}")
+    left = P.deadline - time.time()
+    for part, end in ((hot, time.time() + left * .5), ([g for g in cold if seen[g] <= cut], time.time() + left * .75), (fresh, None), (hot, None), (cold, None)):
+        for g in part:
+            if P.blocks >= 2 or P.out_of_time() or (end and time.time() > end):
+                break
+            if seen.get(g) == TODAY:
+                continue
+            html = P.get(base + g)
+            if isinstance(html, dict):
+                book.pages.pop(g, None)
+                book.stats["gone"] += 1
+                no[g] = TODAY
+                continue
+            rows = shop_page(html, base + g, shop) if isinstance(html, str) and html else None
+            if rows is None:
+                book.stats["failed"] += 1
+                if book.stats["failed"] <= 3 and isinstance(html, str):
+                    R.log(shop, f"no product data on {g}: {len(html)} characters")
+                if book.stats["failed"] > 200 and not book.stats["checked"]:
+                    R.log(shop, "nothing readable, stopping")
+                    return
+                continue
+            seen[g] = TODAY
+            book.put(g, rows)
+            if not rows:
+                no[g] = TODAY
+                book.stats["skipped"] += 1
+
+
+def read_stockmann(P, book, st, other, brands):
+    base, urls, n, total, whole = BSHOPS["stockmann"]["base"], {}, 0, 1, False
+    while n < min(total, 12000) and P.blocks < 2 and not P.out_of_time():
+        html = P.get(f"{base}/lv-lv/kosmetika?start={n}&sz=48")
+        if not isinstance(html, str):
             break
-        html = P.get(base + g)
-        if isinstance(html, dict):
-            book.pages.pop(g, None)
-            continue
-        rows = drogas_page(html, base + g) if isinstance(html, str) else None
-        if rows is None:
-            book.stats["failed"] += 1
-            if book.stats["failed"] <= 3 and isinstance(html, str):
-                R.log("drogas", f"no product data on {g}: {len(html)} characters")
-            continue
-        book.put(g, rows)
-        if not rows:
-            no[g] = TODAY
+        got = [u for u in re.findall(r'href="(?:https://www\.stockmann\.lv)?(/lv-lv/[^"?#]+/\d+\.html)', html) if u not in urls]
+        m = re.search(r"(\d[\d\s\xa0.,]*)\s*Rezultāti", unescape(html))
+        total = int(re.sub(r"\D", "", m.group(1))) if m else total
+        book.stats["lists"] += 1
+        for u in got:
+            urls[u] = 1
+        n += 48
+        if not got:
+            break
+        whole = n >= total
+    R.log("stockmann", f"in the beauty list: {len(urls)} of {total}")
+    read_pages("stockmann", P, book, st, other, brands, list(urls), whole and len(urls) > total * .9)
 
 
-READ = {"notino": read_notino, "makeup": read_makeup, "douglas": read_douglas, "drogas": read_drogas}
+READ = {"douglas": read_douglas, "stockmann": read_stockmann}
 
 
 def read(shop, out):
@@ -785,7 +654,7 @@ def read(shop, out):
                 brands |= {w for w in brand_key(r["b"]).split() if len(w) > 2}
     P, book = R.Polite(shop, BSHOPS[shop]), Book(shop)
     if P.ok:
-        READ[shop](P, book, st, other, brands)
+        READ[shop](P, book, st, other, brands) if shop in READ else read_pages(shop, P, book, st, other, brands)
     rows = book.rows()
     stats = dict(book.stats, pages=P.count, rows=len(rows), blocked=P.blocks >= 2, ok=P.ok, day=TODAY)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
@@ -796,7 +665,7 @@ def read(shop, out):
 
 # ----------------------------------------------------------------------------- one item, many shops
 def agree(offers):
-    """Offers with one barcode -> those that really agree on brand and size (the larger camp wins, Notino breaks a tie; a price four times higher is a pack or a mistake)."""
+    """Offers with one barcode -> those that really agree on brand and size (the larger camp wins, the shop named first breaks a tie; a price four times higher is a pack or a mistake)."""
     if len(offers) < 2:
         return offers
     camps = []
@@ -814,7 +683,7 @@ def items(day=TODAY):
     """{barcode: [one offer per shop, in stock, cheapest first]}, {barcode: the row that names it} and the count of offers left out."""
     cut = (date.fromisoformat(day) - timedelta(days=KEEP_DAYS)).isoformat()
     by, meta, odd = defaultdict(dict), {}, 0
-    for shop in ("notino", "douglas", "makeup", "drogas"):
+    for shop in BSHOPS:
         for r in load_rows(shop):
             meta.setdefault(r["e"], dict(r, shop=shop))   # also when that shop has sold out: the shades stay together
             if not r.get("s") or r["d"] < cut:
@@ -851,7 +720,7 @@ def families(its, meta):
     for key, vs in sorted(fam.items()):
         lead = max(vs, key=lambda v: (len(v[2]), v[0]))[1]
         brand = brand_show([o["b"] for _, _, of in vs for o in of if o["b"]] or [""])
-        named = lead if lead["shop"] in ("notino", "douglas") else next((o for _, _, of in vs for o in of if o["shop"] != "drogas"), lead)
+        named = lead
         name = named["n"]
         if name.isupper() and len(name) > 6:
             name = name.capitalize()
@@ -975,6 +844,8 @@ def apply(folder):
     for path in sorted(glob.glob(os.path.join(folder, "**", "*.bjson"), recursive=True)):
         d = json.load(open(path, encoding="utf-8"))
         shop = d["shop"]
+        if shop not in BSHOPS:
+            continue
         old = len(load_rows(shop))
         if not d["rows"] or len(d["rows"]) < old * .5 and d["stats"].get("blocked"):
             print(f"{shop}: {len(d['rows'])} rows after a refused run, keeping the {old} saved ones")

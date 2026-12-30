@@ -140,5 +140,13 @@ def lipstick():
     T += [sl(3.5, 4.5, .022, [[0, 0], [.6, 1], [1, .2]], rate=.8), sl(9.0, 9.92, .022, [[0, .2], [.5, 1], [1, .4]], rate=.8), hit(9.86, "sfx/metalClick", .030, rate=.8, lp=3200)]
     T += [["grain", 10.72, 12.48, Q + "paper-stroke.ogg", {"r": .024, "size": .16, "hp": 250, "lp": 5200, "rate": .8, "in": .05, "out": .12, "v": [[0, .3], [.2, .8], [.55, 1], [.9, .7], [1, .2]]}], hit(10.70, "sfx/dropLeather", .030, lp=1400)]
     return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 3.0, "tracks": T}
+def perfume():
+    # a real spray bottle, near; inside: the same press slowed down, liquid drawn up a tube, glass touching glass once
+    T = [["room", 0, 13.8, {"g": .010, "in": .4, "out": .5}]]
+    for a, g in ((.76, .15), (9.36, .12), (12.06, .15)): T.append(hit(a, "spray", g, lp=9000))
+    T += [hit(2.12, "sfx/glass_002", .020, rate=.8, lp=4000), ["grain", 2.15, 3.3, Q + "cloth-slide.ogg", {"r": .010, "lp": 1400, "in": .1, "out": .4, "v": [[0, .3], [.3, 1], [1, .1]]}]]
+    T += [["grain", 4.4, 6.35, Q + "spray.ogg", {"r": .012, "size": .22, "rate": .55, "lp": 2600, "hp": 150, "in": .3, "out": .15, "v": [[0, .2], [.6, 1], [1, .5]]}], ride(lambda t: keys(t, (4.3, 0.), (6.3, 1.)), 4.3, 6.3, "zip-slow", .008, rate=.5, lp=1800)]
+    T += [hit(6.95, "sip", .030, rate=.62, lp=2200), hit(7.62, "sip", .024, rate=.55, lp=1900), ride(lambda t: keys(t, (6.7, 1.), (8.9, 0.)), 6.7, 8.9, "zip-slow", .007, rate=.46, lp=1500), hit(10.62, "sfx/glass_002", .024, rate=.82, lp=4000)]
+    return {"dur": 13.8, "tail": .3, "drive": 1., "abs": True, "gain": 1.55, "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")

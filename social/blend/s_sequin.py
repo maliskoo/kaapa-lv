@@ -25,7 +25,7 @@ def scene():
     # cloth and the thread through every hole
     cl_ = mat("cloth", (.030, .006, .010), .9, 0, Sheen_Weight=.3); gx, gy = np.meshgrid(np.linspace(-100, 100, 300), np.linspace(-165, 165, 460)); I = np.arange(gx.size).reshape(gx.shape); fast(np.stack([gx, gy, drape(gx, gy) - .55], -1).reshape(-1, 3), np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 4), "cloth", cl_)
     th = mat("thread", (.62, .10, .14), .55, 0, Sheen_Weight=.5); from s_velcro import tubes; t = np.linspace(0, 1, 9); arc = np.stack([0 * t, -.12 + 1.55 * t, .62 * np.sin(np.pi * np.clip(t * 1.02, 0, 1)) ** .7 - .5 * (1 - np.sin(np.pi * t))], 1); T = np.stack([x, y, S["z"]], 1)[:, None] + arc[None]; tubes(T, .115, "thr", th, 7)
-    st = mat("ball", (.80, .81, .83), .045, 1.); c = lathe([(0, -BR)] + [((BR - (.22 if abs(q_) < .012 else 0)) * math.cos(q_), (BR - (.22 if abs(q_) < .012 else 0)) * math.sin(q_)) for q_ in [*np.linspace(-1.5, -.04, 60), -.016, -.011, 0, .011, .016, *np.linspace(.04, 1.5, 60)]] + [(0, BR)], 180); S["ball"] = obj("ball", c, st, 30)
+    st = mat("ball", (.80, .81, .83), .045, 1.); c = lathe([(0, -BR)] + [(BR * math.cos(q_), BR * math.sin(q_)) for q_ in np.linspace(-1.54, 1.54, 140)] + [(0, BR)], 200); S["ball"] = obj("ball", c, st, 180)
     area((-90, 60, 170), (0, 0, 0), 60, 330000, (1, .95, .9)); area((110, -70, 120), (0, 0, 0), 44, 170000, (.92, .96, 1)); area((0, 190, 60), (0, 0, 0), 70, 150000, (1, .9, .8)); [area((4, y_, 232), (4, y_, 0), 140, 1.7 * math.pi * 140 * h_, (1, .95, .86), h_) for y_, h_ in ((-62, 44), (6, 56), (78, 52))]; S["cam"] = Cam(30)
 def ball_y(t):
     if t < CUTS[1]: return keys(t, (-.7, -150.), (5.2, 150.)) if t < 0 else -128. + 256. * (t / CUTS[1]) ** 1.0
