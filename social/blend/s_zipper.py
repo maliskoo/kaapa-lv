@@ -74,7 +74,7 @@ def scene():
     tube([(0, 2.3, 1.55), (0, 2.2, 2.25), (0, 1.4, 2.7), (0, -.2, 2.75), (0, -1.5, 2.6), (0, -2.0, 2.1), (0, -2.05, 1.55)], .30, "bail", m=steel, res=6).parent = T
     H = S0["hinge"] = link(D.objects.new("hinge", None)); H.parent = T; H.location = (0, 1.6, 2.35); tabm = grime(mat("tab", (.86, .60, .27), .20, 1.0), 13, .02)
     tab = obj("tab", prism(rrect(3.5, 11.5, 1.15, 14), -.28, .28, "tab", .13, 4)); hole = obj("hole", prism(rrect(1.7, 1.9, .55, 10), -1, 1, "hole")); hole.location = (0, 4.55, 0); bpy.context.view_layer.update(); mods(tab, ("BOOLEAN", {"object": hole, "operation": "DIFFERENCE", "solver": "EXACT"})); D.objects.remove(hole)
-    tab.data.transform(Matrix.Translation((0, -4.55, 0))); L = 7.6; planar_uv(tab, lambda c: (1 - (-c.y - 1.75) / L, .5 - c.x / (L / 3.94)) if abs(c.z) > .2 else (-5, -5))
+    tab.data.transform(Matrix.Translation((0, -4.55, 0))); L = 7.6; planar_uv(tab, lambda c: (1 - (-c.y - 1.75) / L, .5 - c.x / (L / 3.94) * (1 if c.z > 0 else -1)) if abs(c.z) > .2 else (-5, -5))
     tab.data.materials.clear(); tab.data.materials.append(engrave(tabm, depth=1., dist=.10, dark=.30)); shade(tab, 40); tab.parent = H
     S0["cam"] = Cam(30); area((-6, -4, 44), (0, 2, 0), 26, 5200, (1, .97, .93)); area((-16, 14, 26), (0, 0, 0), 14, 9000, (1, .95, .88)); area((20, -6, 18), (0, 0, 0), 9, 3600, (.86, .92, 1)); area((0, 30, 9), (0, 4, 0), 10, 4200, (1, .97, .94))
 def pose(S, lift=0., tabang=-2.4, hy=1.6, tilt=0., section=0):
