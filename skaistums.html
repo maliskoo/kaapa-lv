@@ -18,11 +18,11 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px}
 .bar img{height:30px;width:auto;display:block;filter:brightness(0)}
 .bar nav{display:flex;gap:20px;font-weight:600;font-size:15px}.bar nav a{text-decoration:none;padding:8px 0}.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 56px;align-items:end;padding-top:34px}
-.say{padding-bottom:52px}
-.secsw{display:inline-flex;background:rgba(32,19,24,.1);border-radius:999px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(32px,4.5vw,64px);align-items:end}
+.say{padding-bottom:52px;container-type:inline-size}
+.secsw{display:flex;width:max-content;margin-top:30px;background:rgba(32,19,24,.1);border-radius:999px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .secsw a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px}.secsw a[aria-current]{background:var(--ink);color:#fff}
-h1{font:800 clamp(34px,4.7vw,58px)/1.04 Unbounded,sans-serif;letter-spacing:-.035em;margin:20px 0 0;max-width:11ch}
+h1{font:800 clamp(34px,12.6cqi,62px)/1.04 Unbounded,sans-serif;letter-spacing:-.035em;margin:26px 0 0;max-width:11ch}
 .say>p{font-size:18px;margin:14px 0 24px;max-width:38ch}
 .find{position:relative;max-width:470px}
 .find input{width:100%;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:14px 18px;font-size:18px;outline:0}.find input:focus{box-shadow:0 0 0 4px var(--pink2)}
@@ -31,13 +31,32 @@ h1{font:800 clamp(34px,4.7vw,58px)/1.04 Unbounded,sans-serif;letter-spacing:-.03
 .sug button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:6px 8px;border-radius:8px;cursor:pointer}.sug button:hover,.sug button[aria-selected=true]{background:var(--soft)}
 .sug img{width:44px;height:44px;object-fit:contain;mix-blend-mode:multiply}.sug b{font-weight:600;display:block;line-height:1.3}.sug small{color:var(--mute);font-size:13.5px}.sug em{font-style:normal;font-weight:700}.sug p{margin:0;padding:10px 12px;color:var(--mute)}
 /* the palette: every pan is a shade someone here sells */
-.pal{margin-bottom:-74px;position:relative;z-index:1}
-.tray{display:grid;grid-template-columns:repeat(var(--c),var(--s));gap:var(--g);background:var(--ink);border-radius:26px;padding:16px;--c:12;--s:39px;--g:7px;box-shadow:0 2px 0 rgba(255,255,255,.14) inset,0 26px 44px -18px rgba(90,20,45,.55)}
-.tray button{width:var(--s);height:var(--s);border:0;border-radius:50%;padding:0;cursor:pointer;background:var(--h);box-shadow:inset 0 2px 3px rgba(0,0,0,.34),inset 0 -2px 2px rgba(255,255,255,.26),0 1px 0 rgba(255,255,255,.1);transition:transform .16s}
-.tray button:hover,.tray button:focus-visible,.tray button[aria-pressed=true]{transform:scale(1.2);outline:3px solid #fff;outline-offset:0;border-radius:50%;position:relative;z-index:1}
-.cap{display:flex;gap:10px;align-items:center;min-height:52px;padding:0 6px;font-size:15px;line-height:1.3}.cap i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--h);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}.cap label{margin-left:auto;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;position:relative;white-space:nowrap}.cap input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.pal{margin-bottom:-96px;position:relative;z-index:1}
+.case{--c:12;--s:clamp(29px,3.05vw,39px);--g:calc(var(--s)*.19);--p:calc(var(--s)*.42);--lid:86px;position:relative;width:max-content;padding-top:var(--lid);perspective:3400px;perspective-origin:50% 40%}
+.lid{position:absolute;left:0;right:0;top:var(--lid);height:var(--h,400px);transform-origin:50% 0;transform-style:preserve-3d;transform:rotateX(102.5deg);pointer-events:none;z-index:2}
+.lid>*{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;overflow:hidden}
+.lid .out{background:#1d1117 linear-gradient(118deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 34%,rgba(255,255,255,0) 52%,rgba(255,255,255,.07) 74%,rgba(255,255,255,0));box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 3px 5px rgba(255,255,255,.16),inset 0 -4px 7px rgba(0,0,0,.6);display:grid;place-items:center}
+.lid .out img{width:42%;height:auto;opacity:.20;filter:drop-shadow(0 -1px 0 #000)}
+.lid .mir{transform:rotateX(180deg);background:#1d1117;padding:10px}
+.lid .mir i{display:block;width:100%;height:100%;border-radius:18px;background:var(--rf) center/100% 100%,linear-gradient(#f4b6c5,#fbdbe3);filter:saturate(1.05)}
+.lid .mir::after{content:"";position:absolute;inset:10px;border-radius:18px;background:linear-gradient(104deg,transparent 16%,rgba(255,255,255,.62) 24%,rgba(255,255,255,.12) 33%,transparent 40%,rgba(255,255,255,.34) 58%,transparent 64%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.case.opening .lid{animation:lid 1.25s .15s cubic-bezier(.3,.05,.18,1) both}
+@keyframes lid{from{transform:rotateX(0)}to{transform:rotateX(102.5deg)}}
+.hinge{position:absolute;left:50%;top:calc(var(--lid) - 5px);width:34%;height:9px;margin-left:-17%;border-radius:5px;background:linear-gradient(#f3cdbf,#b9806f 55%,#7d4d43);z-index:3}
+.tray{position:relative;display:grid;grid-template-columns:repeat(var(--c),var(--s));gap:var(--g);border-radius:26px;padding:var(--p);background:var(--ink);box-shadow:0 30px 46px -20px rgba(90,20,45,.62),0 8px 14px -6px rgba(90,20,45,.35)}
+.tray canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:26px;pointer-events:none}
+.tray button{width:var(--s);height:var(--s);border:0;border-radius:50%;padding:0;cursor:pointer;background:var(--h);box-shadow:inset 0 2px 3px rgba(0,0,0,.34),inset 0 -2px 2px rgba(255,255,255,.26);position:relative}
+.gl .tray{background:none}.gl .tray button{background:none;box-shadow:none}
+.tray button:focus-visible,.tray button[aria-pressed=true]{outline:2.5px solid #fff;outline-offset:1px;border-radius:50%;z-index:1}
+/* the shade wiped on like a tester */
+.cap{position:relative;display:flex;gap:14px;align-items:center;min-height:74px;margin-top:10px;font-size:15px;line-height:1.3}
+.cap .wipe{position:relative;flex:1;min-height:62px;display:flex;flex-direction:column;justify-content:center;padding:8px 40px 8px 26px;color:var(--on,var(--ink))}
+.cap .wipe canvas{position:absolute;inset:0;width:100%;height:100%;animation:wipe .5s cubic-bezier(.25,.6,.3,1) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.cap .wipe b,.cap .wipe span{position:relative;display:block;max-width:44ch}.cap .wipe b{font-weight:700;font-size:16.5px}
+.cap label{flex:none;margin-left:auto;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;position:relative;white-space:nowrap;padding:10px 0}.cap input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 /* choosing */
-.kinds{padding:112px 0 0}
+.kinds{padding:134px 0 0}
 .gr{display:flex;flex-wrap:wrap;gap:4px 26px}.gr button{border:0;background:none;padding:6px 0;cursor:pointer;font:800 clamp(17px,2vw,24px)/1.2 Unbounded,sans-serif;letter-spacing:-.025em;color:var(--mute);border-bottom:4px solid transparent}.gr button[aria-pressed=true]{color:var(--ink);border-color:var(--pink2)}
 .ks{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:14px}.ks button{border:0;background:none;padding:7px 0;cursor:pointer;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}.ks button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}.ks small{font-weight:400}
 .head{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;padding:26px 0 14px;border-bottom:3px solid var(--ink)}
@@ -79,27 +98,28 @@ dialog::backdrop{background:rgba(32,19,24,.55)}
 .shops{columns:2;column-gap:60px;list-style:none;margin:16px 0 0;padding:0}.shops li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid}.shops span{color:var(--mute);font-size:14.5px}
 footer{background:var(--pink);padding:44px 0 34px}footer img{width:min(420px,70vw);height:auto;filter:brightness(0);display:block}footer div div{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-weight:600}footer small{display:block;margin-top:18px;max-width:70ch}
 @media(max-width:1080px){.tray{--c:9}.g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:979px){.hero{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:0}h1{max-width:none;font-size:clamp(33px,8.9cqi,58px)}.pal{margin:12px 0 -84px;justify-self:center}.kinds{padding-top:118px}.case{--s:39px}}
+@media(max-width:620px){.case{--c:9;--lid:52px;--g:6px;--p:14px;--s:calc((100vw - 2*max(4vw,16px) - 76px)/9)}.lid>*,.tray,.tray canvas{border-radius:21px}.pal{justify-self:stretch}.cap .wipe{padding:8px 26px 8px 18px}}
 @media(max-width:860px){
- .hero{grid-template-columns:minmax(0,1fr);padding-top:20px}.say{padding-bottom:0}h1{max-width:none}
- .pal{margin-bottom:-60px;margin-top:8px}.tray{--g:6px;--c:9;--s:calc((min(100vw,560px) - 2*max(4vw,16px) - 28px - 8*var(--g))/9);padding:14px;border-radius:22px;width:max-content}
- .bar nav a:not(:first-child),.secsw span{display:none}.kinds{padding-top:92px}
+ .secsw{margin-top:18px}.secsw a{padding:8px 14px}h1{margin-top:20px}
+ .bar nav a:not(:first-child),.secsw span{display:none}
  .g{grid-template-columns:repeat(2,minmax(0,1fr))}.c{padding:14px 12px 18px}.c .nm{font-size:16px}.c .p em{font-size:18px}.c .hue{width:40px;height:40px;right:10px;top:10px}
  .head .r{margin-left:0}.how .q{grid-template-columns:1fr}.shops{columns:1}
  .ks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}.ks button{flex:none}
  dialog{width:100vw;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:22px 22px 0 0}.d{grid-template-columns:1fr;overflow:auto;max-height:92dvh}.big{position:static;padding:16px 16px 6px}.big img{height:min(230px,30vh)}.i{max-height:none;overflow:visible;padding:14px 18px 30px}.nav{margin:0 -8px 2px 0}
 }
-@media(prefers-reduced-motion:reduce){.tray button{transition:none}}
+@media(prefers-reduced-motion:reduce){.case.opening .lid,.cap .wipe canvas{animation:none}}
 </style></head>
 <body data-nochips="1">
 <header class="top"><div class="wrap">
 <div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="about.html">Par kaapa</a><a href="#ka">Kā salīdzinām</a></nav></div>
-<div class="hero"><div class="say">
 <div class="secsw" role="navigation" aria-label="Sadaļa"><a href="./">Apģērbi<span> un apavi</span></a><a href="elektronika.html">Elektronika</a><a href="riepas.html">Riepas</a><a href="skaistums.html" aria-current="page">Skaistums</a></div>
+<div class="hero"><div class="say">
 <h1>Kur tavs tonis maksā mazāk?</h1>
 <p>Meklē kosmētiku pēc nosaukuma vai izvēlies krāsu paletē. Salīdzinām to pašu toni un to pašu tilpumu.</p>
 <div class="find"><input id="q" type="search" placeholder="Zīmols vai nosaukums" aria-label="Meklēt kosmētiku" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug"><div class="sug" id="sug" role="listbox" hidden></div></div>
 </div>
-<div class="pal" id="pal" hidden><div class="tray" id="tray" role="group" aria-label="Palete: toņi, ko pārdod Latvijā"></div><div class="cap" id="cap" aria-live="polite"></div></div>
+<div class="pal" id="pal" hidden><div class="case" id="case"><div class="lid" aria-hidden="true"><div class="out"><img src="logo-white.svg" alt="" width="123" height="31"></div><div class="mir"><i></i></div></div><div class="hinge" aria-hidden="true"></div><div class="tray" id="tray" role="group" aria-label="Palete: toņi, ko pārdod Latvijā"></div></div><div class="cap" id="cap" aria-live="polite"></div></div>
 </div></div></header>
 <main class="wrap">
 <div class="kinds" id="kinds"><div class="gr" id="gr" role="group" aria-label="Grupa"></div><div class="ks" id="ks" role="group" aria-label="Veids"></div></div>
@@ -150,13 +170,64 @@ function near(h){pick=h;const L=lab(h),ok=use&&USE[use][1],seen={};show=24;press
 function hues(){$("#flt").hidden=true;$("#uses").hidden=false;$("#uses").innerHTML=[["","Visi"],...Object.entries(USE).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<label class="chk"><input type="radio" name="use" value="${k}"${k===use?" checked":""}> ${l}</label>`).join("");
  $("#ttl").innerHTML=`<i style="--h:${pick}"></i>Tuvākie toņi`;$("#sum").textContent=rows.length?"Līdzīgākais ir pirmais.":"";
  $("#list").innerHTML=rows.slice(0,show).map(hueCard).join("")||'<div class="none"><b>Tik līdzīga toņa nav</b>Izvēlies citu krāsu vai atzīmē “Visi”.</div>';$("#load").hidden=rows.length<=show}
-const press=()=>document.querySelectorAll("#tray button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===pick));
-function cap(w){$("#cap").innerHTML=(w?`<i style="--h:${w[0]}"></i><span>${esc(w[5])}, ${esc(w[4])}, ${w[7]>1?"no ":""}${eur(w[6])}</span>`:"<span>Izvēlies krāsu, un parādīsim līdzīgākos toņus.</span>")+'<label>Cita krāsa<input type="color" id="own" value="#b4344d" aria-label="Izvēlēties citu krāsu"></label>'}
+const press=()=>{let on=null;document.querySelectorAll("#tray button").forEach(b=>{const k=b.dataset.h===pick;b.setAttribute("aria-pressed",k);if(k)on=b});if(GL.g){const c=on?cell(on):[-1,-1];if(c[0]!==GL.pick[0]||c[1]!==GL.pick[1])GL.pick=[...c,0];shine()}};
+/* a swipe of the shade itself, streaky at both ends, as on the back of a hand */
+function wipe(cv,h){const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;const x=cv.getContext("2d");x.scale(d,d);let s=0;for(const c of h)s=(s*31+c.charCodeAt(0))>>>0;
+ const R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296,q=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),col=(k,a)=>`rgba(${q.map(v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)))).join()},${a})`,N=Math.round(H*1.6),nz=n=>{const p=Array.from({length:n+2},()=>R()*2-1);return t=>{const u=t*n,i=u|0,f=u-i;return p[i]+(p[i+1]-p[i])*f*f*(3-2*f)}},a=nz(7),b=nz(9),c=nz(16),m=nz(26);
+ for(let i=0;i<N;i++){const t=i/N,e=Math.min(1,Math.min(t,1-t)*7),y=t*H,x0=9+15*(1-e)+9*a(t)+7*m(t)+R()*4,x1=W-16-44*(1-e)-20-26*b(t)-22*c(t)-R()*16;x.globalAlpha=.55+.45*e;x.fillStyle=col(.10*c(t)+.07*m(t)+(R()-.5)*.07,1);x.fillRect(x0,y,x1-x0,1.35);
+  if(R()<.6){x.globalAlpha=.55*R()*e;x.fillRect(x1,y,R()*34,1)}if(R()<.3){x.globalAlpha=.35;x.fillStyle=col(R()<.5?-.16:.24,1);const u=x0+R()*(x1-x0);x.fillRect(u,y,40+R()*W*.4*Math.min(1,(x1-u)/W*2),.8)}}
+ x.globalAlpha=1}
+function cap(w){const c=$("#cap");if(w&&c.dataset.t==w[3])return;c.dataset.t=w?w[3]:"";const on=w&&lab(w[0])[0]<63?"#fff":"var(--ink)";
+ c.innerHTML=(w?`<div class="wipe" style="--on:${on}"><canvas aria-hidden="true"></canvas><b>${esc(w[5]||w[4])}</b><span>${w[5]?esc(w[4])+", ":""}${w[7]>1?"no ":""}${eur(w[6])}</span></div>`:"<span>Izvēlies krāsu, un parādīsim līdzīgākos toņus.</span>")+'<label>Cita krāsa<input type="color" id="own" value="#b4344d" aria-label="Izvēlēties citu krāsu"></label>';
+ if(w)wipe(c.querySelector("canvas"),w[0])}
+/* the compact, drawn by the graphics card: lacquer, metal rims, pressed powder with a shimmer; the light follows the pointer */
+const GL={on:false,light:[.2,-.1],to:[.2,-.1],pick:[-1,-1,0],hov:[-1,-1,0],busy:0};
+const FS=`precision highp float;uniform vec2 R,N,L;uniform float D,S,G,P,Q;uniform sampler2D C;uniform vec3 K,V;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+vec2 id(vec2 p){return clamp(floor((p-P+G*.5)/(S+G)),vec2(0),N-1.);}
+float hgt(vec2 p){float d=box(p-R*.5,R*.5,Q),h=7.*sqrt(max(0.,1.-pow(1.-clamp(-d/9.,0.,1.),2.)));vec2 c=id(p),o=p-P-c*(S+G)-S*.5;float r=S*.5,l=length(o),k=h1(c+3.7);
+ if(l<r-1.){float e=smoothstep(r-1.6,r-4.8,l),u=l/r;h=h-4.2+1.6*e;
+  float t=k<.36?.55*cos(l*6.2832/(S*.105)):k<.62?.6*cos((o.x+o.y)*4.4/(S*.135)):k<.8?.9*(1.-u*u):.5*cos(atan(o.y,o.x)*12.)*u*(1.-u)*2.6;h+=t*e+.34*nz(p*1.7)+.2*nz(p*3.9);
+  if(c==K.xy){float g=exp(-dot(o-vec2(S*.05),o-vec2(S*.05))/(S*S*.052));h-=(3.4*g+.5*g*cos(o.x*.9+o.y*2.3))*K.z;}}
+ return h;}
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;float d=box(p-R*.5,R*.5,Q),A=smoothstep(.6,-.6,d);if(A<=0.){gl_FragColor=vec4(0);return;}
+ float e=.7,h=hgt(p);vec3 n=normalize(vec3(h-hgt(p+vec2(e,0)),h-hgt(p+vec2(0,e)),e));
+ vec3 l=normalize(vec3(L-p,R.x*.62)),v=vec3(0,0,1),f=normalize(l+v);vec2 c=id(p),o=p-P-c*(S+G)-S*.5;float r=S*.5,q=length(o),nl=max(dot(n,l),0.),nh=max(dot(n,f),0.);
+ float glow=exp(-dot(L-p,L-p)/(R.x*R.x*.16));vec3 a;
+ // lacquer
+ float sky=smoothstep(-.7,.9,n.y*1.6-n.x*.5),ao=smoothstep(0.,5.,q-r);a=vec3(.0135,.0062,.0092)*(.7+1.1*nl)*mix(.55,1.,ao)+vec3(1.,.93,.95)*(.020*glow+.16*pow(sky,5.)*(1.-n.z)+.95*pow(nh,150.)*(1.-smoothstep(.99,1.,n.z))+.05*pow(nh,26.));
+ // rose-gold rim, round in section
+ if(q<r+2.){float x=(q-r+.6)/1.9;vec3 m=normalize(vec3(o/max(q,.01)*x*1.15,1.));float k=pow(max(dot(m,f),0.),16.),w=smoothstep(-.8,.8,dot(m.xy,vec2(-.45,-.9)));vec3 t=vec3(.93,.64,.53)*(.10+.62*w+.55*k)+pow(max(dot(m,f),0.),70.)*.55;if(c==V.xy)t=mix(t,vec3(1.),.8*V.z);a=mix(a,t,smoothstep(r+1.5,r+.7,q));}
+ // pressed powder
+ if(q<r-1.2){vec3 t=texture2D(C,(c+.5)/N).rgb;t*=t;float k=h1(c+9.1),g=nz(p*2.3)*.6+nz(p*5.1)*.4;vec3 z=t*(.30+.86*nl)*(.93+.14*g);z+=(t*.35+.05)*pow(1.-max(n.z,0.),1.6)*.5;
+  float sh=smoothstep(r-1.2,r-S*.17,length(o+normalize(L-p)*S*.085));z*=mix(.42,1.,sh);
+  if(k>.50){vec2 m=floor(p*1.25);vec3 w=normalize(vec3(h1(m)-.5,h1(m+7.)-.5,.62));float y=pow(max(dot(w,f),0.),46.)*step(.50,h1(m+2.));z+=(t*.75+.28)*y*(k>.8?1.15:.55)+(t*.6+.1)*pow(nh,9.)*.20;}else z+=(t+.06)*pow(nh,14.)*.10;
+  if(c==V.xy)z*=1.+.20*V.z;a=mix(a,z,smoothstep(r-1.3,r-2.4,q));}
+ gl_FragColor=vec4(sqrt(clamp(a,0.,1.))*A,A);}`;
+function compact(list,cols){const cs=$("#case"),tr=$("#tray");let cv=tr.querySelector("canvas");cs.style.setProperty("--h",tr.offsetHeight+"px");
+ // the mirror in the lid shows the pans upside down and out of focus
+ const n=list.length/cols,m=document.createElement("canvas");m.width=cols;m.height=n+3;const x=m.getContext("2d");x.fillStyle="#f6bfcd";x.fillRect(0,0,cols,n+3);list.forEach((w,i)=>{x.fillStyle=w[0];x.globalAlpha=.8;x.fillRect(i%cols,(i/cols|0),1,1)});
+ const b=document.createElement("canvas");b.width=cols*16;b.height=(n+3)*16;const y=b.getContext("2d");y.imageSmoothingQuality="high";y.filter="blur(7px)";y.drawImage(m,-8,-8,b.width+16,b.height+16);$(".lid .mir i").style.setProperty("--rf",`url(${b.toDataURL("image/jpeg",.8)})`);
+ try{if(!GL.g){cv=document.createElement("canvas");cv.setAttribute("aria-hidden","true");const g=cv.getContext("webgl",{premultipliedAlpha:true,antialias:false,powerPreference:"low-power"});if(!g)return;
+   const sh=(t,c)=>{const q=g.createShader(t);g.shaderSource(q,c);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))throw g.getShaderInfoLog(q);return q},pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}"));g.attachShader(pr,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))throw g.getProgramInfoLog(pr);g.useProgram(pr);
+   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(pr,0,"a");g.vertexAttribPointer(g.getAttribLocation(pr,"a"),2,g.FLOAT,false,0,0);
+   g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const k of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,k,g.NEAREST);for(const k of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);
+   GL.g=g;GL.cv=cv;GL.u=k=>g.getUniformLocation(pr,k);cv.addEventListener("webglcontextlost",e=>{e.preventDefault();cs.classList.remove("gl");cv.remove();GL.g=null})}
+  cv=GL.cv;tr.prepend(cv);GL.cols=cols;GL.n=n;const g=GL.g,px=new Uint8Array(list.length*4);list.forEach((w,i)=>px.set([1,3,5].map(k=>parseInt(w[0].slice(k,k+2),16)).concat(255),i*4));g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,cols,n,0,g.RGBA,g.UNSIGNED_BYTE,px);cs.classList.add("gl");size()}catch(e){console.warn("palette",e);GL.g=null}}
+function size(){const g=GL.g;if(!g)return;const tr=$("#tray"),W=tr.offsetWidth,H=tr.offsetHeight,d=2,q=k=>GL.u(k),cs=getComputedStyle(tr),bt=tr.querySelector("button");if(!W||!bt)return;$("#case").style.setProperty("--h",H+"px");GL.cv.width=Math.round(W*d);GL.cv.height=Math.round(H*d);g.viewport(0,0,GL.cv.width,GL.cv.height);
+ g.uniform2f(q("R"),W,H);g.uniform1f(q("D"),d);g.uniform2f(q("N"),GL.cols,GL.n);g.uniform1f(q("S"),bt.offsetWidth);g.uniform1f(q("G"),parseFloat(cs.columnGap)||0);g.uniform1f(q("P"),parseFloat(cs.paddingLeft)||0);g.uniform1f(q("Q"),parseFloat(cs.borderTopLeftRadius)||0);GL.W=W;GL.H=H;shine()}
+function shine(){if(GL.busy||!GL.g)return;GL.busy=requestAnimationFrame(function f(){const g=GL.g;if(!g){GL.busy=0;return}let m=0;const ease=(a,i,t,k)=>{const d=t-a[i];a[i]+=Math.abs(d)<.002?d:d*k;m+=Math.abs(d)};ease(GL.light,0,GL.to[0],.12);ease(GL.light,1,GL.to[1],.12);ease(GL.pick,2,GL.pick[0]<0?0:1,.16);ease(GL.hov,2,GL.hov[0]<0?0:1,.25);
+ g.uniform2f(GL.u("L"),GL.light[0]*GL.W,GL.light[1]*GL.H);g.uniform3f(GL.u("K"),...GL.pick);g.uniform3f(GL.u("V"),...GL.hov);g.drawArrays(g.TRIANGLES,0,3);GL.busy=m>.004?requestAnimationFrame(f):0})}
+const cell=b=>{const i=[...$("#tray").querySelectorAll("button")].indexOf(b);return[i%GL.cols,i/GL.cols|0]};
+function openCase(){const c=$("#case"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(calm){GL.light=[.24,-.2];GL.to=[.24,-.2];shine();return}
+ c.classList.add("opening");GL.light=[-.35,-.5];GL.to=[-.35,-.5];setTimeout(()=>{let t0=0;const go=t=>{t0||=t;const k=Math.min(1,(t-t0)/1900),e=k*k*(3-2*k);if(!GL.mine){GL.to=[-.35+1.45*e,-.35+.3*Math.sin(e*3.14)];shine();if(k<1)requestAnimationFrame(go);else{GL.to=[.24,-.2];shine()}}};requestAnimationFrame(go)},480)}
 function palette(){const c=+getComputedStyle($("#tray")).getPropertyValue("--c"),n=c*(c>10?9:innerWidth<861?6:8);let P=[],d=9;T.forEach(w=>w.L=lab(w[0]));
  for(;d>1&&P.length<n;d*=.72)for(const w of T){if(P.length>=n)break;if(P.every(p=>far(p.L,w.L)>d))P.push(w)}
  if(P.length<c*3)return;P=P.slice(0,P.length-P.length%c).sort((a,b)=>b.L[0]-a.L[0]);const hue=w=>(Math.atan2(w.L[2],w.L[1])*180/Math.PI+400)%360,R=[];
  for(let i=0;i<P.length;i+=c)R.push(...P.slice(i,i+c).sort((a,b)=>hue(b)-hue(a)));
- $("#tray").innerHTML=R.map((w,i)=>`<button style="--h:${w[0]}" data-h="${w[0]}" data-t="${T.indexOf(w)}" tabindex="${i?-1:0}" aria-pressed="false" aria-label="${esc(w[5]+", "+w[4])}"></button>`).join("");$("#pal").hidden=false;cap()}
+ $("#tray").innerHTML=R.map((w,i)=>`<button style="--h:${w[0]}" data-h="${w[0]}" data-t="${T.indexOf(w)}" tabindex="${i?-1:0}" aria-pressed="false" aria-label="${esc(w[5]+", "+w[4])}"></button>`).join("");$("#pal").hidden=false;$("#cap").dataset.t="x";cap();compact(R,c)}
 /* one product */
 function chart(h){if(!h||h.length<2)return"";h=h.map(x=>[new Date(x[0]),x[1]]);const v=h.map(x=>x[1]),a=Math.min(...v),b=Math.max(...v),t0=+h[0][0],t1=Math.max(Date.now(),t0+864e5),X=d=>(d-t0)/(t1-t0)*300,Y=p=>6+(b-p)/(b-a||1)*68;let p=`M0 ${Y(v[0])}`;for(let i=1;i<h.length;i++)p+=`H${X(+h[i][0])}V${Y(v[i])}`;p+="H300";
  return`<h3>Zemākā cena</h3><div class="pc"><div class="py"><span>${eur(b)}</span><span>${eur(a)}</span></div><svg viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="Zemākās cenas vēsture"><path d="M0 6H300M0 74H300" stroke="#E3CFD6"/><path d="${p}" fill="none" stroke="#201318" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="px"><span>${h[0][0].toLocaleDateString("lv-LV",{day:"numeric",month:"numeric"})}</span><span>šodien</span></div></div>`}
@@ -184,7 +255,9 @@ $("#ks").addEventListener("click",e=>{const b=e.target.closest("button");if(b)op
 $("#uses").addEventListener("change",e=>{use=e.target.value;near(pick)});
 $("#brand").addEventListener("change",()=>draw(1));$("#sort").addEventListener("change",()=>draw(1));$("#multi").addEventListener("change",()=>open(K));
 $("#load").onclick=()=>{show+=24;pick?hues():draw()};
-const tray=$("#tray");tray.addEventListener("pointerover",e=>{const b=e.target.closest("button");if(b)cap(T[+b.dataset.t])});tray.addEventListener("focusin",e=>cap(T[+e.target.dataset.t]));
+const tray=$("#tray");tray.addEventListener("pointerover",e=>{const b=e.target.closest("button");if(b){cap(T[+b.dataset.t]);const[x,y]=cell(b);if(GL.hov[0]!==x||GL.hov[1]!==y)GL.hov=[x,y,0];shine()}});tray.addEventListener("pointerleave",()=>{GL.hov=[-1,-1,0];shine()});
+$("#pal").addEventListener("pointermove",e=>{if(!GL.g)return;const q=tray.getBoundingClientRect();GL.mine=1;GL.to=[(e.clientX-q.left)/q.width,(e.clientY-q.top)/q.height];shine()});$(".top").addEventListener("pointerleave",()=>{GL.to=[.24,-.2];shine()});
+new ResizeObserver(()=>size()).observe(tray);tray.addEventListener("focusin",e=>cap(T[+e.target.dataset.t]));
 tray.addEventListener("click",e=>{const b=e.target.closest("button");if(b){near(b.dataset.h);cap(T[+b.dataset.t]);$(".head").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}});
 tray.addEventListener("keydown",e=>{const B=[...tray.children],i=B.indexOf(e.target),c=+getComputedStyle(tray).getPropertyValue("--c"),j=i+({ArrowRight:1,ArrowLeft:-1,ArrowDown:c,ArrowUp:-c}[e.key]||0);if(j!==i&&B[j]){e.preventDefault();e.target.tabIndex=-1;B[j].tabIndex=0;B[j].focus()}});
 $("#cap").addEventListener("change",e=>{if(e.target.id==="own"){near(e.target.value);$("#cap").insertAdjacentHTML("afterbegin","");$(".head").scrollIntoView({block:"start"})}});
@@ -205,6 +278,6 @@ addEventListener("hashchange",()=>{if(M&&!$("#dlg").open)fromHash()});
  if(!M||!M.families){$("#ttl").textContent="Skaistuma preču cenas drīz būs šeit";$("#sum").textContent="Pirmās cenas parādīsies pēc nākamās nolasīšanas.";$("#flt").hidden=$("#kinds").hidden=true;$(".find").hidden=true;$(".head").style.paddingTop="110px";return}
  M.S=Object.fromEntries(M.shops.map(s=>[s.id,s]));
  $("#shops").innerHTML=M.shops.filter(s=>s.n).map(s=>`<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank">${esc(s.name)}</a><span>${nf(s.n)} ${pl(s.n,"prece","preces")}, nolasīts ${day(s.day)}</span></li>`).join("");
- get("toni.json").then(t=>{T=t;palette();let c=getComputedStyle($("#tray")).getPropertyValue("--c");addEventListener("resize",()=>{const n=getComputedStyle($("#tray")).getPropertyValue("--c");if(n!==c){c=n;palette()}})}).catch(()=>{});
+ get("toni.json").then(t=>{T=t;palette();openCase();let c=getComputedStyle($("#tray")).getPropertyValue("--c");addEventListener("resize",()=>{const n=getComputedStyle($("#tray")).getPropertyValue("--c");if(n!==c){c=n;palette()}})}).catch(()=>{});
  const last=store("kaapa-beauty"),has=k=>M.kinds.some(a=>a[0]===k&&a[3]);if(!await fromHash())open(has(last)?last:(M.kinds.slice().sort((a,b)=>(b[1]==="grims"&&b[3]>5)-(a[1]==="grims"&&a[3]>5)||b[3]-a[3]||b[4]-a[4])[0])[0])})();
 </script><script src="pages.js?v=10" defer></script></body></html>
