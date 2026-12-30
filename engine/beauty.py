@@ -348,6 +348,15 @@ def douglas_old(rows):
             n = plain(r["n"])
             who = "man" if MAN.search(n) else "woman" if WOMAN.search(n) else ""
             r["k"] = "" if OUT.search(fold(r["t"])) else kind([PATHS[KIND[r["k"]][0]], r["t"]], "", who) or r["k"]
+    size = defaultdict(Counter)
+    for r in rows:                       # a shade's own page does not repeat how much is inside: the other shades of the product say it
+        if r["q"]:
+            size[r["g"]][r["q"]] += 1
+    for r in rows:
+        if not r["q"] and len(size[r["g"]]) == 1:
+            r["q"] = next(iter(size[r["g"]]))
+        if r["v"] and plain(r["v"]).startswith(plain(r["n"]) + " "):   # "Lip Gloss - Freya" in Lip Gloss
+            r["v"] = shade_of(r["v"][len(r["n"]):].strip(" -–:")) or r["v"]
     return [r for r in rows if r["k"]]
 
 
@@ -761,6 +770,15 @@ def families(its, meta):
         if offers:
             main = meta[e]
             fam[f"{main['shop']}:{main['g']}"].append((e, main, offers))
+    one = {}                             # 30 ml and 100 ml of one perfume often have a page each: together when every shade and size is there once
+    for key in sorted(fam):
+        m = fam[key][0][1]
+        name, has = (brand_key(m["b"]), plain(m["n"]), plain(m["t"])), {(plain(x["v"]), x["q"]) for _, x, _ in fam[key]}
+        if name in one and name[1] and m["shop"] == one[name][2] and ("", "") not in has | one[name][1] and not has & one[name][1]:
+            fam[one[name][0]] += fam.pop(key)
+            one[name][1].update(has)
+        elif name not in one:
+            one[name] = (key, has, m["shop"])
     out, used = [], set()
     for key, vs in sorted(fam.items()):
         lead = max(vs, key=lambda v: (len(v[2]), v[0]))[1]
