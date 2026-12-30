@@ -8,4 +8,4 @@ cloth-slide 14186 | jacket 97171 | zip 51176 | zip-slow, zip-stop 392065 | velcr
 key-in, key-teeth, key-turn, key-turn2 422262 | bolt 128178 | lock-rattle 164649 | sew-stop, sew-start 133048 | card1..7 319154
 escalator 276436 | bag 199418
 coin-in 232562 | coin-out 400116 | chain-soft 431156 | chain-drop 386213
-snap-in, snap-in2, snap-out 366897 | ice-ticks 262632 | ice-crunch 263925 | ice-crack 262635 | ice-split 342546
+snap-in, snap-in2, snap-out 366897 | ice-ticks 262632 | ice-crunch 263925 | ice-crack 262635 | ice-split 342546 | sequins 388572

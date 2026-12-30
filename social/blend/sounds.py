@@ -116,5 +116,13 @@ def ice():
     T += [g(7.75, 8.75, "ice-crunch", .012, [[0, .2], [.6, 1], [1, .2]], size=.3, lp=3500), hit(8.27, "ice-crack", .105, lp=9000), hit(8.36, "ice-split", .042, lp=6500), g(8.6, 10.7, "ice-crunch", .007, [[0, .6], [.5, .4], [1, .7]], size=.36, lp=1600), hit(10.98, "ice-split", .030, rate=1.1, lp=5000), g(10.8, 11.7, "ice-ticks", .008, [[0, .3], [.4, 1], [1, .6]], size=.4, lp=7000)]
     T += [g(11.7, 13.55, "ice-crunch", .019, [[0, 1], [1, .25]], size=.30, lp=5000), g(11.7, 13.55, "ice-ticks", .022, [[0, 1], [1, .3]], size=.42, lp=9000)]
     return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 2.9, "tracks": T}
+def sequin():
+    # ball over sequins: a fine dry rustle of thin foil and a soft roll under it
+    g = lambda a, b, n, r, v, **k: ["grain", a, b, Q + n + ".ogg", {"r": r, "in": .06, "out": .10, "v": v, **k}]
+    T = [["room", 0, 12.6, {"g": .010, "in": .4, "out": .5}]]
+    T += [g(.0, 4.4, "sequins", .030, [[0, .1], [.12, .8], [.5, 1], [.85, .8], [1, .25]], size=.2, lp=9500), g(.0, 4.4, "cloth-slide", .012, [[0, .2], [.4, 1], [1, .3]], size=.3, lp=1600)]
+    T += [g(4.4, 8.6, "sequins", .022, [[0, .3], [.3, 1], [.8, .9], [1, .4]], size=.16, rate=.72, lp=6500), g(4.4, 8.6, "cloth-slide", .014, [[0, .4], [.5, 1], [1, .4]], size=.36, rate=.7, lp=1200)]
+    T += [g(8.6, 12.55, "sequins", .030, [[0, .3], [.15, .8], [.5, 1], [.88, .8], [1, .1]], size=.2, rate=1.06, lp=9500), g(8.6, 12.55, "cloth-slide", .012, [[0, .3], [.5, 1], [1, .1]], size=.3, lp=1600)]
+    return {"dur": 12.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")
