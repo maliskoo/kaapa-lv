@@ -1,7 +1,7 @@
 """python3 blend/run.py SCENE still T [W H SAMPLES]  |  strip T1 T2 ...  |  film [FPS] [from,to]"""
 import sys, os, time, math, importlib, subprocess, logging
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kit import *
-name, mode, a = sys.argv[1], sys.argv[2], sys.argv[3:]; M = importlib.import_module("s_" + name)
+name, mode, a = sys.argv[1], sys.argv[2], sys.argv[3:]; name, _, only = name.partition("@"); M = importlib.import_module("s_" + name)
 def quiet(p):
     fd = os.dup(1); nul = os.open(os.devnull, os.O_WRONLY); os.dup2(nul, 1); e = os.dup(2); os.dup2(nul, 2)
     try: render(p)
@@ -26,7 +26,7 @@ elif mode == "draft":                                             # small moving
     for k, i in enumerate(range(round(lo * FPS), round(hi * FPS), 1 if FPS < 20 else 2)): s.frame_set(i); quiet(f"{d}/{k:04d}.png")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "12.5", "-i", f"{d}/%04d.png", "-pix_fmt", "yuv420p", "-crf", "18", f"/tmp/d-{name}.mp4"]); print("draft", k + 1, "frames", round(time.time() - t0), "s")
 elif mode == "farm":                                              # part i of n, every n-th frame, as very light JPEG
-    i0, n0 = int(a[0]), int(a[1]); fps = getattr(M, 'FPS', 25); s = reset(*getattr(M, "SIZE", (1080, 1920)), getattr(M, "SPP", 40)); M.scene(); drive(fps); s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 98; d = f"{OUT}/fr-{name}"; os.makedirs(d, exist_ok=True); fr = [round(float(x) * fps) for x in a[2:]] or list(range(round(M.DUR * fps)))
+    i0, n0 = int(a[0]), int(a[1]); fps = getattr(M, 'FPS', 25); s = reset(*getattr(M, "SIZE", (1080, 1920)), getattr(M, "SPP", 40)); M.scene(); drive(fps); s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 98; d = f"{OUT}/fr-{name}"; os.makedirs(d, exist_ok=True); fr = [round(float(x) * fps) for x in a[2:]] or ([i for p in only.split(',') for i in range(round(float(p.split('-')[0]) * fps), round(float(p.split('-')[1]) * fps) + 1)] if only else list(range(round(M.DUR * fps))))
     for i in fr[i0::n0]: t0 = time.time(); s.frame_set(i); quiet(f"{d}/{i:04d}.jpg"); print(i, round(time.time() - t0, 1), "s", flush=True)
 else:
     fps = int(a[0]) if a else 25; n = round(M.DUR * fps); lo, hi = map(int, a[1].split(",")) if len(a) > 1 else (0, n); s = reset(1080, 1920, getattr(M, "SPP", 40)); M.scene(); drive(fps); d = f"{OUT}/fr-{name}"; os.makedirs(d, exist_ok=True); t0 = time.time(); k = 0

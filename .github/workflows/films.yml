@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       scenes:
-        description: 'JSON list of social/blend/s_NAME.py, done one after another: ["bench","knit"]'
+        description: 'JSON list of social/blend/s_NAME.py, done one after another; only some seconds with @: ["bench","knit@3.2-9.4,12-13"]'
         required: true
       parts:
         description: "JSON list of part numbers"

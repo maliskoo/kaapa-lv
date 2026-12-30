@@ -98,7 +98,7 @@ def frame(t):
             elif k == "e": q = keys(t, (1.9, 0.), (2.3, 1.), (3.0, 1.), (3.4, 0.)) if i == 1 else 0; an = (X[k] + sx * .84 - 1.1 * q, -2.8 - .95 * q, .03 + .28 * math.sin(math.pi * q) + .15 * q); rot = (.0, -.10 * q, sx * -.14 - .15 * q)
             else: sw = .34 * math.sin(t * 5.2 + (math.pi if i else 0)); an = (X[k] + sx * .78, -2.75 - 1.55 * math.sin(sw), .95 + .9 * (1 - math.cos(sw))); rot = (-sw, 0, sx * -.12)
             B = p.boots[i]; B.location = an; B.rotation_euler = rot; bpy.context.view_layer.update(); top = B.matrix_world @ Vector((0, .05, 2.6)); sh = B.matrix_world @ Vector((0, .05, 3.6)); kn = (hip[0] + sx * .06, -2.75 - (.25 if k == "o" else .1), SEAT + .62 * sc); p.legs[i].at(hip, (hip[0], -1.9, SEAT + .72 * sc), kn, tuple(sh), tuple(top))
-        T = S["tags"][k]; B = p.boots[1 if k == "e" else 0]; loop = B.matrix_world @ Vector((0, -.80, 2.98)); T.location = loop; T.rotation_euler = (-.20 + .03 * w(3.1, X[k]), .09 * w(3.6, X[k]) * (1.7 if k == "o" else 1.), .04)
+        T = S["tags"][k]; B = p.boots[1 if k == "e" else 0]; loop = B.matrix_world @ Vector((0, -.80, 2.98)); T.location = loop; T.rotation_euler = ((min(-.20, B.rotation_euler.x - .30) if k == "o" else -.20) + .03 * w(3.1, X[k]), .09 * w(3.6, X[k]) * (1.7 if k == "o" else 1.), .04)
     # --- hands
     for p, h0, h1 in ((z, (-.75, -2.3, SEAT + 1.55), (.75, -2.3, SEAT + 1.5)), (e, (-.62, -2.25, SEAT + 1.45), (.62, -2.25, SEAT + 1.45))):
         for i, h_ in enumerate((h0, h1)): q = (X["z" if p is z else "e"] + h_[0], h_[1] - .25 * (zl if p is z else el), h_[2]); p.arm(i, q); p.mits[i].location = q; p.mits[i].rotation_euler = (.9, 0, (-1, 1)[i] * -.35)
