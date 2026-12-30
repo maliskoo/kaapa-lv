@@ -1,37 +1,33 @@
-"""Still: two sheets spread with sun cream, a hundred yellow beads thrown on each. SPF 30 lets 3 through, SPF 50 lets 2 through. Unit: centimetres, z up."""
+"""Still: two sun-yellow bars spread with sun cream. The cream covers 97 % of the upper one (SPF 30) and 98 % of the lower one (SPF 50): what stays yellow gets through. Unit: centimetres, z up, seen from above."""
 from kit import *
 import numpy as np
-from s_perfume import clear
-DUR = 1; SPP = 120; SIZE = (1080, 1350); S = {}; BG = "#4fb7e6"; G = 1.02; R = .40; HI = 3.3; Y = (0., 19.6)            # front: SPF 50, back: SPF 30
-MISS = ([(2, 3), (7, 6)], [(1, 6), (5, 2), (8, 7)])
+DUR = 1; SPP = 150; SIZE = (1080, 1350); S = {}; BG = "#58bdea"; L, H = 16., 4.5; ROW = (3.1, -5.5); SHARE = (.97, .98)
+def noise(n, step, rng, amp=1.):
+    """smooth random line: n samples, a new value every `step` samples"""
+    k = int(n / step) + 4; p = rng.normal(0, 1, k); x = np.arange(n) / step; i = x.astype(int); f = x - i; f = f * f * (3 - 2 * f); return amp * (p[i] * (1 - f) + p[i + 1] * f)
+def stroke(share, seed):
+    """cream drawn along the bar with a notched spatula: ridges that wander together, a lip where the tool was lifted"""
+    rng = np.random.default_rng(seed); nx, ny = 1500, 460; xe = -L / 2 + L * share; u = np.linspace(0, 1, nx); w = np.linspace(-1, 1, ny); yb = H / 2 + .05
+    X0 = -L / 2 - .05; endw = noise(ny, 34, rng, .055) + noise(ny, 9, rng, .016); endw -= endw.mean(); top = yb + noise(nx, 90, rng, .035); bot = yb + noise(nx, 110, rng, .035)
+    U, W = np.meshgrid(u, w); XE = (xe + endw)[:, None]; X = X0 + (XE - X0) * U; Y = np.where(W > 0, W * top[None, :], W * bot[None, :])
+    path = (.62 + .10 * np.sin(X * .21 + seed)) * np.sin(X * 1.18 + .35 * np.sin(X * .4 + seed) + seed) + .12 * np.sin(X * 2.6 + 2.1 * seed); V = Y - path * (1 - .75 * np.abs(W) ** 6); m = 2600; v0 = np.linspace(-4, 4, m)
+    # one cross-section of the notched tool, blended into a second one along the way
+    def comb():
+        c = np.zeros(m)
+        for f, a in ((.52, .20), (.98, .13), (1.9, .050), (4.2, .010)): c += a * (2 * np.abs(np.sin(np.pi * f * v0 + rng.uniform(0, 6) + .5 * np.sin(v0 * 1.7 + rng.uniform(0, 6)))) ** 1.15 - 1)
+        return c + noise(m, 90, rng, .008)
+    c1, c2, c3 = comb(), comb(), comb(); q = np.interp(V, v0, c1); q2 = np.interp(V, v0, c2); q3 = np.interp(V, v0, c3); s = .5 + .5 * np.sin(X * .33 + seed * 1.3); r = np.clip((X + 3) / 9, 0, 1); Z = .55 + (q * (1 - s) + q2 * s) * (1 - .35 * r) + q3 * .35 * r
+    Z += .055 * np.sin(X * .9 + 1.7 * np.sin(Y * .8 + seed)) + .006 * np.sin(X * 9 + 3 * np.sin(Y * 2.2)) * (.5 + .5 * np.sin(X * 1.1 + seed)) ** 3                      # the hand is not a machine
+    d = XE - X; lip = .7 + .3 * noise(ny, 60, rng, .6)[:, None]; Z += lip * (.30 * np.exp(-((d - .42) / .20) ** 2) - .13 * np.exp(-((d - 1.05) / .30) ** 2)); Z += .20 * np.exp(-((X - X0 - .75) / .5) ** 2) * (.7 + .3 * np.sin(Y * 2.4 + seed))
+    e = np.minimum.reduce([(top[None, :] - Y) / .52, (bot[None, :] + Y) / .52, (X - X0) / .52, d / .34]); e = np.clip(e, 0, 1); Z = .012 + np.maximum(Z, .10) * np.sqrt(1 - (1 - e) ** 2)
+    P = np.stack([X, Y, Z], -1).reshape(-1, 3); I = np.arange(nx * ny).reshape(ny, nx); F = np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 4); return P, F
 def scene():
-    rng = np.random.default_rng(8); sc = bpy.context.scene; vs = sc.view_settings; vs.view_transform = "Khronos PBR Neutral"; vs.look = "None"; world("studio", .55, rot=2.0, tint=(1., .98, .95), bg=hexc(BG))
-    cr = mat("cream", "#fffaf0", .24, 0, Subsurface_Weight=.35, Subsurface_Radius=(1., .85, .6), Subsurface_Scale=.25, Coat_Weight=.35, Coat_Roughness=.12); ac = clear("acryl", (.93, .985, 1.), .0, 1.49, (.93, .97, 1.)); bd = mat("bead", "#ffc21a", .10, 0, Coat_Weight=1., Coat_Roughness=.03, Subsurface_Weight=.10, Subsurface_Scale=.1)
-    bm_ = lathe([(R * math.sin(a), -R * math.cos(a)) for a in np.linspace(0, math.pi, 26)], 44); bm_.materials.append(bd)
-    def bead(p): o = obj("bead", bm_, None, 180); o.location = p; o.rotation_euler = tuple(rng.uniform(0, 3, 3)); return o
-    for y0, miss in zip(Y, MISS):
-        at = lambda i, j: ((i - 4.5) * G, y0 + (j - 4.5) * G); W = 10 * G + .9; n = 260; u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n)); u, v = u.ravel(), v.ravel(); ph = rng.uniform(0, 6)
-        # soft square with a wavy, hand-spread rim
-        x, y = u * W / 2 * (1 - .10 * v ** 6), v * W / 2 * (1 - .10 * u ** 6); a = np.arctan2(y, x); m = np.maximum(np.abs(u), np.abs(v)); k = 1 + m ** 3 * (.035 * np.sin(5 * a + ph) + .022 * np.sin(11 * a + ph * 2)); x, y = x * k, y * k; edge = np.clip((1 - m) / .085, 0, 1); z = .56 * np.sqrt(1 - (1 - edge) ** 2)
-        z += edge * (.050 * np.sin(x * 1.1 + 1.6 * np.sin(y * .55 + ph) + ph) + .022 * np.sin(x * 4.1 + 2.2 * np.sin(y * .8 + ph)))        # strokes of the spatula
-        for i in range(10):
-            for j in range(10):
-                bx, by = at(i, j); d2 = (x - bx) ** 2 + (y + y0 - by) ** 2; z -= .17 * np.exp(-d2 / .10) - .035 * np.exp(-(np.sqrt(d2) - .47) ** 2 / .012)
-        V = np.concatenate([np.stack([x, y + y0, z + HI], 1), np.stack([x, y + y0, np.full_like(x, HI + .004)], 1)]); I = np.arange(n * n).reshape(n, n); q = np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 4); rim = np.concatenate([I[0], I[1:, -1], I[-1, ::-1][1:], I[::-1, 0][1:-1]]); r2 = np.roll(rim, -1); F = np.concatenate([q, q[:, ::-1] + n * n, np.stack([rim, rim + n * n, r2 + n * n, r2], 1)]); sl = fast(V, F, "slab", cr); shade(sl, 180)
-        sh = obj("sheet", prism([(px, py + y0) for px, py in rrect(W + 1.5, W + 1.5, 1.0, 12)], HI - .32, HI - .02, "sheet", .05, 3), ac, 40)
-        for i, j in miss:
-            bx, by = at(i, j); c = obj("x", lathe([(0, HI - 1), (R + .07, HI - 1), (R + .07, HI + 1.2), (0, HI + 1.2)], 64)); c.location = (bx, by, 0); bpy.context.view_layer.update(); mods(sl, ("BOOLEAN", {"object": c, "operation": "DIFFERENCE", "solver": "EXACT"})); mods(sh, ("BOOLEAN", {"object": c, "operation": "DIFFERENCE", "solver": "EXACT"})); D.objects.remove(c)
-        shade(sl, 60); shade(sh, 40)
-        for sx in (-1, 1):
-            for sy in (-1, 1): q = obj("leg", lathe([(0, 0), (.26, 0), (.30, .04), (.30, HI - .33), (0, HI - .33)], 40), ac, 40); q.location = (sx * (W / 2 + .15), y0 + sy * (W / 2 + .15), 0)
-        for i in range(10):
-            for j in range(10):
-                if (i, j) in miss: continue
-                bx, by = at(i, j); bead((bx + rng.normal(0, .02), by + rng.normal(0, .02), HI + .56 - .12 + R * .92))
-    # the ones that got through lie on the floor in front of their sheet
-    for p in ((-1.35, -9.2), (.75, -9.75)): bead((p[0], p[1], R))
-    for p in ((-1.9, 10.5), (.1, 9.95), (1.75, 10.75)): bead((p[0], p[1], R))
-    back = mat("back", BG, .85, 0, Emission_Color=hexc(BG), Emission_Strength=.30); f = obj("floor", box(600, 600, .2), back); f.location.z = -.1
-    area((-22, -8, 30), (0, 8, 2), 9, 9500, (1, .97, .92)); area((26, -14, 18), (0, 6, 2), 12, 2600, (.93, .97, 1)); area((4, 44, 22), (0, 8, 2), 14, 5200, (1, .97, .93)); S["cam"] = Cam(24)
-def frame(t): S["cam"].at((.0, -34, 62.), (.0, 10.7, 0), 31., focus=(0, 6., 3.), fstop=5.6)
-def marks(): return where([(.75, -9.75, R), (1.75, 10.75, R), (0, Y[0], HI), (0, Y[1], HI), (6, Y[0], HI), (6, Y[1], HI)])
+    vs = bpy.context.scene.view_settings; vs.view_transform = "Khronos PBR Neutral"; vs.look = "None"; world("studio", .50, rot=2.4, tint=(1., .98, .95), bg=hexc(BG))
+    cr = mat("cream", "#fff9ee", .23, 0, Subsurface_Weight=.45, Subsurface_Radius=(1., .88, .70), Subsurface_Scale=.22, Coat_Weight=.45, Coat_Roughness=.09); n, l, b = nodes(cr); c = N(n, "TexCoord"); a = N(n, "TexNoise"); a.inputs["Scale"].default_value = 3.2; a.inputs["Detail"].default_value = 9; l.new(c.outputs["Object"], a.inputs["Vector"]); bp = N(n, "Bump"); bp.inputs["Strength"].default_value = .04; bp.inputs["Distance"].default_value = .03; l.new(a.outputs[0], bp.inputs["Height"]); l.new(bp.outputs[0], b.inputs["Normal"])
+    ye = mat("yellow", "#ffbb00", .38, 0, Coat_Weight=.25, Coat_Roughness=.2, Subsurface_Weight=.08, Subsurface_Scale=.1)
+    for i, (y, sh) in enumerate(zip(ROW, SHARE)):
+        o = obj("bar", prism(rrect(L, H, .22, 10), -.55, 0, "bar", .07, 4), ye, 40); o.location = (0, y, .55); P, F = stroke(sh, 3 + 4 * i); q = fast(P, F, "cream", cr); q.location = (0, y, .55); shade(q, 180)
+    f = obj("floor", box(400, 400, .2), mat("floor", BG, .62, 0, Emission_Color=hexc(BG), Emission_Strength=.10)); f.location.z = -.1
+    area((-18, 15, 14), (0, 0, .5), 4.5, 6000, (1, .97, .92)); area((14, 16, 24), (0, -1, 0), 14, 2300, (.96, .98, 1)); area((2, -26, 28), (0, -2, 0), 18, 1500, (1, .98, .96)); area((0, 4, 46), (0, 0, 0), 16, 1500, (1, 1, 1)); S["cam"] = Cam(22)
+def frame(t): S["cam"].at((0, -13.5, 54.5), (0, .9, 0), 23.2, focus=(0, 0, .9), fstop=8., upv=(0, 1, 0))
+def marks(): return where([(-L / 2, ROW[0] + H / 2, .6), (L / 2, ROW[0] - H / 2, .6), (-L / 2, ROW[1] + H / 2, .6), (L / 2, ROW[1] - H / 2, .6)])
