@@ -1,6 +1,6 @@
 {
 "updated": "2026-12-30",
-"count": 1216,
+"count": 1219,
 "items": [
 {
 "id": "saik",
@@ -11,16 +11,6 @@
 "id": "adidas-anted-bt-hoody-black",
 "why": "price gap 24.00 to 70.00",
 "name": "adidas Anthony Edwards Believe That"
-},
-{
-"id": "vans-lx-denim-station-blue",
-"why": "price gap 78.99 to 144.00",
-"name": "Vans Denim Station"
-},
-{
-"id": "vans-lx-denim-torrey-coaches-beige",
-"why": "price gap 55.49 to 124.00",
-"name": "Vans Denim Torrey Coaches"
 },
 {
 "id": "converse-chuck-taylor-all-star-move-platform-high-white",
@@ -123,11 +113,6 @@
 "name": "Jack & Jones Softshell"
 },
 {
-"id": "puma-karmen-ii-l-shoes-white",
-"why": "price gap 37.50 to 79.95",
-"name": "PUMA Snīkeri Karmen II L 397456 02 Balts"
-},
-{
 "id": "jack-jones-pavasara-rudens-sporta-dylan-jacket-green",
 "why": "price gap 27.90 to 59.99",
 "name": "Jack & Jones Softshell"
@@ -183,19 +168,9 @@
 "name": "Jack & Jones Kravas"
 },
 {
-"id": "jack-jones-marco-apparel-beige",
-"why": "price gap 15.60 to 37.99",
-"name": "Jack & Jones Chino"
-},
-{
 "id": "jack-jones-zakete-franco-apparel-black",
 "why": "price gap 37.35 to 79.99",
 "name": "Jack & Jones JPRFRANCO Super Slim Fit Žakete"
-},
-{
-"id": "jack-jones-joe-apparel-blue",
-"why": "price gap 12.50 to 32.95",
-"name": "Jack & Jones Kleitas"
 },
 {
 "id": "jack-jones-fury-apparel-green",
@@ -231,6 +206,11 @@
 "id": "jack-jones-split-apparel-black",
 "why": "price gap 7.60 to 17.99",
 "name": "Jack & Jones Logotips"
+},
+{
+"id": "jack-jones-adijums-emil-apparel-brown",
+"why": "price gap 20.50 to 39.99",
+"name": "Jack & Jones Vienkrāsains"
 },
 {
 "id": "jack-jones-dover-apparel-black",
@@ -311,6 +291,11 @@
 "id": "new-balance-we-hoodie-black",
 "why": "odd model name",
 "name": "New Balance WE"
+},
+{
+"id": "adidas-hoops-4-0-mid-winte-apparel-black",
+"why": "price gap 39.00 to 74.99",
+"name": "adidas Hoops 4.0 Mid Winte"
 },
 {
 "id": "tamaris-jatnieku-stila-puszabaki-1-25056-41-bruns-shoes-brow",
@@ -1368,6 +1353,11 @@
 "name": "Nike Snīkeri Revolution 6 NN (Tdv) dd1094 003 Melns"
 },
 {
+"id": "tamaris-laivinas-1-22410-41-bruns-apparel-brown",
+"why": "price gap 37.99 to 69.95",
+"name": "Tamaris Augstpapēžu Kurpes"
+},
+{
 "id": "clarks-isi-meare-walla-26183785-bess-shoes-beige",
 "why": "price gap 62.99 to 130.00",
 "name": "Clarks Īsi Meare Walla. 26183785 Bēšs"
@@ -1518,6 +1508,11 @@
 "name": "KEEN Astoria West 1023594 Melns"
 },
 {
+"id": "birkenstock-arizona-big-buckle-1011073-bruns-shoes-brown",
+"why": "price gap 88.49 to 159.99",
+"name": "Birkenstock Arizona Big Buckle 1011073 Brūns"
+},
+{
 "id": "timberland-clog-tb0a2psb7541-gaisi-bruna-shoes-brown",
 "why": "price gap 49.90 to 122.99",
 "name": "Timberland Clog TB0A2PSB7541 Gaiši Brūna"
@@ -1536,6 +1531,11 @@
 "id": "armani-exchange-xw000324-af11902-uc001-melns-apparel-black",
 "why": "price gap 79.99 to 150.00",
 "name": "Armani Exchange XW000324 AF11902 uc001 Melns"
+},
+{
+"id": "valentino-valentino-miramar-vbs7ue01-melns-apparel-black",
+"why": "price gap 59.99 to 109.95",
+"name": "Valentino Valentino Miramar VBS7UE01 Melns"
 },
 {
 "id": "altra-altra-olympus-7-al0a85ug-zils-shoes-blue",
@@ -1566,6 +1566,11 @@
 "id": "adidas-performance-sporta-krekls-cb-apparel-black",
 "why": "odd model name",
 "name": "adidas CB"
+},
+{
+"id": "adidas-own-the-run-apparel-grey",
+"why": "price gap 15.99 to 44.95",
+"name": "adidas Own The Run Melange T-Shirt"
 },
 {
 "id": "adidas-performance-sporta-krekls-us-apparel-black",
@@ -1866,11 +1871,6 @@
 "id": "only-15244147-zils-flared-fit-jeans-blue",
 "why": "price gap 24.99 to 49.99",
 "name": "ONLY Mila Augsts Viduklis Uzliesmojis Fit"
-},
-{
-"id": "wrangler-sunset-112356412-zils-straight-fit-jeans-blue",
-"why": "price gap 29.90 to 56.99",
-"name": "Wrangler Sunset"
 },
 {
 "id": "calvin-klein-authentic-j20j225001-zils-bootcut-fit-shoes-blu",
@@ -2353,6 +2353,11 @@
 "name": "VERO MODA Bumpy"
 },
 {
+"id": "joop-joop-30027472-tumsi-zils-slim-fit-jeans-navy",
+"why": "price gap 68.99 to 125.00",
+"name": "Joop! JOOP! 30027472 Tumši Zils Slim Fit"
+},
+{
 "id": "vero-moda-kylie-apparel-black",
 "why": "price gap 12.00 to 22.99",
 "name": "VERO MODA Kylie"
@@ -2496,11 +2501,6 @@
 "id": "vero-moda-vmlucis-apparel-white",
 "why": "price gap 24.99 to 49.99",
 "name": "VERO MODA Lucia Garā Kleita"
-},
-{
-"id": "vero-moda-vmmolly-apparel-black",
-"why": "price gap 16.00 to 29.99",
-"name": "VERO MODA Molly"
 }
 ]
 }
