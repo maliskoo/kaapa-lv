@@ -1,6 +1,17 @@
 {
  "_": "Films being rendered on GitHub (workflow 'kaapa film'). When frames are in: finish.sh, look at every frame strip at full size (scratches, seams, cut-off things), listen by numbers (about -30 LUFS), publish on TikTok and YouTube the same day, schedule on Instagram and Facebook with the caption of the same key in captions.json, move the line to log.json.",
+ "notes_30_dec_evening": [
+  "sequin (close shot), perfume and tilt: their run was stopped by hand at 18:11 UTC while prices were reading; start them again when the price run is done. The good sequin frames on GitHub go away on 2 Jan about 14:30 UTC.",
+  "lipstick: parts 0-11 are in and look right (292 of 340 frames), 12 and 13 still to come.",
+  "captions snap and denier have passed lv.py; denier still has to be translated back in translate.google.com before it is scheduled."
+ ],
  "posts": [
+  [
+   "2027-01-10 14:30",
+   "picture",
+   "denier",
+   "coral, black yarn; run.py denier still 0, copy denier-0.png to denier-final.png, render.py posts/denier.html; jpg was sent to Oskars in the daily run's chat, 30 Dec"
+  ],
   [
    "2027-01-02 20:00 or earlier, TikTok and YouTube at once",
    "film (clay)",
@@ -29,7 +40,7 @@
    "2027-01-06 18:00",
    "film",
    "snap",
-   "green on pink",
+   "green on pink; 30 Dec 20:35: finished and checked, 16 bad frames of part 7 (37, 52 ... 262) rendered again in the daily run; mp4 was sent to Oskars in that run's chat, frames of parts 0-14 are on GitHub until 2 Jan, the four snap parts waiting there are the same repair",
    "replaces hdd (move the old one to Drafts)"
   ],
   [

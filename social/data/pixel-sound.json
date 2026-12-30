@@ -1,5 +1,5 @@
-{"dur":12.4,"tail":0.3,"drive":1.0,"abs":true,"gain":1.7,"tracks":[["room",0,12.4,{"g":0.010,"in":0.4,"out":0.5}],
+{"dur":12.4,"tail":0.3,"drive":1.0,"abs":true,"gain":3.2,"tracks":[["room",0,12.4,{"g":0.010,"in":0.4,"out":0.5}],
 ["file",0.28,"sfx/cloth3.ogg",{"g":0.020,"lp":2200}],
 ["file",4.98,"sfx/real/dial-click.ogg",{"g":1,"r":0.016,"from":0.0,"len":0.16,"hp":90,"lp":2600,"in":0.004,"out":0.08}],
-["file",6.66,"sfx/real/pen-down.ogg",{"g":1,"r":0.034,"from":0,"len":0.2,"hp":120,"lp":5200,"in":0.004,"out":0.1}],
-["file",7.86,"sfx/real/pen-up.ogg",{"g":1,"r":0.034,"from":0,"len":0.22,"hp":120,"lp":5200,"in":0.004,"out":0.1}]]}
+["file",6.66,"sfx/real/pen-down.ogg",{"g":1,"r":0.019,"from":0,"len":0.2,"hp":120,"lp":5200,"in":0.004,"out":0.1}],
+["file",7.86,"sfx/real/pen-up.ogg",{"g":1,"r":0.019,"from":0,"len":0.22,"hp":120,"lp":5200,"in":0.004,"out":0.1}]]}
