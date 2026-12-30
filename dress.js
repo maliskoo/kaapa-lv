@@ -2,7 +2,7 @@
    answers the pointer, and changes its material with every product shown beside it. */
 (()=>{const S=document.getElementById("dress");if(!S)return;const cv=S.querySelector("canvas"),hero=S.closest(".hero")||S,RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let g=null;try{g=cv.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:true,powerPreference:"low-power",preserveDrawingBuffer:!!window.KEEP})}catch(e){}
 const off=()=>{S.classList.add("off")};if(!g)return off();
-const small=innerWidth<900,NX=small?52:80,NY=small?44:64,LEN=.86,N=NX*NY;
+const FILM=window.DRESS,small=!FILM&&innerWidth<900,NX=FILM?FILM.nx:small?52:80,NY=FILM?FILM.ny:small?44:64,LEN=.86,N=NX*NY;
 /* ---------- cut of the dress: girth at every height ---------- */
 const girth=v=>{const k=[[0,.93],[.10,.96],[.32,.84],[.54,1.08],[.78,1.46],[1,1.92]];for(let i=1;i<k.length;i++)if(v<=k[i][0]){let t=(v-k[i-1][0])/(k[i][0]-k[i-1][0]);t=t*t*(3-2*t);return k[i-1][1]+(k[i][1]-k[i-1][1])*t}return 1.92};
 const X=new Float32Array(N*3),Q=new Float32Array(N*3),W=new Float32Array(N).fill(1),id=(i,j)=>j*NX+((i%NX)+NX)%NX;
@@ -24,8 +24,8 @@ function solve(dt){time+=dt;av+=(-14*ang-1.5*av)*dt+gust*.35*Math.sin(time*3)*dt
  for(let k=0;k<N;k++){const i=k*3,x=X[i],y=X[i+1],z=X[i+2];const f=wn*(Math.sin(time*1.7+x*5+y*3)+.6*Math.sin(time*2.9-y*7+x*3));const sd=SD[k%NX];let ax=.35*f+sd*ctw*1.5,az=.75*f+gust*2.2*Math.sin(time*5+y*6)-sd*stw*1.5,ay=-9.8;
   const dx=x-ptr.x,dy=y-ptr.y,r=dx*dx+dy*dy;if(r<.030){const w=(1-r/.030);ax+=ptr.vx*w*16;ay+=ptr.vy*w*10;az-=w*(z>0?1:.6)*(2+9*Math.hypot(ptr.vx,ptr.vy))}
   X[i]+=(x-Q[i])*dm+ax*d2;X[i+1]+=(y-Q[i+1])*dm+ay*d2;X[i+2]+=(z-Q[i+2])*dm+az*d2;Q[i]=x;Q[i+1]=y;Q[i+2]=z}
- const IT=small?9:13;for(let it=0;it<IT;it++){for(let e=0;e<M;e++){const a=EA[e]*3,b=EB[e]*3,dx=X[b]-X[a],dy=X[b+1]-X[a+1],dz=X[b+2]-X[a+2],l=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6,k=(l-ER[e])/l*.5*EK[e];X[a]+=dx*k;X[a+1]+=dy*k;X[a+2]+=dz*k;X[b]-=dx*k;X[b+1]-=dy*k;X[b+2]-=dz*k}
-  for(let s=0;s<4;s++){const a=anchors[s];for(let w=-1;w<=1;w++){const k=id(pinI[s]+w,0)*3,dx=X[k]-a[0],dy=X[k+1]-a[1],dz=X[k+2]-a[2],l=Math.hypot(dx,dy,dz),r=SL[s];if(l>r){const q=(l-r)/l;X[k]-=dx*q;X[k+1]-=dy*q;X[k+2]-=dz*q}}}
+ const IT=FILM?FILM.it:small?9:13;for(let it=0;it<IT;it++){for(let e=0;e<M;e++){const a=EA[e]*3,b=EB[e]*3,dx=X[b]-X[a],dy=X[b+1]-X[a+1],dz=X[b+2]-X[a+2],l=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6,k=(l-ER[e])/l*.5*EK[e];X[a]+=dx*k;X[a+1]+=dy*k;X[a+2]+=dz*k;X[b]-=dx*k;X[b+1]-=dy*k;X[b+2]-=dz*k}
+  for(let s=0;s<4;s++){const a=anchors[s];const pw=FILM?2:1;for(let w=-pw;w<=pw;w++){const k=id(pinI[s]+w,0)*3,dx=X[k]-a[0],dy=X[k+1]-a[1],dz=X[k+2]-a[2],l=Math.hypot(dx,dy,dz),r=SL[s];if(l>r){const q=(l-r)/l;X[k]-=dx*q;X[k+1]-=dy*q;X[k+2]-=dz*q}}}
   /* front stays in front of the back, by a little air */
   if(it%3===2)for(let j=0;j<NY;j++)for(let i=1;i<NX/2;i++){const a=id(i,j)*3,b=id(NX-i,j)*3,d=X[a+2]-X[b+2],m=.010+.012*j/NY;if(d<m){const q=(m-d)*.5;X[a+2]+=q;X[b+2]-=q}}}
  /* nobody can be further from the hanger than the cloth is long */
@@ -34,7 +34,7 @@ function solve(dt){time+=dt;av+=(-14*ang-1.5*av)*dt+gust*.35*Math.sin(time*3)*dt
 /* ---------- drawing ---------- */
 const VS=`#version 300 es
 precision highp float;layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec3 t;layout(location=3) in vec2 a;uniform vec4 V;uniform vec2 R;out vec3 P,N,T;out vec2 A;
-void main(){float w=1.-p.z/3.2;gl_Position=vec4(((p.xy*V.x/w+V.yz)/R*2.-1.)*w,-p.z*.3*w,w);P=p;N=n;T=t;A=a;}`;
+void main(){float w=1.-p.z/3.2;gl_Position=vec4(((p.xy*V.x/w+V.yz)/R*2.-1.)*w,-(p.z+.055*sin(6.28319*a.x)*step(.0001,a.y))*.3*w,w);P=p;N=n;T=t;A=a;}`;
 const FS=`#version 300 es
 precision highp float;in vec3 P,N,T;in vec2 A;out vec4 O;uniform float K0,K1,MIX,SOLID,TT;uniform vec3 C0,C1,SC;uniform float LEN;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -64,7 +64,7 @@ vec3 cloth(float k,vec3 col,vec3 n,vec3 t,vec3 v,vec2 m,float back){vec3 b=norma
 void main(){vec3 v=normalize(vec3(0.,0.,3.2)-P);vec3 n=normalize(N);float back=dot(n,v)<0.?1.:0.;if(back>.5)n=-n;vec3 c;
  if(SOLID>.5){vec3 r=reflect(-v,n);float l=max(dot(n,L),0.);c=SC*(.10+.45*l)+mix(SC,vec3(1.),.25)*room(r)*.72;if(SOLID>1.5){vec3 h=normalize(L+v);c=SC*(.16+.85*l)+vec3(.35)*pow(max(dot(n,h),0.),40.);}}
  else{vec3 t=normalize(T-n*dot(T,n));float y=A.y/LEN;float e=MIX*1.35-.175;float m=smoothstep(e+.05,e-.05,y+.035*sin(A.x*34.)+.02*sin(A.x*91.));vec3 a=vec3(0.),b=vec3(0.);if(m<.999)a=cloth(K0,C0,n,t,v,A,back);if(m>.001)b=cloth(K1,C1,n,t,v,A,back);c=mix(a,b,m);float line=exp(-pow((y-e)*16.,2.))*step(.001,MIX)*step(MIX,.999);c+=vec3(1.,.92,.85)*line*.22;
-  float deep=smoothstep(-.050,.045,P.z);c*=mix(.50,1.,deep);c*=mix(1.,.40,back);float hm=LEN-A.y;c*=1.-.25*smoothstep(.004,.0,hm);}
+  float deep=smoothstep(-.050,.045,P.z);c*=mix(.50,1.,deep);c*=mix(1.,.58,back);float hm=LEN-A.y;c*=1.-.25*smoothstep(.004,.0,hm);}
  c=c*(1.+c*.12)/(1.+c*.55);c=pow(max(c,0.),vec3(1./2.2));O=vec4(c,1.);}`;
 const pr=g.createProgram();for(const [t,s] of [[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));g.attachShader(pr,o)}g.linkProgram(pr);const u={};for(const k of ["V","R","K0","K1","MIX","SOLID","TT","C0","C1","SC","LEN"])u[k]=g.getUniformLocation(pr,k);
 /* mesh of the cloth: one more column closes the seam */
@@ -81,7 +81,7 @@ let W0=0,H0=0,PX=1,cx=0,cy=0,mats=[],mi=0,mx=1,run=false,last=0,hold=0;
 const lin=h=>[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2));
 const dark=()=>{for(let e=hero;e;e=e.parentElement){const c=getComputedStyle(e),m=(c.backgroundImage+" "+c.backgroundColor).match(/rgba?\([\d., ]+\)/g);const f=(m||[]).map(x=>x.match(/[\d.]+/g).map(Number)).find(x=>x.length<4||x[3]>.5);if(f)return f[0]*.3+f[1]*.59+f[2]*.11<120}return false};
 function palette(){const d=dark();mats=d?[[0,"#e9d8c8"],[1,"#2f4a78"],[3,"#c9a25a"],[2,"#efe7da"],[4,"#7d8f7b"],[5,"#c98a3a"]]:[[0,"#a81430"],[1,"#24406e"],[3,"#b8923f"],[2,"#e6d3bd"],[4,"#a2323f"],[5,"#2f5a45"]]}
-function size(){const w=S.clientWidth,h=S.clientHeight,d=Math.min(devicePixelRatio||1,2);W0=Math.round(w*d);H0=Math.round(h*d);if(cv.width!==W0||cv.height!==H0){cv.width=W0;cv.height=H0}PX=Math.min(H0/1.36,W0/.98);cx=W0*(+getComputedStyle(S).getPropertyValue("--cx")||.44);cy=H0-PX*.245}
+function size(){const w=S.clientWidth,h=S.clientHeight,d=Math.min(devicePixelRatio||1,2);W0=Math.round(w*d);H0=Math.round(h*d);if(cv.width!==W0||cv.height!==H0){cv.width=W0;cv.height=H0}if(FILM){W0=FILM.w;H0=FILM.h;cv.width=W0;cv.height=H0;[PX,cx,cy]=FILM.cam;return}PX=Math.min(H0/1.36,W0/.98);cx=W0*(+getComputedStyle(S).getPropertyValue("--cx")||.44);cy=H0-PX*.245}
 function draw(){fill();g.viewport(0,0,W0,H0);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.enable(g.DEPTH_TEST);g.useProgram(pr);g.uniform4f(u.V,PX,cx,cy,0);g.uniform2f(u.R,W0,H0);g.uniform1f(u.LEN,LEN);g.uniform1f(u.SOLID,0);const a=mats[(mi+mats.length-1)%mats.length],b=mats[mi];g.uniform1f(u.K0,a[0]);g.uniform1f(u.K1,b[0]);g.uniform3fv(u.C0,lin(a[1]));g.uniform3fv(u.C1,lin(b[1]));g.uniform1f(u.MIX,mx);
  g.bindVertexArray(va);g.bindBuffer(g.ARRAY_BUFFER,B0);g.bufferSubData(g.ARRAY_BUFFER,0,vb);g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0);
  const bar=(f,c,k)=>{const d=new Float32Array(f);g.bindVertexArray(vs);g.bindBuffer(g.ARRAY_BUFFER,B1);g.bufferData(g.ARRAY_BUFFER,d,g.DYNAMIC_DRAW);g.uniform1f(u.SOLID,k);g.uniform3fv(u.SC,c);g.drawArrays(g.TRIANGLES,0,d.length/11)};
@@ -94,9 +94,9 @@ let acc=0,slow=0;function tick(n){if(!run)return;requestAnimationFrame(tick);let
 const pos=e=>{const b=cv.getBoundingClientRect(),d=W0/b.width;return[((e.clientX-b.left)*d-cx)/PX,((b.bottom-e.clientY)*d-cy)/PX]};
 hero.addEventListener("pointermove",e=>{const [x,y]=pos(e);if(ptr.x<5){ptr.vx+=(x-ptr.x)*9;ptr.vy+=(y-ptr.y)*6;ptr.vx=Math.max(-2,Math.min(2,ptr.vx));ptr.vy=Math.max(-2,Math.min(2,ptr.vy))}ptr.x=x;ptr.y=y;const b=hero.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*2-1});
 hero.addEventListener("pointerleave",()=>{ptr.x=ptr.y=9;tx=0});S.addEventListener("click",()=>{next();av+=.9});
-const PRE=window.KEEP?0:RM?160:26;for(let i=0;i<PRE;i++)solve(1/60);
+const PRE=window.KEEP?0:RM?160:44;for(let i=0;i<PRE;i++)solve(1/60);
 palette();size();draw();S.classList.add("on");
-if(window.KEEP){window.dressRun=(n,m,x)=>{if(m!=null)mi=m;mx=x==null?1:x;for(let i=0;i<n;i++)solve(1/60);size();draw();g.finish()};window.dressGust=(q,a)=>{gust=q;av+=a||0};window.dressReady=true;return}
+if(window.KEEP){window.dressRun=(n,m,x)=>{if(m!=null)mi=m;mx=x==null?1:x;for(let i=0;i<n;i++)solve(1/60);size();draw();g.finish()};window.dressGust=(q,a)=>{gust=q;av+=a||0};window.dressStep=(dt,n,m,x,w,p)=>{if(m!=null)mi=m;mx=x;tx=w;if(p)Object.assign(ptr,p);for(let i=0;i<n;i++)solve(dt)};window.dressDraw=()=>{size();draw();g.finish()};window.dressMats=v=>{mats=v};window.dressReady=true;return}
 new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!run&&!RM&&!S.classList.contains("calm")){run=true;last=performance.now();requestAnimationFrame(tick)}else if(!v)run=false}).observe(cv);
 new ResizeObserver(()=>{size();if(!run)draw()}).observe(S);new MutationObserver(()=>{palette();if(!run)draw()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 cv.addEventListener("webglcontextlost",e=>{e.preventDefault();run=false;off()})})();

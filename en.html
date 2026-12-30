@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kaapa.lv/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"kaapa","url":"https://kaapa.lv/","logo":"https://kaapa.lv/icon.svg","founder":{"@type":"Person","name":"Oskars Mališko"},"sameAs":["https://www.instagram.com/kaapa_latvia/","https://www.facebook.com/profile.php?id=61597585049798","https://www.tiktok.com/@kaapa_latvia","https://www.youtube.com/@kaapa_latvia"]}</script>
-<meta name="theme-color" content="#9e1b32">
+<meta name="theme-color" content="#f7ebe7">
 <link rel="canonical" href="https://kaapa.lv/en.html">
 <link rel="alternate" hreflang="lv" href="https://kaapa.lv/"><link rel="alternate" hreflang="en" href="https://kaapa.lv/en.html"><link rel="alternate" hreflang="x-default" href="https://kaapa.lv/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -1131,6 +1131,13 @@ h2{text-wrap:balance}
 }
 .offers .off{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:22px;margin:8px 0;background:var(--bg)}.offers .off.win{border-color:var(--car);box-shadow:inset 0 0 0 1px var(--car)}.offers .oh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:linear-gradient(90deg,var(--bar,rgba(158,27,50,.10)) var(--w),transparent var(--w)) no-repeat 0 0/100% 44px;border-radius:14px;margin:-4px -6px;padding:4px 6px}.offers .off.win{--bar:rgba(158,27,50,.2)}.offers .op .more{display:block;font-size:12px;color:var(--car);font-weight:600}.offers .sn{font-weight:700;font-size:15px}.offers .tag{margin-left:8px;font:700 11px/1 "Inter Tight",sans-serif;background:var(--car);color:#fff;border-radius:999px;padding:4px 8px;vertical-align:2px}.offers .op{text-align:right;white-space:nowrap;line-height:1.15}.offers .op b{font-size:18px}.offers .op .was{display:block;font-size:12px;color:var(--mute);text-decoration:line-through}.offers .go{min-height:42px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center}.offers .off .go{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.offers .off.win .go,.offers .off .go.code{background:var(--car);color:#fff;border-color:var(--car)}.offers .om{font-size:12.5px;color:var(--mute);margin-top:6px}.offers .om .promo{color:#0a7a3d}.offers .ow{margin-top:4px}.offers .ow summary{font-size:12.5px;color:var(--mute);cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:2px}.offers .ow summary::-webkit-details-marker{display:none}.offers .ow .raw{font-size:13px;margin:6px 0 4px}.offers .ow .ev{font-size:12.5px}.offers .autonote{font-size:12px;margin-top:10px}@media(max-width:560px){.offers .oh{grid-template-columns:minmax(0,1fr) auto}.offers .oh .go{grid-column:1/-1;width:100%}}
 
+/* calm top (Oskars, 30 Dec): a pale tint behind the text, the strong red only on what matters */
+.hero{--hi:light-dark(#1b1315,#f6eeec);--hr:light-dark(#9e1b32,#ff8a9b);background:light-dark(#f7ebe7,#23171a);color:var(--hi)}
+.hero h1 .tw{color:var(--hr)}
+.hero .secsw{background:light-dark(rgba(158,27,50,.10),rgba(255,255,255,.10))}.hero .secsw a{color:var(--hi)}.hero .secsw::before{background:var(--car)}.hero .secsw a[aria-current]{color:#fff!important}
+.hero .quick button{background:light-dark(#fff,rgba(255,255,255,.08));border-color:light-dark(rgba(27,19,21,.14),rgba(255,255,255,.18));color:var(--hi)}.hero .quick button:hover{border-color:var(--car)}
+.hero .sbar{box-shadow:0 10px 30px rgba(90,20,35,.13)}.hero .hart{box-shadow:0 22px 48px rgba(90,20,35,.22)}.hero .sbar.drop{outline-color:var(--car)}
+.hero .hwm{color:#9e1b32;opacity:.045}
 /* right side of the top: a dress on a rail (dress.js) and the prices of one product */
 .hside{position:relative;align-self:stretch;min-height:600px}
 #dress{--cx:.27;--rm:max(max(5vw,16px),calc((100vw - 1180px)/2));position:absolute;left:-40px;top:-8px;bottom:-22px;width:calc(100% + 40px + var(--rm));cursor:pointer}
@@ -1167,5 +1174,5 @@ addEventListener("touchend",()=>{if(y0==null)return;y0=null;el.classList.remove(
  if(ready){el.classList.add("go");el.style.transform="translateY(24px)";setTimeout(()=>location.reload(),380)}else hide()},{passive:true});
 })();
 </script>
-<script src="dress.js?v=1" defer></script></body>
+<script src="dress.js?v=2" defer></script></body>
 </html>

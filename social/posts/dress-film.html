@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#e9dcd2}
+#wall{position:absolute;inset:0;background:radial-gradient(1200px 1500px at 26% 26%,#f6ece4 0,#ecdfd5 46%,#d5c3b7 100%)}#grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.5}
+#dress,#dress canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}#sh{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:blur(26px);opacity:.34;mix-blend-mode:multiply}</style>
+<div class="hero"><div id="wall"></div><canvas id="grain" width="1080" height="1920"></canvas><canvas id="sh" width="540" height="960"></canvas><div id="dress"><canvas></canvas></div></div>
+<script>window.KEEP=1;window.DRESS={nx:150,ny:118,it:30,w:2160,h:3840,cam:[2300,1080,3000]}</script><script src="../../dress.js"></script>
+<script>
+/* One dress, six materials. Film time is worked out step by step, so frames must be asked for in order. */
+const M=[[0,"#a30f2c"],[1,"#26446f"],[2,"#e4d3bf"],[4,"#a12c3a"],[5,"#2b5a44"],[3,"#c79a3c"]];dressMats(M);
+{const g=document.getElementById("grain"),x=g.getContext("2d"),d=x.createImageData(1080,1920);let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<d.data.length;i+=4){const v=244+r()*11;d.data[i]=v;d.data[i+1]=v-1;d.data[i+2]=v-2;d.data[i+3]=255}x.putImageData(d,0,0)}
+const D=12.6,ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+/* camera: size, and the point of the dress in the middle of the picture (x,y in dress units) */
+const CAM=[[0,1.0,0,-.46],[1.7,1.05,0,-.46],[2.7,2.05,.02,-.36],[3.9,2.15,.03,-.42],[4.7,2.7,-.03,-.30],[5.9,2.8,-.02,-.36],[6.8,1.45,0,-.58],[8.0,1.5,0,-.62],[8.9,2.4,.05,-.72],[9.9,2.45,.05,-.66],[10.7,1.08,0,-.46],[12.6,1.0,0,-.46]];
+const cam=t=>{let i=0;while(i+2<CAM.length&&CAM[i+1][0]<t)i++;const a=CAM[i],b=CAM[i+1],k=ss(a[0],b[0],t);return[1,2,3].map(j=>j===1?Math.exp(Math.log(a[1])+(Math.log(b[1])-Math.log(a[1]))*k):a[j]+(b[j]-a[j])*k)};
+const CH=[2.0,4.1,6.1,8.1,10.2];let fr=0;const FPS=25;
+function step(){const t=fr/FPS;let m=0;for(const c of CH)if(t>=c)m++;const c=m?CH[m-1]:-9;const q=Math.min(1,Math.max(0,(t-c)/1.0));for(const a of CH)if(Math.abs(t-a)<.5/FPS)dressGust(.62,(a*7%2>1?1:-1)*.42);
+ const w=.55*Math.sin(t*1.05+.4)+.25*Math.sin(t*2.3);dressStep(1/50,2,m,m?q:1,w);fr++}
+window.seek=async t=>{const n=Math.round(t*FPS);while(fr<=n)step();const [z,x,y]=cam(t);const px=2300*z*.93;DRESS.cam=[px,1080-x*px,1920-y*px];dressDraw();const s=document.getElementById("sh"),c=s.getContext("2d");c.clearRect(0,0,540,960);c.drawImage(document.querySelector("#dress canvas"),30+10*z,34+14*z,540,960);c.globalCompositeOperation="source-in";c.fillStyle="#6b3f36";c.fillRect(0,0,540,960);c.globalCompositeOperation="source-over"};
+for(let i=0;i<110;i++)dressStep(1/50,2,0,1,.2);window.ready=true;
+</script>
