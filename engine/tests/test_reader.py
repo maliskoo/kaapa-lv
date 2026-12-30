@@ -299,3 +299,65 @@ def test_proline_page():
     assert r["price"] == 21.79
     key, it = E.describe(h, r, u, "proline")
     assert key == "verbatim:49041V" and it["sub"] == "peles" and it["eans"] == ["0023942490418"]
+
+
+def test_sale_on_needs_many_moved_prices():
+    from reader import sale_on, page_no
+    assert not sale_on([(10, 5)] * 10)                                  # too few pages to say anything
+    assert not sale_on([(10, 10)] * 38 + [(10, 5)] * 2)                 # an ordinary day
+    assert not sale_on([(10, 10.2)] * 40)                               # cents do not count
+    assert sale_on([(80, 40)] * 25 + [(50, 50)] * 15)                   # a shop-wide sale
+    assert sale_on([(40, 80)] * 25 + [(50, 50)] * 15)                   # and the end of one
+    assert page_no("https://www.aboutyou.lv/p/vans/authentic-30892750") == 30892750 and page_no("https://a.test/x") == "https://a.test/x"
+
+
+def test_shop_wide_sale_rereads_prices_read_today(tmp_path, monkeypatch):
+    """1,100 offers were read this morning at 80 EUR. If the shop's prices still hold, they are left alone; if a sale
+    started since, the run re-reads them, compared items first, and remembers which pages it did."""
+    import json, reader, store
+    T = reader.TODAY
+
+    def go(price, state=None):
+        prods = []
+        for i in range(1100):
+            o = [dict(shop="sa", url=f"https://a.test/p/shoe-{200000 + i}", title=f"Nike Shoe {i}", price=80.0, checked=T, gtins=[], match="A", inStock=True)]
+            if i >= 1050:
+                o.append(dict(shop="sb", url=f"https://b.test/p/shoe-{i}", title=f"Nike Shoe {i}", price=70.0, checked=T, gtins=[], match="A", inStock=True))
+            prods.append(dict(id=f"nike-shoe-{i}", fam=f"nike-shoe-{i}", auto=True, gender="women", hex=[], image="", brand="Nike", name=f"Shoe {i}", cat="shoes", color="black", code="", eans=[], offers=o))
+        for f in tmp_path.rglob("*"):
+            if f.is_file():
+                f.unlink()
+        (tmp_path / "products.json").write_text(json.dumps({"products": prods}))
+        if state:
+            (tmp_path / "reader-state.json").write_text(json.dumps(state))
+        asked = []
+
+        class FakePolite:
+            def __init__(self, shop, cfg):
+                self.ok, self.count, self.blocks, self.deadline = True, 0, 0, 9e18
+
+            def out_of_time(self):
+                return False
+
+            def get(self, url, binary=False):
+                self.count += 1
+                asked.append(url)
+                n = url.rsplit("-", 1)[-1]
+                t = _page(f"Nike Shoe {int(n) - 200000}", "Nike", price, "melns", "") if "/p/" in url else "<urlset></urlset>"
+                return t.encode() if binary else t
+
+        monkeypatch.setattr(reader, "DATA", str(tmp_path))
+        monkeypatch.setattr(reader, "Polite", FakePolite)
+        monkeypatch.setattr(reader, "SHOPS", {"sa": dict(base="https://a.test", sitemaps=["https://a.test/sitemap.xml"], product=r"^https://a\.test/p/.+$", render="static")})
+        reader.run(["sa"], 300)
+        P = {p["id"]: p for p in store.load(str(tmp_path))["products"]}
+        return [u for u in asked if "/p/" in u], P, json.loads((tmp_path / "reader-state.json").read_text())["sa"]
+
+    asked, P, st = go(80)
+    assert len(asked) == reader.SALE_SAMPLE and "sale" not in st
+    asked, P, st = go(40)
+    assert 260 <= len(asked) <= 300 and len(set(asked)) == len(asked)
+    assert all(next(o["price"] for o in P[f"nike-shoe-{i}"]["offers"] if o["shop"] == "sa") == 40 for i in range(1050, 1100))   # compared items: all
+    assert st["sale"]["day"] == T and len(st["sale"]["read"]) == len(asked)
+    again, _, st2 = go(40, {"sa": st})
+    assert not set(again) & set(asked) and len(st2["sale"]["read"]) == len(asked) + len(again)

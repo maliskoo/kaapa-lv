@@ -28,6 +28,7 @@ import gzip
 import glob
 import json
 import os
+import random
 import re
 import sys
 import threading
@@ -57,6 +58,7 @@ MIN_DELAY = 2.0   # seconds between requests to one shop; a crawl-delay in its r
 # "read" jobs): READ_MINUTES, up to about 5 hours, at the same pace per shop, so far more pages a day with no more load per minute.
 SHOP_BUDGET = int(float(os.environ.get("READ_MINUTES", "38")) * 60)
 OUT = None  # --out: write this run's results to a file instead of products.json (one job per shop; --apply merges them)
+SALE_SAMPLE, SALE_MOVED, SALE_SHARE = 40, .2, .9   # shop-wide sale: pages tried first, share of prices that moved, share of the run then spent on re-reading
 REFRESH_SHARE = 0.45   # share of the day's pages for re-checking known offers; the rest finds new products
 STALE_DAYS = 30        # an offer not seen for this long is removed
 MAX_PRODUCTS = float("inf")   # no cap on the automatic catalogue (was 6000, then 10000); watch data/products.json size
@@ -739,6 +741,20 @@ def _liberi(html, url, cat="shoes"):
     img = meta.get("og:image", "")
     r["image"] = re.sub(r"^http://", "https://", img) if img.startswith("http") else ""
     return r
+
+
+def sale_on(pairs):
+    """Did a shop-wide sale start (or end) after its prices were read? pairs = [(price kept, price now)] of offers read
+    yesterday or today. On an ordinary day nearly none of them move (0 of 427, 3 of 605); when About You's Christmas sale
+    ended, 248 of 390 did."""
+    pairs = [(a, b) for a, b in pairs if a and b]
+    return len(pairs) >= 20 and sum(abs(b - a) > .03 * a for a, b in pairs) >= SALE_MOVED * len(pairs)
+
+
+def page_no(url):
+    """The number at the end of a shop address: short enough to remember thousands of them for a day."""
+    m = re.search(r"(\d{5,})(?:\.html)?$", url or "")
+    return int(m.group(1)) if m else url
 
 
 def parse_page(html, url, cat="shoes"):
@@ -1439,12 +1455,40 @@ def run(shops, max_pages):
                 else:
                     s["failed"] += 1
             known = []
+        # A shop-wide sale moves thousands of prices at once, also those read this morning. A few freshly read offers are
+        # tried first; if many of them moved, the run goes to re-reading: compared items first, those read today too.
+        sale = st.get("sale") if (st.get("sale") or {}).get("day") == TODAY else None
+        reread, early = set((sale or {}).get("read") or []), set()
+        if not api and len(known) >= 1000 and cfg.get("delay", 0) <= 5:
+            fresh = [x for x in known if (x[1].get("checked") or "") >= (date.today() - timedelta(days=1)).isoformat()
+                     and x[1].get("price") and page_no(x[1]["url"]) not in reread]
+            pairs = []
+            for p, o in random.sample(fresh, min(SALE_SAMPLE, len(fresh))):
+                if polite.blocks >= 2 or polite.out_of_time():
+                    break
+                html = fetch(o["url"])
+                r = parse_page(html, o["url"], p["cat"]) if isinstance(html, str) else None
+                if r and r.get("price"):
+                    pairs.append((o["price"], r["price"]))
+                    results.append(("refresh", p, o, r, None))
+                    s["refreshed"] += 1
+                    early.add(o["url"])
+            if sale_on(pairs):
+                sale = sale or {"day": TODAY}
+            s["moved"] = f"{sum(abs(b - a) > .03 * a for a, b in pairs)}/{len(pairs)}"
+            log(shop, f"prices moved since the last reading: {s['moved']}" + (", a shop-wide sale: re-reading first" if sale else ""))
+        if sale:
+            s["sale"] = True
+            share = max(share, SALE_SHARE)
+            refresh_cap, refresh_deadline = int(max_pages * share), polite.deadline - SHOP_BUDGET * (1 - share)
+            reread |= {page_no(u) for u in early}
+            known.sort(key=lambda x: (page_no(x[1]["url"]) in reread, 0 if len(Q.owners_of(x[0])) > 1 else 1, x[1].get("checked") or ""))
         for p, o in known:  # 1. refresh existing offers (oldest first), leaving time to find new products
             if polite.count >= refresh_cap or polite.blocks >= 2 or time.time() > refresh_deadline:
                 break
             if noprice.get(o["url"]) == TODAY:
                 continue
-            if o.get("checked") == TODAY and "gtins" in o:
+            if o["url"] in early or (page_no(o["url"]) in reread if sale else o.get("checked") == TODAY and "gtins" in o):
                 continue  # read today already: once a day is enough, the time goes to finding new products
             checkpoint()
             html = fetch(o["url"])
@@ -1456,6 +1500,8 @@ def run(shops, max_pages):
             if r:
                 results.append(("refresh", p, o, r, None))
                 s["refreshed"] += 1
+                if sale:
+                    reread.add(page_no(o["url"]))
             else:
                 s["failed"] += 1
                 if isinstance(html, str):
@@ -1476,6 +1522,9 @@ def run(shops, max_pages):
                     noprice[o["url"]] = TODAY
         recent = (date.today() - timedelta(days=STALE_DAYS)).isoformat()
         st["noprice"] = {u: d for u, d in noprice.items() if d >= recent}
+        st.pop("sale", None)
+        if sale:
+            st["sale"] = {"day": TODAY, "read": sorted(reread, key=str)}
 
         if polite.count < max_pages and polite.blocks < 2 and not polite.out_of_time():  # 2. discover new offers
             cand = discover(shop, cfg, polite, families, known_urls | set(st["nomatch"]), Targets(products, shop))
