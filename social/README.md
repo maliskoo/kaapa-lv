@@ -13,7 +13,8 @@ Oskars, 30 Dec: "they must look of the highest quality, same with posts, spotles
 - Traps met: surfaces lying exactly in one plane flicker black (shift one by 0.03); cloth that folds under itself needs its edge handled by grid position, not by coordinate; AgX washes out strong yellow and blue (grade.py puts it back); fair swept-back hair with a red scarf looked like a politician.
 
 Pieces so far: zipper (jacket zip from inside), key (keyboard switch), knit (ladder in a jumper, crochet hook), valve (tyre valve and pump), velcro (hooks and loops), stills battery (AA cut open), tyre (peeled into layers), dot (tyre date), steps (one drive, three prices), jeans (W32 L34), adapter (charger label), pile (one pair of jeans, five shops).
-Ideas not made yet: winter sipes closing on ice, how a needle makes a lockstitch, what is inside a shoe heel, USB-C plug from inside, phone screen layers, dress on five hangers.
+Also made: stills tags, phone, fibres, puffer, sole, scale, thermos; films usbc, stitch, lock, flap, escalator, coin.
+Ideas not made yet: small pocket in jeans and the pocket watch, rubber hairs on a new tyre, barcode as a price chart, winter sipes closing on ice, washing machine and the sock, earbud taken apart, dress on five hangers.
 
 ## Formats that work (he said so)
 1. **3D films without words** (posts/*-film.html, "what really happens inside"): one surprising physical fact, shown, never told. No voice, no captions, no music bed. Only sounds that belong to things in the picture.
@@ -28,6 +29,9 @@ Text
 - One to three plain sentences that a person would send to a friend, with something concrete in them (a price and its date, a place, a number with a source). If the caption could sit under another brand's post, rewrite it.
 - Every caption opens differently from the previous five. Read log.json first.
 - Latvian must sound spoken. When unsure of a phrase, use a simpler one.
+- **Caption rule (Oskars, 30 Dec): normal, understandable Latvian, checked with software before anything is scheduled.** All captions live in `captions.json`. Write there, run `python3 lv.py` (spelling, Cyrillic letters, long sentences), then translate the text back in translate.google.com: if the meaning does not come back right, rewrite it plainer. Words on pictures go through the same check.
+- Two posts about the same model in one week need the model number in the caption, otherwise the prices look like a contradiction.
+- A price that will be drawn is first looked at in both shops' pages the same day: shop-wide sales start at noon (About You, 30 Dec).
 Picture and film
 - Real proportions, real materials, contact shadows, things have weight. Nothing floats, melts or glows without a reason. No gradient backgrounds as decoration, no glass cards, no sparkles, no stock faces, no photorealistic people.
 - Look at every film frame by frame (strip.sh) and at full size before it goes out: cut-off heads, text touching edges, objects passing through each other, dead time over 2 seconds.

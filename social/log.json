@@ -1,159 +1,175 @@
 {
-"_": "date and time (Riga), format, topic, background, first words of the caption",
+"_": "What is in Meta (Facebook and Instagram at the same minute): time, kind, key of captions.json, background colour",
 "scheduled": [
 [
 "2026-12-30 12:30",
-"3D film",
-"what happens under a keyboard key",
-"navy",
-"Tas notiek zem pirksta"
+"film",
+"key",
+"navy"
 ],
 [
 "2026-12-30 18:00",
-"3D image",
-"AA battery cut open, labels",
-"see file",
-"caption in Meta"
+"picture",
+"battery",
+"orange"
 ],
 [
 "2026-12-31 11:00",
 "film",
-"dress price tags (old, to be replaced by knit)",
-"pink",
-"Ja vakaram vēl"
+"knit",
+"cream wool"
 ],
 [
 "2026-12-31 14:30",
-"3D image",
-"one pair of jeans, five shops",
-"pink",
-"Vero Moda džinsas Tessa"
+"picture",
+"pile",
+"pink"
 ],
 [
 "2026-12-31 18:00",
-"image",
-"New Year list",
-"carmine",
-"Par skriešanu nesolām"
+"picture",
+"resolutions",
+"carmine"
 ],
 [
 "2027-01-01 12:00",
-"film",
-"SSD price (old, to be replaced)",
-"midnight",
-"Kingston NV3"
+"old film, to be replaced",
+"ssd",
+"midnight"
+],
+[
+"2027-01-01 15:00",
+"picture",
+"tags",
+"pink"
 ],
 [
 "2027-01-01 18:00",
 "carousel",
-"tyre size explained",
-"yellow/white",
-"Uz riepas sāna"
+"size",
+"yellow and white"
 ],
 [
 "2027-01-02 11:00",
-"image",
-"sales bingo",
-"dark green",
-"Mums jau četri"
+"picture",
+"bingo",
+"dark green"
 ],
 [
 "2027-01-02 14:30",
-"3D image",
-"Samsung T9 prices as steps",
-"pale blue",
-"Samsung ārējais disks T9"
+"picture",
+"steps",
+"pale blue"
 ],
 [
 "2027-01-02 18:00",
-"3D film",
-"worn tyre on a wet bend (old, to be replaced)",
-"grey rain",
-"Kad protektors nodilis"
+"old film, to be replaced",
+"rain",
+"grey"
 ],
 [
 "2027-01-03 11:00",
 "carousel",
-"USB-C",
-"midnight",
-"Mums atvilktnē"
+"usbc-carousel",
+"midnight"
 ],
 [
 "2027-01-03 14:30",
-"image",
+"picture",
 "receipt",
-"pale blue",
-"Sarēķinājām, cik"
+"pale blue"
 ],
 [
 "2027-01-04 11:00",
-"image",
-"jeans, find the difference",
-"sky blue",
-"VERO MODA džinsi Tessa"
+"picture",
+"difference",
+"sky blue"
+],
+[
+"2027-01-04 14:30",
+"picture",
+"fibres",
+"carmine"
 ],
 [
 "2027-01-04 18:00",
-"3D image",
-"date code on a tyre",
-"yellow",
-"Uz riepas sāna aiz burtiem DOT"
+"picture",
+"dot",
+"yellow"
 ],
 [
 "2027-01-05 11:00",
 "carousel",
-"how to measure yourself",
-"lilac",
-"M izmēru katrs"
+"measure",
+"lilac"
 ],
 [
 "2027-01-05 14:30",
-"3D image",
-"laptop charger label",
-"blue",
-"Pērkot klēpjdatoram rezerves"
+"picture",
+"adapter",
+"blue"
+],
+[
+"2027-01-05 18:00",
+"picture",
+"puffer",
+"light blue"
 ],
 [
 "2027-01-06 11:00",
-"image",
-"do I need it, flowchart",
-"lime",
-"Šo var izdrukāt"
+"picture",
+"flow",
+"lime"
 ],
 [
 "2027-01-06 14:30",
-"3D image",
-"jeans label W32 L34",
-"light blue",
-"Skaitļi uz džinsu etiķetes"
+"picture",
+"jeans",
+"light blue"
 ],
 [
 "2027-01-06 18:00",
-"3D film",
-"finger on a hard disk (old, to be replaced)",
-"grey",
-"Cietā diska galviņa"
+"old film, to be replaced",
+"hdd",
+"grey"
 ],
 [
 "2027-01-07 11:00",
-"3D image",
-"layers of a tyre",
-"yellow",
-"Zem protektora slēpjas"
+"picture",
+"tyre",
+"yellow"
+],
+[
+"2027-01-07 14:30",
+"picture",
+"scale",
+"lilac"
 ],
 [
 "2027-01-07 18:00",
-"3D image",
-"phone taken apart",
-"mint",
-"Telefons pa slāņiem"
+"picture",
+"phone",
+"mint"
+],
+[
+"2027-01-08 11:00",
+"picture",
+"thermos",
+"yellow"
+],
+[
+"2027-01-09 11:00",
+"picture",
+"sole",
+"peach"
 ]
 ],
 "moved_to_drafts": [
 "tyre, six prices (30 Dec)",
 "same dress, two prices, cartoon",
 "Mārtiņš and winter tyres, comic",
-"23 browser tabs, cartoon"
+"23 browser tabs, cartoon",
+"dress price tags, old film"
 ],
 "ready_unused": [
 "discount",

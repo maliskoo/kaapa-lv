@@ -1,61 +1,62 @@
 {
- "_": "films and pictures on their way, waiting to be scheduled in Meta (needs Oskars' Chrome). Move each to log.json once Meta has confirmed it. No cartoons.",
+ "_": "Films being rendered on GitHub (workflow 'kaapa film'). When frames are in: finish.sh, look at every frame strip, listen by numbers (about -30 LUFS), schedule with the caption of the same key in captions.json, move the line to log.json. The three old films are moved to Drafts first.",
  "posts": [
-  [
-   "2026-12-31 11:00",
-   "film",
-   "knit",
-   "cream wool",
-   "Noskrējusi acs džemperī izskatās pēc beigām, bet tamboradata to uzvelk atpakaļ rindu pa rindai. Sāc no apakšas, un pašā augšā pēdējo cilpu piešuj ar diegu, citādi noskries vēlreiz.\n\n#džemperis #labojampaši"
-  ],
   [
    "2027-01-01 12:00",
    "film",
-   "zipper",
-   "carmine and brass",
-   "Rāvējslēdzējs no iekšpuses. Katram zobiņam vienā pusē ir izcilnis, otrā bedrīte, un slīdnis tos tikai pagriež īstajā leņķī.\n\n#kākastrādā #kaapa"
+   "valve",
+   "yellow",
+   "replaces ssd"
   ],
   [
    "2027-01-02 18:00",
    "film",
-   "valve",
-   "yellow",
-   "Riepas ventilī ir adatiņa ar atsperi. Pumpis adatiņu nospiež, gaiss ieskrien, un tiklīdz šļūteni noņem, atspere aiztaisa ciet.\n\n#riepas #kākastrādā"
+   "zipper",
+   "carmine and brass",
+   "replaces rain"
   ],
   [
    "2027-01-03 18:00",
    "film",
-   "velcro",
-   "lilac",
-   "Vienā pusē āķīši, otrā cilpiņas. Tas skaļais troksnis ir simtiem cilpiņu, kas cita pēc citas noslīd no āķīšiem.\n\n#līplente #kākastrādā"
-  ],
-  [
-   "2027-01-04 14:30",
-   "image",
-   "fibres",
-   "carmine",
-   "Vilna, kokvilna, zīds un poliesters mikroskopā. Tagad skaidrs, kāpēc vilnas džemperi nedrīkst mazgāt karstā ūdenī.\n\n#audumi #vilna"
-  ],
-  [
-   "2027-01-05 18:00",
-   "film",
-   "usbc",
-   "teal",
-   "USB-C var spraust uz abām pusēm, jo kontakti ir divās rindās un apgriežot sakrīt.\n\n#usbc #kākastrādā"
+   "flap",
+   "red, prices of 30 Dec, do not post after 5 Jan"
   ],
   [
    "2027-01-06 18:00",
    "film",
    "stitch",
-   "pale blue",
-   "Šujmašīnai ir divi diegi. Āķis apakšā paķer augšējā diega cilpu un pārvelk to pāri visai spolītei.\n\n#šūšana #kākastrādā"
+   "",
+   "replaces hdd"
   ],
   [
-   "2027-01-08 11:00",
-   "image",
-   "tags",
-   "pink",
-   "Vero Moda kleita Elliana, viens svītrkods, četras cenas. 30. decembrī starpība bija 48 €.\n\n#kleita #veromoda"
+   "2027-01-08 18:00",
+   "film",
+   "usbc",
+   "teal"
+  ],
+  [
+   "2027-01-09 18:00",
+   "film",
+   "coin",
+   "periwinkle"
+  ],
+  [
+   "2027-01-10 18:00",
+   "film",
+   "escalator",
+   ""
+  ],
+  [
+   "2027-01-11 18:00",
+   "film",
+   "lock",
+   ""
+  ],
+  [
+   "2027-01-12 18:00",
+   "film",
+   "velcro",
+   "lilac"
   ]
  ]
 }
