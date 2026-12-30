@@ -22,7 +22,8 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:34px;min-height:500px}
 .say{padding-bottom:44px;position:relative;z-index:1}
 h1{font:800 clamp(34px,5.2vw,64px)/1.02 Unbounded,sans-serif;letter-spacing:-.035em;margin:18px 0 0}
-.say>p{font-size:18px;margin:14px 0 26px;max-width:40ch}
+h1 .fb{display:block}h1 canvas{display:none;width:100%;margin-top:-.04em}h1.on .fb{display:none}h1.on canvas{display:block}
+.say>p{font-size:18px;margin:10px 0 26px;max-width:40ch}
 .secsw{display:inline-flex;background:rgba(29,31,34,.1);border-radius:999px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .secsw a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px}.secsw a[aria-current]{background:var(--ink);color:#fff}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ink);border:3px solid var(--ink);border-radius:14px;overflow:hidden;max-width:470px}
@@ -85,8 +86,8 @@ footer{background:var(--sign);padding:44px 0 34px}footer img{width:min(420px,70v
 <div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="about.html">Par kaapa</a><a href="#ka">Kā salīdzinām</a></nav></div>
 <div class="hero"><div class="say">
 <div class="secsw" role="navigation" aria-label="Sadaļa"><a href="./">Apģērbi<span class="ua"> un apavi</span></a><a href="elektronika.html">Elektronika</a><a href="riepas.html" aria-current="page">Riepas</a><a href="skaistums.html">Skaistums</a></div>
-<h1>Kāds izmērs uz tavas riepas?</h1>
-<p>Ievadi to šeit, un parādīsim, kurā Latvijas veikalā tā pati riepa maksā vismazāk.</p>
+<h1 aria-label="Riepu cenas: tā pati riepa ziemai, vasarai vai visam gadam"><span aria-hidden="true">Tā pati riepa</span><span class="fb" aria-hidden="true">ziemai</span><canvas id="trk" aria-hidden="true"></canvas></h1>
+<p>Ievadi izmēru no riepas sāna, un parādīsim, kurā Latvijas veikalā tā maksā vismazāk.</p>
 <div class="pick" id="pick"><label data-p="w"><span>Platums</span><select id="w" aria-label="Riepas platums"></select></label><label data-p="h"><span>Profils</span><select id="h" aria-label="Riepas profils"></select></label><label data-p="d"><span>Disks</span><select id="d" aria-label="Diska izmērs"></select></label></div>
 <p class="means" id="means" aria-live="polite"></p>
 <div class="pop" id="pop" aria-label="Biežākie izmēri"></div>
@@ -130,7 +131,7 @@ function fill(){const S=M.sizes,u=a=>[...new Set(a)].sort((x,y)=>x-y);
  const W=u(S.map(s=>s[0]));Z[0]=near(W,Z[0]);const H=u(S.filter(s=>s[0]===Z[0]).map(s=>s[1]));Z[1]=near(H,Z[1]);
  const D=u(S.filter(s=>s[0]===Z[0]&&s[1]===Z[1]).map(s=>s[2]));Z[2]=near(D,Z[2]);
  opts($("#w"),W,Z[0]);opts($("#h"),H,Z[1]);opts($("#d"),D,Z[2],x=>"R"+x);
- $("#tw").textContent=Z[0];$("#th").textContent="/"+Z[1];$("#td").textContent="R"+Z[2]}
+ $("#tw").textContent=Z[0];$("#th").textContent="/"+Z[1];$("#td").textContent="R"+Z[2];const s=`${Z[0]}/${Z[1]} R${Z[2]}`;window.kaapaTrack&&window.kaapaTrack(s,fill.n&&fill.n!==s);fill.n=s}
 const TXT={w:()=>`Platums ${Z[0]} mm no malas līdz malai.`,h:()=>`Profils ${Z[1]}: sāna augstums ir ${Z[1]}% no platuma, šeit ${Math.round(Z[0]*Z[1]/100)} mm.`,d:()=>`Disks ${Z[2]} collas. Riepa der tikai šāda izmēra diskam.`,"":()=>"Izmērs ir uz riepas sāna, piemēram, 205/55 R16 91H. Pēdējais skaitlis un burts ir slodze un ātrums."};
 const ROT={w:28,h:8,d:-14,"":4};
 function point(k){$("#spin").style.transform=`rotate(${ROT[k]}deg)`;document.querySelectorAll("#spin tspan[data-k]").forEach(t=>t.classList.toggle("on",!k||t.dataset.k===k));$("#means").textContent=TXT[k]()}
@@ -172,4 +173,4 @@ addEventListener("hashchange",()=>{if(M&&fromHash())load()});
  if(!fromHash()){const s=/^(\d{3})-(\d{2})-(\d{2})$/.exec(store("kaapa-tyre")||"");if(s)Z=s.slice(1).map(Number)}
  $("#pop").innerHTML=M.sizes.slice().sort((a,b)=>b[4]-a[4]||b[3]-a[3]).slice(0,5).map(s=>`<button data-z="${s[0]}-${s[1]}-${s[2]}">${s[0]}/${s[1]} R${s[2]}</button>`).join("");
  $("#shops").innerHTML=M.shops.filter(s=>s.n).map(s=>`<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank">${esc(s.name)}</a><span>${s.n.toLocaleString("lv-LV")} riepas</span></li>`).join("");load()})();
-</script><script src="pages.js?v=10" defer></script></body></html>
+</script><script src="pages.js?v=10" defer></script><script src="track.js?v=1" defer></script></body></html>

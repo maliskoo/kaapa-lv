@@ -9,7 +9,7 @@ const m=$('main');
 if(m){let sec=null,n=0;[...m.children].forEach(el=>{if(el.dataset.x){sec=null;return}if(el.tagName==='H2'){sec=document.createElement('section');sec.className='card';n++;el.dataset.n=String(n).padStart(2,'0');el.before(sec)}if(sec&&el!==sec)sec.appendChild(el)})}
 // 2. headline rises word by word, watermark drifts, floating price chips in the hero
 const h=$('.ph h1');
-if(h&&!RM)h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${120+i*90}ms">${w}</span>`).join(' ');
+if(h&&!RM&&!h.children.length)h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${120+i*90}ms">${w}</span>`).join(' ');
 const ph=$('.ph');
 if(ph&&!document.body.dataset.nochips){[['<s>89,90 €</s>','',18,'-4deg',0],['<s>74,50 €</s>','',42,'3deg',1.2],['59,99 € <i>LĒTĀKĀ</i>','w',66,'-2deg',.6]].forEach(([t,c,top,r,d])=>{const e=document.createElement('div');e.className='chipf '+c;e.innerHTML=t;e.style.top=top+'%';e.style.setProperty('--r',r);e.style.animationDelay=d+'s';if(c)e.style.right='clamp(16px,4vw,60px)';ph.appendChild(e)})}
 const wm=$('.ph .hwm');
