@@ -52,8 +52,8 @@ def scene():
     ck = claymat("#e8766b", .6, .3, .1, "cheek"); neck = put(ball(.98, .72, 1.25, 40, "chest", .02), sk, p.up, (0, -1.02, p.tall - .62)); neck.rotation_euler = (.10, 0, 0)
     lp = claymat("#fbe3da", .8, .55, .05, "lapel")
     for sx in (-1, 1): Limb(.36, lp, 5, [.9, 1.05, 1.1, 1.05, 1.], p.up).at((sx * 1.02, .35, p.tall + .22), (sx * 1.10, -.75, p.tall - .15), (sx * .72, -1.62, p.tall - 1.05), (sx * .10, -1.86, p.tall - 1.95), (-sx * .75, -1.80, p.tall - 3.7))
-    t = lathe([(0, 1.35), (.7, 1.28), (1.3, .95), (1.72, .35), (1.86, -.35), (1.80, -.72), (1.62, -.80)], 72); put(kneaded(t, .06, 1.3, 1.), tw, p.h, (0, .30, 1.50), (.24, 0, 0))
-    for i in range(6): f = i / 5; z0 = lerp(1.30, 1.98, f); w = lerp(1.62, 1.04, f); yb = lerp(-1.12, -.80, f); Limb(lerp(.29, .27, f), tw, 5, [.8, 1.05, 1.1, 1.05, .8], p.h).at((-w, .15, z0 + .05 + .25 * f), (-w * .72, yb * .82, z0 + .18), (.05, yb * 1.14 - .1, z0 + .42 + .12 * math.sin(i * 2)), (w * .74, yb * .80, z0 + .55), (w * .98, .25, z0 + .50))
+    t = lathe([(0, 1.35), (.7, 1.28), (1.3, .95), (1.72, .35), (1.86, -.35), (1.80, -.72), (1.62, -.80)], 72); put(kneaded(t, .06, 1.3, 1.), tw, p.h, (0, .42, 1.70), (.30, 0, 0))
+    for i in range(6): f = i / 5; z0 = lerp(1.52, 2.14, f); w = lerp(1.50, .98, f); yb = lerp(-1.00, -.70, f); Limb(lerp(.29, .27, f), tw, 5, [.8, 1.05, 1.1, 1.05, .8], p.h).at((-w, .15, z0 + .05 + .25 * f), (-w * .72, yb * .82, z0 + .18), (.05, yb * 1.14 - .1, z0 + .42 + .12 * math.sin(i * 2)), (w * .74, yb * .80, z0 + .55), (w * .98, .25, z0 + .50))
     for i in range(5): a = i / 5 * 2 * math.pi; Limb(.36, tw, 5, [1., 1.1, 1., .85, .55], p.h).at((math.cos(a) * .55, .05 + math.sin(a) * .45, 2.0), (math.cos(a + .8) * .62, .05 + math.sin(a + .8) * .52, 2.55), (math.cos(a + 1.6) * .50, .10 + math.sin(a + 1.6) * .42, 3.05), (.10 + math.cos(a + 2.4) * .30, .2 + math.sin(a + 2.4) * .28, 3.45), (.25, .32, 3.72))
     p.mits = [p.mitten(0, sk, .54), p.mitten(1, sk, .54)]; p.fing = [put(ball(.185, .18, .46, 28, "finger", .03, i), sk, m_, (0, 0, .66)) for i, m_ in enumerate(p.mits)]; p.cuff = [put(kneaded(lathe([(.44, -.22), (.60, -.25), (.67, 0), (.61, .24), (.44, .22)], 40), .04, 2., i), lp) for i in (0, 1)]
     # the tube, whole and in two halves, its cap
@@ -83,7 +83,7 @@ def frame(t):
             go = A((3.44, .25), (4.05, 1.), (4.75, 1.), (5.15, .92), (6.0, .90)); pos = Vector((-.2, -2.75, .9)).lerp(Vector((BIN - .10, -1.5, 2.55)), go); up = A((4.45, 0), (5.1, 1.)); rot = (-.10, .10 * go + .05 * math.sin(t * 5) * (1 - up), .25 * up); pos += Vector((.05, -.35, .55)) * up
         pos += Vector((jit(), 0, jit())); T.location = pos; T.rotation_euler = rot; S["whole"].set(squeeze=sq, wob=t * 9 * (sk != 0))
         c = S["cap"]; c.parent = None if not two else T; c.matrix_parent_inverse = Matrix.Identity(4); c.location = (1.45, -3.6, 0) if not two else (0, 0, 0); c.scale = (K,) * 3 if not two else (1, 1, 1); c.rotation_euler = (0, 0, .4)
-        S["dol"].hide_render = True
+        hide(S["dol"], True)
     [hide(f, t < 8.4 or (i == 0 and t < 10.)) for i, f in enumerate(p.fing)]
     # --- faces
     if not two:
@@ -100,10 +100,10 @@ def frame(t):
         near = A((6.0, 1.7), (6.5, .30), (6.62, .30), (6.9, .30), (7.0, -.35), (7.4, -.55), (7.55, -.2), (8.3, 5.5)); th = A((6.0, .40), (6.55, .40), (6.86, .04), (7.02, .36), (7.10, .36), (7.40, .015), (7.6, .10), (8.3, .3)); zc = K * (CAP + .16 + LEN * CUT) + .01
         for k, e in zip((1, -1), S["sc"]): e.location = (near + 1.05, -2.95, zc + .5 * A((7.55, 0), (8.3, 1.))); e.rotation_euler = (.0, 0, k * -th)
         hl = Vector((-.64, -3.12, .86)); p.arm(0, hl, 1.); p.mits[0].location = hl; p.mits[0].rotation_euler = (.2, .5, -.4); hr = Vector((near + 1.05 + 1.62, -2.95, zc - .02 + .5 * A((7.55, 0), (8.3, 1.))))
-        if t >= 8.4: k = A((8.4, 0), (9.0, 1.), (9.22, 1.), (9.75, 2.)); q0, q1, q2 = Vector((2.4, -2.6, 3.6)), Vector((.18, -2.95, zc + .62)), Vector((.46, -3.2, zc + 1.95)); hr = q0.lerp(q1, k) if k <= 1 else q1.lerp(q2, k - 1)
-        p.arm(1, hr, .9); m = p.mits[1]; m.location = hr; m.rotation_euler = (0, math.pi * 1.06, .4) if t >= 8.4 else (.2, 1.2, 0); d = S["dol"]; d.hide_render = t < 9.12; d.location = hr + Vector((.14, -.10, -.80)); d.rotation_euler = (math.pi * .96, .18, 0); g = seg(t, 9.08, 9.3); d.scale = (g, g, g * 1.05); p.pose(.10, 0, 0, .1, .3)
+        if t >= 8.4: k = A((8.4, 0), (9.0, 1.), (9.22, 1.), (9.75, 2.)); q0, q1, q2 = Vector((2.4, -2.6, 3.6)), Vector((.03, -2.88, zc + .70)), Vector((.40, -3.15, zc + 1.95)); hr = q0.lerp(q1, k) + Vector((0, 0, .75 * math.sin(math.pi * k ** .7))) if k <= 1 else q1.lerp(q2, k - 1)
+        p.arm(1, hr, .9); m = p.mits[1]; m.location = hr; m.rotation_euler = (0, math.pi, .4) if t >= 8.4 else (.2, 1.2, 0); d = S["dol"]; hide(d, t < 9.28); d.location = hr + Vector((0, -.03, -.94)); d.rotation_euler = (math.pi * .97, .06, 0); g = seg(t, 9.20, 9.50); d.scale = (g, g, g * 1.05); p.pose(.10, 0, 0, .1, .3)
     else:
-        d = S["dol"]; d.hide_render = True; ru = t >= 11.4; w = (t - 11.4) * 2 * math.pi * 1.25; done = A((11.4, 0), (12.5, 1.)); happy = A((10.0, .3), (10.9, .8), (11.4, 1.), (13.2, 1.)); p.pose(.02 + jit(.006), .02 * math.sin(t * 2.2), 0, .05 * math.sin(t * 1.7) + jit(), -.03 + jit(), .05 * math.sin(t * 2.5) + jit(.008))
+        hide(S["dol"], True); ru = t >= 11.4; w = (t - 11.4) * 2 * math.pi * 1.25; done = A((11.4, 0), (12.5, 1.)); happy = A((10.0, .3), (10.9, .8), (11.4, 1.), (13.2, 1.)); p.pose(.02 + jit(.006), .02 * math.sin(t * 2.2), 0, .05 * math.sin(t * 1.7) + jit(), -.03 + jit(), .05 * math.sin(t * 2.5) + jit(.008))
         p.face(lerp(.6, 1.25, happy), lerp(.1, .30, happy), .35, (A((10.0, -.3), (10.35, -.3), (10.7, .3), (11.1, 0.)), 0.), max(A((11.4, 0), (11.62, 1.), (12.62, 1.), (12.8, 0)), 0), lerp(.44, .62, happy), -.74)
         r = p.r
         for d, (x, z_, t0) in zip(S["dabs"], ((-.88, -.42, 10.36), (.88, -.42, 10.84), (0., -.02, 11.2))):
@@ -114,10 +114,10 @@ def frame(t):
             if ru: h += Vector((math.cos(w) * .20 * sx, -.02, math.sin(w) * .20)) * k
             p.arm(i, h, .9); p.mits[i].location = h; p.mits[i].rotation_euler = (ck - h).to_track_quat("Z", "Y").to_euler() if k > .3 else (-.3, sx * -.4, 0)
         # the cut tube keeps what is left: the top half sits on it as a lid
-        T.location = (1.12, -3.35, 0); T.rotation_euler = (0, 0, .25); S["low"].set(open_=.35); S["top"].set(open_=.72); U.location = (1.12, -3.35, -.30); U.rotation_euler = (0, 0, .25); S["cap"].parent = T; S["cap"].location = (0, 0, 0); S["in"].hide_render = True; hide(S["top"].u, False)
+        T.location = (1.0, -3.45, 0); T.rotation_euler = (0, 0, .25); S["low"].set(open_=.35); S["top"].set(open_=.72); U.location = (1.0, -3.45, -.30); U.rotation_euler = (0, 0, .25); S["cap"].parent = T; S["cap"].location = (0, 0, 0); S["in"].hide_render = True; hide(S["top"].u, False)
     # shut eyes are drawn: a bow upwards when she is pleased, a strained line when she squeezes
     for (e, sx, y), ld, a in zip(p.eyes, p.lids, p.arc):
-        sh = e.scale.z < .35; hide(e, sh); hide(ld, sh); hide(a.o, not sh); up = .13 if five else -.02; tl = 0. if five else .09 * sx; f = lambda x_, z_: (x_, -math.sqrt(max(.01, 1 - (x_ / p.r) ** 2 - (z_ / p.r / 1.04) ** 2)) * p.r * .93 - .035, z_); a.at(f(sx * .62 - .24, .27 - tl), f(sx * .62 - .09, .27 + up - tl * .4), f(sx * .62 + .09, .27 + up + tl * .4), f(sx * .62 + .24, .27 + tl))
+        sh = e.scale.z < .62; hide(e, sh); hide(ld, True); hide(a.o, not sh); up = .13 if five else -.02; tl = 0. if five else .09 * sx; f = lambda x_, z_: (x_, -math.sqrt(max(.01, 1 - (x_ / p.r) ** 2 - (z_ / p.r / 1.04) ** 2)) * p.r * .93 - .035, z_); a.at(f(sx * .62 - .24, .27 - tl), f(sx * .62 - .09, .27 + up - tl * .4), f(sx * .62 + .09, .27 + up + tl * .4), f(sx * .62 + .24, .27 + tl))
     # --- sleeves end in a cuff just behind each hand
     bpy.context.view_layer.update()
     for i in (0, 1):

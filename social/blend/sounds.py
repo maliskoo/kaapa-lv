@@ -37,6 +37,17 @@ def key():
     hit(5.2 + 2.95, 0, .09, .25, .16, .66); T.append(["tick", 9.2 + .67, {"g": .42}]); T.append(["rub", 9.35, 10.6, {"g": .022, "lo": 1500, "hi": 5000}]); T.append(["thock", 11.45, {"g": .28, "f": 170}])
     for i in range(5): hit(11.6 + .35 + .15 * i, i, .045, .04, .08, .66 * [1, .88, .95, .9, 1.05][i], -.1 + .05 * i)
     return {"dur": 14.4, "tail": .3, "drive": 1.0, "tracks": T}
+def tube():
+    # a bathroom: thin plastic, scissors, wet cream, a dressing gown; recordings only
+    c = lambda a, b, r, v=((0, 0), (.4, 1), (1, 0)): ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 220, "lp": 3000, "in": .05, "out": .08, "v": [list(x) for x in v]}]
+    f = lambda t, n, r, a, d, lp, **k: ["file", round(t, 3), Q + n + ".ogg", {"g": 1, "r": r, "from": a, "len": d, "hp": 160, "lp": lp, "in": .012, "out": min(.12, d * .4), **k}]
+    T = [["room", 0, 13.2, {"g": .007, "in": .4, "out": .5}]]
+    T += [f(.44, "plastic-squeeze", .017, .18, .40, 4200), f(1.17, "plastic-squeeze", .021, .98, .30, 4400), f(1.90, "plastic-squeeze", .025, .12, .46, 4600), f(1.02, "plastic-squeeze", .006, 2.30, .25, 3200), f(1.78, "plastic-squeeze", .006, 2.36, .20, 3200), f(2.42, "plastic-squeeze", .008, 2.30, .26, 3400)]
+    n = 24; T.append(c(2.52, 3.08, .022, [(i / n, abs(math.cos(i / n * .56 * 2 * math.pi * 3.4))) for i in range(n + 1)]))
+    T += [c(3.46, 4.05, .014), c(4.72, 5.15, .015), c(6.0, 6.4, .010), f(6.46, "scissors-snip", .030, 0, .56, 7000), f(7.00, "scissors-snip", .034, 0, .60, 7000), f(7.93, "plastic-squeeze", .010, 3.13, .22, 3600), c(8.35, 8.95, .012)]
+    T += [f(8.98, "squish", .022, .10, .30, 2600), f(9.32, "squish", .016, .42, .34, 2400), c(9.6, 9.95, .009), c(10.02, 10.34, .010), f(10.35, "squish", .013, .14, .11, 2200), c(10.5, 10.8, .008), f(10.83, "squish", .013, .40, .12, 2200), f(11.19, "squish", .010, .14, .10, 2200)]
+    n = 30; T.append(c(11.45, 12.6, .015, [(i / n, (.35 + .65 * abs(math.sin(i / n * 1.15 * 2 * math.pi * 1.25))) * min(1, (n - i) / 5, i / 3)) for i in range(n + 1)])); T.append(c(12.62, 13.0, .009))
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.95, "tracks": T}
 def bench():
     # a snowy evening: wind, boots in snow, coats; recordings only
     c = lambda a, b, r, v=((0, 0), (.4, 1), (1, 0)): ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 220, "lp": 3200, "in": .05, "out": .08, "v": [list(x) for x in v]}]
