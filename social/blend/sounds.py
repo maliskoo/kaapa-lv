@@ -131,5 +131,14 @@ def tilt():
     T += [ride(lambda t: keys(t, (6.35, 0.), (7.35, 1.)), 6.30, 7.40, "zip-slow", .016, rate=.7, lp=3600), hit(7.33, "snap-in2", .045, rate=.9, lp=5200), hit(7.52, "snap-in2", .014, rate=1.05, lp=4200)]
     T += [sl(11.95, 13.1, .030, [[0, 0], [.5, 1], [1, 0]]), hit(12.10, "sfx/handleSmallLeather", .05, lp=2200), hit(12.92, "sfx/handleSmallLeather", .035, rate=.85, lp=2000)]
     return {"dur": 14., "tail": .3, "drive": 1., "abs": True, "gain": 5.2, "tracks": T}
+def lipstick():
+    # cap pulled off, a plastic screw turning softly, metal sleeves sliding, one stroke of something waxy on paper
+    rise = lambda t: keys(t, (1.55, 0.), (3.15, 1.), (4.75, 1.), (6.0, .0), (6.25, 0.), (8.7, 1.))
+    sl = lambda a, b, r, v, **k: ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 300, "lp": 4200, "in": .05, "out": .1, "v": v, **k}]
+    T = [["room", 0, 13.6, {"g": .010, "in": .4, "out": .5}], sl(.45, .95, .024, [[0, .3], [.6, 1], [1, 0]]), hit(.80, "snap-out", .05, rate=.72, lp=3600), hit(.81, "sfx/handleSmallLeather", .04, rate=.9, lp=1800)]
+    for a, b in ((1.55, 3.15), (4.75, 6.0), (6.25, 8.7)): T += [ride(rise, a, b, "zip-slow", .015, rate=.55, lp=2600), ride(rise, a, b, "cloth-slide", .013, lp=2200)]
+    T += [sl(3.5, 4.5, .022, [[0, 0], [.6, 1], [1, .2]], rate=.8), sl(9.0, 9.92, .022, [[0, .2], [.5, 1], [1, .4]], rate=.8), hit(9.86, "sfx/metalClick", .030, rate=.8, lp=3200)]
+    T += [["grain", 10.72, 12.48, Q + "paper-stroke.ogg", {"r": .024, "size": .16, "hp": 250, "lp": 5200, "rate": .8, "in": .05, "out": .12, "v": [[0, .3], [.2, .8], [.55, 1], [.9, .7], [1, .2]]}], hit(10.70, "sfx/dropLeather", .030, lp=1400)]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 3.0, "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")
