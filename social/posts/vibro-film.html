@@ -17,12 +17,12 @@ vec2 inside(vec3 p){vec2 r=vec2(p.y-1.1,14.);vec3 q;
  r=U(r,vec2(bx(p-vec3(11.,3.5,-6.),vec3(21.,2.4,36.),1.3),3.));
  r=U(r,vec2(bx(p-vec3(-23.5,2.4,-14.),vec3(9.,.5,48.),.2),4.));
  r=U(r,vec2(min(min(bx(p-vec3(-23.5,3.6,-34.),vec3(7.6,1.1,12.),.5),bx(p-vec3(-24.5,3.5,-7.),vec3(6.4,1.,10.),.5)),bx(p-vec3(-21.6,3.4,17.),vec3(5.2,.9,8.),.5)),5.));
- q=p-vec3(-23.5,3.,33.5);vec2 g=vec2(q.x,q.z)/1.9,id=floor(g);vec2 f=(fract(g)-.5)*1.9;if(abs(q.x)<8.2&&abs(q.z)<3.6){float k=h1(id+3.);r=U(r,vec2(bx(vec3(f.x,q.y-.2,f.y),vec3(.28+.34*k,.35+.3*fract(k*7.),.28+.34*fract(k*13.)),.08)*.6,18.));}
+ q=p-vec3(-23.5,3.,29.4);{float bb=bx(q,vec3(7.8,1.0,3.9),.1);if(bb>.7)r=U(r,vec2(bb-.4,18.));else{vec2 g=vec2(q.x,q.z)/1.9,id=clamp(floor(g),vec2(-4.,-2.),vec2(3.,1.));vec2 f=vec2(q.x,q.z)-(id+.5)*1.9;float k=h1(id+3.);float d=bx(vec3(f.x,q.y-.2,f.y),vec3(.28+.38*k,.35+.3*fract(k*7.),.28+.38*fract(k*13.)),.08);vec2 e=.95-abs(f);r=U(r,vec2(min(d,max(.10,min(e.x,e.y)+.20)),18.));}}
  r=U(r,vec2(bx(p-vec3(17.,3.6,54.),vec3(14.,2.5,10.5),1.2),11.));
  r=U(r,vec2(max(ex(rr(vec2(p.x-.5,p.y-3.6),vec2(4.6,1.7),1.6),p.z-68.,5.),-ex(rr(vec2(p.x-.5,p.y-3.6),vec2(4.1,1.2),1.1),p.z-69.,5.5)),12.));
  for(int i=0;i<4;i++){vec2 s=i==0?vec2(-32.2,63.):i==1?vec2(-32.2,40.5):i==2?vec2(1.2,41.):vec2(32.6,66.5);vec3 k=p-vec3(s.x,3.2,s.y);float d=ex(length(k.xz)-1.25,k.y,1.3);d=max(d,-(max(min(abs(k.x),abs(k.z))-.17,.75-k.y)+.0));r=U(r,vec2(d,12.));}
- /* ribbon from the motor to the board */{float x=p.x+24.5;float y=2.05+1.0*smoothstep(43.,38.5,p.z)-.25*smoothstep(38.5,36.,p.z);r=U(r,vec2(max(abs(p.y-y)-.10,max(abs(x)-2.6,abs(p.z-40.5)-5.))*.7,13.));}
- /* the motor */q=p-MC;float b=bx(q,vec3(14.6,2.5,7.6),.9);if(b<1.5){float ca=max(b,-bx(q-vec3(0.,.8,0.),vec3(14.1,2.7,7.1),.5));r=U(r,vec2(ca,6.));vec3 w=q-vec3(WX,0.,0.);float wt=bx(w,vec3(6.6,1.75,4.9),.55);float sl=min(bx(w-vec3(-2.9,1.75,0.),vec3(1.75,.35,3.7),.15),bx(w-vec3(2.9,1.75,0.),vec3(1.75,.35,3.7),.15));wt=max(wt,-sl);r=U(r,vec2(wt,7.));float mg=min(bx(w-vec3(-2.9,1.25,0.),vec3(1.55,.38,3.5),.12),bx(w-vec3(2.9,1.25,0.),vec3(1.55,.38,3.5),.12));r=U(r,vec2(mg,8.));
+ /* ribbon from the motor to the board */{float x=p.x+24.5;float y=2.05+1.0*smoothstep(43.,37.5,p.z);r=U(r,vec2(max(abs(p.y-y)-.10,max(abs(x)-2.6,abs(p.z-39.)-6.5))*.7,13.));}
+ /* the motor */q=p-MC;float b=bx(q,vec3(14.6,2.5,7.6),.9);if(b>=1.5)r=U(r,vec2(b-1.,6.));else{float ca=max(b,-bx(q-vec3(0.,.8,0.),vec3(14.1,2.7,7.1),.5));r=U(r,vec2(ca,6.));vec3 w=q-vec3(WX,0.,0.);float wt=bx(w,vec3(6.6,1.75,4.9),.55);float sl=min(bx(w-vec3(-2.9,1.75,0.),vec3(1.75,.35,3.7),.15),bx(w-vec3(2.9,1.75,0.),vec3(1.75,.35,3.7),.15));wt=max(wt,-sl);r=U(r,vec2(wt,7.));float mg=min(bx(w-vec3(-2.9,1.25,0.),vec3(1.55,.38,3.5),.12),bx(w-vec3(2.9,1.25,0.),vec3(1.55,.38,3.5),.12));r=U(r,vec2(mg,8.));
   /* folded springs left and right */for(int s=0;s<2;s++){float sg=s==0?-1.:1.;float a=6.6+sg*WX,l=14.1-a;float u=(sg*q.x-a)/l;if(u>-.1&&u<1.1){float n=2.5,zz=4.0*tri(u*n*.5+.25+.5);float al=l/(n*4.);/* slope of the fold */float c=al/sqrt(al*al+16.);float d=abs(q.z-zz)*c-.16;d=max(d,max(-u,u-1.)*l);d=max(d,abs(q.y+.1)-1.35);r=U(r,vec2(d*.8,10.));}}
   /* the coils stand along both sides */{vec3 k=vec3(q.x,q.y,abs(q.z)-6.15);float d=ex(rr(k.xy,vec2(5.8,1.8),1.7),k.z,.62);d=max(d,-ex(rr(k.xy,vec2(3.2,.35),.3),k.z,1.));r=U(r,vec2(d,9.));}}
  return r;}
@@ -60,7 +60,7 @@ vec3 shade(vec2 u,float ph){vec3 f=normalize(TA-RO),r=normalize(cross(f,vec3(0,1
  else if(id<15.5){al=wood(p);ro_=.42;cl=.35;float gn=nz(vec2(p.x*.4,p.z*5.));n=normalize(n+vec3(0.,0.,(gn-.5)*.10));}
  else if(id<16.5){al=vec3(.56,.60,.60)*(.96+.08*nz(p.xy*.4));cl=.8;ro_=.2;al=mix(al,vec3(.10,.23,.27),smoothstep(29.5,30.,p.y-3.*nz(vec2(atan(p.x-64.,p.z+172.)*3.,1.)))*0.+step(p.y,30.+2.2*sin(atan(p.x-64.,p.z+172.)*7.)));}
  else if(id<17.5){vec2 q=p.xz-vec2(64.,-172.);al=vec3(.055,.020,.007);cl=1.;ro_=.06;vec2 h=vec2(.3,0.);n=normalize(vec3(teaH(q-h)-teaH(q+h),.6,teaH(q-h.yx)-teaH(q+h.yx)));}
- else{float k=h1(floor((vec2(l.x+23.5,l.z-33.5))/1.9)+3.);al=k>.5?vec3(.36,.26,.17):vec3(.03);ro_=.4;}
+ else{float k=h1(clamp(floor((vec2(l.x+23.5,l.z-29.4))/1.9),vec2(-4.,-2.),vec2(3.,1.))+3.);al=k>.5?vec3(.36,.26,.17):vec3(.03);ro_=.4;}
  float small=id>2.5&&id<14.5||id>17.5?1.:0.;float sh=shd(p+n*.05,KEY,mix(9.,14.,small));float o=ao(p,n,mix(3.2,.55,small));if(id<2.5)o=max(o,.55);
  float nl=max(0.,dot(n,KEY));vec3 key=vec3(1.,.74,.47)*2.5;vec3 c=al*(1.-me)*(nl*sh*key+(.5+.5*n.y)*vec3(.20,.17,.16)*o+max(0.,dot(n,normalize(vec3(.85,.35,-.45))))*vec3(.10,.17,.32)*o);
  vec3 rf=reflect(d,n);vec3 F=mix(vec3(.04),al,me);float fz=pow(clamp(1.+dot(d,n),0.,1.),5.);F+=(1.-F)*fz*(1.-ro_);vec3 ev=env(rf);if(me>.5||cl<.5){/* rough: widen the lamp */float w=pow(max(0.,dot(rf,KEY)),mix(90.,5.,ro_));ev=mix(ev*.5,vec3(1.,.74,.47)*1.9*w,smoothstep(.1,.3,ro_))+vec3(.085,.075,.075)*(.6+.6*rf.y)+vec3(.09,.15,.28)*pow(max(0.,dot(rf,normalize(vec3(.85,.35,-.45)))),4.);}

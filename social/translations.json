@@ -1549,5 +1549,55 @@
    "タイヤはどうやって水を押し出す？",
    "ガラスの路面の下から見た様子。ブロックが押しつけられ、水は溝を通って外へ流れます。溝がすり減ると水の逃げ場がなくなり、タイヤが滑り始めます。"
   ]
+ },
+ "vibro": {
+  "en": [
+   "Why does a ringing phone creep across the table?",
+   "There is a small weight on springs inside. An electromagnet pulls it back and forth 150 to 300 times a second, and the whole phone shakes along with it."
+  ],
+  "zh-Hans": [
+   "手机响时为什么会在桌上移动？",
+   "手机里有一个装在弹簧上的小重块。电磁铁每秒来回拉动它150到300次，整部手机也跟着抖动。"
+  ],
+  "hi": [
+   "बजता फ़ोन मेज़ पर क्यों खिसकता है?",
+   "अंदर स्प्रिंग पर एक छोटा वज़न होता है। विद्युत चुंबक उसे एक सेकंड में 150 से 300 बार आगे-पीछे खींचता है और पूरा फ़ोन साथ में काँपता है।"
+  ],
+  "es": [
+   "¿Por qué un móvil que suena se mueve por la mesa?",
+   "Dentro hay un pequeño peso sujeto con muelles. Un electroimán lo mueve de un lado a otro entre 150 y 300 veces por segundo, y todo el móvil tiembla con él."
+  ],
+  "ar": [
+   "لماذا يزحف الهاتف على الطاولة عندما يرن؟",
+   "بداخله ثقل صغير على نوابض. يسحبه مغناطيس كهربائي ذهابًا وإيابًا من 150 إلى 300 مرة في الثانية، فيهتز الهاتف كله معه."
+  ],
+  "fr": [
+   "Pourquoi un téléphone qui sonne avance sur la table ?",
+   "Il contient un petit poids monté sur ressorts. Un électroaimant le tire dans un sens puis dans l'autre 150 à 300 fois par seconde, et tout le téléphone tremble avec lui."
+  ],
+  "bn": [
+   "ফোন বাজলে টেবিলে সরে যায় কেন?",
+   "ভেতরে স্প্রিংয়ের ওপর একটি ছোট ওজন আছে। তড়িৎচুম্বক সেটিকে সেকেন্ডে ১৫০ থেকে ৩০০ বার এদিক-ওদিক টানে, আর পুরো ফোন কাঁপে।"
+  ],
+  "pt": [
+   "Por que o celular anda pela mesa quando toca?",
+   "Dentro dele há um pequeno peso preso a molas. Um eletroímã o puxa de um lado para o outro de 150 a 300 vezes por segundo, e o celular inteiro treme junto."
+  ],
+  "ru": [
+   "Почему звонящий телефон ползёт по столу?",
+   "Внутри есть маленький груз на пружинах. Электромагнит дёргает его туда-сюда от 150 до 300 раз в секунду, и вместе с ним дрожит весь телефон."
+  ],
+  "id": [
+   "Kenapa ponsel yang berdering merayap di meja?",
+   "Di dalamnya ada pemberat kecil pada pegas. Elektromagnet menariknya bolak-balik 150 sampai 300 kali per detik, dan seluruh ponsel ikut bergetar."
+  ],
+  "de": [
+   "Warum wandert ein klingelndes Handy über den Tisch?",
+   "Darin sitzt ein kleines Gewicht auf Federn. Ein Elektromagnet zieht es 150 bis 300 Mal pro Sekunde hin und her, und das ganze Handy zittert mit."
+  ],
+  "ja": [
+   "着信中のスマホはなぜ机の上を動くの？",
+   "中にばねで支えられた小さなおもりがあります。電磁石が1秒間に150〜300回左右に引っぱるので、スマホ全体が震えます。"
+  ]
  }
 }
