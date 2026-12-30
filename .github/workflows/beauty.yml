@@ -14,7 +14,6 @@ on:
         default: '["douglas","stockmann","euroaptieka","benu","internetaptieka","tradehouse"]'
 permissions:
   contents: write
-concurrency: kaapa-beauty
 jobs:
   read:
     runs-on: ubuntu-latest
@@ -43,6 +42,7 @@ jobs:
   update:
     needs: read
     if: always()
+    concurrency: kaapa-beauty-save
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
