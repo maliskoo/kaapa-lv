@@ -649,5 +649,55 @@
    "氷の下から見たスタッドタイヤ",
    "スタッドは硬い金属のピンです。氷に食い込み、タイヤが滑るのを防ぎます。"
   ]
+ },
+ "shades": {
+  "en": [
+   "The same blush shade, two shops, two prices",
+   "On 30 December, Armani Dolci blush in shade 1 Rose cost 35.29 € at Douglas and 46 € at Stockmann in Latvia."
+  ],
+  "zh-Hans": [
+   "同一款腮红色号，两家店，两种价格",
+   "12月30日，在拉脱维亚，Armani Dolci 腮红 1 Rose 色号在 Douglas 卖 35.29 欧元，在 Stockmann 卖 46 欧元。"
+  ],
+  "hi": [
+   "ब्लश का वही शेड, दो दुकानें, दो कीमतें",
+   "30 दिसंबर को लातविया में Armani Dolci ब्लश का 1 Rose शेड Douglas पर 35.29 € और Stockmann पर 46 € का था।"
+  ],
+  "es": [
+   "El mismo tono de colorete, dos tiendas, dos precios",
+   "El 30 de diciembre, en Letonia, el colorete Armani Dolci en el tono 1 Rose costaba 35,29 € en Douglas y 46 € en Stockmann."
+  ],
+  "ar": [
+   "درجة أحمر الخدود نفسها، متجران وسعران",
+   "في 30 ديسمبر في لاتفيا كان سعر أحمر الخدود Armani Dolci بدرجة 1 Rose يبلغ 35.29 يورو في Douglas و46 يورو في Stockmann."
+  ],
+  "fr": [
+   "La même teinte de blush, deux boutiques, deux prix",
+   "Le 30 décembre, en Lettonie, le blush Armani Dolci teinte 1 Rose coûtait 35,29 € chez Douglas et 46 € chez Stockmann."
+  ],
+  "bn": [
+   "ব্লাশের একই শেড, দুই দোকান, দুই দাম",
+   "৩০ ডিসেম্বর লাটভিয়ায় Armani Dolci ব্লাশের 1 Rose শেডের দাম Douglas-এ ছিল ৩৫.২৯ ইউরো আর Stockmann-এ ৪৬ ইউরো।"
+  ],
+  "pt": [
+   "O mesmo tom de blush, duas lojas, dois preços",
+   "Em 30 de dezembro, na Letônia, o blush Armani Dolci no tom 1 Rose custava 35,29 € na Douglas e 46 € na Stockmann."
+  ],
+  "ru": [
+   "Один и тот же оттенок румян, два магазина, две цены",
+   "30 декабря в Латвии румяна Armani Dolci, оттенок 1 Rose, стоили 35,29 € в Douglas и 46 € в Stockmann."
+  ],
+  "id": [
+   "Warna perona pipi yang sama, dua toko, dua harga",
+   "Pada 30 Desember di Latvia, perona pipi Armani Dolci warna 1 Rose dijual 35,29 € di Douglas dan 46 € di Stockmann."
+  ],
+  "de": [
+   "Derselbe Rouge-Ton, zwei Shops, zwei Preise",
+   "Am 30. Dezember kostete das Rouge Armani Dolci im Ton 1 Rose in Lettland 35,29 € bei Douglas und 46 € bei Stockmann."
+  ],
+  "ja": [
+   "同じ色のチーク、2つの店で2つの値段",
+   "12月30日、ラトビアではArmani Dolciのチーク「1 Rose」がDouglasで35.29ユーロ、Stockmannで46ユーロでした。"
+  ]
  }
 }
