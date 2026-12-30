@@ -1,101 +1,653 @@
 {
  "_": "YouTube titles and descriptions in the biggest languages (Oskars, 30 Dec: 'add the biggest language translations - portuguese, hindi, so on'). Added by hand in YouTube Studio > Subtitles > the video > Add language. Instagram and Facebook translate captions themselves.",
  "key": {
-  "en": ["What happens when you press a key", "The spring is squeezed, two metal contacts touch, and the computer receives the letter."],
-  "zh-Hans": ["按下键盘按键时会发生什么", "弹簧被压缩，两片金属触点接触，电脑就收到了这个字母。"],
-  "hi": ["कीबोर्ड का बटन दबाने पर क्या होता है", "स्प्रिंग दबती है, धातु की दो पत्तियाँ आपस में छूती हैं और कंप्यूटर को अक्षर मिल जाता है।"],
-  "es": ["Qué pasa cuando pulsas una tecla", "El muelle se comprime, dos láminas de metal se tocan y el ordenador recibe la letra."],
-  "ar": ["ماذا يحدث عندما تضغط على زر في لوحة المفاتيح", "ينضغط النابض وتتلامس قطعتان معدنيتان، فيستقبل الحاسوب الحرف."],
-  "fr": ["Ce qui se passe quand on appuie sur une touche", "Le ressort se comprime, deux lamelles de métal se touchent et l'ordinateur reçoit la lettre."],
-  "bn": ["কিবোর্ডের বোতাম চাপলে কী ঘটে", "স্প্রিং চেপে যায়, দুটি ধাতব পাত একে অপরকে ছোঁয় আর কম্পিউটার অক্ষরটি পেয়ে যায়।"],
-  "pt": ["O que acontece quando você aperta uma tecla", "A mola se comprime, duas lâminas de metal se tocam e o computador recebe a letra."],
-  "ru": ["Что происходит, когда нажимаешь клавишу", "Пружина сжимается, две металлические пластинки соприкасаются, и компьютер получает букву."],
-  "id": ["Apa yang terjadi saat kamu menekan tombol keyboard", "Pegas tertekan, dua pelat logam bersentuhan, dan komputer menerima hurufnya."],
-  "de": ["Was passiert, wenn du eine Taste drückst", "Die Feder wird zusammengedrückt, zwei Metallplättchen berühren sich, und der Computer bekommt den Buchstaben."],
-  "ja": ["キーボードのキーを押すと何が起こる？", "バネが縮み、2枚の金属の接点が触れて、パソコンに文字が伝わります。"]
+  "en": [
+   "What happens when you press a key",
+   "The spring is squeezed, two metal contacts touch, and the computer receives the letter."
+  ],
+  "zh-Hans": [
+   "按下键盘按键时会发生什么",
+   "弹簧被压缩，两片金属触点接触，电脑就收到了这个字母。"
+  ],
+  "hi": [
+   "कीबोर्ड का बटन दबाने पर क्या होता है",
+   "स्प्रिंग दबती है, धातु की दो पत्तियाँ आपस में छूती हैं और कंप्यूटर को अक्षर मिल जाता है।"
+  ],
+  "es": [
+   "Qué pasa cuando pulsas una tecla",
+   "El muelle se comprime, dos láminas de metal se tocan y el ordenador recibe la letra."
+  ],
+  "ar": [
+   "ماذا يحدث عندما تضغط على زر في لوحة المفاتيح",
+   "ينضغط النابض وتتلامس قطعتان معدنيتان، فيستقبل الحاسوب الحرف."
+  ],
+  "fr": [
+   "Ce qui se passe quand on appuie sur une touche",
+   "Le ressort se comprime, deux lamelles de métal se touchent et l'ordinateur reçoit la lettre."
+  ],
+  "bn": [
+   "কিবোর্ডের বোতাম চাপলে কী ঘটে",
+   "স্প্রিং চেপে যায়, দুটি ধাতব পাত একে অপরকে ছোঁয় আর কম্পিউটার অক্ষরটি পেয়ে যায়।"
+  ],
+  "pt": [
+   "O que acontece quando você aperta uma tecla",
+   "A mola se comprime, duas lâminas de metal se tocam e o computador recebe a letra."
+  ],
+  "ru": [
+   "Что происходит, когда нажимаешь клавишу",
+   "Пружина сжимается, две металлические пластинки соприкасаются, и компьютер получает букву."
+  ],
+  "id": [
+   "Apa yang terjadi saat kamu menekan tombol keyboard",
+   "Pegas tertekan, dua pelat logam bersentuhan, dan komputer menerima hurufnya."
+  ],
+  "de": [
+   "Was passiert, wenn du eine Taste drückst",
+   "Die Feder wird zusammengedrückt, zwei Metallplättchen berühren sich, und der Computer bekommt den Buchstaben."
+  ],
+  "ja": [
+   "キーボードのキーを押すと何が起こる？",
+   "バネが縮み、2枚の金属の接点が触れて、パソコンに文字が伝わります。"
+  ]
  },
  "knit": {
-  "en": ["How to fix a dropped stitch in a sweater", "Start with the lowest loop and use a crochet hook to pull the next strand through it, row by row to the top. Sew the last loop down so it does not run again."],
-  "zh-Hans": ["毛衣脱线了怎么修补", "从最下面的线圈开始，用钩针把上面一根线拉过来，一行一行钩到顶。最后把线圈缝住，就不会再脱线了。"],
-  "hi": ["स्वेटर का उधड़ा हुआ फंदा कैसे ठीक करें", "सबसे नीचे के फंदे से शुरू करें और क्रोशिया से ऊपर वाला धागा उसमें से खींचें, एक-एक पंक्ति करके ऊपर तक। आखिरी फंदे को सिल दें ताकि वह फिर न उधड़े।"],
-  "es": ["Cómo arreglar un punto suelto en un jersey", "Empieza por el bucle de abajo y, con un ganchillo, pasa por él la hebra siguiente, fila a fila hasta arriba. Cose el último bucle para que no se vuelva a soltar."],
-  "ar": ["كيف تصلح غرزة منفلتة في كنزة صوفية", "ابدأ من الحلقة السفلى واسحب الخيط التالي عبرها بإبرة الكروشيه، صفًا بعد صف حتى الأعلى. ثم خِط الحلقة الأخيرة كي لا تنفلت من جديد."],
-  "fr": ["Comment réparer une maille filée sur un pull", "Partez de la boucle du bas et, avec un crochet, faites passer le fil suivant à travers, rang après rang jusqu'en haut. Cousez la dernière boucle pour qu'elle ne file plus."],
-  "bn": ["সোয়েটারের খুলে যাওয়া ঘর কীভাবে ঠিক করবেন", "সবচেয়ে নিচের ফাঁস থেকে শুরু করুন এবং ক্রুশ কাঁটা দিয়ে পরের সুতাটি তার ভেতর দিয়ে টেনে আনুন, এক সারি করে ওপর পর্যন্ত। শেষ ফাঁসটি সেলাই করে দিন, যাতে আবার না খোলে।"],
-  "pt": ["Como consertar um ponto que correu no suéter", "Comece pela laçada de baixo e, com uma agulha de crochê, puxe o fio seguinte por dentro dela, carreira por carreira até o topo. Costure a última laçada para ela não correr de novo."],
-  "ru": ["Как поднять спущенную петлю на свитере", "Начните с нижней петли и крючком протягивайте через неё следующую нить, ряд за рядом до самого верха. Последнюю петлю пришейте, чтобы она снова не распустилась."],
-  "id": ["Cara memperbaiki rajutan sweter yang lepas", "Mulai dari simpul paling bawah, lalu tarik benang berikutnya melaluinya dengan jarum kait, baris demi baris sampai ke atas. Jahit simpul terakhir supaya tidak lepas lagi."],
-  "de": ["So reparierst du eine Laufmasche im Pullover", "Fang bei der untersten Masche an und zieh mit einer Häkelnadel den nächsten Faden hindurch, Reihe für Reihe bis nach oben. Näh die letzte Masche fest, damit sie nicht wieder läuft."],
-  "ja": ["セーターの伝線（落ちた編み目）の直し方", "いちばん下の輪から始め、かぎ針で次の糸を引き出しながら、一段ずつ上まで進みます。最後の輪は縫い留めておくと、またほどけません。"]
+  "en": [
+   "How to fix a dropped stitch in a sweater",
+   "Start with the lowest loop and use a crochet hook to pull the next strand through it, row by row to the top. Sew the last loop down so it does not run again."
+  ],
+  "zh-Hans": [
+   "毛衣脱线了怎么修补",
+   "从最下面的线圈开始，用钩针把上面一根线拉过来，一行一行钩到顶。最后把线圈缝住，就不会再脱线了。"
+  ],
+  "hi": [
+   "स्वेटर का उधड़ा हुआ फंदा कैसे ठीक करें",
+   "सबसे नीचे के फंदे से शुरू करें और क्रोशिया से ऊपर वाला धागा उसमें से खींचें, एक-एक पंक्ति करके ऊपर तक। आखिरी फंदे को सिल दें ताकि वह फिर न उधड़े।"
+  ],
+  "es": [
+   "Cómo arreglar un punto suelto en un jersey",
+   "Empieza por el bucle de abajo y, con un ganchillo, pasa por él la hebra siguiente, fila a fila hasta arriba. Cose el último bucle para que no se vuelva a soltar."
+  ],
+  "ar": [
+   "كيف تصلح غرزة منفلتة في كنزة صوفية",
+   "ابدأ من الحلقة السفلى واسحب الخيط التالي عبرها بإبرة الكروشيه، صفًا بعد صف حتى الأعلى. ثم خِط الحلقة الأخيرة كي لا تنفلت من جديد."
+  ],
+  "fr": [
+   "Comment réparer une maille filée sur un pull",
+   "Partez de la boucle du bas et, avec un crochet, faites passer le fil suivant à travers, rang après rang jusqu'en haut. Cousez la dernière boucle pour qu'elle ne file plus."
+  ],
+  "bn": [
+   "সোয়েটারের খুলে যাওয়া ঘর কীভাবে ঠিক করবেন",
+   "সবচেয়ে নিচের ফাঁস থেকে শুরু করুন এবং ক্রুশ কাঁটা দিয়ে পরের সুতাটি তার ভেতর দিয়ে টেনে আনুন, এক সারি করে ওপর পর্যন্ত। শেষ ফাঁসটি সেলাই করে দিন, যাতে আবার না খোলে।"
+  ],
+  "pt": [
+   "Como consertar um ponto que correu no suéter",
+   "Comece pela laçada de baixo e, com uma agulha de crochê, puxe o fio seguinte por dentro dela, carreira por carreira até o topo. Costure a última laçada para ela não correr de novo."
+  ],
+  "ru": [
+   "Как поднять спущенную петлю на свитере",
+   "Начните с нижней петли и крючком протягивайте через неё следующую нить, ряд за рядом до самого верха. Последнюю петлю пришейте, чтобы она снова не распустилась."
+  ],
+  "id": [
+   "Cara memperbaiki rajutan sweter yang lepas",
+   "Mulai dari simpul paling bawah, lalu tarik benang berikutnya melaluinya dengan jarum kait, baris demi baris sampai ke atas. Jahit simpul terakhir supaya tidak lepas lagi."
+  ],
+  "de": [
+   "So reparierst du eine Laufmasche im Pullover",
+   "Fang bei der untersten Masche an und zieh mit einer Häkelnadel den nächsten Faden hindurch, Reihe für Reihe bis nach oben. Näh die letzte Masche fest, damit sie nicht wieder läuft."
+  ],
+  "ja": [
+   "セーターの伝線（落ちた編み目）の直し方",
+   "いちばん下の輪から始め、かぎ針で次の糸を引き出しながら、一段ずつ上まで進みます。最後の輪は縫い留めておくと、またほどけません。"
+  ]
  },
  "valve": {
-  "en": ["How a tyre valve works", "Inside is a pin on a spring. When you fit the pump, the pin is pushed down and air goes in. When you take the pump off, the spring closes the valve at once."],
-  "zh-Hans": ["轮胎气门嘴是怎么工作的", "里面有一根带弹簧的顶针。接上气泵时，顶针被压下，空气进入轮胎。取下气泵时，弹簧会立刻把气门关上。"],
-  "hi": ["टायर का वाल्व कैसे काम करता है", "अंदर स्प्रिंग वाली एक पिन होती है। पंप लगाने पर पिन दब जाती है और हवा अंदर जाती है। पंप हटाते ही स्प्रिंग वाल्व को बंद कर देती है।"],
-  "es": ["Cómo funciona la válvula de un neumático", "Dentro hay una aguja con un muelle. Al poner la bomba, la aguja baja y entra el aire. Al quitarla, el muelle cierra la válvula al instante."],
-  "ar": ["كيف يعمل صمام الإطار", "في داخله إبرة على نابض. عند تركيب المضخة تنضغط الإبرة ويدخل الهواء، وعند نزعها يغلق النابض الصمام فورًا."],
-  "fr": ["Comment fonctionne la valve d'un pneu", "À l'intérieur, il y a une tige montée sur un ressort. Quand on branche la pompe, la tige s'enfonce et l'air entre. Quand on la retire, le ressort referme aussitôt la valve."],
-  "bn": ["টায়ারের ভালভ কীভাবে কাজ করে", "ভেতরে স্প্রিং লাগানো একটি পিন থাকে। পাম্প লাগালে পিনটি নিচে নামে আর বাতাস ঢোকে। পাম্প খুলে নিলেই স্প্রিং সঙ্গে সঙ্গে ভালভ বন্ধ করে দেয়।"],
-  "pt": ["Como funciona a válvula do pneu", "Dentro dela há um pino com mola. Quando você encaixa a bomba, o pino desce e o ar entra. Quando tira a bomba, a mola fecha a válvula na hora."],
-  "ru": ["Как работает вентиль шины", "Внутри стоит иголка на пружине. Когда надеваешь насос, иголка опускается и воздух идёт внутрь. Когда снимаешь, пружина сразу закрывает вентиль."],
-  "id": ["Cara kerja pentil ban", "Di dalamnya ada jarum dengan pegas. Saat pompa dipasang, jarum tertekan dan udara masuk. Saat pompa dilepas, pegas langsung menutup pentil."],
-  "de": ["So funktioniert ein Reifenventil", "Innen sitzt ein Stift auf einer Feder. Setzt man die Pumpe auf, wird der Stift gedrückt und Luft strömt hinein. Nimmt man sie ab, schließt die Feder das Ventil sofort."],
-  "ja": ["タイヤのバルブの仕組み", "中にはバネの付いたピンがあります。空気入れをつなぐとピンが押されて空気が入り、外すとバネがすぐにバルブを閉じます。"]
+  "en": [
+   "How a tyre valve works",
+   "Inside is a pin on a spring. When you fit the pump, the pin is pushed down and air goes in. When you take the pump off, the spring closes the valve at once."
+  ],
+  "zh-Hans": [
+   "轮胎气门嘴是怎么工作的",
+   "里面有一根带弹簧的顶针。接上气泵时，顶针被压下，空气进入轮胎。取下气泵时，弹簧会立刻把气门关上。"
+  ],
+  "hi": [
+   "टायर का वाल्व कैसे काम करता है",
+   "अंदर स्प्रिंग वाली एक पिन होती है। पंप लगाने पर पिन दब जाती है और हवा अंदर जाती है। पंप हटाते ही स्प्रिंग वाल्व को बंद कर देती है।"
+  ],
+  "es": [
+   "Cómo funciona la válvula de un neumático",
+   "Dentro hay una aguja con un muelle. Al poner la bomba, la aguja baja y entra el aire. Al quitarla, el muelle cierra la válvula al instante."
+  ],
+  "ar": [
+   "كيف يعمل صمام الإطار",
+   "في داخله إبرة على نابض. عند تركيب المضخة تنضغط الإبرة ويدخل الهواء، وعند نزعها يغلق النابض الصمام فورًا."
+  ],
+  "fr": [
+   "Comment fonctionne la valve d'un pneu",
+   "À l'intérieur, il y a une tige montée sur un ressort. Quand on branche la pompe, la tige s'enfonce et l'air entre. Quand on la retire, le ressort referme aussitôt la valve."
+  ],
+  "bn": [
+   "টায়ারের ভালভ কীভাবে কাজ করে",
+   "ভেতরে স্প্রিং লাগানো একটি পিন থাকে। পাম্প লাগালে পিনটি নিচে নামে আর বাতাস ঢোকে। পাম্প খুলে নিলেই স্প্রিং সঙ্গে সঙ্গে ভালভ বন্ধ করে দেয়।"
+  ],
+  "pt": [
+   "Como funciona a válvula do pneu",
+   "Dentro dela há um pino com mola. Quando você encaixa a bomba, o pino desce e o ar entra. Quando tira a bomba, a mola fecha a válvula na hora."
+  ],
+  "ru": [
+   "Как работает вентиль шины",
+   "Внутри стоит иголка на пружине. Когда надеваешь насос, иголка опускается и воздух идёт внутрь. Когда снимаешь, пружина сразу закрывает вентиль."
+  ],
+  "id": [
+   "Cara kerja pentil ban",
+   "Di dalamnya ada jarum dengan pegas. Saat pompa dipasang, jarum tertekan dan udara masuk. Saat pompa dilepas, pegas langsung menutup pentil."
+  ],
+  "de": [
+   "So funktioniert ein Reifenventil",
+   "Innen sitzt ein Stift auf einer Feder. Setzt man die Pumpe auf, wird der Stift gedrückt und Luft strömt hinein. Nimmt man sie ab, schließt die Feder das Ventil sofort."
+  ],
+  "ja": [
+   "タイヤのバルブの仕組み",
+   "中にはバネの付いたピンがあります。空気入れをつなぐとピンが押されて空気が入り、外すとバネがすぐにバルブを閉じます。"
+  ]
  },
  "zipper": {
-  "en": ["How a zipper works", "Each tooth has a bump on one side and a hollow on the other. The slider presses them together, and every bump locks into the hollow of the tooth next to it."],
-  "zh-Hans": ["拉链是怎么工作的", "每颗链牙一面有凸起，另一面有凹槽。拉头把两边压在一起，凸起就扣进旁边链牙的凹槽里。"],
-  "hi": ["ज़िप कैसे काम करती है", "हर दाँत के एक तरफ उभार और दूसरी तरफ गड्ढा होता है। स्लाइडर उन्हें आपस में दबाता है और हर उभार बगल वाले दाँत के गड्ढे में फँस जाता है।"],
-  "es": ["Cómo funciona una cremallera", "Cada diente tiene un saliente por un lado y un hueco por el otro. El cursor los junta y cada saliente encaja en el hueco del diente de al lado."],
-  "ar": ["كيف يعمل السحّاب", "لكل سنّ بروز من جهة وتجويف من الجهة الأخرى. يضغط المنزلق الأسنان معًا فيدخل كل بروز في تجويف السنّ المجاور."],
-  "fr": ["Comment fonctionne une fermeture éclair", "Chaque dent a une bosse d'un côté et un creux de l'autre. Le curseur les serre l'une contre l'autre, et chaque bosse s'emboîte dans le creux de la dent voisine."],
-  "bn": ["জিপার কীভাবে কাজ করে", "প্রতিটি দাঁতের এক পাশে উঁচু অংশ আর অন্য পাশে গর্ত থাকে। স্লাইডার দাঁতগুলোকে চেপে একসঙ্গে আনে, আর প্রতিটি উঁচু অংশ পাশের দাঁতের গর্তে আটকে যায়।"],
-  "pt": ["Como funciona um zíper", "Cada dente tem uma saliência de um lado e uma cavidade do outro. O cursor aperta os dentes, e cada saliência se encaixa na cavidade do dente ao lado."],
-  "ru": ["Как работает молния", "У каждого зубчика с одной стороны выступ, с другой ямка. Бегунок сжимает их вместе, и каждый выступ входит в ямку соседнего зубчика."],
-  "id": ["Cara kerja ritsleting", "Setiap gigi punya tonjolan di satu sisi dan lekukan di sisi lain. Kepala ritsleting menekannya, lalu setiap tonjolan masuk ke lekukan gigi di sebelahnya."],
-  "de": ["So funktioniert ein Reißverschluss", "Jeder Zahn hat auf einer Seite eine Erhebung und auf der anderen eine Mulde. Der Schieber drückt sie zusammen, und jede Erhebung greift in die Mulde des Nachbarzahns."],
-  "ja": ["ファスナーの仕組み", "歯の片面には出っ張り、反対側にはくぼみがあります。スライダーが歯を押し合わせると、出っ張りが隣の歯のくぼみにはまります。"]
+  "en": [
+   "How a zipper works",
+   "Each tooth has a bump on one side and a hollow on the other. The slider presses them together, and every bump locks into the hollow of the tooth next to it."
+  ],
+  "zh-Hans": [
+   "拉链是怎么工作的",
+   "每颗链牙一面有凸起，另一面有凹槽。拉头把两边压在一起，凸起就扣进旁边链牙的凹槽里。"
+  ],
+  "hi": [
+   "ज़िप कैसे काम करती है",
+   "हर दाँत के एक तरफ उभार और दूसरी तरफ गड्ढा होता है। स्लाइडर उन्हें आपस में दबाता है और हर उभार बगल वाले दाँत के गड्ढे में फँस जाता है।"
+  ],
+  "es": [
+   "Cómo funciona una cremallera",
+   "Cada diente tiene un saliente por un lado y un hueco por el otro. El cursor los junta y cada saliente encaja en el hueco del diente de al lado."
+  ],
+  "ar": [
+   "كيف يعمل السحّاب",
+   "لكل سنّ بروز من جهة وتجويف من الجهة الأخرى. يضغط المنزلق الأسنان معًا فيدخل كل بروز في تجويف السنّ المجاور."
+  ],
+  "fr": [
+   "Comment fonctionne une fermeture éclair",
+   "Chaque dent a une bosse d'un côté et un creux de l'autre. Le curseur les serre l'une contre l'autre, et chaque bosse s'emboîte dans le creux de la dent voisine."
+  ],
+  "bn": [
+   "জিপার কীভাবে কাজ করে",
+   "প্রতিটি দাঁতের এক পাশে উঁচু অংশ আর অন্য পাশে গর্ত থাকে। স্লাইডার দাঁতগুলোকে চেপে একসঙ্গে আনে, আর প্রতিটি উঁচু অংশ পাশের দাঁতের গর্তে আটকে যায়।"
+  ],
+  "pt": [
+   "Como funciona um zíper",
+   "Cada dente tem uma saliência de um lado e uma cavidade do outro. O cursor aperta os dentes, e cada saliência se encaixa na cavidade do dente ao lado."
+  ],
+  "ru": [
+   "Как работает молния",
+   "У каждого зубчика с одной стороны выступ, с другой ямка. Бегунок сжимает их вместе, и каждый выступ входит в ямку соседнего зубчика."
+  ],
+  "id": [
+   "Cara kerja ritsleting",
+   "Setiap gigi punya tonjolan di satu sisi dan lekukan di sisi lain. Kepala ritsleting menekannya, lalu setiap tonjolan masuk ke lekukan gigi di sebelahnya."
+  ],
+  "de": [
+   "So funktioniert ein Reißverschluss",
+   "Jeder Zahn hat auf einer Seite eine Erhebung und auf der anderen eine Mulde. Der Schieber drückt sie zusammen, und jede Erhebung greift in die Mulde des Nachbarzahns."
+  ],
+  "ja": [
+   "ファスナーの仕組み",
+   "歯の片面には出っ張り、反対側にはくぼみがあります。スライダーが歯を押し合わせると、出っ張りが隣の歯のくぼみにはまります。"
+  ]
  },
  "stitch": {
-  "en": ["How a sewing machine makes a stitch", "The needle takes the top thread under the fabric, a hook carries it round the bobbin, and the two threads lock together."],
-  "zh-Hans": ["缝纫机是怎么缝出一针的", "机针把上线带到布料下面，旋梭钩住线绕过梭芯，两根线就锁在了一起。"],
-  "hi": ["सिलाई मशीन टाँका कैसे लगाती है", "सुई ऊपर का धागा कपड़े के नीचे ले जाती है, हुक उसे बॉबिन के चारों ओर घुमाता है और दोनों धागे आपस में फँस जाते हैं।"],
-  "es": ["Cómo hace una puntada la máquina de coser", "La aguja lleva el hilo superior bajo la tela, un gancho lo pasa alrededor de la bobina y los dos hilos quedan enlazados."],
-  "ar": ["كيف تصنع ماكينة الخياطة الغرزة", "تنقل الإبرة الخيط العلوي إلى أسفل القماش، ويلفّه الخطّاف حول المكوك، فيتشابك الخيطان معًا."],
-  "fr": ["Comment une machine à coudre fait un point", "L'aiguille amène le fil du dessus sous le tissu, un crochet le fait passer autour de la canette, et les deux fils se nouent."],
-  "bn": ["সেলাই মেশিন কীভাবে একটি ফোঁড় দেয়", "সুচ ওপরের সুতাকে কাপড়ের নিচে নিয়ে যায়, একটি হুক সেটিকে ববিনের চারপাশে ঘুরিয়ে আনে, আর দুটি সুতা একসঙ্গে আটকে যায়।"],
-  "pt": ["Como a máquina de costura faz um ponto", "A agulha leva a linha de cima para baixo do tecido, um gancho passa essa linha em volta da bobina e as duas linhas se prendem."],
-  "ru": ["Как швейная машина делает стежок", "Игла проводит верхнюю нить под ткань, челнок обводит её вокруг шпульки, и обе нити сцепляются."],
-  "id": ["Cara mesin jahit membuat satu jahitan", "Jarum membawa benang atas ke bawah kain, pengait memutarnya mengelilingi sekoci, dan kedua benang saling mengunci."],
-  "de": ["So macht eine Nähmaschine einen Stich", "Die Nadel führt den Oberfaden unter den Stoff, ein Greifer legt ihn um die Spule, und beide Fäden verschlingen sich."],
-  "ja": ["ミシンが一針を縫う仕組み", "針が上糸を布の下へ運び、釜がその糸をボビンのまわりに回して、2本の糸がからみ合います。"]
+  "en": [
+   "How a sewing machine makes a stitch",
+   "The needle takes the top thread under the fabric, a hook carries it round the bobbin, and the two threads lock together."
+  ],
+  "zh-Hans": [
+   "缝纫机是怎么缝出一针的",
+   "机针把上线带到布料下面，旋梭钩住线绕过梭芯，两根线就锁在了一起。"
+  ],
+  "hi": [
+   "सिलाई मशीन टाँका कैसे लगाती है",
+   "सुई ऊपर का धागा कपड़े के नीचे ले जाती है, हुक उसे बॉबिन के चारों ओर घुमाता है और दोनों धागे आपस में फँस जाते हैं।"
+  ],
+  "es": [
+   "Cómo hace una puntada la máquina de coser",
+   "La aguja lleva el hilo superior bajo la tela, un gancho lo pasa alrededor de la bobina y los dos hilos quedan enlazados."
+  ],
+  "ar": [
+   "كيف تصنع ماكينة الخياطة الغرزة",
+   "تنقل الإبرة الخيط العلوي إلى أسفل القماش، ويلفّه الخطّاف حول المكوك، فيتشابك الخيطان معًا."
+  ],
+  "fr": [
+   "Comment une machine à coudre fait un point",
+   "L'aiguille amène le fil du dessus sous le tissu, un crochet le fait passer autour de la canette, et les deux fils se nouent."
+  ],
+  "bn": [
+   "সেলাই মেশিন কীভাবে একটি ফোঁড় দেয়",
+   "সুচ ওপরের সুতাকে কাপড়ের নিচে নিয়ে যায়, একটি হুক সেটিকে ববিনের চারপাশে ঘুরিয়ে আনে, আর দুটি সুতা একসঙ্গে আটকে যায়।"
+  ],
+  "pt": [
+   "Como a máquina de costura faz um ponto",
+   "A agulha leva a linha de cima para baixo do tecido, um gancho passa essa linha em volta da bobina e as duas linhas se prendem."
+  ],
+  "ru": [
+   "Как швейная машина делает стежок",
+   "Игла проводит верхнюю нить под ткань, челнок обводит её вокруг шпульки, и обе нити сцепляются."
+  ],
+  "id": [
+   "Cara mesin jahit membuat satu jahitan",
+   "Jarum membawa benang atas ke bawah kain, pengait memutarnya mengelilingi sekoci, dan kedua benang saling mengunci."
+  ],
+  "de": [
+   "So macht eine Nähmaschine einen Stich",
+   "Die Nadel führt den Oberfaden unter den Stoff, ein Greifer legt ihn um die Spule, und beide Fäden verschlingen sich."
+  ],
+  "ja": [
+   "ミシンが一針を縫う仕組み",
+   "針が上糸を布の下へ運び、釜がその糸をボビンのまわりに回して、2本の糸がからみ合います。"
+  ]
  },
  "bench": {
-  "en": ["The same boots, three prices", "Grandma compared prices before she bought. On the morning of 30 December the same Liu Jo Ruby 14 boots cost €189, €169 and €122.99 in three online shops in Latvia."],
-  "zh-Hans": ["同一双靴子，三种价格", "奶奶买之前先比了价。12月30日早上，同一款 Liu Jo Ruby 14 靴子在拉脱维亚三家网店分别卖 189、169 和 122.99 欧元。"],
-  "hi": ["वही बूट, तीन कीमतें", "दादी ने खरीदने से पहले कीमतें मिलाईं। 30 दिसंबर की सुबह लातविया की तीन ऑनलाइन दुकानों में वही Liu Jo Ruby 14 बूट 189, 169 और 122.99 यूरो के थे।"],
-  "es": ["Las mismas botas, tres precios", "La abuela comparó antes de comprar. La mañana del 30 de diciembre, las mismas botas Liu Jo Ruby 14 costaban 189, 169 y 122,99 € en tres tiendas online de Letonia."],
-  "ar": ["الحذاء نفسه بثلاثة أسعار", "قارنت الجدة الأسعار قبل الشراء. في صباح 30 ديسمبر كان حذاء Liu Jo Ruby 14 نفسه بسعر 189 و169 و122.99 يورو في ثلاثة متاجر إلكترونية في لاتفيا."],
-  "fr": ["Les mêmes bottines, trois prix", "Mamie a comparé avant d'acheter. Le matin du 30 décembre, les mêmes bottines Liu Jo Ruby 14 coûtaient 189, 169 et 122,99 € dans trois boutiques en ligne en Lettonie."],
-  "bn": ["একই বুট, তিন রকম দাম", "দাদি কেনার আগে দাম মিলিয়ে দেখেছিলেন। ৩০ ডিসেম্বর সকালে লাটভিয়ার তিনটি অনলাইন দোকানে একই Liu Jo Ruby 14 বুটের দাম ছিল ১৮৯, ১৬৯ ও ১২২.৯৯ ইউরো।"],
-  "pt": ["As mesmas botas, três preços", "A vovó comparou os preços antes de comprar. Na manhã de 30 de dezembro, as mesmas botas Liu Jo Ruby 14 custavam 189, 169 e 122,99 € em três lojas online da Letônia."],
-  "ru": ["Одни и те же ботинки, три цены", "Бабушка сравнила цены перед покупкой. Утром 30 декабря одни и те же ботинки Liu Jo Ruby 14 в трёх интернет-магазинах Латвии стоили 189, 169 и 122,99 €."],
-  "id": ["Sepatu bot yang sama, tiga harga", "Nenek membandingkan harga sebelum membeli. Pada pagi 30 Desember, sepatu bot Liu Jo Ruby 14 yang sama dijual 189, 169, dan 122,99 euro di tiga toko online di Latvia."],
-  "de": ["Dieselben Stiefel, drei Preise", "Oma hat vor dem Kauf die Preise verglichen. Am Morgen des 30. Dezember kosteten dieselben Stiefel Liu Jo Ruby 14 in drei Onlineshops in Lettland 189, 169 und 122,99 €."],
-  "ja": ["同じブーツなのに値段は3つ", "おばあちゃんは買う前に値段を比べました。12月30日の朝、同じLiu Jo Ruby 14のブーツは、ラトビアの3つのネットショップで189、169、122.99ユーロでした。"]
+  "en": [
+   "The same boots, three prices",
+   "Grandma compared prices before she bought. On the morning of 30 December the same Liu Jo Ruby 14 boots cost €189, €169 and €122.99 in three online shops in Latvia."
+  ],
+  "zh-Hans": [
+   "同一双靴子，三种价格",
+   "奶奶买之前先比了价。12月30日早上，同一款 Liu Jo Ruby 14 靴子在拉脱维亚三家网店分别卖 189、169 和 122.99 欧元。"
+  ],
+  "hi": [
+   "वही बूट, तीन कीमतें",
+   "दादी ने खरीदने से पहले कीमतें मिलाईं। 30 दिसंबर की सुबह लातविया की तीन ऑनलाइन दुकानों में वही Liu Jo Ruby 14 बूट 189, 169 और 122.99 यूरो के थे।"
+  ],
+  "es": [
+   "Las mismas botas, tres precios",
+   "La abuela comparó antes de comprar. La mañana del 30 de diciembre, las mismas botas Liu Jo Ruby 14 costaban 189, 169 y 122,99 € en tres tiendas online de Letonia."
+  ],
+  "ar": [
+   "الحذاء نفسه بثلاثة أسعار",
+   "قارنت الجدة الأسعار قبل الشراء. في صباح 30 ديسمبر كان حذاء Liu Jo Ruby 14 نفسه بسعر 189 و169 و122.99 يورو في ثلاثة متاجر إلكترونية في لاتفيا."
+  ],
+  "fr": [
+   "Les mêmes bottines, trois prix",
+   "Mamie a comparé avant d'acheter. Le matin du 30 décembre, les mêmes bottines Liu Jo Ruby 14 coûtaient 189, 169 et 122,99 € dans trois boutiques en ligne en Lettonie."
+  ],
+  "bn": [
+   "একই বুট, তিন রকম দাম",
+   "দাদি কেনার আগে দাম মিলিয়ে দেখেছিলেন। ৩০ ডিসেম্বর সকালে লাটভিয়ার তিনটি অনলাইন দোকানে একই Liu Jo Ruby 14 বুটের দাম ছিল ১৮৯, ১৬৯ ও ১২২.৯৯ ইউরো।"
+  ],
+  "pt": [
+   "As mesmas botas, três preços",
+   "A vovó comparou os preços antes de comprar. Na manhã de 30 de dezembro, as mesmas botas Liu Jo Ruby 14 custavam 189, 169 e 122,99 € em três lojas online da Letônia."
+  ],
+  "ru": [
+   "Одни и те же ботинки, три цены",
+   "Бабушка сравнила цены перед покупкой. Утром 30 декабря одни и те же ботинки Liu Jo Ruby 14 в трёх интернет-магазинах Латвии стоили 189, 169 и 122,99 €."
+  ],
+  "id": [
+   "Sepatu bot yang sama, tiga harga",
+   "Nenek membandingkan harga sebelum membeli. Pada pagi 30 Desember, sepatu bot Liu Jo Ruby 14 yang sama dijual 189, 169, dan 122,99 euro di tiga toko online di Latvia."
+  ],
+  "de": [
+   "Dieselben Stiefel, drei Preise",
+   "Oma hat vor dem Kauf die Preise verglichen. Am Morgen des 30. Dezember kosteten dieselben Stiefel Liu Jo Ruby 14 in drei Onlineshops in Lettland 189, 169 und 122,99 €."
+  ],
+  "ja": [
+   "同じブーツなのに値段は3つ",
+   "おばあちゃんは買う前に値段を比べました。12月30日の朝、同じLiu Jo Ruby 14のブーツは、ラトビアの3つのネットショップで189、169、122.99ユーロでした。"
+  ]
  },
  "flap": {
-  "en": ["The same adidas Samba OG, three shops, three prices", "On 30 December Zalando had the lowest price in Latvia."],
-  "zh-Hans": ["同一双 adidas Samba OG，三家店，三种价格", "12月30日，在拉脱维亚，Zalando 的价格最低。"],
-  "hi": ["वही adidas Samba OG, तीन दुकानें, तीन कीमतें", "30 दिसंबर को लातविया में सबसे कम कीमत Zalando पर थी।"],
-  "es": ["Las mismas adidas Samba OG, tres tiendas, tres precios", "El 30 de diciembre, el precio más bajo en Letonia era el de Zalando."],
-  "ar": ["حذاء adidas Samba OG نفسه، ثلاثة متاجر وثلاثة أسعار", "في 30 ديسمبر كان أقل سعر في لاتفيا لدى Zalando."],
-  "fr": ["Les mêmes adidas Samba OG, trois boutiques, trois prix", "Le 30 décembre, c'est Zalando qui avait le prix le plus bas en Lettonie."],
-  "bn": ["একই adidas Samba OG, তিন দোকান, তিন দাম", "৩০ ডিসেম্বর লাটভিয়ায় সবচেয়ে কম দাম ছিল Zalando-তে।"],
-  "pt": ["O mesmo adidas Samba OG, três lojas, três preços", "Em 30 de dezembro, o menor preço na Letônia era o da Zalando."],
-  "ru": ["Одни и те же adidas Samba OG, три магазина, три цены", "30 декабря самая низкая цена в Латвии была у Zalando."],
-  "id": ["adidas Samba OG yang sama, tiga toko, tiga harga", "Pada 30 Desember, harga terendah di Latvia ada di Zalando."],
-  "de": ["Derselbe adidas Samba OG, drei Shops, drei Preise", "Am 30. Dezember hatte Zalando in Lettland den niedrigsten Preis."],
-  "ja": ["同じadidas Samba OG、3つの店で3つの値段", "12月30日、ラトビアでいちばん安かったのはZalandoでした。"]
+  "en": [
+   "The same adidas Samba OG, three shops, three prices",
+   "On 30 December Zalando had the lowest price in Latvia."
+  ],
+  "zh-Hans": [
+   "同一双 adidas Samba OG，三家店，三种价格",
+   "12月30日，在拉脱维亚，Zalando 的价格最低。"
+  ],
+  "hi": [
+   "वही adidas Samba OG, तीन दुकानें, तीन कीमतें",
+   "30 दिसंबर को लातविया में सबसे कम कीमत Zalando पर थी।"
+  ],
+  "es": [
+   "Las mismas adidas Samba OG, tres tiendas, tres precios",
+   "El 30 de diciembre, el precio más bajo en Letonia era el de Zalando."
+  ],
+  "ar": [
+   "حذاء adidas Samba OG نفسه، ثلاثة متاجر وثلاثة أسعار",
+   "في 30 ديسمبر كان أقل سعر في لاتفيا لدى Zalando."
+  ],
+  "fr": [
+   "Les mêmes adidas Samba OG, trois boutiques, trois prix",
+   "Le 30 décembre, c'est Zalando qui avait le prix le plus bas en Lettonie."
+  ],
+  "bn": [
+   "একই adidas Samba OG, তিন দোকান, তিন দাম",
+   "৩০ ডিসেম্বর লাটভিয়ায় সবচেয়ে কম দাম ছিল Zalando-তে।"
+  ],
+  "pt": [
+   "O mesmo adidas Samba OG, três lojas, três preços",
+   "Em 30 de dezembro, o menor preço na Letônia era o da Zalando."
+  ],
+  "ru": [
+   "Одни и те же adidas Samba OG, три магазина, три цены",
+   "30 декабря самая низкая цена в Латвии была у Zalando."
+  ],
+  "id": [
+   "adidas Samba OG yang sama, tiga toko, tiga harga",
+   "Pada 30 Desember, harga terendah di Latvia ada di Zalando."
+  ],
+  "de": [
+   "Derselbe adidas Samba OG, drei Shops, drei Preise",
+   "Am 30. Dezember hatte Zalando in Lettland den niedrigsten Preis."
+  ],
+  "ja": [
+   "同じadidas Samba OG、3つの店で3つの値段",
+   "12月30日、ラトビアでいちばん安かったのはZalandoでした。"
+  ]
+ },
+ "tube": {
+  "en": [
+   "Don't throw the cream tube away yet",
+   "If the cream seems to be finished, cut the tube open. There is enough left inside for several more uses."
+  ],
+  "zh-Hans": [
+   "护肤霜的管子先别扔",
+   "如果觉得面霜用完了，把管子剪开看看，里面剩下的还够用好几次。"
+  ],
+  "hi": [
+   "क्रीम की ट्यूब अभी मत फेंकिए",
+   "अगर लगे कि क्रीम खत्म हो गई है, तो ट्यूब को काट कर देखिए। अंदर कई बार लगाने लायक क्रीम बची होती है।"
+  ],
+  "es": [
+   "No tires todavía el tubo de crema",
+   "Si parece que la crema se ha acabado, corta el tubo. Dentro queda para usarla varias veces más."
+  ],
+  "ar": [
+   "لا ترمِ أنبوب الكريم بعد",
+   "إذا بدا لك أن الكريم انتهى فقصّ الأنبوب، ستجد في داخله ما يكفي لعدة مرات أخرى."
+  ],
+  "fr": [
+   "Ne jetez pas encore le tube de crème",
+   "Si la crème semble finie, coupez le tube. Il en reste à l'intérieur pour plusieurs utilisations."
+  ],
+  "bn": [
+   "ক্রিমের টিউব এখনই ফেলবেন না",
+   "ক্রিম শেষ মনে হলে টিউবটি কেটে দেখুন। ভেতরে আরও কয়েকবার ব্যবহারের মতো ক্রিম থাকে।"
+  ],
+  "pt": [
+   "Não jogue fora o tubo de creme ainda",
+   "Se parece que o creme acabou, corte o tubo. Dentro ainda sobra para usar várias vezes."
+  ],
+  "ru": [
+   "Не спешите выбрасывать тюбик крема",
+   "Если кажется, что крем закончился, разрежьте тюбик. Внутри его хватит ещё на несколько раз."
+  ],
+  "id": [
+   "Jangan buang dulu tube krimmu",
+   "Kalau krim terasa sudah habis, potong saja tube-nya. Di dalam masih ada cukup untuk beberapa kali pakai."
+  ],
+  "de": [
+   "Wirf die Cremetube noch nicht weg",
+   "Wenn die Creme leer zu sein scheint, schneide die Tube auf. Drinnen ist noch genug für mehrere Male."
+  ],
+  "ja": [
+   "クリームのチューブ、まだ捨てないで",
+   "なくなったと思ったら、チューブを切ってみてください。中にはまだ何回分か残っています。"
+  ]
+ },
+ "sequin": {
+  "en": [
+   "How reversible sequins change colour",
+   "Each sequin is sewn on at one edge only, so it can flip over to its other side. Run your hand across the fabric and the colour changes."
+  ],
+  "zh-Hans": [
+   "双面亮片为什么会变色",
+   "每片亮片只缝住一边，所以可以翻到另一面。用手一抹，布料就换了颜色。"
+  ],
+  "hi": [
+   "दो रंग वाले सितारे रंग कैसे बदलते हैं",
+   "हर सितारा सिर्फ एक किनारे से सिला होता है, इसलिए वह दूसरी तरफ पलट सकता है। कपड़े पर हाथ फेरिए और रंग बदल जाता है।"
+  ],
+  "es": [
+   "Cómo cambian de color las lentejuelas reversibles",
+   "Cada lentejuela está cosida solo por un borde, así que puede darse la vuelta. Pasas la mano y la tela cambia de color."
+  ],
+  "ar": [
+   "كيف يتغيّر لون الترتر ذي الوجهين",
+   "كل حبة ترتر مخيطة من حافة واحدة فقط، لذلك يمكنها أن تنقلب على وجهها الآخر. مرّر يدك فيتغيّر لون القماش."
+  ],
+  "fr": [
+   "Pourquoi les sequins réversibles changent de couleur",
+   "Chaque sequin n'est cousu que d'un côté, il peut donc se retourner. On passe la main et le tissu change de couleur."
+  ],
+  "bn": [
+   "দুই রঙের চুমকি কীভাবে রং বদলায়",
+   "প্রতিটি চুমকি শুধু এক ধারে সেলাই করা, তাই উল্টে যেতে পারে। হাত বোলালেই কাপড়ের রং বদলে যায়।"
+  ],
+  "pt": [
+   "Como o paetê dupla face muda de cor",
+   "Cada paetê é costurado só em uma ponta, por isso consegue virar para o outro lado. Passe a mão e o tecido muda de cor."
+  ],
+  "ru": [
+   "Как двусторонние пайетки меняют цвет",
+   "Каждая пайетка пришита только с одного края, поэтому может перевернуться. Проведите рукой, и ткань изменит цвет."
+  ],
+  "id": [
+   "Cara payet dua sisi berubah warna",
+   "Setiap payet hanya dijahit di satu tepi, jadi bisa terbalik ke sisi lainnya. Usap dengan tangan, warna kain pun berubah."
+  ],
+  "de": [
+   "Wie Wendepailletten die Farbe wechseln",
+   "Jede Paillette ist nur an einer Kante angenäht und kann deshalb umklappen. Streich mit der Hand darüber, und der Stoff wechselt die Farbe."
+  ],
+  "ja": [
+   "リバーシブルスパンコールの色が変わる仕組み",
+   "スパンコールは片側だけで縫い留められているので、裏返ります。手でなでると布の色が変わります。"
+  ]
+ },
+ "lipstick": {
+  "en": [
+   "How a lipstick rises out of its case",
+   "When you turn the base, two pins slide along a spiral groove and lift the lipstick."
+  ],
+  "zh-Hans": [
+   "口红是怎么从管子里升起来的",
+   "转动底座时，两个小凸点沿着螺旋槽滑动，把口红顶上来。"
+  ],
+  "hi": [
+   "लिपस्टिक अपनी डिब्बी से ऊपर कैसे आती है",
+   "नीचे का हिस्सा घुमाने पर दो पिन घुमावदार खाँचे में सरकती हैं और लिपस्टिक को ऊपर उठाती हैं।"
+  ],
+  "es": [
+   "Cómo sube la barra de labios",
+   "Al girar la base, dos pivotes se deslizan por una ranura en espiral y suben la barra."
+  ],
+  "ar": [
+   "كيف يرتفع أحمر الشفاه من علبته",
+   "عند تدوير القاعدة ينزلق مسماران صغيران في أخدود حلزوني فيرفعان أحمر الشفاه."
+  ],
+  "fr": [
+   "Comment un rouge à lèvres sort de son étui",
+   "Quand on tourne la base, deux ergots glissent dans une rainure en spirale et font monter le rouge."
+  ],
+  "bn": [
+   "লিপস্টিক কীভাবে কেস থেকে উঠে আসে",
+   "নিচের অংশ ঘোরালে দুটি পিন প্যাঁচানো খাঁজ বেয়ে সরে আর লিপস্টিককে ওপরে তোলে।"
+  ],
+  "pt": [
+   "Como o batom sobe na embalagem",
+   "Quando você gira a base, dois pinos deslizam por uma canaleta em espiral e levantam o batom."
+  ],
+  "ru": [
+   "Как помада выдвигается из футляра",
+   "Когда поворачиваешь основание, два штифта скользят по спиральной канавке и поднимают помаду."
+  ],
+  "id": [
+   "Cara lipstik naik dari wadahnya",
+   "Saat bagian bawah diputar, dua pin meluncur di alur spiral dan mengangkat lipstik."
+  ],
+  "de": [
+   "Wie ein Lippenstift aus der Hülse kommt",
+   "Dreht man den Boden, gleiten zwei Stifte in einer spiralförmigen Nut und heben den Lippenstift."
+  ],
+  "ja": [
+   "口紅がケースから出てくる仕組み",
+   "底を回すと、2つの突起がらせん状の溝をすべって口紅を押し上げます。"
+  ]
+ },
+ "perfume": {
+  "en": [
+   "What happens inside a perfume bottle when you press it",
+   "A piston pushes the perfume up, and a small ball stops it from running back. When you let go, a spring lifts the piston and the next portion comes in through the tube."
+  ],
+  "zh-Hans": [
+   "按下香水喷头时，瓶子里发生了什么",
+   "活塞把香水往上推，小球挡住它不倒流。松手后，弹簧把活塞顶回去，下一份香水顺着吸管流进来。"
+  ],
+  "hi": [
+   "परफ्यूम की बोतल दबाने पर अंदर क्या होता है",
+   "पिस्टन परफ्यूम को ऊपर धकेलता है और एक छोटी गोली उसे वापस जाने से रोकती है। छोड़ने पर स्प्रिंग पिस्टन को उठाती है और नली से अगली खुराक आ जाती है।"
+  ],
+  "es": [
+   "Qué pasa dentro del frasco cuando pulsas el perfume",
+   "Un pistón empuja el perfume hacia arriba y una bolita impide que vuelva. Al soltar, el muelle sube el pistón y entra la siguiente dosis por el tubo."
+  ],
+  "ar": [
+   "ماذا يحدث داخل زجاجة العطر عند الضغط عليها",
+   "يدفع المكبس العطر إلى الأعلى وتمنعه كرة صغيرة من الرجوع. وعند الإفلات يرفع النابض المكبس فتدخل الجرعة التالية عبر الأنبوب."
+  ],
+  "fr": [
+   "Ce qui se passe dans un flacon de parfum quand on appuie",
+   "Un piston pousse le parfum vers le haut et une petite bille l'empêche de redescendre. Quand on relâche, un ressort remonte le piston et la dose suivante arrive par le tube."
+  ],
+  "bn": [
+   "পারফিউমের বোতলে চাপ দিলে ভেতরে কী হয়",
+   "পিস্টন পারফিউমকে ওপরে ঠেলে দেয়, আর একটি ছোট বল সেটিকে ফিরে যেতে দেয় না। ছেড়ে দিলে স্প্রিং পিস্টনকে তোলে এবং নল দিয়ে পরের অংশ ঢোকে।"
+  ],
+  "pt": [
+   "O que acontece no frasco de perfume quando você aperta",
+   "Um pistão empurra o perfume para cima e uma bolinha não deixa que ele volte. Ao soltar, a mola levanta o pistão e a próxima dose entra pelo tubo."
+  ],
+  "ru": [
+   "Что происходит во флаконе духов, когда нажимаешь",
+   "Поршень толкает духи вверх, а шарик не даёт им стечь обратно. Когда отпускаешь, пружина поднимает поршень, и по трубочке входит следующая порция."
+  ],
+  "id": [
+   "Apa yang terjadi di dalam botol parfum saat ditekan",
+   "Piston mendorong parfum ke atas dan bola kecil menahannya agar tidak kembali. Saat dilepas, pegas mengangkat piston dan takaran berikutnya masuk lewat selang."
+  ],
+  "de": [
+   "Was im Parfümflakon passiert, wenn man drückt",
+   "Ein Kolben drückt das Parfüm nach oben, eine kleine Kugel lässt es nicht zurücklaufen. Beim Loslassen hebt die Feder den Kolben, und die nächste Portion kommt durch das Röhrchen."
+  ],
+  "ja": [
+   "香水のボタンを押すとびんの中で何が起こる？",
+   "ピストンが香水を押し上げ、小さな玉が逆流を止めます。指を離すとバネがピストンを戻し、管から次の一回分が入ってきます。"
+  ]
+ },
+ "snap": {
+  "en": [
+   "What clicks in a snap button",
+   "Inside is a springy ring of wire. When you press the button shut, the ring jumps over the stud and holds it."
+  ],
+  "zh-Hans": [
+   "按扣里是什么在“咔嗒”响",
+   "里面有一个有弹性的钢丝圈。按下去时，钢丝圈跳过凸头，把它卡住。"
+  ],
+  "hi": [
+   "टिच बटन में क्लिक की आवाज़ कहाँ से आती है",
+   "अंदर तार का एक लचीला छल्ला होता है। बटन दबाने पर छल्ला उभार के ऊपर से फिसल कर उसे पकड़ लेता है।"
+  ],
+  "es": [
+   "Qué hace clic en un botón a presión",
+   "Dentro hay un aro de alambre elástico. Al cerrar el botón, el aro salta por encima del macho y lo sujeta."
+  ],
+  "ar": [
+   "ما الذي يصدر النقرة في زر الكبس",
+   "في داخله حلقة سلكية مرنة. عند الضغط تقفز الحلقة فوق النتوء وتمسك به."
+  ],
+  "fr": [
+   "Qu'est-ce qui fait clic dans un bouton-pression ?",
+   "À l'intérieur, il y a un anneau de fil élastique. Quand on ferme le bouton, l'anneau saute par-dessus le téton et le retient."
+  ],
+  "bn": [
+   "টিপ বোতামে ক্লিক শব্দটা কীসের",
+   "ভেতরে তারের একটি স্থিতিস্থাপক রিং থাকে। বোতাম চাপলে রিংটি উঁচু অংশ পেরিয়ে গিয়ে সেটিকে আটকে রাখে।"
+  ],
+  "pt": [
+   "O que faz clique no botão de pressão",
+   "Dentro há um anel de arame flexível. Quando você fecha o botão, o anel salta por cima do pino e o segura."
+  ],
+  "ru": [
+   "Что щёлкает в кнопке на одежде",
+   "Внутри пружинящее проволочное кольцо. Когда кнопку застёгивают, кольцо перескакивает через головку и держит её."
+  ],
+  "id": [
+   "Apa yang berbunyi klik di kancing jepret",
+   "Di dalamnya ada cincin kawat yang lentur. Saat kancing ditekan, cincin itu melompati tonjolan lalu menahannya."
+  ],
+  "de": [
+   "Was im Druckknopf klickt",
+   "Innen sitzt ein federnder Drahtring. Beim Zudrücken springt der Ring über den Zapfen und hält ihn fest."
+  ],
+  "ja": [
+   "スナップボタンの「パチン」の正体",
+   "中には弾力のある針金の輪があります。押すと輪が突起を乗り越え、しっかりつかみます。"
+  ]
+ },
+ "ice": {
+  "en": [
+   "A winter tyre seen from under the ice",
+   "Each stud is a pin of hard metal. It bites into the ice and keeps the tyre from sliding."
+  ],
+  "zh-Hans": [
+   "从冰面下看冬季轮胎",
+   "每颗钉都是硬金属做的。它扎进冰里，让轮胎不打滑。"
+  ],
+  "hi": [
+   "बर्फ के नीचे से देखा गया सर्दियों का टायर",
+   "हर कील कठोर धातु की होती है। वह बर्फ में धँसती है और टायर को फिसलने नहीं देती।"
+  ],
+  "es": [
+   "Un neumático de invierno visto desde debajo del hielo",
+   "Cada clavo es de metal duro. Se clava en el hielo y evita que el neumático patine."
+  ],
+  "ar": [
+   "إطار شتوي كما يُرى من تحت الجليد",
+   "كل مسمار مصنوع من معدن صلب، ينغرس في الجليد ويمنع الإطار من الانزلاق."
+  ],
+  "fr": [
+   "Un pneu d'hiver vu de sous la glace",
+   "Chaque clou est une pointe de métal dur. Il s'enfonce dans la glace et empêche le pneu de glisser."
+  ],
+  "bn": [
+   "বরফের নিচ থেকে দেখা শীতের টায়ার",
+   "প্রতিটি কাঁটা শক্ত ধাতুর তৈরি। এটি বরফে গেঁথে যায় আর টায়ারকে পিছলাতে দেয় না।"
+  ],
+  "pt": [
+   "Um pneu de inverno visto por baixo do gelo",
+   "Cada cravo é um pino de metal duro. Ele crava no gelo e não deixa o pneu escorregar."
+  ],
+  "ru": [
+   "Зимняя шина, если смотреть из-подо льда",
+   "Каждый шип сделан из твёрдого металла. Он врезается в лёд и не даёт шине скользить."
+  ],
+  "id": [
+   "Ban musim dingin dilihat dari bawah es",
+   "Setiap paku ban terbuat dari logam keras. Paku itu menancap di es dan mencegah ban tergelincir."
+  ],
+  "de": [
+   "Ein Winterreifen, von unter dem Eis gesehen",
+   "Jeder Spike ist ein Stift aus Hartmetall. Er greift ins Eis und hält den Reifen vom Rutschen ab."
+  ],
+  "ja": [
+   "氷の下から見たスタッドタイヤ",
+   "スタッドは硬い金属のピンです。氷に食い込み、タイヤが滑るのを防ぎます。"
+  ]
  }
 }
