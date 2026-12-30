@@ -74,7 +74,7 @@ b.n{display:block;font-size:17px;line-height:1.3}
 footer{background:var(--sign);padding:44px 0 34px}footer img{width:min(420px,70vw);height:auto;filter:brightness(0);display:block}footer div div{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-weight:600}footer small{display:block;margin-top:18px;max-width:70ch}
 @media(max-width:860px){
  .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:20px}.say{padding-bottom:0}.tyre{width:118vw;max-width:640px;margin:14px -30vw -66vw auto;justify-self:center;margin-inline:-12vw}
- .bar nav a:not(:first-child){display:none}
+ .bar nav a:not(:first-child),.secsw .ua{display:none}
  .t>button{grid-template-columns:58px minmax(0,1fr) auto;gap:4px 12px}.pic{width:58px;height:58px;grid-row:1/span 2}.eu{grid-column:2;grid-row:2;gap:12px}.eu span{display:block}.eu i{font-size:14px}.pr{grid-column:3;grid-row:1/span 2}.pr em{font-size:18px}.ch{display:none}
  .more{grid-template-columns:1fr;padding-left:0}.tools .r{margin-left:0}.how .g{grid-template-columns:1fr}.shops{columns:1}
 }
@@ -84,7 +84,7 @@ footer{background:var(--sign);padding:44px 0 34px}footer img{width:min(420px,70v
 <header class="top"><div class="wrap">
 <div class="bar"><a href="./" aria-label="kaapa sākums"><img src="logo-white.svg" alt="kaapa" width="123" height="31"></a><nav><a href="about.html">Par kaapa</a><a href="#ka">Kā salīdzinām</a></nav></div>
 <div class="hero"><div class="say">
-<div class="secsw" role="navigation" aria-label="Sadaļa"><a href="./">Apģērbi un apavi</a><a href="elektronika.html">Elektronika</a><a href="riepas.html" aria-current="page">Riepas</a></div>
+<div class="secsw" role="navigation" aria-label="Sadaļa"><a href="./">Apģērbi<span class="ua"> un apavi</span></a><a href="elektronika.html">Elektronika</a><a href="riepas.html" aria-current="page">Riepas</a></div>
 <h1>Kāds izmērs uz tavas riepas?</h1>
 <p>Ievadi to šeit, un parādīsim, kurā Latvijas veikalā tā pati riepa maksā vismazāk.</p>
 <div class="pick" id="pick"><label data-p="w"><span>Platums</span><select id="w" aria-label="Riepas platums"></select></label><label data-p="h"><span>Profils</span><select id="h" aria-label="Riepas profils"></select></label><label data-p="d"><span>Disks</span><select id="d" aria-label="Diska izmērs"></select></label></div>
@@ -109,7 +109,7 @@ footer{background:var(--sign);padding:44px 0 34px}footer img{width:min(420px,70v
 <div><h3>Tikai jaunas riepas</h3><p>Lietotas un atjaunotas riepas neiekļaujam, jo to stāvokli nevar salīdzināt pēc koda.</p></div>
 <div><h3>Cena par vienu riepu</h3><p>Ar PVN, bez piegādes un montāžas. Pirms pirkuma pārbaudi atlikumu un piegādes laiku veikalā.</p></div></div>
 <h2>Veikali</h2><ul class="shops" id="shops"></ul></div></section>
-<footer><div class="wrap"><img src="logo-white.svg" alt="kaapa" width="560" height="142"><div><a href="./">Apģērbi un apavi</a><a href="elektronika.html">Elektronika</a><a href="r/index.html">Riepas pēc izmēra</a><a href="about.html">Par kaapa</a><a href="privacy.html">Privātuma politika</a><a href="bot.html">Kā nolasām cenas</a></div><small>Cenas un sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small></div></footer>
+<footer><div class="wrap"><img src="logo-white.svg" alt="kaapa" width="560" height="142"><div><a href="./">Apģērbi un apavi</a><a href="elektronika.html">Elektronika</a><a href="r/index.html">Riepas pēc izmēra</a><a href="about.html">Par kaapa</a><a href="privacy.html">Privātuma politika</a><a href="bot.html">Kā nolasām cenas</a><a href="https://www.instagram.com/kaapa_latvia/" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597585049798" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@kaapa_latvia" rel="noopener">TikTok</a><a href="https://www.youtube.com/@kaapa_latvia" rel="noopener">YouTube</a></div><small>Cenas un sasaiste tiek veikta automātiski, tāpēc iespējamas neatbilstības. Noteicošā ir cena veikalā norēķinu brīdī.</small></div></footer>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eur=v=>v.toFixed(2).replace(".",",")+"\u00a0€",YEAR=new Date().getFullYear(),OLD=YEAR-3;
