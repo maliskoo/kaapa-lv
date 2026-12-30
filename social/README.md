@@ -7,17 +7,17 @@ Oskars, 30 Dec: "they must look of the highest quality, same with posts, spotles
 
 - `blend/kit.py` helpers, `blend/clay.py` clay puppets, one file per piece: `s_NAME.py` with `scene()` and `frame(t)`. `sounds.py NAME` writes the sound plan from the same curves that move the picture, `foley.py` turns it into sound.
 - Look first, small: `WH=450x800 SPP=16 BLUR=0 TILE=4x python3 run.py NAME strip 1.0 3.2 7.5` (one contact sheet, /tmp/strip.jpg), then `python3 run.py NAME draft [from,to]` (small moving preview), then the full render.
-- Stills: `python3 run.py NAME still 0` (1080x1350, 5 to 6 minutes here), `grade.py NAME`, text on top with posts/macro.html. Type: Unbounded 800 for the headline, Inter Tight 600 for the rest, two sizes, no boxes, no shadows behind text.
+- Stills: `python3 run.py NAME still 0` (1080x1350, 5 to 6 minutes here), `grade.py NAME`, text on top with posts/macro.html or, for named parts, posts/callouts.html (?d=JSON: words left and right, thin lines to the part). Type: Unbounded 800 for the headline, Inter Tight 600 for the rest, two sizes, no boxes, no shadows behind text.
 - Films: workflow "kaapa film" (`gh api -X POST repos/maliskoo/kaapa-lv/actions/workflows/films.yml/dispatches -f ref=main -f 'inputs[scenes]=["bench","knit"]'`, five parts each, scenes one after another), frames come back as artifacts for 3 days. A frame takes 2 to 3 minutes, so a 15-second film is about 15 machine hours. **Prices come first:** never start a film while "kaapa daily prices" is waiting or running, one run at a time, never more than five machines. GitHub gives this account about 20 machines at once: on 30 Dec two films side by side filled them and the site's own publishing waited 25 minutes. (A price run that shows "pending" is usually only waiting for the previous price run to finish.)
 - What made these look real: true sizes and proportions, how the thing is actually built (teeth, spring, stitches, folds), uneven surfaces (roughness noise, dust in the corners, finger marks in clay), one strong side light, shallow focus, movement blur, a plain background.
 - Traps met: surfaces lying exactly in one plane flicker black (shift one by 0.03); cloth that folds under itself needs its edge handled by grid position, not by coordinate; AgX washes out strong yellow and blue (grade.py puts it back); fair swept-back hair with a red scarf looked like a politician.
 
-Pieces so far: zipper (jacket zip from inside), key (keyboard switch), knit (ladder in a jumper, crochet hook), valve (tyre valve and pump), bench (clay cartoon, same boots three prices), stills dot (tyre date), jeans (W32 L34), adapter (charger label), pile (one pair of jeans, five shops).
-Ideas not made yet: winter sipes closing on ice, how a needle makes a lockstitch, what is inside a shoe heel, USB-C plug from inside, phone screen layers, dress on five hangers, Omīte at the tyre shop, Mārtiņš and the parcel locker.
+Pieces so far: zipper (jacket zip from inside), key (keyboard switch), knit (ladder in a jumper, crochet hook), valve (tyre valve and pump), velcro (hooks and loops), stills battery (AA cut open), tyre (peeled into layers), dot (tyre date), steps (one drive, three prices), jeans (W32 L34), adapter (charger label), pile (one pair of jeans, five shops).
+Ideas not made yet: winter sipes closing on ice, how a needle makes a lockstitch, what is inside a shoe heel, USB-C plug from inside, phone screen layers, dress on five hangers.
 
 ## Formats that work (he said so)
 1. **3D films without words** (posts/*-film.html, "what really happens inside"): one surprising physical fact, shown, never told. No voice, no captions, no music bed. Only sounds that belong to things in the picture.
-2. **Cartoons with the cast** (people.js): Elza, Zane, Mārtiņš and Omīte, who always already has the better price. Films: no words, the joke must read from faces, prices and objects. Still comics may use speech bubbles.
+2. **No cartoons.** Oskars, 30 Dec: "from now on, we get rid of them, compared to other posts, these look really bad". No drawn people, no drawn comics, no cast (Elza, Zane, Mārtiņš, Omīte). A clay test exists (blend/s_bench.py) and stays unscheduled unless he asks for it. He asked for the opposite mix: one high-quality 3D film a day and one 3D picture that explains something (he named the battery cutaway himself).
 3. Graphics and carousels: one idea, one strong picture.
 No two neighbours in the grid may share a background colour or a format.
 
@@ -43,7 +43,7 @@ Why: readers name these as AI signs (Wikipedia "Signs of AI writing": negative p
 ## Tools here
 - `render.py` (one frame or a film from posts/*.html), `strip.sh` (key frames side by side), `film.sh NAME SECONDS OUT.mp4 COVERSECOND` (full film with scene sounds and a cover frame), `foley.py` + data/NAME-sound.json (sounds), `lib3d.js` (three.js stage, tyre), `people.js` (cast, picture bubbles, price phone), `caps.js`/`voice.py` (captions and Latvian voice: tried, Oskars does not want them).
 - First run in a new clone: `cd social && npm i && pip install playwright scipy numpy` and Chrome at /usr/bin/google-chrome. A 20 s 3D film takes about 10 minutes to render on 2 cores: preview with strip.sh first, render once.
-- Good examples: posts/slapjums-film.html (worn tyre on a wet bend), posts/galvina-film.html (finger on a hard disk), posts/kleita-film.html and posts/cilnes-film.html (wordless cartoons), posts/comic-riepas.html.
+- Level to reach: blend/s_battery.py, s_tyre.py, s_dot.py, s_jeans.py (pictures), s_key.py, s_zipper.py, s_velcro.py (films). The posts/*.html films and comics are retired.
 
 ## Scheduling (Oskars' Chrome, Meta Business Suite, page Kaapa + kaapa_latvia)
 Ids: asset_id=1425989053939196, business_id=1186694733898536. Copy finished files to the session's home folder for upload.
