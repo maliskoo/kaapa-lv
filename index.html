@@ -1025,11 +1025,13 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
  const roll=()=>{if(!ROLL)return;const rows=[...document.querySelectorAll('#hart .tags div[data-best]')],t0=performance.now();
   rows.forEach((r,k)=>{const b=r.querySelector('b'),v=+b.dataset.v,from=v*(1.22+k*.06);const dur=900+k*140;
    const step=t=>{const q=Math.min(1,(t-t0-k*90)/dur);if(q<0){b.textContent=eur(from);requestAnimationFrame(step);return}const e=1-Math.pow(1-q,4);b.textContent=eur(from+(v-from)*e);if(q<1)requestAnimationFrame(step);else if(r.dataset.best==='1')r.classList.add('w')};requestAnimationFrame(step)})};
- const heroes=[byId('af1w'),...P.filter(p=>p.id!=='af1w'&&new Set(p.offers.map(o=>o.shop)).size>=2&&photoOf(p)).sort((a,b)=>b.offers.length-a.offers.length).slice(0,7)].filter(Boolean);
+ // one well-compared product of every kind, so that the thing on the rail changes with the card
+ const HK=[[/^kedas$/,/./],[/^kleitas$/,/kleit|dress/i],[/^dzinsi$/,/^(?!.*(svārk|šort|jaka|skirt|short)).*$/i],[/^cepures$/,/beanie/i],[/^sorti$/,/^(?!.*(boks|box|peld|swim|veļa)).*$/i],[/^dzemperi$/,/./],[/^tkrekli$/,/^(?!.*(veļa|topiņ|krūštur|bra\b)).*$/i],[/^skriesana$/,/./]];
+ const heroes=[];{const S=p=>new Set(p.offers.map(o=>o.shop)).size,G=P.filter(p=>S(p)>=2&&photoOf(p)).sort((a,b)=>S(b)-S(a)||b.offers.length-a.offers.length),day=Math.floor(Date.now()/864e5);HK.forEach(([s,n],k)=>{const c=G.filter(p=>s.test(p.sub||'')&&n.test(p.name)&&!heroes.includes(p)).filter((p,i,a)=>S(p)===S(a[0])).slice(0,12);if(c.length)heroes.push(c[(day+k*5)%c.length])})}
  if(!heroes.length&&P[0])heroes.push(P[0]);
- if(heroes.length){let hi=0;const show=()=>{const hp=heroes[hi];$('#hart').dataset.id=hp.id;$('#hart').setAttribute('aria-label',hp.brand+' '+hp.name);$('#hart').innerHTML=heroHTML(hp);roll()};show();
+ if(heroes.length){let hi=0;const show=()=>{const hp=heroes[hi];window.__hp=hp;window.kaapaDress&&window.kaapaDress(hp);$('#hart').dataset.id=hp.id;$('#hart').setAttribute('aria-label',hp.brand+' '+hp.name);$('#hart').innerHTML=heroHTML(hp);roll()};show();
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!calm&&heroes.length>1)setInterval(()=>{if(document.hidden||$('#hart').matches(':hover'))return;const sw=$('#hart .swap');if(sw)sw.classList.add('out');window.kaapaDress&&window.kaapaDress();setTimeout(()=>{hi=(hi+1)%heroes.length;show()},450)},5600)}
+  if(!calm&&heroes.length>1)setInterval(()=>{if(document.hidden||$('#hart').matches(':hover'))return;const sw=$('#hart .swap');if(sw)sw.classList.add('out');setTimeout(()=>{hi=(hi+1)%heroes.length;show()},450)},5600)}
  {const shopNames=SHOPLIST.filter(s=>P.some(p=>p.offers.some(o=>o.shop===s.id))).map(x=>x.name),brands=count(P,p=>p.brand).slice(0,18).map(x=>x[0]);const items=[];const n=Math.max(shopNames.length,brands.length);for(let i=0;i<n;i++){if(shopNames[i])items.push(`<span class="it s">${esc(shopNames[i])}</span>`);if(brands[i])items.push(`<span class="it">${esc(brands[i])}</span>`)}
   const set=`<div class="set">${items.join('')}</div>`;$('#ticker').innerHTML=set+set;$('#ticker').style.setProperty('--dur',Math.max(40,items.length*2.4)+'s')}
  {const el=$('#stamp'),txt=el.textContent,m=txt.match(/^[\d\s\u00a0.,]*\d/);if(m&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const N=P.length,t0=performance.now(),rest=txt.slice(m[0].length);const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString(LANG==='lv'?'lv-LV':'en-GB')+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
@@ -1176,5 +1178,5 @@ addEventListener("touchend",()=>{if(y0==null)return;y0=null;el.classList.remove(
  if(ready){el.classList.add("go");el.style.transform="translateY(24px)";setTimeout(()=>location.reload(),380)}else hide()},{passive:true});
 })();
 </script>
-<script src="dress.js?v=2" defer></script></body>
+<script src="rail.js?v=1" defer></script></body>
 </html>
