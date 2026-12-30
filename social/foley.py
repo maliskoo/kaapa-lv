@@ -78,12 +78,19 @@ def slurp(d, o):   # a careful sip of hot tea
 def breath(d, o): t = T(d); x = bp(nz(d), 350, 1100, 1) + .5 * bp(nz(d), 1500, 2800, 1); return norm(x) * np.sin(np.pi * (t / d) ** .5) ** 1.5
 def hiss(d, o):   # air through a narrow gap
     x = bp(nz(d), o.get("lo", 1900), 12000, 1) + .35 * bp(nz(d), 500, 1800, 1); return norm(x) * slow(d, 22, .10) * ramp(d, o.get("v", [[0, 1], [1, 1]]))
+def rip(d, o):   # hook-and-loop tape: hundreds of threads letting go
+    x = np.zeros(N(d) + 4000); r = ramp(d, o.get("v", [[0, 1], [1, 1]])); k = 0.
+    while k < d:
+        a = float(r[min(len(r) - 1, int(k * SR))]); 
+        if a > .02: n = int(SR * rng.uniform(.002, .009)); t = np.arange(n) / SR; b = rng.standard_normal(n) * np.exp(-t * rng.uniform(500, 1500)); i = int(k * SR); x[i:i + n] += b * rng.exponential(.45) * a
+        k += rng.exponential(1 / o.get("rate", 420.)) / max(a, .15)
+    x = x[:N(d)]; return norm(bp(x, 700, 9500, 1) + .7 * bp(x, 1400, 3200, 1) + .35 * bp(x, 220, 700, 1))
 def pop(d, o): return norm(bubble(o.get("f", 420), .11))
 def load(path):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout; return np.frombuffer(r, np.float32).astype(float)
 if __name__ == "__main__":
     film, out, S = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])); D = S["dur"]; L = np.zeros(N(D) + SR * 6); R = L.copy(); wet = L.copy()
-    long = {"rain", "tyres", "engine", "flow", "grass", "jet", "spin", "scrape", "whoosh", "hum", "wind", "crickets", "splash", "rub", "room", "slurp", "breath", "hiss"}
+    long = {"rain", "tyres", "engine", "flow", "grass", "jet", "spin", "scrape", "whoosh", "hum", "wind", "crickets", "splash", "rub", "room", "slurp", "breath", "hiss", "rip"}
     for tr in S["tracks"]:
         k = tr[0]; o = tr[-1] if isinstance(tr[-1], dict) else {}; at = tr[1]
         if k == "file":

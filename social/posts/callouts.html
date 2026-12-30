@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../studio.css"><style>
+body{margin:0;width:1080px;height:1350px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink)}
+#im{position:absolute;inset:0;width:1080px;height:1350px}
+h1{position:absolute;margin:0;left:60px;top:58px;width:960px;font:800 66px/1.04 Unbounded;letter-spacing:-.045em}
+h1 small{display:block;margin-top:16px;font:600 30px/1.2 'Inter Tight';letter-spacing:0}
+.c{position:absolute;font:600 31px/1.16 'Inter Tight';transform:translateY(-50%)}.l{text-align:left}.r{text-align:right}
+svg{position:absolute;inset:0}
+</style><h1 id="h"></h1><img id="im"><svg id="s" width="1080" height="1350"></svg><div id="t"></div><script>
+// ?d=JSON {img,bg,ink,h,sub,c:[[side,text(with <br>),x,y,labelY]]}: thin lines from the word to the part
+window.ready=false;const k=JSON.parse(new URLSearchParams(location.search).get('d')),r=document.documentElement.style,$=i=>document.getElementById(i);
+r.setProperty('--bg',k.bg);r.setProperty('--ink',k.ink);$('h').innerHTML=k.h+(k.sub?'<small>'+k.sub+'</small>':'');
+$('im').onload=async()=>{await document.fonts.load('600 31px "Inter Tight"','āžļ a');await document.fonts.load('800 66px Unbounded');await document.fonts.ready;for(const [side,t,px,py,ly] of k.c){const d=document.createElement('div');d.className='c '+side;d.innerHTML=t;d.style[side=='l'?'left':'right']='60px';const y=(ly??py)*1350;d.style.top=y+'px';$('t').append(d);const b=d.getBoundingClientRect(),x0=side=='l'?b.right+14:b.left-14,x=px*1080,Y=py*1350,m=side=='l'?Math.min(x,x0+(k.elbow||60)):Math.max(x,x0-(k.elbow||60));
+$('s').innerHTML+=`<path d="M${x0} ${y}L${m} ${y}L${x} ${Y}" stroke="${k.line||k.ink}" stroke-width="3" fill="none"/><circle cx="${x}" cy="${Y}" r="6.5" fill="${k.dot||'#fff'}" stroke="${k.ink}" stroke-width="3"/>`}window.ready=true};$('im').src='../out/'+k.img+'-final.png';</script>
