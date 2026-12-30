@@ -15,16 +15,22 @@ on:
       times:
         description: "only these seconds (stills), empty = whole film"
         default: ""
+      at_once:
+        description: "machines at the same time; more than 5 only while no price run is waiting (about 20 in all)"
+        default: "5"
+      lane:
+        description: "empty = the usual queue; another word (-2) runs beside it"
+        default: ""
 permissions:
   contents: read
-concurrency: kaapa-film
+concurrency: kaapa-film${{ github.event.inputs.lane }}
 jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: ${{ fromJSON(github.event.inputs.at_once) }}
       matrix:
         scene: ${{ fromJSON(github.event.inputs.scenes) }}
         part: ${{ fromJSON(github.event.inputs.parts) }}
