@@ -27,6 +27,20 @@ p,li{color:var(--ink)}.mute{color:var(--mute)}.blank{background:var(--card);bord
 
 <p>kaapa ir cenu salīdzināšanas vietne Latvijai: apģērbi un apavi, <a href="elektronika.html">elektronika</a>, <a href="riepas.html">riepas</a> un <a href="skaistums.html">skaistums</a>. Tā dažādos veikalos atrod <b>tieši to pašu preci</b> (to pašu modeli, krāsu un izmēru, to pašu detaļu pēc ražotāja koda, to pašu toni pēc svītrkoda) un parāda, kur tā maksā vismazāk.</p>
 <div data-x="stats"></div>
+<section class="kp" id="kapa" aria-labelledby="kapah">
+<style>.kp{width:100vw;margin:clamp(44px,8vw,96px) calc(50% - 50vw) clamp(10px,2vw,24px);cursor:pointer}
+.kp .kt{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(14px,4vw,56px);align-items:start}
+.kp h2{font:800 clamp(32px,5.4vw,60px)/1.02 Unbounded,sans-serif;letter-spacing:-.035em;margin:0;color:var(--car)}
+.kp p{margin:0 0 14px;font-size:clamp(16px,1.5vw,18px);line-height:1.55;max-width:46ch}
+.kp .kc{position:relative;height:clamp(280px,42vw,640px);margin-top:clamp(-120px,-7vw,-20px);pointer-events:none}
+.kp .kc canvas,.kp .kc img{position:absolute;inset:0;width:100%;height:100%;display:block}.kp img{object-fit:cover}.kp canvas{opacity:0;transition:opacity .5s}.kp.on canvas{opacity:1}.kp.on img{opacity:0;transition:opacity .2s .5s}.kp.still canvas{display:none}.kp.still img{opacity:1}
+@media(max-width:700px){.kp .kt{grid-template-columns:1fr}.kp .kc{height:78vw;margin-top:-13vw}}</style>
+<div class="kt"><h2 id="kapah">Kāpa ar diviem a</h2>
+<div><p>Kāpu veido smilšu graudi. Pa vienam tos neviens nepamana, bet kopā izaug kalns, no kura redz tālu. Mēs tāpat krājam cenas: pa vienai no katra veikala, līdz redzams, kur tā pati prece maksā vismazāk.</p>
+<p>Garumzīme mājaslapas adresē neiederējās, tāpēc viens garais ā kļuva par diviem īsiem, gluži kā kādreiz īsziņās.</p></div></div>
+<div class="kc" role="img" aria-label="Lieli sarkani burti kaapa kāpj augšā pa smilšu kāpu"><picture><source media="(max-width:700px)" srcset="kapa-m.webp"><img src="kapa.webp" alt="" width="2400" height="1067" loading="lazy" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+<script src="kapa.js?v=1" defer></script>
+</section>
 <section class="founder" aria-label="Dibinātājs">
 <figure class="fph"><img src="oskars.jpg" srcset="oskars-600.webp 600w, oskars.webp 1200w" sizes="(max-width:700px) 82vw, 280px" alt="Oskars Mališko, kaapa.lv dibinātājs" width="1200" height="1500" loading="lazy" decoding="async"><span class="ftag"><i></i>Dibinātājs</span></figure>
 <div class="ftx"><div class="fkick">Cilvēks aiz kaapa</div><h2>Oskars <span>Mališko</span></h2>

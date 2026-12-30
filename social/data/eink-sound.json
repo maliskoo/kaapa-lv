@@ -1,4 +1,4 @@
-{"dur":13,"tail":0.3,"drive":1.0,"abs":true,"gain":4.6,"tracks":[["room",0,13,{"g":0.008,"in":0.4,"out":0.5}],
+{"dur":13,"tail":0.3,"drive":1.0,"abs":true,"gain":4.3,"tracks":[["room",0,13,{"g":0.008,"in":0.4,"out":0.5}],
 ["file",0.30,"sfx/cloth3.ogg",{"g":0.022,"lp":2200}],
 ["file",4.98,"sfx/real/pen-down.ogg",{"g":1,"r":0.020,"from":0,"len":0.2,"hp":110,"lp":3600,"in":0.004,"out":0.1}],
 ["grain",5.15,8.2,"sfx/real/sequins.ogg",{"r":0.012,"hp":500,"lp":3600,"rate":0.7,"size":0.12,"in":0.2,"out":0.6,"v":[[0,0.2],[0.2,1],[0.6,0.6],[1,0]]}],
