@@ -22,7 +22,7 @@
  "valve": "Riepas ventilī ir adatiņa ar atsperi. Kad pieliek pumpi, adatiņa nospiežas un gaiss tiek iekšā. Kad pumpi noņem, atspere ventili uzreiz aizver. #riepas #kākastrādā",
  "velcro": "Līplentei vienā pusē ir sīki āķīši, otrā pusē cilpiņas. Troksnis rodas tad, kad simtiem cilpiņu cita pēc citas noraujas no āķīšiem. #līplente #kākastrādā",
  "usbc": "Kāpēc USB-C var iespraust uz abām pusēm? Kontakti ir divās vienādās rindās, tāpēc, vadu apgriežot, tie sakrīt tāpat. #usbc #kākastrādā",
- "stitch": "Šujmašīna šuj ar diviem diegiem. Āķis apakšā satver augšējā diega cilpu un apved to apkārt spolītei. Tā abi diegi sasienas kopā, un sanāk dūriens. #šūšana #kākastrādā",
+ "stitch": "Kā šujmašīna izveido vienu dūrienu. Adata ieved augšējo diegu zem auduma, āķis to apved apkārt spolītei, un abi diegi saķeras kopā. #šujmašīna #kākastrādā",
  "flap": "Vienas un tās pašas adidas Samba OG kedas trīs veikalos. 30. decembrī lētāk tās pārdeva Zalando. #adidas #samba",
  "escalator": "Kur paliek eskalatora pakāpieni? Augšā tie kļūst plakani, pabrauc zem grīdas, apgriežas apkārt lielam zobratam un ar kājām gaisā brauc atpakaļ lejā. #eskalators #kākastrādā",
  "lock": "Slēdzenē ir piecas tapiņas. Pareizā atslēga paceļ katru tieši vajadzīgajā augstumā, un tikai tad cilindrs var pagriezties. #slēdzene #kākastrādā",
@@ -40,5 +40,6 @@
  "ice": "Ziemas riepa, ja skatās no ledus apakšas. Katra radze ir cieta metāla tapiņa. Tā iespiežas ledū un neļauj riepai slīdēt. #ziemasriepas #kākastrādā",
  "sequin": "Divpusējie vizuļi. Katrs vizulis ir piešūts tikai vienā malā, tāpēc tas var apgriezties uz otru pusi. Pārvelc ar roku, un audums maina krāsu. #vizuļi #kākastrādā",
  "key": "Kas notiek, kad nospied taustiņu. Atspere saspiežas, divas metāla plāksnītes saskaras, un dators saņem burtu. #tastatūra #kākastrādā",
- "bench": "Vieni un tie paši Liu Jo zābaki Ruby 14 trīs veikalos. Omīte pirms pirkšanas salīdzināja cenas. #zābaki #iepirkšanās"
+ "bench": "Vieni un tie paši Liu Jo zābaki Ruby 14 trīs veikalos. Omīte pirms pirkšanas salīdzināja cenas. #zābaki #iepirkšanās",
+ "tilt": "Kā telefons zina, ka to pagrieza? Tajā ir sīks sensors ar kustīgu silīcija plāksnīti. Kad telefonu pagriež, plāksnīte nobīdās uz leju un ekrāns pagriežas līdzi. #telefons #kākastrādā"
 }

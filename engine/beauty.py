@@ -947,10 +947,11 @@ def build(day=TODAY):
         if fn not in keep:
             os.remove(os.path.join(cdir, fn))
     # colours for the shade wall: one real shade per point, compared ones first
-    wall = [[v["h"], f["id"], f["k"], v["e"], f"{f['b']} {f['n']}", v["v"], low(v), len(v["o"])] for f in fams for v in f["x"]
+    wall = [[v["h"], f["id"], f["k"], v["e"], f"{f['b']} {f['n']}", v["v"], low(v), len(v["o"]), v["i"]] for f in fams for v in f["x"]
             if v["h"] and v["v"] and f["k"] in ("lupu-krasas", "lupu-spidumi", "lupu-zimuli", "vaigiem", "nagu-lakas", "acu-enas")]
     wall.sort(key=lambda w: -w[7])
     dump(os.path.join(BDATA, "toni.json"), wall[:2500])
+    dump(os.path.join(BDATA, "mekle.json"), [[f["id"], f["k"], f["b"], f["n"], f["t"], min(low(v) for v in f["x"]), len(shops_of(f)), next((v["i"] for v in f["x"] if v["i"]), "")] for f in fams])
     deals = sorted((f for f in fams if any(map(compared, f["x"]))), key=lambda f: -saving(f) / max(1, min(low(v) for v in f["x"])))
     n_cmp = sum(1 for o in its.values() if len(o) > 1)
     shops = []

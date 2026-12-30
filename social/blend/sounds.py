@@ -123,5 +123,13 @@ def sequin():
     T += [g(4.4, 8.6, "sequins", .022, [[0, .3], [.3, 1], [.8, .9], [1, .4]], size=.16, rate=.72, lp=6500), g(4.4, 8.6, "cloth-slide", .014, [[0, .4], [.5, 1], [1, .4]], size=.36, rate=.7, lp=1200)]
     T += [g(8.6, 12.55, "sequins", .030, [[0, .3], [.15, .8], [.5, 1], [.88, .8], [1, .1]], size=.2, rate=1.06, lp=9500), g(8.6, 12.55, "cloth-slide", .012, [[0, .3], [.5, 1], [1, .1]], size=.3, lp=1600)]
     return {"dur": 12.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
+def tilt():
+    # phone turned in the hand; inside: a lid, a thin metal plate sliding on its springs; the phone turned back
+    sl = lambda a, b, r, v, **k: ["grain", a, b, Q + "jacket.ogg", {"r": r, "hp": 150, "lp": 3000, "in": .08, "out": .15, "v": v, **k}]
+    T = [["room", 0, 14., {"g": .010, "in": .4, "out": .5}], sl(.45, 1.6, .030, [[0, 0], [.5, 1], [1, 0]]), hit(.60, "sfx/handleSmallLeather", .05, lp=2200), hit(1.42, "sfx/handleSmallLeather", .035, rate=.85, lp=2000)]
+    T += [["grain", 1.7, 5.0, Q + "cloth-slide.ogg", {"r": .010, "lp": 900, "in": .5, "out": .7, "v": [[0, .3], [.35, 1], [1, .2]]}], hit(2.78, "sfx/metalClick", .030, lp=4200), ["grain", 2.8, 3.7, Q + "key-teeth.ogg", {"r": .010, "lp": 5000, "in": .05, "out": .3, "v": [[0, 1], [1, .2]]}]]
+    T += [ride(lambda t: keys(t, (6.35, 0.), (7.35, 1.)), 6.30, 7.40, "zip-slow", .016, rate=.7, lp=3600), hit(7.33, "snap-in2", .045, rate=.9, lp=5200), hit(7.52, "snap-in2", .014, rate=1.05, lp=4200)]
+    T += [sl(11.95, 13.1, .030, [[0, 0], [.5, 1], [1, 0]]), hit(12.10, "sfx/handleSmallLeather", .05, lp=2200), hit(12.92, "sfx/handleSmallLeather", .035, rate=.85, lp=2000)]
+    return {"dur": 14., "tail": .3, "drive": 1., "abs": True, "gain": 5.2, "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")
