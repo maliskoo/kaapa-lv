@@ -17,6 +17,7 @@ import time
 import unicodedata
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
+from difflib import SequenceMatcher
 from html import escape, unescape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,9 +36,10 @@ BSHOPS = {   # the order is also whose names are used first
     # Stockmann: ~8,900 beauty products in one list (start=, sz=); the page names the barcode, every shade's picture carries its own
     "stockmann": dict(name="Stockmann", base="https://www.stockmann.lv"),
     # the pharmacies' beauty shelves: schema.org Product with gtin13 (Euroaptieka writes the price in cents)
-    "euroaptieka": dict(hold=True, name="Euroaptieka", base="https://www.euroaptieka.lv", maps=["/sitemap/products.xml"], product=r"^/p/[^/?#]+$"),
+    # pv: which way of reading the price a row must carry; rows read the old way (without the sale price) count as not read
+    "euroaptieka": dict(pv=2, name="Euroaptieka", base="https://www.euroaptieka.lv", maps=["/sitemap/products.xml"], product=r"^/p/[^/?#]+$"),
     "benu": dict(name="BENU Aptieka", base="https://www.benu.lv", maps=["/sitemap.xml"], sub=r"/products/", product=r"^/p/[^/?#]+$"),
-    "internetaptieka": dict(hold=True, name="Internetaptieka", base="https://internetaptieka.lv", maps=["/sitemap/sitemap.xml"], sub=r"/products-lv", product=r"^/(?:lv/)?[^/?#]+$"),
+    "internetaptieka": dict(pv=2, name="Internetaptieka", base="https://internetaptieka.lv", maps=["/sitemap/sitemap.xml"], sub=r"/products-lv", product=r"^/(?:lv/)?[^/?#]+$"),
     # Tradehouse: hair and nail professionals' shop; the barcode is the end of the picture's file name; robots.txt asks for 25 s a page
     "tradehouse": dict(name="Tradehouse", base="https://tradehouse.lv", maps=["/sitemap/products.xml"], product=r"^/products/\d+-[^?#]+\?lang=lv$"),
 }
@@ -132,11 +134,11 @@ def kind(crumbs, text, gender=""):
         return "spf"
     if group == "seja" and re.search(r"lupu|lupam", last):
         return "lupu-balzami"
-    for where in (last, text):   # the section's own name is surer than the description
-        for k, g, _, _ in KINDS:
-            if g == group and where and KIND[k][2].search(where):
-                return k
-    return None
+    mine = [k for k, g, _, _ in KINDS if g == group]
+    named, told = [k for k in mine if last and KIND[k][2].search(last)], [k for k in mine if text and KIND[k][2].search(text)]
+    if len(named) > 1:           # "Krēmi un serumi", "Matu maskas, eļļas": the product's own words settle it
+        return next((k for k in named if k in told), named[0])
+    return (named or told or [None])[0]   # otherwise the section's own name is surer than the description
 
 
 # ----------------------------------------------------------------------------- barcodes, brands, sizes
@@ -153,6 +155,8 @@ def ean(v):
     d = d[1:]
     if d.startswith("00000"):
         return None if d[5] in "02" else d[5:]
+    if d.startswith("0000") and sum(int(c) * (1 if i % 2 else 3) for i, c in enumerate(d[4:12])) % 10 == 0:
+        return None if d[4] in "02" else d[4:12]     # Euroaptieka pads a short code and adds a second check digit: 0000 42246947 8
     return None if d[0] == "2" or d.startswith("02") or d.startswith("04") else d  # the shop's own in-store codes
 
 
@@ -232,7 +236,7 @@ def brand_show(names):
         return BRAND_SHOW[k]
     good = [n for n, _ in Counter(tidy(n) for n in names if n).most_common() if not (n.isupper() and len(n) > 4) and not (n.islower())]
     n = good[0] if good else tidy(names[0])
-    return n if good or len(n) <= 3 else " ".join(w if len(w) <= 2 else w[0].upper() + w[1:].lower() for w in n.split())
+    return n if good or len(n) <= 3 else calm(n) if len(n) > 4 else n
 
 
 AMOUNT = re.compile(r"(?<![\w.,])(\d{1,4}(?:[.,]\d{1,2})?)\s*(ml|g|gr|l|kg|mg|gab)\b\.?", re.I)
@@ -271,6 +275,7 @@ def strip_brand(name, brand):
     n, words = tidy(name), plain(brand).split()
     toks = n.split()
     i = 0
+    words += ["ysl"] if words[:1] == ["yves"] and "laurent" in words else []
     while toks[i:] and words and plain(toks[i]) and plain(toks[i]).split()[0] in words + ["by"]:
         i += 1
     rest = " ".join(toks[i:]).strip(" -,")
@@ -350,9 +355,10 @@ def douglas_old(rows):
             r["k"] = "" if OUT.search(fold(r["t"])) else kind([PATHS[KIND[r["k"]][0]], r["t"]], "", who) or r["k"]
     size = defaultdict(Counter)
     for r in rows:                       # a shade's own page does not repeat how much is inside: the other shades of the product say it
-        if r["q"]:
+        if r["q"] and not r["q"].endswith(" gab"):
             size[r["g"]][r["q"]] += 1
     for r in rows:
+        r["q"] = "" if r["q"].endswith(" gab") else r["q"]      # "200 gab" of a 200 ml cleanser: Douglas counts pieces where it has no size
         if not r["q"] and len(size[r["g"]]) == 1:
             r["q"] = next(iter(size[r["g"]]))
         if r["v"] and plain(r["v"]).startswith(plain(r["n"]) + " "):   # "Lip Gloss - Freya" in Lip Gloss
@@ -387,10 +393,52 @@ def douglas_list(html, path):
     return rows, shades, max(pages, default=1)
 
 
+# words that open the Latvian description at the end of a name: "Purete Thermale | attīroša želeja"
+SPEAK = set("""krems krema kremi serums losjons gels balzams zeleja fluids emulsija lidzeklis maska maskas sejas seja sejai kermena kermenim matu matiem roku rokam acu acim lupu lupam kaju kajam pedu pedam
+nakts dienas tonalais tonalie toniks tonika tonejoss sprejs dezodorants antiperspirants sampuns kondicionieris putas skrubis pilings pienins ella ellas ellu udens koncentrats ampulas plaksteri ziepes pulveris pasta
+pudersampuns kremputas kremmaska kremgels gelkrems aizsargkrems aizsargbalzams konturzimulis zimulis tusa krasa laka lakas pudera puderis saules mitrinoss barojoss intensivs micelarais uzacu skropstu nagu
+zobu duras dusas vannas pret adai plaukstu salvetes smarzas tualetes parfimets komplekts lokana izsmidzinams aerosols vasks mals konditors zele akvafluids ziede stiks vaigu sartums korektors bronzeris iluminators izgaismotajs laineris ota otas suklis ena enas palete praimeris
+baze fiksators grims grima viegls viegla maigs maiga bagatigs bagatiga dabisks dabiska kopjoss kopjosa aromats odekolons smarzudens oksidants krasviela krasojoss peelings losjonsserums kapsulas eliksirs
+sviests kremveida gelveida ellveida pudersveida pudercukurs atjaunojoss nostiprinoss attiross matejoss anti-novecosanas sarkana melna zila brunajiem gaisiem matiem""".split())
+MARKS = re.compile("[āčēģīķļņōŗšūž]")
+
+
 def split_type(name):
-    """"Studio Fix Concealer korektors" -> ("Studio Fix Concealer", "korektors"): shops here put the kind of product, in Latvian, last."""
-    m = re.match(r"^(.*?[A-Z0-9)\]+!%’].*?)\s+([a-zāčēģīķļņšūž][^A-Z0-9]*)$", name)
-    return (m.group(1).strip(" ,-"), m.group(2).strip(" ,-")) if m and len(m.group(1)) > 2 else (name, "")
+    """"Studio Fix Concealer korektors" -> ("Studio Fix Concealer", "korektors"): shops here put the kind of product, in Latvian, last.
+    The description starts at the first Latvian word; a name that is Latvian from its first word stays whole."""
+    toks = tidy(name).split()
+
+    def speaks(i):
+        w = toks[i].strip(",.;:()") if i < len(toks) else ""
+        if not w or w.isupper() and len(w) > 1:
+            return False
+        if fold(w) in SPEAK or w[0].islower() and MARKS.search(w):
+            return True
+        return bool(MARKS.search(w.lower())) and speaks(i + 1)      # "Nomierinošs krēms", but not "Jūrmala SPF 50"
+    at = next((i for i in range(len(toks)) if speaks(i)), None)
+    if at is None:
+        m = re.match(r"^(.*?[A-Z0-9)\]+!%’].*?)\s+([a-zāčēģīķļņšūž][^A-Z0-9]*)$", name)
+        return (m.group(1).strip(" ,-"), m.group(2).strip(" ,-")) if m and len(m.group(1)) > 2 and SPEAK & set(fold(m.group(2)).split()) else (tidy(name), "")
+    while at > 1 and toks[at - 1].islower() and len(toks[at - 1]) > 4 and re.search(r"(?:[ao]s|ais|ajs|u|a|i|am|iem)$", fold(toks[at - 1])):   # "pretgrumbu krēms", "dubultdevas krēms"
+        at -= 1
+    clean = lambda x: re.sub(r"(?:[\s,;-]+(?:\d+\s*)?[x×]|[\s,;-]+\d*\s*pāris|[\s,;-]+(?:ar|un|pret))$", "", x.strip(" ,;-")).strip(" ,;-")
+    head, tail = clean(" ".join(toks[:at])), clean(" ".join(toks[at:]))
+    if len(head) < 2:
+        tail = tail or tidy(name)
+        return tail[:1].upper() + tail[1:], ""
+    return head, tail[:1].lower() + tail[1:] if not tail[:2].isupper() else tail
+
+
+SHORT = set("SPF HA BB CC DD EDP EDT UV UVA UVB AHA BHA PHA LHA XXL XL MAC DSD SOS PH PDRN NMF DHEA NAD EGF EFG CBD IPL LED MSM Q10 AD DS PP PSO AI PM AM II III IV SVR XO CK DKNY YSL BOSS MIU".split())
+
+
+def calm(name):
+    """"DERMOPURE CLINICAL" -> "Dermopure Clinical"; names that are not shouted stay, short letters (SPF, HA, CC) too."""
+    letters = [c for c in name if c.isalpha()]
+    if len(letters) < 5 or sum(c.isupper() for c in letters) < .8 * len(letters):
+        return name
+    return " ".join(w if re.search(r"\d", w) or not re.search(r"[^\W\d_]{2}", w) or set(re.findall(r"\w+", w)) & SHORT else w.lower() if i and w in ("OF", "AND", "FOR", "THE", "WITH", "DE", "DU", "LA", "LE", "À") else
+                    "-".join(x[:1] + x[1:].lower() for x in w.split("-")) for i, w in enumerate(name.split()))
 
 
 def product_of(html):
@@ -426,6 +474,42 @@ def offer_of(p):
     return off, price
 
 
+NEEDS_CARD, NEEDS_CODE = re.compile(r"lojalit|klub|karte|karti|biedr"), re.compile(r"\bkods?\b|\bkodu\b|kupon|promo ?kod")
+
+
+def euro_price(html):
+    """Euroaptieka: schema.org has the regular price; what is paid is in the page's own data, in cents -> (price for everybody, card price or None), None = unreadable."""
+    t = re.sub(r'\\+"', '"', html)
+    m = re.search(r'"price":\{"price":(\d+),"regularPrice":(\d+)', t)
+    if not m:
+        return None
+    now, full = int(m.group(1)) / 100, int(m.group(2)) / 100
+    if now >= full:
+        return now, None
+    d = re.compile(r'"discount":\{(.*?)"metaData"', re.S).search(t, m.end(), m.end() + 6000)
+    if not d:
+        return None
+    d = d.group(1)
+    said = fold(" ".join(re.findall(r'"(?:amountDiscountText|badgeText|promoTitle|promoTooltip|promoDesc|visibleLabel)":"([^"]*)"', d)))
+    if re.search(r'"isCoupon":(?!null|false)', d) or NEEDS_CODE.search(said):
+        return full, None                # only with a code from an advertisement
+    if '"isLoyalty":true' in d or NEEDS_CARD.search(said):
+        return full, now if now >= 9 else None
+    return (now if now >= 9 else full), None   # the shop's discounts begin at a basket of 9 euros
+
+
+def inta_price(html, full):
+    """Internetaptieka: schema.org has the price before the discount; the page's own price tag and its text have what is paid. None = they disagree."""
+    tags = [t for t in re.findall(r"<meta\b[^>]*>", html) if re.search(r'(?:property|name|itemprop)="(?:product:price(?::amount)?|product:sale_price:amount|og:price:amount|price)"', t)]
+    got = {float(m.group(1).replace(",", ".")) for m in (re.search(r'content="(\d+(?:[.,]\d+)?)', t) for t in tags) if m}
+    now = min(got) if got else None
+    sale = re.search(r"Cena ar atlaidi:?\s*(\d+[.,]\d\d)", re.sub(r"\s+", " ", re.sub(r"<[^>]+>|&nbsp;", " ", html)))
+    sale = float(sale.group(1).replace(",", ".")) if sale else None
+    if now is None or now > full + .005 or now < full - .005 and sale is not None and abs(sale - now) > .005:
+        return None
+    return now
+
+
 def shop_page(html, url, shop):
     """A product page of a shop that describes its product with schema.org -> rows ([] = not for us, None = unreadable)."""
     p, crumbs = product_of(html)
@@ -450,21 +534,32 @@ def shop_page(html, url, shop):
     extra = {}
     if shop == "euroaptieka":      # "price":190 is 1,90; believed only when the page also shows it so
         euros, cents = divmod(int(round(price)), 100)
-        if price != int(price) or not re.search(rf"(?<!\d){euros}[.,]{cents:02d}(?!\d)", html):
+        got = euro_price(html)
+        if price != int(price) or not re.search(rf"(?<!\d){euros}[.,]{cents:02d}(?!\d)", html) or not got:
             return []
-        price = euros + cents / 100
+        price = got[0]
+        extra["cp"] = got[1]
+    if shop == "internetaptieka":
+        price = inta_price(html, price)
+        if not price:
+            return []
     if shop == "tradehouse":
         m = re.search(r"_(\d{13})\.(?:png|jpe?g|webp)", img, re.I)
         code = ean(m.group(1)) if m else None
-        crumbs = [tidy(x) for x in re.findall(r'<a[^>]+href="/products/categories/[^"]*"[^>]*>\s*([^<]{3,60}?)\s*</a>', html)][-4:] or crumbs
+        crumbs = [tidy(x) for x in re.findall(r'<a[^>]+href="(?:https://tradehouse\.lv)?/products/categories/[^"]*"[^>]*>\s*([^<]{3,60}?)\s*</a>', html)][-4:] or crumbs
         q0 = re.search(r"Tilpums,\s*(ml|g)\s*<[^>]*>(?:\s*<[^>]*>)*\s*(\d+(?:[.,]\d+)?)\s*<", html)
         extra["q"] = show_amount(amount(f"{q0.group(2)} {q0.group(1)}")) if q0 else ""
-    kd = kind(crumbs, name)
+    short, typ = split_type(AMOUNT.sub("", strip_brand(name, brand)).strip(" ,-"))
+    kd = kind(crumbs, f"{typ} {name}")
     if not kd:
         return []
-    short, typ = split_type(AMOUNT.sub("", strip_brand(name, brand)).strip(" ,-"))
     stock = "out" not in str(off.get("availability") or "").lower()
-    base = dict(b=brand, n=short[:90], t=typ[:90], v="", q=show_amount(amount(name) or amount(p.get("size"))) or extra.get("q", ""), k=kd, g=path, u=path, p=round(price, 2), i=img, s=1 if stock else 0, d=TODAY)
+    base = dict(b=brand, n=short[:90], t=typ[:90], v="", q=show_amount(amount(name) or amount(p.get("size"))) or extra.get("q", ""), k=kd, g=path, u=path, p=round(price, 2), i=img, s=1 if stock else 0, d=TODAY,
+                c=" > ".join(crumbs)[:160])   # the section is kept, so that better rules for kinds reach what is already read
+    if BSHOPS[shop].get("pv"):
+        base["pv"] = BSHOPS[shop]["pv"]
+    if extra.get("cp"):
+        base.update(cp=round(extra["cp"], 2), cc="*klienta karti")
     if shop == "stockmann":
         return stockmann_rows(html, base, code, off, img)
     return [dict(e=code, **base)] if code else []
@@ -509,13 +604,27 @@ missha holika tonymoly mixa bielenda ziaja syoss gliss elseve pantene head shoul
 FIRST = {w for line in FIRST for w in line.split() if len(w) > 2}
 
 
+def fresh(rows, shop):
+    """Today's rules for names and kinds on rows read earlier."""
+    if shop == "douglas":
+        return settle_upc(douglas_old(rows))
+    for r in rows:
+        r["n"], r["t"] = split_type(f'{r["n"]} {r["t"]}'.strip())
+        if r.get("c"):
+            r["k"] = kind(r["c"].split(" > "), f'{r["t"]} {r["n"]}') or r["k"]
+        elif shop != "stockmann" and not KIND[r["k"]][2].search(fold(r["t"] or r["n"])):   # read before 30 December 19:00, section unknown
+            r["k"] = next((k for k, g, _, _ in KINDS if g == KIND[r["k"]][0] and KIND[k][2].search(fold(r["t"] or r["n"]))), r["k"])
+    return rows
+
+
 def rows_path(shop):
     return os.path.join(BDATA, "raw", f"{shop}.jsonl")
 
 
 def load_rows(shop):
     try:
-        return [json.loads(x) for x in open(rows_path(shop), encoding="utf-8") if x.strip()]
+        rows = [json.loads(x) for x in open(rows_path(shop), encoding="utf-8") if x.strip()]
+        return [r for r in rows if r.get("pv") == BSHOPS[shop].get("pv")]
     except OSError:
         return []
 
@@ -718,14 +827,24 @@ def read(shop, out):
 
 
 # ----------------------------------------------------------------------------- one item, many shops
+def same_shade(a, b):
+    """The makers' shade names differ in spelling, not in meaning: "Icegleam" / "ICE GLEAM", "Universal" / "Universelle", "1 Rose" / "1 Cotton Candy" (the number agrees),
+    "01" / "Black" (a number cannot be compared with a word). "Cardigan Chic" / "Static Bling" are two shades: one shop has the wrong code."""
+    wa, wb = ({str(int(w)) if w.isdigit() else w for w in re.findall(r"[a-z]+|\d+", fold(x)) if len(w) > 1 or w.isdigit()} for x in (a, b))
+    la, lb = ("".join(re.findall(r"[a-z]{3,}", fold(x))) for x in (a, b))
+    if not wa or not wb or wa & wb or not la or not lb:
+        return True
+    return la[:4] == lb[:4] or SequenceMatcher(None, la, lb).ratio() > .6
+
+
 def agree(offers):
-    """Offers with one barcode -> those that really agree on brand and size (the larger camp wins, the shop named first breaks a tie; a price four times higher is a pack or a mistake)."""
+    """Offers with one barcode -> those that really agree on brand, shade and size (the larger camp wins, the shop named first breaks a tie; a price four times higher is a pack or a mistake)."""
     if len(offers) < 2:
         return offers
     camps = []
     for o in sorted(offers, key=lambda o: list(BSHOPS).index(o["shop"])):
         for c in camps:
-            if all(brand_same(o["b"], x["b"]) and same_amount(amount(o["q"]), amount(x["q"])) and max(o["p"], x["p"]) <= 4 * min(o["p"], x["p"]) for x in c):
+            if all(brand_same(o["b"], x["b"]) and same_amount(amount(o["q"]), amount(x["q"])) and same_shade(o.get("v"), x.get("v")) and max(o["p"], x["p"]) <= 4 * min(o["p"], x["p"]) for x in c):
                 c.append(o)
                 break
         else:
@@ -740,7 +859,7 @@ def items(day=TODAY):
     for shop in BSHOPS:
         if BSHOPS[shop].get("hold"):     # read, but not shown until its sale prices are read right
             continue
-        for r in settle_upc(douglas_old(load_rows(shop)) if shop == "douglas" else load_rows(shop)):
+        for r in fresh(load_rows(shop), shop):
             meta.setdefault(r["e"], dict(r, shop=shop))   # also when that shop has sold out: the shades stay together
             if not r.get("s") or r["d"] < cut:
                 continue
@@ -765,6 +884,28 @@ def nat(s):
     return [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in re.findall(r"\d+|[^\d]+", plain(s))]
 
 
+RANK = {"douglas": 0, "stockmann": 1}
+
+
+def best_name(main, offers):
+    """The shop whose name reads best: Douglas and Stockmann write the maker's own, the others the fullest one that is not only a description."""
+    def mark(o):
+        latvian = bool(MARKS.search(o["n"].lower())) or fold(o["n"]).split(" ")[0] in SPEAK
+        return (not o["n"], RANK.get(o["shop"], 2), latvian, calm(o["n"]) != o["n"], -min(len(o["n"]), 45))
+    o = min([main] + [x for x in offers if x["e"] == main["e"]], key=mark)
+    t = o["t"] or main["t"] or next((x["t"] for x in offers if x["t"]), "")
+    return calm(o["n"]) or t, t if o["n"] else ""
+
+
+def best_kind(vs):
+    """What most shops file it under; Douglas's own classification weighs a little more, "unisex" (nobody said for whom) nothing."""
+    vote = Counter()
+    for _, main, offers in vs:
+        for o in {x["shop"]: x for x in [main] + offers}.values():
+            vote[o["k"]] += .01 if o["k"] == "smarzas-unisex" else {"douglas": 1.5, "stockmann": 1.2}.get(o["shop"], 1)
+    return vote.most_common(1)[0][0]
+
+
 def families(its, meta):
     """Shades and sizes of one product together, each still its own barcode with its own prices."""
     fam = defaultdict(list)
@@ -785,15 +926,7 @@ def families(its, meta):
     for key, vs in sorted(fam.items()):
         lead = max(vs, key=lambda v: (len(v[2]), v[0]))[1]
         brand = brand_show([o["b"] for _, _, of in vs for o in of if o["b"]] or [""])
-        named = lead
-        name = named["n"]
-        if name.isupper() and len(name) > 6:
-            name = name.capitalize()
-        text = named["t"] or next((o["t"] for _, _, of in vs for o in of if o["t"]), "")
-        kinds = Counter(m["k"] for _, m, _ in vs)
-        who = Counter(o["k"] for _, _, of in vs for o in of if o["k"] in ("smarzas-viriesiem", "smarzas-sievietem"))
-        if who and set(kinds) == {"smarzas-unisex"}:   # one shop says for whom the perfume is, the other does not
-            kinds = who
+        name, text = best_name(lead, [o for _, _, of in vs for o in of])
         ident = slug(f"{brand} {name}") or "prece"
         while ident in used:
             m = re.search(r"-(\d+)$", ident)
@@ -805,7 +938,7 @@ def families(its, meta):
             shade = next((o["v"] for o in [main] + offers if o["v"]), "")
             rows.append(dict(e=e, v=shade, q=am, h=next((o["h"] for o in offers if o.get("h")), ""), i=main["i"] or next((o["i"] for o in offers if o["i"]), ""), o=offers))
         rows.sort(key=lambda r: ((amount(r["q"]) or (0, ""))[0], nat(r["v"]), r["e"]))
-        out.append(dict(id=ident, b=brand, n=name, t=text[:1].upper() + text[1:], k=kinds.most_common(1)[0][0], x=rows))
+        out.append(dict(id=ident, b=brand, n=name, t=text[:1].upper() + text[1:], k=best_kind(vs), x=rows))
     return out
 
 
