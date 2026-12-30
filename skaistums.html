@@ -49,7 +49,7 @@ h2{font:800 clamp(20px,2.6vw,30px)/1.15 Unbounded,sans-serif;letter-spacing:-.02
 .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden}
 .c{position:relative;border:0;background:none;text-align:left;cursor:pointer;padding:20px 18px 22px;display:flex;flex-direction:column;box-shadow:1px 0 0 var(--line),0 1px 0 var(--line)}
 .c:hover{background:var(--soft)}.c:focus-visible{outline-offset:-4px}
-.c .im{aspect-ratio:1;display:grid;place-items:center;margin-bottom:14px}.c .im img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.c .im svg,.big svg{width:64px;height:64px;color:#CDBBC1}
+.c .im{position:relative;aspect-ratio:1;display:grid;place-items:center;margin-bottom:14px}.c .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.c .im svg,.big svg{width:64px;height:64px;color:#CDBBC1}
 .c b{font-size:15px;font-weight:400;color:var(--mute);line-height:1.3}.c .nm{font-weight:600;font-size:17px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .c .sb{font-size:14.5px;color:var(--mute);line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;font-size:13.5px;color:var(--mute);align-items:center}.dots i{width:16px;height:16px;border-radius:50%;background:var(--h);box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
