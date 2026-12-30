@@ -1,0 +1,3 @@
+{"dur":11.6,"tail":0.3,"drive":1.0,"abs":true,"gain":1.7,"tracks":[["room",0,11.6,{"g":0.010,"in":0.4,"out":0.5}],
+["file",0,"sfx/real/laka-rattle.ogg",{"g":0.16,"in":0.01,"out":0.1}],
+["file",8.36,"sfx/glass_002.ogg",{"g":0.06,"hp":160,"lp":4200}]]}

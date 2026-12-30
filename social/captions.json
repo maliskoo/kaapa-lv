@@ -21,7 +21,7 @@
  "zipper": "Kā strādā rāvējslēdzējs. Katram zobiņam vienā pusē ir izcilnis, otrā pusē bedrīte. Slīdnis tos saspiež kopā, un katrs izcilnis ieguļas blakus zobiņa bedrītē. #rāvējslēdzējs #kākastrādā",
  "valve": "Riepas ventilī ir adatiņa ar atsperi. Kad pieliek pumpi, adatiņa nospiežas un gaiss tiek iekšā. Kad pumpi noņem, atspere ventili uzreiz aizver. #riepas #kākastrādā",
  "velcro": "Līplentei vienā pusē ir sīki āķīši, otrā pusē cilpiņas. Troksnis rodas tad, kad simtiem cilpiņu cita pēc citas noraujas no āķīšiem. #līplente #kākastrādā",
- "usbc": "Kāpēc USB-C var iespraust uz abām pusēm? Kontakti ir divās vienādās rindās, tāpēc, vadu apgriežot, tie sakrīt tāpat. #usbc #kākastrādā",
+ "usbc": "Kāpēc USB-C var iespraust uz abām pusēm? Kontakti ir divās vienādās rindās, tāpēc tie sakrīt arī tad, ja vadu apgriež otrādi. #usbc #kākastrādā",
  "stitch": "Kā šujmašīna izveido vienu dūrienu. Adata ieved augšējo diegu zem auduma, āķis to apved apkārt spolītei, un abi diegi saķeras kopā. #šujmašīna #kākastrādā",
  "flap": "Vienas un tās pašas adidas Samba OG kedas trīs veikalos. 30. decembrī lētāk tās pārdeva Zalando. #adidas #samba",
  "escalator": "Kur paliek eskalatora pakāpieni? Augšā tie kļūst plakani, pabrauc zem grīdas, apgriežas apkārt lielam zobratam un ar kājām gaisā brauc atpakaļ lejā. #eskalators #kākastrādā",
@@ -58,5 +58,9 @@
  "pixel": "Kā telefona ekrāns parāda baltu krāsu? Balta punktiņa tajā nav neviena. Ir tikai sarkani, zaļi un zili. Kad tie visi spīd kopā, acs redz baltu. #ekrāns #kākastrādā",
  "denier": "DEN uz zeķbikšu iepakojuma rāda, cik smags ir diegs. Ja rakstīts 40 DEN, tad 9 kilometri šī diega sver 40 gramus. Jo lielāks skaitlis, jo biezākas un siltākas zeķbikses. #zeķbikses #noderīgi",
  "eink": "Kā e-grāmatu lasītājs uzraksta burtus? Ekrānā ir sīkas kapsulas ar baltām un melnām daļiņām. Strāva paceļ augšā vienas vai otras. #egrāmata #kākastrādā",
- "dress": "Viena kleita, seši audumi: zīds, džinsu audums, adījums, rūtaina vilna, velvets un vizuļi. Kurā no tām tu sagaidītu Jauno gadu? #kleita #jaungads"
+ "dress": "Viena kleita, seši audumi: zīds, džinsu audums, adījums, rūtaina vilna, velvets un vizuļi. Kurā no tām tu sagaidītu Jauno gadu? #kleita #jaungads",
+ "laka": "Kas grab nagu lakas pudelītē? Divas tērauda lodītes. Laka stāvot nosēžas, un tās samaisa krāsu, kad pudelīti pakrata. #nagulaka #kākastrādā",
+ "rail": "Kleita, džinsi, džemperis, kedas, cepure. Kas tavā skapī nolietojas pirmais? #apģērbs #skapis",
+ "sparkler": "Kas lido no brīnumsvecītes? Degoši tērauda graudiņi. Gaisā tie pārsprāgst, un dzirkstele sazarojas kā zvaigznīte. Kad svecīte izdegusi, stieplīte vēl ir karsta, tāpēc iespraud to sniegā. #brīnumsvecīte #vecgadavakars",
+ "aqua": "Šādi riepa izspiež ūdeni. Protektora klucīši piespiežas ceļam, un ūdens pa rievām aizskrien uz sāniem. Ja rievas ir nodilušas, ūdenim nav kur palikt, un riepa sāk slīdēt. No 1. decembra līdz 1. martam protektoram jābūt vismaz 4 mm dziļam. #riepas #kākastrādā"
 }

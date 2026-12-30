@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#eda9b8}body{width:1080px;height:1920px;overflow:hidden}canvas{width:1080px;height:1920px;display:block}</style><canvas id="c" width="1080" height="1920"></canvas>
+<script id="fs" type="x">#version 300 es
+precision highp float;precision highp sampler3D;out vec4 O;
+/* A bottle of nail varnish: thick glass, clear solvent, pigment that has sunk, two steel balls and the brush. Unit = width of the bottle. The pigment comes from blend/laka_sim.py */
+uniform vec2 R;uniform vec3 RO,TA;uniform float FL,DAY;uniform int NS;uniform vec3 PO[28];uniform vec3 BA[28],BB[28];uniform vec3 LO,HI,SHFT;uniform sampler3D V;uniform float BR;
+const vec3 GH=vec3(.5,.56,.262),CH=vec3(.445,.485,.205);const float CY=.03;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float rb(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float cyl(vec3 p,float r,float h,float e){vec2 d=vec2(length(p.xz)-r+e,abs(p.y)-h+e);return min(max(d.x,d.y),0.)+length(max(d,0.))-e;}
+float glassO(vec3 p){return sm(rb(p,GH,.13),cyl(p-vec3(0.,.60,0.),.165,.10,.02),.07);}
+float cav(vec3 p){return sm(rb(p-vec3(0.,CY,0.),CH,.10),cyl(p-vec3(0.,.60,0.),.105,.14,.01),.05);}
+float capd(vec3 p){float t=clamp((p.y-.66)/1.02,0.,1.);float r=mix(.232,.196,t);return cyl(p-vec3(0.,1.17,0.),r,.51,.035)*.95;}
+float stemd(vec3 p){float a=length(p.xz)-.030;a=max(a,-(p.y+.12));float t=clamp((-.11-p.y)/.24,0.,1.);float w=mix(.034,.052,smoothstep(0.,.5,t))*mix(1.,.62,smoothstep(.7,1.,t));float b=length(p.xz*vec2(1.,1.35))-w;b=max(b,max(p.y+.11,-(p.y+.35)));return min(a,b);}
+vec3 room(vec3 r){/* studio: a tall lamp left, a strip right, a soft top */float a=smoothstep(.30,.24,abs(atan(r.x,-r.z)+1.02))*smoothstep(.62,.54,abs(r.y-.22));float b=smoothstep(.085,.06,abs(atan(r.x,-r.z)-1.12))*smoothstep(.62,.50,abs(r.y-.18));float t=smoothstep(.72,.95,r.y);vec3 w=mix(vec3(.60,.30,.36),vec3(.95,.60,.66),smoothstep(-.4,.7,r.y));return w*.55+vec3(4.2,4.0,3.9)*a+vec3(2.6,2.5,2.6)*b+vec3(1.6)*t;}
+/* the wall and the table are one paper sheet */
+vec3 paper(vec3 o,vec3 d,vec3 po,float soft){vec3 c;float t=d.y<-.001?-(o.y+SHFT.y)/d.y:1e3;vec3 base=vec3(1.02,.452,.545);float hz=smoothstep(-.02,.26,d.y);vec3 far=mix(base*1.02,base*.90+vec3(.05,.03,.03),hz);if(t<9.){vec3 p=o+d*t;c=base;
+  vec3 L=normalize(vec3(-.62,.95,-.42));vec2 b=vec2(po.x,0.);float hgt=po.y;float s=0.;for(int i=0;i<10;i++){float k=(float(i)+.5)/10.;float y=hgt+.02+k*1.66;vec2 q=p.xz-b+L.xz/L.y*(y);float wx=k<.67?GH.x:.22,wz=k<.67?GH.z:.22;float e=.05+.16*y;s=max(s,smoothstep(wx+e,wx-e,abs(q.x))*smoothstep(wz+e,wz-e,abs(q.y))*(k<.67?.62:.80));}
+  float ct=exp(-pow(rb(vec3(p.x-b.x,0.,p.z-b.y),vec3(GH.x,1.,GH.z),.13)*mix(9.,2.,clamp(hgt*1.6,0.,1.)),2.))*mix(.62,.12,clamp(hgt*1.6,0.,1.));if(rb(vec3(p.x-b.x,0.,p.z-b.y),vec3(GH.x,1.,GH.z),.13)<0.)ct=mix(.72,.12,clamp(hgt*1.6,0.,1.));
+  vec2 q=p.xz-b+L.xz/L.y*(hgt+.5);float glow=exp(-dot(q*vec2(1.5,2.4),q*vec2(1.5,2.4)))*smoothstep(.0,.6,s);c*=1.-.60*s;c*=1.-ct;c+=vec3(.30,.02,.05)*glow*.35;c=mix(c,far,smoothstep(3.,9.,t));}else c=far;
+ c*=1.06-.16*length(vec2(d.x*1.6,d.y-.02));/* hours: the light goes round */c*=mix(vec3(1.),vec3(1.04,.90,.82),DAY);return c;}
+vec3 vol(vec3 p){return texture(V,(p-LO)/(HI-LO)).rgb;}
+const vec3 PIG=vec3(.50,.0085,.030);
+vec3 steel(vec3 p,vec3 n,vec3 d,float seen){vec3 r=reflect(d,n);vec3 e=room(r);/* the red around it mirrored */vec3 a=vec3(0.);float T=1.;for(int i=1;i<9;i++){vec3 q=p+r*float(i)*.040;if(cav(q)>0.)break;vec3 v=vol(q);float k=1.-exp(-v.r*34.*.040);a+=T*k*(PIG*(.25+1.5*v.g)+vec3(.02,.0,.0));T*=1.-k;}float f=.62+.38*pow(1.-max(dot(n,-d),0.),4.);return (a+T*e*.62)*f*vec3(.93,.94,.97);}
+/* through the liquid: pigment, balls, brush */
+vec4 liquid(vec3 p,vec3 d,int s,float jit){vec3 c=vec3(0.);float T=1.;const float DS=.0135;float t=DS*jit;float tb=1e3;vec3 bc=vec3(0.);for(int k=0;k<2;k++){vec3 b=k==0?BA[s]:BB[s];vec3 q=p-b;float B=dot(q,d),C=dot(q,q)-BR*BR,D=B*B-C;if(D>0.){float h=-B-sqrt(D);if(h>0.&&h<tb){tb=h;bc=b;}}}
+ for(int i=0;i<80;i++){vec3 q=p+d*t;if(cav(q)>.0005)break;if(t>tb){vec3 n=normalize(q-bc);vec3 st=steel(p+d*tb,normalize(p+d*tb-bc),d,1.);c+=T*st;T=0.;break;}
+  if(q.y>-.36){float sd=stemd(q);if(sd<.004){vec3 n=normalize(vec3(q.x,0.,q.z)+1e-4);vec3 r=reflect(d,n);float br=step(q.y,-.11);vec3 v=vol(q);vec3 e=mix(vec3(.030,.026,.028)+room(r)*.05,vec3(.16,.02,.03)*(.35+.65*nz(vec2(atan(q.x,q.z)*14.,q.y*4.)))*(.5+v.g),br);c+=T*e;T=0.;break;}}
+  vec3 v=vol(q);float dn=v.r;if(dn>.004){float a=1.-exp(-dn*dn*90.*DS-dn*16.*DS);float pr=v.b;vec3 al=PIG*(.55+1.1*pr)+vec3(.055,.012,.018)*smoothstep(.45,.95,pr);vec3 li=al*(.26+2.9*v.g)+PIG*.24;c+=T*a*li;T*=1.-a;if(T<.01){T=0.;break;}}
+  t+=DS;}
+ return vec4(c,T);}
+vec3 nO(vec3 p){vec2 e=vec2(.0012,0.);float d=glassO(p);return normalize(vec3(glassO(p+e.xyy)-d,glassO(p+e.yxy)-d,glassO(p+e.yyx)-d));}
+vec3 nC(vec3 p){vec2 e=vec2(.0015,0.);float d=cav(p);return normalize(vec3(cav(p+e.xyy)-d,cav(p+e.yxy)-d,cav(p+e.yyx)-d));}
+vec3 shoot(vec3 ro,vec3 rd,int s,float jit){vec3 po=PO[s];float c=cos(po.z),sn=sin(po.z);mat2 m=mat2(c,sn,-sn,c);/* world -> bottle */vec3 o=ro-vec3(po.xy+vec2(0.,GH.y),0.);o.xy=o.xy*m;vec3 d=rd;d.xy=d.xy*m;
+ mat2 mi=mat2(c,-sn,sn,c);float t=0.,hit=0.;/* skip to the bounding ball */float B=dot(o-vec3(0.,.5,0.),d),C=dot(o-vec3(0.,.5,0.),o-vec3(0.,.5,0.))-1.75,D=B*B-C;if(D<0.)return paper(ro,rd,vec3(po.x,po.y,0.),0.);t=max(0.,-B-sqrt(D));float te=-B+sqrt(D);
+ for(int i=0;i<90;i++){vec3 p=o+d*t;float a=glassO(p),b=capd(p);float q=min(a,b);if(q<.0007){hit=b<a?2.:1.;break;}t+=q;if(t>te)break;}
+ if(hit<.5)return paper(ro,rd,vec3(po.x,po.y,0.),0.);vec3 p=o+d*t;
+ if(hit>1.5){vec2 e=vec2(.001,0.);float q=capd(p);vec3 n=normalize(vec3(capd(p+e.xyy)-q,capd(p+e.yxy)-q,capd(p+e.yyx)-q));vec3 r=reflect(d,n);float f=.045+.95*pow(1.-max(dot(n,-d),0.),5.);vec3 k=vec3(.020,.014,.016)*(.4+.9*max(dot(n,normalize(vec3(-.6,.6,-.5))),0.))+room(r)*f*1.05;float ring=smoothstep(.006,.0,abs(p.y-.735));return k*(1.-.8*ring);}
+ vec3 n=nO(p);vec3 r=reflect(d,n);float f=.04+.96*pow(1.-max(dot(n,-d),0.),5.);vec3 col=room(r)*f;float T=1.-f;vec3 dd=refract(d,n,1./1.50);vec3 pp=p+dd*.003;
+ for(int k=0;k<5;k++){/* inside the glass until the liquid or the outside */float h=0.,tt=0.;vec3 q=pp;for(int i=0;i<60;i++){q=pp+dd*tt;float a=cav(q),b=-glassO(q);if(a<.0008){h=1.;break;}if(b<.0006&&tt>.004){h=2.;break;}tt+=max(.0009,min(a,max(b,.0012)));if(tt>2.)break;}
+  if(h<.5){break;}
+  if(h<1.5){vec4 l=liquid(q+dd*.002,dd,s,jit);col+=T*l.rgb;T*=l.a;if(T<.012){T=0.;break;}/* out of the liquid on the far side */float z=.01;for(int i=0;i<120;i++){if(cav(q+dd*z)>.0009)break;z+=.012;}pp=q+dd*(z+.002);T*=.985;continue;}
+  vec3 nn=nO(q);if(q.y>.60&&length(q.xz)<.2){col+=T*vec3(.03,.02,.022);T=0.;break;}vec3 ou=refract(dd,-nn,1.50);if(dot(ou,ou)<.01){dd=reflect(dd,-nn);pp=q+dd*.004;T*=.96;continue;}vec3 wd=ou;wd.xy=wd.xy*mi;vec3 wo=q;wo.xy=wo.xy*mi;wo+=vec3(po.xy+vec2(0.,GH.y),0.);float ff=pow(1.-max(dot(ou,nn),0.),4.);col+=T*mix(paper(wo,wd,vec3(po.x,po.y,0.),1.)*vec3(.97,.965,.97),room(ou)*.5,ff*.5+.03);T=0.;break;}
+ col+=T*vec3(.55,.28,.33)*.6;return col;}
+void main(){vec3 f=normalize(TA-RO),r=normalize(cross(vec3(0.,1.,0.),f)),u=cross(f,r);vec3 c=vec3(0.);
+ for(int s=0;s<NS;s++){vec2 j=vec2(fract(float(s)*.6180+.17),fract(float(s)*.7549+.33))-.5;vec2 uv=(gl_FragCoord.xy+j-.5*R)/R.x*2.;vec3 rd=normalize(f*FL-uv.x*r+uv.y*u);vec3 k=shoot(RO,rd,s,h1(gl_FragCoord.xy+float(s)*17.));k=k*(1.+k*.06)/(1.+k*.42);c+=pow(max(k,0.),vec3(1./2.2));}
+ c/=float(NS);c=mix(c,c*c*(3.-2.*c),.42);c+=(h1(gl_FragCoord.xy*1.7)-.5)*.006;O=vec4(c,1.);}</script>
+<script>
+const g=document.getElementById("c").getContext("webgl2",{antialias:false,preserveDrawingBuffer:true}),sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o},pr=g.createProgram();
+g.attachShader(pr,sh(g.VERTEX_SHADER,"#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));g.attachShader(pr,sh(g.FRAGMENT_SHADER,document.getElementById("fs").textContent.trim()));g.linkProgram(pr);g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+const U=k=>g.getUniformLocation(pr,k),FPS=25,ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};let D,tx=g.createTexture(),cache=-1;
+(async()=>{D=await(await fetch("/laka-data/poses.json")).json();window.ready=true})();
+/* camera: in for the slow part, following the bottle */
+window.seek=async t=>{const i=Math.min(D.P.length-1,Math.round(t*FPS)),P=D.P[i],f=t<1.40||i<35?0:i;if(cache!==f){const b=new Uint8Array(await(await fetch(`/laka-data/${String(f).padStart(3,"0")}.bin`)).arrayBuffer());g.bindTexture(g.TEXTURE_3D,tx);g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.texImage3D(g.TEXTURE_3D,0,g.RGB8,D.n[0],D.n[1],D.n[2],0,g.RGB,g.UNSIGNED_BYTE,b);for(const [k,v] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_R,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_3D,k,v);cache=f}
+ const z=ss(1.55,2.3,t)*(1-ss(6.2,6.9,t)),p=P.p[1],fo=ss(1.0,1.5,t)*(1-ss(7.8,8.5,t))*(.55+.42*z);const cx=p[0]*Math.max(z,Math.min(1,fo*1.45)),cy=.84+(p[1]+.56-.84)*fo,lx=cx,ly=cy+(.10)*(1-z)-.02*z;const dist=6.0-2.1*z,ay=.20-.05*z;
+ g.viewport(0,0,1080,1920);g.uniform2f(U("R"),1080,1920);g.uniform3f(U("TA"),lx,ly,0);g.uniform3f(U("RO"),lx-.55*(1-z)-.25*z+.12*Math.sin(t*.5),ly+dist*ay,-dist);g.uniform1f(U("FL"),5.3);g.uniform1f(U("DAY"),t>8.75?.5-.5*Math.cos((t-8.75)/2.6*6.283*2):0);g.uniform3f(U("SHFT"),0,0,0);
+ const mv=Math.hypot(P.p[11][0]-P.p[0][0],P.p[11][1]-P.p[0][1]),NS=mv>.06?28:mv>.012?16:9,at=(A,k)=>{const x=k*11/(NS-1),i=Math.min(10,Math.floor(x)),u=x-i;return A[i].map((v,j)=>v*(1-u)+A[i+1][j]*u)},R=[...Array(NS).keys()];g.uniform1i(U("NS"),NS);
+ g.uniform3fv(U("PO[0]"),R.flatMap(k=>at(P.p,k)));g.uniform3fv(U("BA[0]"),R.flatMap(k=>at(P.b.map(b=>b[0]),k)));g.uniform3fv(U("BB[0]"),R.flatMap(k=>at(P.b.map(b=>b[1]),k)));g.uniform3fv(U("LO"),D.lo);g.uniform3fv(U("HI"),D.hi);g.uniform1f(U("BR"),D.r);g.uniform1i(U("V"),0);g.drawArrays(g.TRIANGLES,0,3);g.finish()};
+</script>

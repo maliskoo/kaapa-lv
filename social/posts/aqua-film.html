@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#0b1410}body{width:1080px;height:1920px;overflow:hidden}canvas{width:1080px;height:1920px;display:block}</style><canvas id="c" width="1080" height="1920"></canvas>
+<script id="fs" type="x">#version 300 es
+precision highp float;out vec4 O;
+/* A tyre rolls over a glass plate covered with dyed water; the camera lies under the glass. Millimetres. x across, y up, z the way the tyre goes. The rubber touches the glass where it is flattened (half length about 70) */
+uniform vec2 R;uniform vec3 RO,CX,CY_,CZ;uniform float FL,ZC,TM,FR,DRY;uniform int NS;
+const float RT=316.,DE=8.,DEP=8.2,P=37.;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+vec2 h2(vec2 p){return vec2(h1(p),h1(p+17.7));}
+float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return nz(p)*.52+nz(p*2.07+7.)*.27+nz(p*4.2+3.)*.14+nz(p*8.3)*.07;}
+float tri(float x){return abs(fract(x)-.5)*4.-1.;}
+/* tread: V grooves that run out to the sides, two zigzag grooves around, thin cuts. x: distance to the edge of a groove (+ rubber, - groove), y: distance to a thin cut */
+float sweep(float a){return -58.*(1.-exp(-a/46.));}
+float arc_(float a){return a*1.02+22.*(1.-exp(-a/30.));}
+float cosa(float a){float k=58./46.*exp(-a/46.);return 1./sqrt(1.+k*k);}
+vec2 tread(vec2 q){float a=abs(q.x),v=q.y+(q.x>0.?P*.5:0.);float f=v-sweep(a);float w=mix(2.1,4.1,smoothstep(8.,86.,a));float m=abs(mod(f+P*.5,P)-P*.5)*cosa(a)-w;m+=smoothstep(13.,7.,a)*9.;
+ float l1=abs(a-29.-1.7*tri(v/P))-2.5,l2=abs(a-58.-1.2*tri(v/P+.3))-1.7;float d=min(m,min(l1,l2));
+ float s=v-sweep(a)*.45+1.15*tri(a/5.2);float c=abs(mod(s,5.9)-2.95);c=mix(c,3.,smoothstep(2.6,1.7,d));c=mix(c,3.,smoothstep(88.,92.,a));return vec2(d,c);}
+float top_(vec2 t){return smoothstep(-.55,.45,t.x)*(1.-.86*smoothstep(.42,.24,t.y));}
+/* where on the rolled out tread a point lies: glued to the glass inside the contact */
+float vmap(float th){const float tc=.2256;float s=sign(th),a=abs(th);return ZC+s*(a<tc?(RT-DE)*tan(a):(RT-DE)*tan(tc)+RT*(a-tc));}
+float drop(float x){float a=abs(x);return .00055*a*a+.021*pow(max(a-70.,0.),2.);}
+float base(vec3 p,out vec2 q){vec2 c=vec2(p.z-ZC,p.y-(RT-DE));float r=length(c),th=atan(c.x,-c.y);float rs=min(RT-drop(p.x),(RT-DE)/max(.2,cos(th)));if(c.y>0.)rs=RT-drop(p.x);q=vec2(p.x,vmap(th));return r-rs;}
+float tyre(vec3 p){vec2 q;float b=base(p,q);float r=length(vec2(p.z-ZC,p.y-(RT-DE)));float wd=abs(p.x)-(104.-9.*pow(abs(r-262.)/54.,3.));float d;if(b>1.2)d=b;else{d=b+DEP*(1.-top_(tread(q)))*smoothstep(97.,92.,abs(p.x));}
+ d=max(d,wd*.8);d=max(d,204.-r);return d;}
+float contact(vec2 g,out float age){/* >0 where rubber is pressed on glass; age: how far behind the first touch */float dr=drop(g.x);float L=dr<DE?sqrt(max(0.,2.*RT*(DE-dr)-(DE-dr)*(DE-dr))):-1.;age=ZC+L-g.y;return L<0.?-9.:L-abs(g.y-ZC);}
+float box(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.))+min(max(d.x,d.y),0.);}
+/* height of the water over the glass */
+float water(vec2 g){float z=g.y-ZC,a=abs(g.x);float ds=box(vec2(g.x,z),vec2(76.,58.));vec2 wq=g*.030+vec2(nz(g*.021+TM*.25),nz(g*.021+9.-TM*.2))*1.6;float rip=(nz(wq+vec2(TM*.35,-TM*.5))-.5)*1.5+(nz(wq*2.3+vec2(-TM*.8,TM*.5))-.5)*.62+(nz(g*.17+vec2(TM*.9,-TM*1.3))-.5)*.16;float H=2.7+rip;
+ float bow=exp(-max(ds,0.)/15.)*smoothstep(-55.,40.,z);H+=bow*(9.+6.*(fb(vec2(g.x*.07,z*.05-TM*1.3))-.5)*2.);
+ vec2 t=tread(g);float gr=smoothstep(.8,-1.2,t.x);/* jets that leave the grooves at the side */float jet=smoothstep(70.,82.,a)*exp(-max(a-82.,0.)/23.)*smoothstep(74.,40.,abs(z))*gr*(.25+1.5*nz(vec2(a*.075-TM*2.2,g.y*.11+TM*.4)));H+=jet*9.;
+ /* the print it leaves: water only where the grooves were, then it closes */float bk=-(z+64.);float in_=smoothstep(92.,80.,a);if(bk>-30.){float sp=max(0.,bk)*.030*(.6+.8*nz(g*.12))+pow(max(0.,bk)/150.,3.)*9.;float w=smoothstep(sp+.9,sp-.9,t.x);float pr=w*(2.4+rip*.5)+.02;H=mix(H,pr,in_*smoothstep(-30.,0.,bk)*(1.-smoothstep(190.,330.,bk)));}
+ return max(H,.02);}
+vec2 bub(vec2 p,float s,float den){/* bubbles against the glass: x bright ring, y body */vec2 g=p/s,i=floor(g);vec2 r=vec2(0);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 c=i+vec2(x,y);float k=h1(c+3.1);if(k>den)continue;vec2 o=c+.25+.5*h2(c);float ra=.10+.36*pow(h1(c+8.8),2.);float d=length(g-o)/ra;float e=s*.0;r.x=max(r.x,smoothstep(1.,.86,d)*smoothstep(.55,.9,d));r.x+=.9*smoothstep(.35,.0,length((g-o)/ra-vec2(-.35,.4)));r.y=max(r.y,smoothstep(1.02,.9,d));}return r;}
+vec3 lab(vec3 d){/* the hall above: dark, two rows of lamps */float y=max(d.y,.02);vec2 q=d.xz/y;float a=smoothstep(.16,.12,abs(q.x-.62))*smoothstep(.06,.12,abs(fract(q.y*.55)-.5)),b=smoothstep(.16,.12,abs(q.x+.62))*smoothstep(.06,.12,abs(fract(q.y*.55+.5)-.5));float f=exp(-dot(q,q)*.05);return mix(vec3(.010,.016,.020),vec3(.032,.042,.046),exp(-dot(q,q)*.35))+vec3(1.,1.02,.98)*(a+b)*.46*f;}
+const vec3 DYE=vec3(.34,1.,.10);
+vec3 glow(float w){float k=1.-exp(-w*.080);return mix(vec3(.03,.50,.16),vec3(.54,1.,.10),min(1.,k*1.5))*k*1.42;}
+vec3 shade(vec2 u){vec3 d=normalize(CX*u.x+CY_*u.y+CZ*FL);if(d.y<.015)return vec3(.010,.022,.016);float t0=-RO.y/d.y;vec2 g=(RO+d*t0).xz;vec3 e=refract(d,vec3(0,-1,0),1./1.33);float pix=t0*2./(R.y*FL);
+ float lgt=1.05-.25*smoothstep(0.,420.,length(g-RO.xz-d.xz/d.y*60.));/* lamps under the glass */
+ float age;float ct=contact(g,age);vec2 tr=tread(g);float rub=smoothstep(-pix,pix,tr.x-.15)*smoothstep(.30-pix*.5,.30+pix*.5,tr.y);float on=smoothstep(-pix*2.-.8,pix*2.+.8,ct)*rub;
+ vec3 c=vec3(0);
+ if(on<.995){float H=water(g);float gap=1e4;vec3 p=vec3(g.x,0.,g.y)+e*.02,dd=e;float w=0.;bool hit=false;float s=0.;bool wet=true;float zc0=length(vec2(g.y-ZC,0.));
+  for(int i=0;i<110;i++){float q=tyre(p);if(q<.05){hit=true;break;}float st=clamp(q*.46,.10,60.);if(wet){float up=(H-p.y)/dd.y;if(up<=st){p+=dd*max(up,0.);s+=max(up,0.);w=s;wet=false;vec2 k=vec2(.35,0.);vec3 n=normalize(vec3(water(g+k)-water(g-k),-2.*k.x,water(g+k.yx)-water(g-k.yx)));vec3 o=refract(e,n,1.33);dd=dot(o,o)>.1?o:reflect(e,n);if(dd.y<.05)dd.y=.05,dd=normalize(dd);continue;}}p+=dd*st;s+=st;if(s>1400.||p.y>720.)break;}
+  if(wet)w=s;
+  if(hit){float ee=.12+pix*.5;vec2 k=vec2(1,-1);vec3 n=normalize(k.xyy*tyre(p+k.xyy*ee)+k.yyx*tyre(p+k.yyx*ee)+k.yxy*tyre(p+k.yxy*ee)+k.xxx*tyre(p+k.xxx*ee));float r=length(vec2(p.z-ZC,p.y-(RT-DE)));float dn=max(0.,-n.y);float near=exp(-p.y/38.),far=smoothstep(25.,140.,p.y);float key=pow(max(0.,dot(n,normalize(vec3(.35,-.15,1.)))),1.2)*1.0+max(0.,dot(n,normalize(vec3(-1.,.1,.35))))*.6;vec3 al=vec3(.078,.080,.082)*(.8+.4*nz(p.xz*1.7));if(abs(p.x)>96.)al*=1.+.35*smoothstep(.4,.6,fract(r*.09))*step(230.,r)*step(r,290.);if(r<206.)al=vec3(.34,.35,.36);
+   float dep=clamp((r-(RT-DEP-1.))/DEP,0.,1.);float oc=mix(.35,1.,dep);c=al*((dn*.9+.18)*lgt*1.05*oc+DYE*near*.85*(dn*.7+.4)*oc+.35*vec3(.5,.62,.66)*(.5-.5*n.y)+far*key*vec3(1.05,1.1,1.05)*oc);vec3 hv=normalize(vec3(.25,-1.,.2)-dd);c+=(vec3(.55,.75,.55)*pow(max(0.,dot(n,hv)),34.)*.30+vec3(.35,.8,.30)*pow(max(0.,1.+dot(n,dd)),4.)*.10*near)*oc;
+   c+=lab(reflect(dd,n))*.035*(1.-near);}
+  else c=lab(dd)*vec3(.9,1.,.94);
+  /* water: it glows where there is more of it */float L=w;c=c*exp(-L*vec3(.135,.030,.150))+glow(L)*lgt;
+  vec2 k=vec2(.5,0.);vec2 gd=vec2(water(g+k)-water(g-k),water(g+k.yx)-water(g-k.yx));float inC=smoothstep(-3.,3.,ct);float lap=(water(g+vec2(1.6,0.))+water(g-vec2(1.6,0.))+water(g+vec2(0.,1.6))+water(g-vec2(0.,1.6))-4.*water(g));c+=DYE*(clamp(-lap*.55,-.05,.34)+clamp(dot(gd,normalize(vec2(-.6,.8)))*.16,-.08,.26))*lgt*(1.-inC)*smoothstep(.05,1.,H);
+  /* it rushes out along the grooves and takes bubbles with it */
+  float a=abs(g.x);vec2 fl=vec2(arc_(a)-TM*46.,(g.y+(g.x>0.?P*.5:0.)-sweep(a))*cosa(a)+(g.x>0.?400.:0.));float z=g.y-ZC;
+  float st=nz(fl*vec2(.10,1.25))*.6+nz(fl*vec2(.24,2.6)+5.)*.4;float inG=smoothstep(.2,-.6,tr.x)*smoothstep(-6.,2.,ct)*smoothstep(96.,86.,a);c*=mix(1.,.62+.76*st,inG);c+=vec3(.75,1.,.62)*smoothstep(.62,.86,st)*inG*.30;
+  vec2 b=bub(fl,3.3,.34)+bub(fl*1.0+40.,1.5,.42)*.8;c=mix(c,vec3(.80,1.,.66)*.95,clamp(b.x*.75+b.y*.12,0.,1.)*inG);
+  float ds=box(vec2(g.x,z),vec2(76.,60.));float fo=exp(-max(ds,0.)/13.)*smoothstep(-52.,20.,z)*(1.-inC)+smoothstep(74.,84.,a)*exp(-max(a-84.,0.)/26.)*smoothstep(74.,46.,abs(z))*smoothstep(1.,-1.,tr.x)*.9;
+  vec2 fw=vec2(a-TM*15.,z*1.+zc0*.0-TM*4.+(g.x>0.?400.:0.));vec2 b2=bub(fw,5.4,.30*1.6*fo)+bub(fw+31.,2.6,.55*fo)+bub(fw+77.,1.35,.75*fo)*.8;float mist=smoothstep(.44,.80,fb(fw*vec2(.09,.11)+vec2(0.,TM*.5)))*fo;c=mix(c,vec3(.84,1.,.74),clamp(b2.x*.8+b2.y*.16+mist*.42,0.,1.));
+  /* a few bubbles that sit still in the film */vec2 b3=bub(g+9.,17.,.16);c=mix(c,vec3(.8,1.,.7),clamp(b3.x*.5+b3.y*.05,0.,1.)*smoothstep(1.,2.5,H)*(1.-fo)*(1.-inC));}
+ if(on>.005){/* rubber on glass: nearly black, a trace of water that is still leaving */float fi=exp(-max(age-3.,0.)/9.)*smoothstep(.2,3.2,tr.x)*(.55+.9*nz(g*.9));float sp=smoothstep(.70,.86,nz(g*3.1))*.35+smoothstep(.75,.9,nz(g*7.3))*.3;vec3 k=vec3(.0085,.0105,.0100)*(.8+.5*nz(g*.35))+vec3(.020,.028,.022)*sp;k+=glow(1.15)*fi*.55*lgt;k+=vec3(.05,.12,.05)*smoothstep(1.1,.0,tr.x)*.35;c=mix(c,k,on);}
+ /* the glass itself: faint lamps on it, dust */
+ vec3 rf=reflect(d,vec3(0,-1,0));float fr=.035+.6*pow(1.-d.y,5.);c+=vec3(.7,.9,.85)*fr*smoothstep(.10,.02,abs(rf.x+.22+.0004*g.y))*smoothstep(.6,.2,abs(rf.z))*.25;float du=step(.9975,h1(floor(g*1.3)))*smoothstep(.5,.1,length(fract(g*1.3)-.5));c+=vec3(.5,.7,.55)*du*.10;return c;}
+void main(){vec3 c=vec3(0);for(int i=0;i<NS;i++){vec2 j=NS==1?vec2(0):vec2(fract(.5+float(i)*.7549),fract(.5+float(i)*.5698))-.5;c+=min(shade(((gl_FragCoord.xy+j)*2.-R)/R.y),vec3(3.));}c/=float(NS);vec2 v=gl_FragCoord.xy/R-.5;c*=1.-.55*dot(v,v);c=c*(1.+c*.18)/(1.+c*.42);c=pow(max(c,0.),vec3(.4545));c=mix(c,c*c*(3.-2.*c),.35);c+=(h1(gl_FragCoord.xy+FR*1.7)-.5)*.012;O=vec4(c,1);}
+</script>
+<script>
+const W=1080,H=1920,FPS=25,DUR=13,g=document.getElementById("c").getContext("webgl2",{antialias:false,preserveDrawingBuffer:true});
+const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o},pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,"#version 300 es\nvoid main(){gl_Position=vec4(vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.,0,1);}"));g.attachShader(pr,sh(g.FRAGMENT_SHADER,document.getElementById("fs").textContent));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))console.error(g.getProgramInfoLog(pr));g.useProgram(pr);const U=n=>g.getUniformLocation(pr,n);
+const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+/* speed of the tyre in mm/s of film time: it rolls in, slows to a crawl over the camera, rolls away */
+const sp=t=>mix(mix(560,34,ss(.5,2.6,t)),470,ss(10.6,12.6,t)),Z=[0];for(let i=1;i<=DUR*100;i++)Z[i]=Z[i-1]+sp((i-.5)/100)/100;const at=t=>{const x=Math.min(DUR*100-1e-6,Math.max(0,t*100)),i=Math.floor(x);return Z[i]+(Z[i+1]-Z[i])*(x-i)};const Z0=at(4.2);const zc=t=>at(t)-Z0;
+const T=[0];for(let i=1;i<=DUR*100;i++)T[i]=T[i-1]+Math.pow(sp((i-.5)/100)/34,.55)/100;const tm=t=>T[Math.min(DUR*100,Math.max(0,Math.round(t*100)))];
+/* camera: keys of time, look-at x,z, distance, tilt back, turn */
+const K=[[0,20,-330,560,-1.02,.16],[1.5,10,-215,560,-.92,.10],[2.5,8,-70,470,-.52,.06],[3.7,14,2,330,-.08,.03],[5.2,40,34,205,.06,-.05],[7.4,46,30,190,.05,-.10],[9.4,14,-46,300,.02,.02],[11.2,0,-40,390,.0,.0],[13,0,-20,420,.0,.0]];
+function key(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[Math.max(0,i-1)],b=K[i],c=K[i+1],d=K[Math.min(K.length-1,i+2)],k=Math.max(0,Math.min(1,(t-b[0])/(c[0]-b[0])));return b.map((_,j)=>{if(!j)return t;const h=c[0]-b[0],m0=i?(c[j]-a[j])/(c[0]-a[0])*h:0,m1=i<K.length-2?(d[j]-b[j])/(d[0]-b[0])*h:0,k2=k*k,k3=k2*k;return(2*k3-3*k2+1)*b[j]+(k3-2*k2+k)*m0+(-2*k3+3*k2)*c[j]+(k3-k2)*m1})}
+window.NS=3;window.DUR=DUR;window.seek=t=>{const[,x,z,D,tl,tw]=key(t),f=[Math.sin(tw)*.0,Math.cos(tl),Math.sin(tl)],up0=[Math.sin(tw),0,Math.cos(tw)];/* right-handed frame, up on the screen = the way the tyre goes */
+ const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nm=a=>{const l=Math.hypot(...a);return a.map(v=>v/l)};const r=nm(cr(f,up0)),u=cr(r,f),ro=[x-f[0]*D,-f[1]*D,z-f[2]*D];
+ g.viewport(0,0,W,H);g.uniform2f(U("R"),W,H);g.uniform3fv(U("RO"),ro);g.uniform3fv(U("CX"),r);g.uniform3fv(U("CY_"),u);g.uniform3fv(U("CZ"),f);g.uniform1f(U("FL"),1.9);g.uniform1f(U("ZC"),zc(t));g.uniform1f(U("TM"),tm(t));g.uniform1f(U("FR"),Math.round(t*FPS));g.uniform1i(U("NS"),window.NS);g.drawArrays(g.TRIANGLES,0,3);g.finish()};window.ready=true;
+</script>

@@ -1299,5 +1299,255 @@
    "電子書籍リーダーはどうやって文字を書くのか",
    "画面には白と黒の粒が入った小さなカプセルが並んでいます。電圧をかけると、どちらか一方が上に集まります。"
   ]
+ },
+ "laka": {
+  "en": [
+   "What rattles inside a nail polish bottle?",
+   "Two steel balls. Polish settles when it stands, and the balls mix the colour when you shake the bottle."
+  ],
+  "zh-Hans": [
+   "指甲油瓶子里是什么在响？",
+   "是两颗小钢珠。指甲油放久了颜料会沉底，摇晃瓶子时钢珠会把颜色搅匀。"
+  ],
+  "hi": [
+   "नेल पॉलिश की शीशी में क्या खनकता है?",
+   "स्टील की दो छोटी गोलियाँ। रखे-रखे रंग नीचे बैठ जाता है और शीशी हिलाने पर ये गोलियाँ उसे फिर मिला देती हैं।"
+  ],
+  "es": [
+   "¿Qué suena dentro de un esmalte de uñas?",
+   "Dos bolitas de acero. El color se asienta en el fondo y las bolitas lo mezclan cuando agitas el frasco."
+  ],
+  "ar": [
+   "ما الذي يخشخش داخل زجاجة طلاء الأظافر؟",
+   "كرتان صغيرتان من الفولاذ. يترسب اللون مع الوقت، وعند رجّ الزجاجة تعيد الكرتان خلطه."
+  ],
+  "fr": [
+   "Qu'est-ce qui tinte dans un flacon de vernis ?",
+   "Deux billes d'acier. Le vernis se dépose au repos et les billes mélangent la couleur quand on secoue le flacon."
+  ],
+  "bn": [
+   "নেইল পলিশের শিশিতে কী ঝনঝন করে?",
+   "দুটি ছোট ইস্পাতের বল। রেখে দিলে রং নিচে জমে যায়, আর শিশি ঝাঁকালে বলগুলো তা আবার মিশিয়ে দেয়।"
+  ],
+  "pt": [
+   "O que faz barulho dentro do esmalte?",
+   "Duas bolinhas de aço. Parado, o esmalte assenta no fundo, e as bolinhas misturam a cor quando você agita o vidro."
+  ],
+  "ru": [
+   "Что гремит в пузырьке с лаком для ногтей?",
+   "Два стальных шарика. Когда лак стоит, краска оседает, а шарики перемешивают её, если пузырёк встряхнуть."
+  ],
+  "id": [
+   "Apa yang berbunyi di dalam botol cat kuku?",
+   "Dua bola baja kecil. Warnanya mengendap saat didiamkan, lalu bola itu mengaduknya ketika botol dikocok."
+  ],
+  "de": [
+   "Was klappert im Nagellackfläschchen?",
+   "Zwei Stahlkugeln. Der Lack setzt sich beim Stehen ab, und die Kugeln mischen die Farbe, wenn man das Fläschchen schüttelt."
+  ],
+  "ja": [
+   "マニキュアの瓶の中でカラカラ鳴るのは何？",
+   "小さな鋼球が2つ入っています。置いておくと色が沈むので、振ったときに球が混ぜてくれます。"
+  ]
+ },
+ "dress": {
+  "en": [
+   "One dress, six fabrics",
+   "Silk, denim, knit, tartan wool, corduroy and sequins. Which one would you wear on New Year's Eve?"
+  ],
+  "zh-Hans": [
+   "一条裙子，六种面料",
+   "丝绸、牛仔、针织、格子羊毛、灯芯绒和亮片。跨年夜你会穿哪一条？"
+  ],
+  "hi": [
+   "एक ड्रेस, छह कपड़े",
+   "रेशम, डेनिम, बुनाई, चेक ऊन, कॉरडरॉय और सीक्विन। नए साल की रात आप कौन सी पहनेंगी?"
+  ],
+  "es": [
+   "Un vestido, seis telas",
+   "Seda, vaquero, punto, lana a cuadros, pana y lentejuelas. ¿Cuál te pondrías en Nochevieja?"
+  ],
+  "ar": [
+   "فستان واحد وستة أقمشة",
+   "حرير ودنيم وتريكو وصوف مربعات ومخمل مضلع وترتر. أيها ترتدين ليلة رأس السنة؟"
+  ],
+  "fr": [
+   "Une robe, six tissus",
+   "Soie, denim, maille, laine à carreaux, velours côtelé et sequins. Laquelle pour le réveillon ?"
+  ],
+  "bn": [
+   "এক পোশাক, ছয় কাপড়",
+   "সিল্ক, ডেনিম, বোনা কাপড়, চেক উল, কর্ডুরয় আর চুমকি। নববর্ষের রাতে কোনটা পরবেন?"
+  ],
+  "pt": [
+   "Um vestido, seis tecidos",
+   "Seda, jeans, tricô, lã xadrez, veludo cotelê e paetê. Qual você usaria no réveillon?"
+  ],
+  "ru": [
+   "Одно платье, шесть тканей",
+   "Шёлк, деним, трикотаж, шерсть в клетку, вельвет и пайетки. В каком вы встретили бы Новый год?"
+  ],
+  "id": [
+   "Satu gaun, enam bahan",
+   "Sutra, denim, rajut, wol kotak-kotak, korduroi, dan payet. Mana yang akan kamu pakai di malam tahun baru?"
+  ],
+  "de": [
+   "Ein Kleid, sechs Stoffe",
+   "Seide, Jeans, Strick, karierte Wolle, Cord und Pailletten. Welches würdest du an Silvester tragen?"
+  ],
+  "ja": [
+   "一着のドレス、六つの生地",
+   "シルク、デニム、ニット、チェックのウール、コーデュロイ、スパンコール。大みそかに着るならどれ？"
+  ]
+ },
+ "sparkler": {
+  "en": [
+   "What flies off a sparkler?",
+   "Burning grains of steel. They burst in the air, and each spark branches out like a small star. The wire stays hot after it burns out, so stick it in the snow."
+  ],
+  "zh-Hans": [
+   "仙女棒飞出来的是什么？",
+   "是燃烧的钢粒。它们在空中爆开，火花像小星星一样分叉。烧完后铁丝还很烫，把它插进雪里。"
+  ],
+  "hi": [
+   "फुलझड़ी से क्या उड़ता है?",
+   "जलते हुए स्टील के कण। वे हवा में फटते हैं और चिंगारी छोटे तारे की तरह बँट जाती है। बुझने के बाद भी तार गर्म रहता है, उसे बर्फ़ या पानी में डालें।"
+  ],
+  "es": [
+   "¿Qué sale volando de una bengala?",
+   "Granitos de acero ardiendo. Estallan en el aire y la chispa se ramifica como una estrellita. El alambre sigue caliente al apagarse, así que clávalo en la nieve."
+  ],
+  "ar": [
+   "ما الذي يتطاير من أعواد النجوم؟",
+   "حبيبات فولاذ مشتعلة. تنفجر في الهواء فتتفرع الشرارة كنجمة صغيرة. يبقى السلك ساخنًا بعد انطفائه، فاغرسه في الثلج."
+  ],
+  "fr": [
+   "Qu'est-ce qui s'envole d'un cierge magique ?",
+   "Des grains d'acier en feu. Ils éclatent dans l'air et l'étincelle se ramifie en petite étoile. La tige reste brûlante, alors plantez-la dans la neige."
+  ],
+  "bn": [
+   "ফুলঝুরি থেকে কী ছিটকে বের হয়?",
+   "জ্বলন্ত ইস্পাতের কণা। বাতাসে ফেটে গিয়ে ফুলকি ছোট তারার মতো ছড়িয়ে পড়ে। নিভে যাওয়ার পরও তারটি গরম থাকে, তাই বরফে বা পানিতে গুঁজে দিন।"
+  ],
+  "pt": [
+   "O que sai voando de uma vela estrelinha?",
+   "Grãos de aço em chamas. Eles estouram no ar e a faísca se abre como uma estrelinha. O arame continua quente depois de apagar, então espete-o na neve."
+  ],
+  "ru": [
+   "Что летит от бенгальского огня?",
+   "Горящие крупинки стали. В воздухе они лопаются, и искра ветвится, как маленькая звезда. Проволока ещё долго горячая, поэтому воткните её в снег."
+  ],
+  "id": [
+   "Apa yang beterbangan dari kembang api tangan?",
+   "Butiran baja yang terbakar. Butiran itu pecah di udara dan percikannya bercabang seperti bintang kecil. Kawatnya masih panas setelah padam, jadi celupkan ke air."
+  ],
+  "de": [
+   "Was fliegt von einer Wunderkerze weg?",
+   "Brennende Stahlkörnchen. Sie platzen in der Luft, und der Funke verzweigt sich wie ein kleiner Stern. Der Draht bleibt heiß, also steck ihn in den Schnee."
+  ],
+  "ja": [
+   "手持ち花火から飛び散っているのは何？",
+   "燃えている鋼の粒です。空中ではじけて、火花が小さな星のように枝分かれします。燃え終わっても針金は熱いので、雪に挿しておきましょう。"
+  ]
+ },
+ "rail": {
+  "en": [
+   "Which one wears out first?",
+   "A dress, jeans, a jumper, trainers and a hat. Which of them wears out first in your wardrobe?"
+  ],
+  "zh-Hans": [
+   "哪一件最先穿坏？",
+   "连衣裙、牛仔裤、毛衣、运动鞋和帽子。你衣柜里哪一件最先穿坏？"
+  ],
+  "hi": [
+   "सबसे पहले क्या घिसता है?",
+   "ड्रेस, जींस, स्वेटर, जूते और टोपी। आपकी अलमारी में सबसे पहले क्या घिसता है?"
+  ],
+  "es": [
+   "¿Qué se gasta primero?",
+   "Un vestido, unos vaqueros, un jersey, unas zapatillas y un gorro. ¿Qué se gasta primero en tu armario?"
+  ],
+  "ar": [
+   "أيها يبلى أولًا؟",
+   "فستان وجينز وسترة وحذاء رياضي وقبعة. أيها يبلى أولًا في خزانتك؟"
+  ],
+  "fr": [
+   "Qu'est-ce qui s'use en premier ?",
+   "Une robe, un jean, un pull, des baskets et un bonnet. Qu'est-ce qui s'use en premier dans votre armoire ?"
+  ],
+  "bn": [
+   "কোনটা আগে নষ্ট হয়?",
+   "ড্রেস, জিন্স, সোয়েটার, জুতা আর টুপি। আপনার আলমারিতে কোনটা আগে নষ্ট হয়?"
+  ],
+  "pt": [
+   "O que gasta primeiro?",
+   "Um vestido, uma calça jeans, um suéter, um tênis e um gorro. O que gasta primeiro no seu armário?"
+  ],
+  "ru": [
+   "Что изнашивается первым?",
+   "Платье, джинсы, джемпер, кеды и шапка. Что в вашем шкафу изнашивается первым?"
+  ],
+  "id": [
+   "Mana yang paling cepat usang?",
+   "Gaun, jin, sweter, sepatu, dan topi. Mana yang paling cepat usang di lemarimu?"
+  ],
+  "de": [
+   "Was ist zuerst durch?",
+   "Ein Kleid, Jeans, ein Pullover, Sneaker und eine Mütze. Was ist in deinem Schrank zuerst abgetragen?"
+  ],
+  "ja": [
+   "最初にくたびれるのはどれ？",
+   "ワンピース、ジーンズ、セーター、スニーカー、帽子。あなたのクローゼットで最初にくたびれるのはどれ？"
+  ]
+ },
+ "aqua": {
+  "en": [
+   "How a tyre pushes water away",
+   "Seen from under a glass road. The tread blocks press down and the water runs out through the grooves. When the grooves are worn, the water has nowhere to go and the tyre starts to slide."
+  ],
+  "zh-Hans": [
+   "轮胎如何把水排开",
+   "从玻璃路面下方看。花纹块压向地面，水顺着沟槽流向两侧。沟槽磨平后，水无处可去，轮胎就会打滑。"
+  ],
+  "hi": [
+   "टायर पानी को कैसे हटाता है",
+   "काँच की सड़क के नीचे से देखिए। टायर के ब्लॉक दबते हैं और पानी खाँचों से बाहर निकल जाता है। खाँचे घिस जाएँ तो पानी को जगह नहीं मिलती और टायर फिसलने लगता है।"
+  ],
+  "es": [
+   "Así expulsa el agua un neumático",
+   "Visto desde debajo de una carretera de cristal. Los tacos presionan y el agua sale por los surcos. Si están gastados, el agua no tiene salida y el neumático empieza a deslizar."
+  ],
+  "ar": [
+   "كيف يطرد الإطار الماء",
+   "مشهد من تحت طريق زجاجي. تضغط كتل المداس فيخرج الماء عبر الأخاديد. وإذا تآكلت الأخاديد لا يجد الماء مخرجًا فيبدأ الإطار بالانزلاق."
+  ],
+  "fr": [
+   "Comment un pneu chasse l'eau",
+   "Vu sous une route en verre. Les pavés appuient et l'eau s'échappe par les rainures. Si elles sont usées, l'eau n'a plus d'issue et le pneu commence à glisser."
+  ],
+  "bn": [
+   "টায়ার কীভাবে পানি সরায়",
+   "কাচের রাস্তার নিচ থেকে দেখা। টায়ারের ব্লকগুলো চেপে বসে আর পানি খাঁজ দিয়ে বেরিয়ে যায়। খাঁজ ক্ষয়ে গেলে পানি যাওয়ার জায়গা পায় না, টায়ার পিছলাতে শুরু করে।"
+  ],
+  "pt": [
+   "Como o pneu expulsa a água",
+   "Visto por baixo de uma estrada de vidro. Os blocos pressionam e a água sai pelos sulcos. Com os sulcos gastos, a água não tem para onde ir e o pneu começa a deslizar."
+  ],
+  "ru": [
+   "Как шина выдавливает воду",
+   "Вид из-под стеклянной дороги. Блоки протектора прижимаются, и вода уходит по канавкам. Если канавки стёрлись, воде некуда деться, и шина начинает скользить."
+  ],
+  "id": [
+   "Cara ban membuang air",
+   "Dilihat dari bawah jalan kaca. Blok tapak menekan dan air keluar lewat alur. Kalau alurnya aus, air tidak punya jalan keluar dan ban mulai tergelincir."
+  ],
+  "de": [
+   "Wie ein Reifen Wasser verdrängt",
+   "Von unten durch eine Glasstraße gesehen. Die Profilblöcke drücken auf, und das Wasser läuft durch die Rillen ab. Sind sie abgefahren, kann es nirgends hin, und der Reifen beginnt zu rutschen."
+  ],
+  "ja": [
+   "タイヤはどうやって水を押し出す？",
+   "ガラスの路面の下から見た様子。ブロックが押しつけられ、水は溝を通って外へ流れます。溝がすり減ると水の逃げ場がなくなり、タイヤが滑り始めます。"
+  ]
  }
 }

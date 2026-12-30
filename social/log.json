@@ -68,10 +68,22 @@
    "amber"
   ],
   [
+   "2026-12-31 10:15",
+   "film (WebGL)",
+   "laka (two steel balls in nail polish)",
+   "pink"
+  ],
+  [
    "2026-12-31 11:00",
    "picture",
    "shelf (ONLY Elsa, prices 30 Dec)",
    "coral"
+  ],
+  [
+   "2026-12-31 12:00",
+   "film (WebGL)",
+   "dress (one dress, six fabrics)",
+   "pale wall"
   ],
   [
    "2026-12-31 13:00",
@@ -98,6 +110,12 @@
    "carmine"
   ],
   [
+   "2026-12-31 19:00",
+   "film (WebGL)",
+   "sparkler (burning grains of steel)",
+   "night blue and gold"
+  ],
+  [
    "2027-01-01 12:00",
    "film",
    "flap",
@@ -108,6 +126,12 @@
    "picture",
    "tags",
    "pink"
+  ],
+  [
+   "2027-01-01 16:30",
+   "film (WebGL)",
+   "aqua (a tyre on wet glass, seen from below)",
+   "green and black"
   ],
   [
    "2027-01-01 18:00",
@@ -138,6 +162,12 @@
    "film (WebGL)",
    "pixel (red, green, blue dots of a phone screen)",
    "purple"
+  ],
+  [
+   "2027-01-02 20:00",
+   "film (WebGL)",
+   "eink (capsules in an e-reader)",
+   "green"
   ],
   [
    "2027-01-03 11:00",
@@ -294,8 +324,17 @@
    "flap (YouTube only: TikTok wants own-brand posts marked)",
    "shades (YouTube only, own brand)",
    "denim",
-   "pixel (TikTok, YouTube to follow)",
-   "usbc (TikTok, YouTube to follow)"
+   "pixel",
+   "usbc (TikTok, YouTube to follow)",
+   "eink (TikTok, YouTube to follow)",
+   "dress (TikTok, YouTube to follow)"
+  ],
+  "2026-12-31": [
+   "laka (TikTok 12:30)",
+   "sparkler (TikTok 18:30)"
+  ],
+  "2027-01-01": [
+   "aqua (TikTok 17:30)"
   ]
  }
 }

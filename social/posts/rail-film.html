@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#e9dcd2}
+#wall{position:absolute;inset:0;background:radial-gradient(1200px 1500px at 26% 26%,#dfe7ea 0,#cdd8dc 46%,#aebcc2 100%)}#grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.5}
+#dress,#dress canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}#sh{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:blur(26px);opacity:.36;mix-blend-mode:multiply}</style>
+<div class="hero"><div id="wall"></div><canvas id="grain" width="1080" height="1920"></canvas><canvas id="sh" width="540" height="960"></canvas><div id="dress"><canvas></canvas></div></div>
+<script>window.KEEP=1;window.DRESS={q:1.7,it:28,w:2160,h:3840,cam:[2300,1080,3000]}</script><script src="../../rail.js"></script>
+<script>
+/* Things on the rail, one after another; time is worked out step by step, so frames must be asked for in order. The film ends where it began. */
+{const g=document.getElementById("grain"),x=g.getContext("2d"),d=x.createImageData(1080,1920);let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<d.data.length;i+=4){const v=244+r()*11;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0)}
+const FPS=25,SEQ=[["dress","#c79a3c",3],["jeans","#26446f",1],["jumper","#a12c3a",2],["shoes","#e8e2d8",7],["hat","#2b5a44",2]],EV=2.8,ZM=[1,.96,1.10,1.36,1.55],CY=[-.44,-.47,-.40,-.42,-.22];const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+railSet(...SEQ[0]);railStep(60,1/60,.15);let fr=0,lk=0;
+function step(){const t=fr/FPS,k=Math.floor((t+1.5)/EV);if(k>lk&&k<=SEQ.length){lk=k;railNext(...SEQ[k%SEQ.length])}railStep(2,1/50,.35*Math.sin(t*1.3));fr++}
+window.seek=async t=>{const n=Math.round(t*FPS);while(fr<=n)step();
+ /* the camera changes while the rail is empty */const p=(t+1.5)/EV,i=Math.floor(p),f=(p-i)*EV,a=(i+SEQ.length-1)%SEQ.length,b=i%SEQ.length,q=ss(.45,1.0,f),mx=(A)=>A[a]+(A[b]-A[a])*q,z=mx(ZM)*(1+.012*Math.sin(t*.9)),px=2140*z;DRESS.cam=[px,1080,1920-mx(CY)*px];railDraw();
+ const s=document.getElementById("sh"),c=s.getContext("2d");c.clearRect(0,0,540,960);c.drawImage(document.querySelector("#dress canvas"),30+8*z,36+12*z,540,960);c.globalCompositeOperation="source-in";c.fillStyle="#3b4d57";c.fillRect(0,0,540,960);c.globalCompositeOperation="source-over"};window.ready=true;
+</script>

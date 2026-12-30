@@ -12,3 +12,4 @@ snap-in, snap-in2, snap-out 366897 | ice-ticks 262632 | ice-crunch 263925 | ice-
 lid-click 208700 | brush-stroke, brush-stroke2 409608
 washer 386889 | purr 401825 | box-thump, box-knock 215473 | box-rustle 334214 | dog-pant 397882 | dial-click 412546 | paper-crumple 426256 | pen-down, pen-up 409095
 man-gasp 171942 | man-sigh 215380 | man-laugh 203719 | dog-bark 170015 | dog-yip 208031 | woman-gasp, woman-gasp2 232472 | woman-sigh 318084 | woman-giggle 351170 | cat-meow 110010 | cat-trill 200336
+laka-rattle 186531 (many copies of one tap, placed by blend/laka_sound.py) | hanger-slide 345102 | sparkler 316682 (slowed in the middle by blend/sparkler_sound.py) | aqua 396489, 411761, 335760 (put together by blend/aqua_sound.py)
