@@ -85,6 +85,8 @@ def rip(d, o):   # hook-and-loop tape: hundreds of threads letting go
         if a > .02: n = int(SR * rng.uniform(.002, .009)); t = np.arange(n) / SR; b = rng.standard_normal(n) * np.exp(-t * rng.uniform(500, 1500)); i = int(k * SR); x[i:i + n] += b * rng.exponential(.45) * a
         k += rng.exponential(1 / o.get("rate", 420.)) / max(a, .15)
     x = x[:N(d)]; return norm(bp(x, 700, 9500, 1) + .7 * bp(x, 1400, 3200, 1) + .35 * bp(x, 220, 700, 1))
+def buzz(d, o):    # a phone's vibration motor on a table top
+    t = T(d); e = np.minimum(1, t / .025) * np.minimum(1, (d - t) / .035); f = 172 + 6 * np.sin(2 * np.pi * 7 * t); ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sin(ph) + .5 * np.sin(2 * ph + .4) + .22 * np.sin(3 * ph); r = bp(nz(d), 700, 3200) * (np.maximum(0, np.sin(ph)) ** 6); return norm(x * e + .55 * norm(r) * e)
 def pop(d, o): return norm(bubble(o.get("f", 420), .11))
 def load(path):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout; return np.frombuffer(r, np.float32).astype(float)

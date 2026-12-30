@@ -164,3 +164,11 @@ def where(pts):
     """picture coordinates 0..1 (from the top left) of points in the scene, for thin callout lines"""
     from bpy_extras.object_utils import world_to_camera_view as w
     s = bpy.context.scene; bpy.context.view_layer.update(); return [(round(q.x, 4), round(1 - q.y, 4)) for q in (w(s, s.camera, Vector(p)) for p in pts)]
+def fast(V, F, name="big", m=None, smooth=True):
+    """big quad meshes from numpy arrays without Python lists"""
+    import numpy as np
+    me = D.meshes.new(name); V = np.asarray(V, "f4").reshape(-1, 3); F = np.asarray(F, "i4").reshape(-1, 4); me.vertices.add(len(V)); me.vertices.foreach_set("co", V.ravel()); me.loops.add(F.size); me.loops.foreach_set("vertex_index", F.ravel()); me.polygons.add(len(F)); me.polygons.foreach_set("loop_start", np.arange(0, F.size, 4, "i4")); me.polygons.foreach_set("loop_total", np.full(len(F), 4, "i4")); me.polygons.foreach_set("use_smooth", np.full(len(F), smooth)); me.update(calc_edges=True); return obj(name, me, m)
+def lattice(nu, nv, wrap=True):
+    """quads of a nu * nv grid (v closed around a tube when wrap)"""
+    import numpy as np
+    i, j = np.meshgrid(np.arange(nu - 1), np.arange(nv if wrap else nv - 1), indexing="ij"); k = (j + 1) % nv; return np.stack([i * nv + j, (i + 1) * nv + j, (i + 1) * nv + k, i * nv + k], -1).reshape(-1, 4)

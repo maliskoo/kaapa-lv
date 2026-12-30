@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../studio.css"><style>
+body{margin:0;width:1040px;height:1720px;overflow:hidden;position:relative;background:var(--b);color:var(--i)}
+.s{position:absolute;left:84px;right:84px;top:470px;font:700 104px/1 'Inter Tight';letter-spacing:-.02em;white-space:nowrap}
+.p{position:absolute;left:78px;top:700px;font:800 216px/1 Unbounded;letter-spacing:-.055em;white-space:nowrap}.p i{position:absolute;left:0;top:246px;font:800 104px/1 Unbounded;font-style:normal;letter-spacing:0}
+hr{position:absolute;left:84px;right:84px;top:1142px;margin:0;border:0;height:7px;color:inherit;background:currentColor}
+.d{position:absolute;left:84px;top:1186px;font:500 58px/1.22 'Inter Tight'}
+svg{position:absolute;left:84px;right:84px;bottom:92px;width:872px;height:250px}
+</style><div class="s" id="s"></div><div class="p" id="p"></div><hr><div class="d" id="d"></div><svg id="e" viewBox="0 0 95 27.2" preserveAspectRatio="none"></svg><script>
+window.ready=false;const q=JSON.parse(new URLSearchParams(location.search).get('d')),$=i=>document.getElementById(i),r=document.documentElement.style;r.setProperty('--b',q.b);r.setProperty('--i',q.i);$('s').textContent=q.s;const [a,b]=q.p.split(',');$('p').innerHTML=a+','+b+'<i>€</i>';$('d').innerHTML=q.d;
+const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],P=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'],inv=s=>[...s].map(c=>c==='1'?'0':'1').join(''),rev=s=>[...s].reverse().join('');
+const c=q.e;let bits='101';for(let k=1;k<7;k++){const n=+c[k];bits+=P[+c[0]][k-1]==='L'?L[n]:rev(inv(L[n]))}bits+='01010';for(let k=7;k<13;k++)bits+=inv(L[+c[k]]);bits+='101';
+$('e').innerHTML=[...bits].map((v,i)=>v==='1'?`<rect x="${i}" y="0" width="1.02" height="${i<3||i>91||(i>44&&i<50)?25.6:21.5}" fill="${q.i}"/>`:'').join('')+`<text x="24" y="27" font-family="Inter Tight" font-weight="500" font-size="5" text-anchor="middle" letter-spacing="1.6" fill="${q.i}">${c.slice(1,7)}</text><text x="71" y="27" font-family="Inter Tight" font-weight="500" font-size="5" text-anchor="middle" letter-spacing="1.6" fill="${q.i}">${c.slice(7)}</text>`;
+(async()=>{await document.fonts.load('700 104px "Inter Tight"','āžļ a');await document.fonts.load('800 262px Unbounded','0123456789,€');await document.fonts.ready;window.ready=true})()</script>

@@ -71,5 +71,15 @@ def velcro():
     T += [["rip", 1.2, 2.75, {"g": .16, "rate": 160, "v": [[0, 0], [.55, .4], [.85, 1], [1, 0]]}], ["thud", 2.45, {"g": .14, "lp": 500}], ["rub", 3.0, 5.4, {"g": .012, "lo": 600, "hi": 2600}]]
     T += [["rip", 6.75, 11.05, {"g": .62, "rate": 430, "v": [[0, 0], [.08, .5], [.2, 1], [.5, .85], [.8, 1.05], [.96, .9], [1, 0]], "in": .01, "out": .03}], ["file", 11.0, "sfx/cloth2.ogg", {"g": .14}]]
     return {"dur": 13.6, "tail": .3, "drive": 1., "tracks": T}
+def usbc():
+    T = [["room", 0, 15.2, {"g": .02, "in": .3, "out": .4}], ["file", .05, "sfx/cloth1.ogg", {"g": .05}]]
+    def into(a, b, g=1., many=0): 
+        m = a + (b - a) * .46; T.append(["rub", round(m, 3), b, {"g": .085 * g, "lo": 1400, "hi": 7000, "v": [[0, .2], [.7, 1], [1, .4]]}]); T.extend([["snap", b - .012, {"g": .40 * g, "f": 780}], ["tick", b - .004, {"g": .40 * g}], ["thock", b, {"g": .34 * g, "f": 240}], ["ring", b + .003, {"g": .07 * g, "f": 3300}]])
+        for k in range(many): T.append(["tick", round(a + (b - a) * (.60 + .12 * k / many), 3), {"g": .10 * R.uniform(.7, 1.2), "lp": 6500, "pan": round(-.2 + .4 * k / many, 2)}])
+    def outof(a, b, g=1.): T.extend([["tick", a + .10, {"g": .26 * g}], ["snap", a + .11, {"g": .20 * g, "f": 620}], ["rub", a + .1, a + (b - a) * .62, {"g": .07 * g, "lo": 1400, "hi": 7000, "v": [[0, 1], [1, .1]]}]])
+    into(.45, 1.0); T.append(["buzz", 1.12, 1.36, {"g": .30}]); outof(2.15, 2.55); T.append(["rub", 2.5, 3.1, {"g": .018, "lo": 500, "hi": 2600}]); into(3.05, 3.55); T.append(["buzz", 3.66, 3.90, {"g": .30}])
+    T.append(["rub", 5.95, 6.95, {"g": .02, "lo": 500, "hi": 2600, "v": [[0, 0], [.5, 1], [1, 0]]}]); into(7.75, 8.75, 1.1, 12); outof(9.75, 10.35, 1.05); T.append(["rub", 10.3, 11.0, {"g": .02, "lo": 500, "hi": 2600}]); into(10.95, 11.75, 1.1, 12)
+    T += [["hum", 8.82, 9.76, {"g": .035, "in": .08, "out": .06}], ["hum", 11.82, 12.9, {"g": .035, "in": .08, "out": .06}]]; outof(14.35, 14.8)
+    return {"dur": 15.2, "tail": .3, "drive": 1., "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")
