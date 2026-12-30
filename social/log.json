@@ -1,124 +1,165 @@
 {
- "_": "date and time (Riga), format, topic, background, first words of the caption",
- "scheduled": [
-  [
-   "2026-12-30 10:00",
-   "film",
-   "tyre, six prices",
-   "yellow",
-   "Continental WinterContact TS 870"
-  ],
-  [
-   "2026-12-30 18:00",
-   "image",
-   "receipt",
-   "pale blue",
-   "Sarēķinājām, cik"
-  ],
-  [
-   "2026-12-31 11:00",
-   "film",
-   "dress price tags",
-   "pink",
-   "Ja vakaram vēl"
-  ],
-  [
-   "2026-12-31 18:00",
-   "image",
-   "New Year list",
-   "carmine",
-   "Par skriešanu nesolām"
-  ],
-  [
-   "2027-01-01 12:00",
-   "film",
-   "SSD price",
-   "midnight",
-   "Kingston NV3"
-  ],
-  [
-   "2027-01-01 18:00",
-   "carousel",
-   "tyre size explained",
-   "yellow/white",
-   "Uz riepas sāna"
-  ],
-  [
-   "2027-01-02 11:00",
-   "image",
-   "sales bingo",
-   "dark green",
-   "Mums jau četri"
-  ],
-  [
-   "2027-01-02 18:00",
-   "3D film",
-   "worn tyre on a wet bend",
-   "grey rain",
-   "Kad protektors nodilis"
-  ],
-  [
-   "2027-01-03 11:00",
-   "carousel",
-   "USB-C",
-   "midnight",
-   "Mums atvilktnē"
-  ],
-  [
-   "2027-01-03 18:00",
-   "cartoon film",
-   "same dress, two prices",
-   "peach",
-   "Kleita ir uzzīmēta"
-  ],
-  [
-   "2027-01-04 11:00",
-   "image",
-   "jeans, find the difference",
-   "sky blue",
-   "VERO MODA džinsi Tessa"
-  ],
-  [
-   "2027-01-04 18:00",
-   "comic",
-   "Mārtiņš and winter tyres",
-   "mixed",
-   "Katrā ģimenē"
-  ],
-  [
-   "2027-01-05 11:00",
-   "carousel",
-   "how to measure yourself",
-   "lilac",
-   "M izmēru katrs"
-  ],
-  [
-   "2027-01-05 18:00",
-   "cartoon film",
-   "23 browser tabs",
-   "navy",
-   "Gandrīz četri no rīta"
-  ],
-  [
-   "2027-01-06 11:00",
-   "image",
-   "do I need it, flowchart",
-   "lime",
-   "Šo var izdrukāt"
-  ],
-  [
-   "2027-01-06 18:00",
-   "3D film",
-   "finger on a hard disk",
-   "grey",
-   "Cietā diska galviņa"
-  ]
- ],
- "ready_unused": [
-  "discount",
-  "barcode",
-  "thisthat",
-  "ram",
-  "coin (posts/*.html)"
- ]
+"_": "date and time (Riga), format, topic, background, first words of the caption",
+"scheduled": [
+[
+"2026-12-30 12:30",
+"3D film",
+"what happens under a keyboard key",
+"navy",
+"Tas notiek zem pirksta"
+],
+[
+"2026-12-30 18:00",
+"3D image",
+"AA battery cut open, labels",
+"see file",
+"caption in Meta"
+],
+[
+"2026-12-31 11:00",
+"film",
+"dress price tags (old, to be replaced by knit)",
+"pink",
+"Ja vakaram vēl"
+],
+[
+"2026-12-31 14:30",
+"3D image",
+"one pair of jeans, five shops",
+"pink",
+"Vero Moda džinsas Tessa"
+],
+[
+"2026-12-31 18:00",
+"image",
+"New Year list",
+"carmine",
+"Par skriešanu nesolām"
+],
+[
+"2027-01-01 12:00",
+"film",
+"SSD price (old, to be replaced)",
+"midnight",
+"Kingston NV3"
+],
+[
+"2027-01-01 18:00",
+"carousel",
+"tyre size explained",
+"yellow/white",
+"Uz riepas sāna"
+],
+[
+"2027-01-02 11:00",
+"image",
+"sales bingo",
+"dark green",
+"Mums jau četri"
+],
+[
+"2027-01-02 14:30",
+"3D image",
+"Samsung T9 prices as steps",
+"pale blue",
+"Samsung ārējais disks T9"
+],
+[
+"2027-01-02 18:00",
+"3D film",
+"worn tyre on a wet bend (old, to be replaced)",
+"grey rain",
+"Kad protektors nodilis"
+],
+[
+"2027-01-03 11:00",
+"carousel",
+"USB-C",
+"midnight",
+"Mums atvilktnē"
+],
+[
+"2027-01-03 14:30",
+"image",
+"receipt",
+"pale blue",
+"Sarēķinājām, cik"
+],
+[
+"2027-01-04 11:00",
+"image",
+"jeans, find the difference",
+"sky blue",
+"VERO MODA džinsi Tessa"
+],
+[
+"2027-01-04 18:00",
+"3D image",
+"date code on a tyre",
+"yellow",
+"Uz riepas sāna aiz burtiem DOT"
+],
+[
+"2027-01-05 11:00",
+"carousel",
+"how to measure yourself",
+"lilac",
+"M izmēru katrs"
+],
+[
+"2027-01-05 14:30",
+"3D image",
+"laptop charger label",
+"blue",
+"Pērkot klēpjdatoram rezerves"
+],
+[
+"2027-01-06 11:00",
+"image",
+"do I need it, flowchart",
+"lime",
+"Šo var izdrukāt"
+],
+[
+"2027-01-06 14:30",
+"3D image",
+"jeans label W32 L34",
+"light blue",
+"Skaitļi uz džinsu etiķetes"
+],
+[
+"2027-01-06 18:00",
+"3D film",
+"finger on a hard disk (old, to be replaced)",
+"grey",
+"Cietā diska galviņa"
+],
+[
+"2027-01-07 11:00",
+"3D image",
+"layers of a tyre",
+"yellow",
+"Zem protektora slēpjas"
+],
+[
+"2027-01-07 18:00",
+"3D image",
+"phone taken apart",
+"mint",
+"Telefons pa slāņiem"
+]
+],
+"moved_to_drafts": [
+"tyre, six prices (30 Dec)",
+"same dress, two prices, cartoon",
+"Mārtiņš and winter tyres, comic",
+"23 browser tabs, cartoon"
+],
+"ready_unused": [
+"discount",
+"barcode",
+"thisthat",
+"ram",
+"coin (posts/*.html)"
+]
 }

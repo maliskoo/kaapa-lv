@@ -77,9 +77,28 @@ def usbc():
         m = a + (b - a) * .46; T.append(["rub", round(m, 3), b, {"g": .085 * g, "lo": 1400, "hi": 7000, "v": [[0, .2], [.7, 1], [1, .4]]}]); T.extend([["snap", b - .012, {"g": .40 * g, "f": 780}], ["tick", b - .004, {"g": .40 * g}], ["thock", b, {"g": .34 * g, "f": 240}], ["ring", b + .003, {"g": .07 * g, "f": 3300}]])
         for k in range(many): T.append(["tick", round(a + (b - a) * (.60 + .12 * k / many), 3), {"g": .10 * R.uniform(.7, 1.2), "lp": 6500, "pan": round(-.2 + .4 * k / many, 2)}])
     def outof(a, b, g=1.): T.extend([["tick", a + .10, {"g": .26 * g}], ["snap", a + .11, {"g": .20 * g, "f": 620}], ["rub", a + .1, a + (b - a) * .62, {"g": .07 * g, "lo": 1400, "hi": 7000, "v": [[0, 1], [1, .1]]}]])
-    into(.45, 1.0); T.append(["buzz", 1.12, 1.36, {"g": .30}]); outof(2.15, 2.55); T.append(["rub", 2.5, 3.1, {"g": .018, "lo": 500, "hi": 2600}]); into(3.05, 3.55); T.append(["buzz", 3.66, 3.90, {"g": .30}])
+    into(.45, 1.0); T.append(["buzz", 1.12, 1.36, {"g": .19}]); outof(2.15, 2.55); T.append(["rub", 2.5, 3.1, {"g": .018, "lo": 500, "hi": 2600}]); into(3.05, 3.55); T.append(["buzz", 3.66, 3.90, {"g": .19}])
     T.append(["rub", 5.95, 6.95, {"g": .02, "lo": 500, "hi": 2600, "v": [[0, 0], [.5, 1], [1, 0]]}]); into(7.75, 8.75, 1.1, 12); outof(9.75, 10.35, 1.05); T.append(["rub", 10.3, 11.0, {"g": .02, "lo": 500, "hi": 2600}]); into(10.95, 11.75, 1.1, 12)
     T += [["hum", 8.82, 9.76, {"g": .035, "in": .08, "out": .06}], ["hum", 11.82, 12.9, {"g": .035, "in": .08, "out": .06}]]; outof(14.35, 14.8)
     return {"dur": 15.2, "tail": .3, "drive": 1., "tracks": T}
+def stitch():
+    D = 14.8; SP = [(0, 4.6), (1.7, 4.6), (2.75, .13), (9.6, .13), (11.2, .9), (12.9, 4.6), (14.8, 4.6)]; ts = [i * .001 for i in range(int(D * 1000) + 1)]; v = [keys(t, *SP) for t in ts]; n = [0.]      # the same speed curve as s_stitch.py
+    for a, b in zip(v, v[1:]): n.append(n[-1] + (a + b) / 2 * .001)
+    off = n[2750]; n = [x - off + math.ceil(off) + .17 for x in n]; T = [["room", 0, D, {"g": .02, "in": .3, "out": .4}], ["motor", 0, 3.0, {"g": .10, "v": [[i / 30, max(0, (v[min(len(v) - 1, i * 100)] - .13) / 4.5)] for i in range(31)], "in": .01, "out": .1}], ["motor", 10.2, D, {"g": .10, "v": [[i / 40, max(0, (v[min(len(v) - 1, int(10200 + i * 115))] - .13) / 4.5)] for i in range(41)], "in": .1, "out": .02}]]
+    def at(u0):
+        r = []; m = math.floor(n[0] - u0)
+        for i in range(1, len(n)):
+            k = math.floor(n[i] - u0)
+            if k != m: r.append((ts[i], v[i])); m = k
+        return r
+    for t, q in at(.56): f = min(1, q / 3); T += [["thock", round(t, 3), {"g": .30 + .16 * f, "f": 150 + 40 * f}], ["tick", round(t + .004, 3), {"g": .05 + .15 * f}]]
+    for t, q in at(.06): f = min(1, q / 3); T += [["thock", round(t, 3), {"g": .16 + .14 * f, "f": 230}], ["ring", round(t, 3), {"g": .03 + .05 * f, "f": 2600}]]
+    for t, q in at(.31):
+        if q < 1.5: T += [["pluck", round(t, 3), {"g": .42, "f": 180}], ["rub", round(t, 3), round(t + .5, 3), {"g": .10, "lo": 400, "hi": 2600}], ["thud", round(t, 3), {"g": .16, "lp": 600}]]
+        else: T.append(["pluck", round(t, 3), {"g": .16, "f": 240}])
+    for t, q in at(.02):
+        if q > 1.5: T.append(["snap", round(t, 3), {"g": .12, "f": 520}])
+    T += [["rub", 6.62, 8.45, {"g": .07, "lo": 900, "hi": 5200, "v": [[0, 0], [.1, .6], [.6, 1], [1, .3]]}], ["ring", 6.66, {"g": .16, "f": 2900}], ["snap", 8.30, {"g": .22, "f": 700}], ["rub", 8.45, 9.05, {"g": .10, "lo": 600, "hi": 4200, "v": [[0, .3], [.8, 1], [1, 0]]}], ["pluck", 9.06, {"g": .5, "f": 330}], ["rub", 9.15, 10.6, {"g": .05, "lo": 300, "hi": 1800}]]
+    return {"dur": D, "tail": .3, "drive": 1., "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")

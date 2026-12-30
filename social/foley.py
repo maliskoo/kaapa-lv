@@ -87,12 +87,14 @@ def rip(d, o):   # hook-and-loop tape: hundreds of threads letting go
     x = x[:N(d)]; return norm(bp(x, 700, 9500, 1) + .7 * bp(x, 1400, 3200, 1) + .35 * bp(x, 220, 700, 1))
 def buzz(d, o):    # a phone's vibration motor on a table top
     t = T(d); e = np.minimum(1, t / .025) * np.minimum(1, (d - t) / .035); f = 172 + 6 * np.sin(2 * np.pi * 7 * t); ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sin(ph) + .5 * np.sin(2 * ph + .4) + .22 * np.sin(3 * ph); r = bp(nz(d), 700, 3200) * (np.maximum(0, np.sin(ph)) ** 6); return norm(x * e + .55 * norm(r) * e)
+def motor(d, o):   # the small brushed motor of a sewing machine; v = speed 0..1 over time
+    v = ramp(d, o["v"]); ph = 2 * np.pi * np.cumsum(70 + 150 * v) / SR; x = np.sin(ph) + .55 * np.sin(2 * ph + .7) + .35 * np.sin(3 * ph) + .2 * np.sin(5 * ph) + .5 * norm(bp(nz(d), 900, 4200, 1)) * (1 + .5 * np.sin(ph)); return norm(x) * v ** .8
 def pop(d, o): return norm(bubble(o.get("f", 420), .11))
 def load(path):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout; return np.frombuffer(r, np.float32).astype(float)
 if __name__ == "__main__":
     film, out, S = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])); D = S["dur"]; L = np.zeros(N(D) + SR * 6); R = L.copy(); wet = L.copy()
-    long = {"rain", "tyres", "engine", "flow", "grass", "jet", "spin", "scrape", "whoosh", "hum", "wind", "crickets", "splash", "rub", "room", "slurp", "breath", "hiss", "rip"}
+    long = {"rain", "tyres", "engine", "flow", "grass", "jet", "spin", "scrape", "whoosh", "hum", "wind", "crickets", "splash", "rub", "room", "slurp", "breath", "hiss", "rip", "buzz", "motor"}
     for tr in S["tracks"]:
         k = tr[0]; o = tr[-1] if isinstance(tr[-1], dict) else {}; at = tr[1]
         if k == "file":
