@@ -1149,5 +1149,105 @@
    "面ファスナーをはがす音が大きい理由",
    "片面は小さなフック、もう片面はループです。何百ものループがフックから次々に外れるので、あの音がします。"
   ]
+ },
+ "denim": {
+  "en": [
+   "Why jeans are blue outside and white inside",
+   "Each blue thread passes over three white ones and under only one. So the blue stays outside and the white inside."
+  ],
+  "zh-Hans": [
+   "为什么牛仔裤外面是蓝的，里面却发白",
+   "每根蓝线压过三根白线，只从一根下面穿过。所以蓝色留在外面，白色留在里面。"
+  ],
+  "hi": [
+   "जींस बाहर से नीली और अंदर से सफ़ेद क्यों होती है",
+   "हर नीला धागा तीन सफ़ेद धागों के ऊपर से और सिर्फ़ एक के नीचे से जाता है। इसलिए नीला बाहर रहता है और सफ़ेद अंदर।"
+  ],
+  "es": [
+   "Por qué los vaqueros son azules por fuera y blancos por dentro",
+   "Cada hilo azul pasa por encima de tres blancos y por debajo de uno solo. Por eso el azul queda fuera y el blanco dentro."
+  ],
+  "ar": [
+   "لماذا الجينز أزرق من الخارج وأبيض من الداخل",
+   "يمر كل خيط أزرق فوق ثلاثة خيوط بيضاء وتحت خيط واحد فقط، فيبقى الأزرق في الخارج والأبيض في الداخل."
+  ],
+  "fr": [
+   "Pourquoi un jean est bleu dehors et blanc dedans",
+   "Chaque fil bleu passe au-dessus de trois fils blancs et sous un seul. Le bleu reste donc à l'extérieur et le blanc à l'intérieur."
+  ],
+  "bn": [
+   "জিন্সের বাইরেটা নীল আর ভেতরটা সাদা কেন",
+   "প্রতিটি নীল সুতো তিনটি সাদা সুতোর ওপর দিয়ে আর মাত্র একটির নিচ দিয়ে যায়। তাই নীল থাকে বাইরে, সাদা ভেতরে।"
+  ],
+  "pt": [
+   "Por que o jeans é azul por fora e branco por dentro",
+   "Cada fio azul passa por cima de três fios brancos e por baixo de apenas um. Por isso o azul fica por fora e o branco por dentro."
+  ],
+  "ru": [
+   "Почему джинсы снаружи синие, а внутри белые",
+   "Каждая синяя нить идёт поверх трёх белых и только под одной. Поэтому синее остаётся снаружи, а белое внутри."
+  ],
+  "id": [
+   "Kenapa jeans biru di luar tapi putih di dalam",
+   "Setiap benang biru lewat di atas tiga benang putih dan hanya di bawah satu. Karena itu warna biru ada di luar dan putih di dalam."
+  ],
+  "de": [
+   "Warum Jeans außen blau und innen weiß sind",
+   "Jeder blaue Faden läuft über drei weiße und nur unter einem hindurch. So bleibt das Blau außen und das Weiß innen."
+  ],
+  "ja": [
+   "ジーンズの外が青く、内側が白い理由",
+   "青い糸は白い糸3本の上を通り、1本だけの下をくぐります。だから外側は青く、内側は白くなります。"
+  ]
+ },
+ "pixel": {
+  "en": [
+   "There is no white dot on your phone screen",
+   "Only red, green and blue ones. When all of them shine together, the eye sees white."
+  ],
+  "zh-Hans": [
+   "手机屏幕上没有一个白点",
+   "只有红、绿、蓝三种小点。它们一起发光时，眼睛看到的就是白色。"
+  ],
+  "hi": [
+   "फ़ोन की स्क्रीन पर एक भी सफ़ेद बिंदु नहीं होता",
+   "सिर्फ़ लाल, हरे और नीले बिंदु होते हैं। जब सब एक साथ चमकते हैं तो आँख को सफ़ेद दिखता है।"
+  ],
+  "es": [
+   "En la pantalla del móvil no hay ni un punto blanco",
+   "Solo hay rojos, verdes y azules. Cuando brillan todos a la vez, el ojo ve blanco."
+  ],
+  "ar": [
+   "لا توجد نقطة بيضاء واحدة في شاشة هاتفك",
+   "توجد نقاط حمراء وخضراء وزرقاء فقط. وعندما تضيء كلها معًا ترى العين اللون الأبيض."
+  ],
+  "fr": [
+   "Il n'y a aucun point blanc sur l'écran de votre téléphone",
+   "Seulement des rouges, des verts et des bleus. Quand ils brillent tous ensemble, l'œil voit du blanc."
+  ],
+  "bn": [
+   "ফোনের পর্দায় একটিও সাদা বিন্দু নেই",
+   "আছে শুধু লাল, সবুজ আর নীল। সবগুলো একসঙ্গে জ্বললে চোখ সাদা দেখে।"
+  ],
+  "pt": [
+   "Não há nenhum ponto branco na tela do celular",
+   "Só há vermelhos, verdes e azuis. Quando todos brilham juntos, o olho vê branco."
+  ],
+  "ru": [
+   "На экране телефона нет ни одной белой точки",
+   "Есть только красные, зелёные и синие. Когда они светят все вместе, глаз видит белый."
+  ],
+  "id": [
+   "Tidak ada satu pun titik putih di layar ponsel",
+   "Hanya ada merah, hijau, dan biru. Saat semuanya menyala bersama, mata melihat putih."
+  ],
+  "de": [
+   "Auf dem Handybildschirm gibt es keinen weißen Punkt",
+   "Nur rote, grüne und blaue. Leuchten alle zusammen, sieht das Auge Weiß."
+  ],
+  "ja": [
+   "スマホの画面に白い点は一つもない",
+   "あるのは赤と緑と青だけ。全部が一緒に光ると、目には白く見えます。"
+  ]
  }
 }

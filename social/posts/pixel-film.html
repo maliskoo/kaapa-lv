@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#b9a7f5}body{width:1080px;height:1920px;overflow:hidden}canvas{width:1080px;height:1920px;display:block}</style><canvas id="c"></canvas>
+<script id="fs" type="x">#version 300 es
+precision highp float;out vec4 O;
+uniform vec2 R;uniform float T,Z,TILT,ROLL,PH;uniform vec2 C;uniform vec4 HC;uniform vec3 HA,HB;uniform float WAVE,OFF;
+/* unit = one picture point of the phone; the screen is 1080 x 2340 of them, the middle at 0,0. An OLED: green dots on every point, red and blue diamonds in turn between them */
+const vec2 SC=vec2(540.,1170.);const vec3 BGC=vec3(.90,.105,.085);
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float heart(vec2 p){p.x=abs(p.x);p.y+=.55;if(p.y+p.x>1.)return length(p-vec2(.25,.75))-.35355;return sqrt(min(dot(p-vec2(0,1),p-vec2(0,1)),dot(p-.5*max(p.x+p.y,0.),p-.5*max(p.x+p.y,0.))))*sign(p.x-p.y);}
+vec3 pic(vec2 s,float w){float d=heart((s-vec2(0.,60.))/430.)*430.;float a=smoothstep(w,-w,d);float r=length(s-C);vec3 hc=mix(HA,HB,smoothstep(WAVE+1.2,WAVE-1.2,r));vec3 c=mix(BGC,hc,a);
+ // clock bar and home line, so that it reads as a phone
+ float t=min(box(s-vec2(0,-1120.),vec2(150.,5.),5.),1e3);c=mix(c,vec3(1.),smoothstep(w,-w,t)*.9);return c*(1.-OFF*smoothstep(0.,0.,0.));}
+float dia(vec2 p,float r){p=abs(p);return (p.x+p.y-r)*.7071;}
+/* light of the little lamps around q; g: soft glow, returned separately */
+vec3 lamps(vec2 q,float fw,out vec3 glow,out float edge){vec3 c=vec3(0.);glow=vec3(0.);edge=0.;vec2 b=floor(q);for(int y=-1;y<=2;y++)for(int x=-1;x<=2;x++){vec2 i=b+vec2(x,y);vec2 g=i+.5,d=q-g;float s=mod(i.x+i.y,2.)<.5?1.:-1.;vec2 e=vec2(d.x+d.y*s,d.y-d.x*s)*.7071;
+  float dg=(length(e/vec2(.215,.150))-1.)*.165;vec3 on=pic(g,.6)*(1.-OFF);float I=on.g;float core=(.55+.62*exp(-dot(d,d)*34.))*(.80+.20*smoothstep(-.02,-.075,dg));c.g+=smoothstep(fw,-fw,dg)*I*core;c+=smoothstep(fw,-fw,dg)*vec3(.045,.0,.010)*I;glow.g+=I*(.10*exp(-dot(d,d)*7.)+.020*exp(-dot(d,d)*1.6));edge=max(edge,smoothstep(.030,.010,abs(dg-.016)));
+  d=q-i;float red=mod(i.x+i.y,2.)<.5?1.:0.;float rr=red>.5?.300:.345;float dd=dia(d,rr)+.0;dd=length(max(vec2(abs(d.x)+abs(d.y)-rr+.07,0.),0.))*.7071-.05+min((abs(d.x)+abs(d.y)-rr+.07)*.7071,0.);on=pic(i,.6)*(1.-OFF);I=red>.5?on.r:on.b;core=(.55+.62*exp(-dot(d,d)*15.))*(.80+.20*smoothstep(-.02,-.085,dd));float a=smoothstep(fw,-fw,dd);
+  vec3 col=red>.5?vec3(1.,.016,.008):vec3(.008,.062,1.);c+=a*I*core*col;glow+=I*col*(.12*exp(-dot(d,d)*6.)+.024*exp(-dot(d,d)*1.5));edge=max(edge,smoothstep(.030,.010,abs(dd-.016)));}return c;}
+vec3 screen(vec2 s,vec2 par,float px){vec3 flat_=pic(s,px*.7)*(1.-OFF);float po=Z*2./1080.,k=smoothstep(.50,.26,po);                 // seen from afar the lamps melt into one colour
+ vec3 c=flat_*1.30;if(k>.001){vec3 gl;float ed;vec3 l=lamps(s,max(.010,px*.55),gl,ed);vec3 m=vec3(.0065,.0062,.0085);vec2 w=s;
+  // wiring under the lamps, just visible in the light of the room
+  float tr=smoothstep(.030,.018,abs(fract(w.x+.27)-.5)*.5)+smoothstep(.026,.014,abs(fract(w.y+.23)-.5)*.5);float gm=pow(max(0.,1.-length(par*vec2(.55,.35)-vec2(.35,.5))*.62),2.);
+  m+=vec3(.040,.034,.046)*tr*(.25+gm);m+=vec3(.105,.090,.120)*ed*(.22+gm);m+=vec3(.020,.018,.030)*gm*nz(w*3.);
+  float v=pow(smoothstep(.010,.24,po),.75);vec3 near_=m*(1.-v)+(l*vec3(1.62,1.38,1.30)*(1.+1.2*v)+gl*.62)*(1.-.75*v)+flat_*1.22*v;c=mix(c,near_,k);}
+ // glass: a soft window, dust and a greasy trace that lie higher than the lamps
+ return c;}
+void main(){vec2 uv=(gl_FragCoord.xy-R*.5)/R.x*2.;float ct=cos(TILT),st=sin(TILT),D=Z*5.;vec3 ro=vec3(C,0.)+D*vec3(0.,-st,ct),f=vec3(0.,st,-ct),rt=vec3(cos(ROLL),sin(ROLL),0.);rt=normalize(rt-f*dot(rt,f));vec3 up=cross(rt,f);vec3 rd=normalize(f*5.+uv.x*rt+uv.y*up);float t=-ro.z/rd.z;vec2 s=(ro+rd*t).xy;float px=Z*2./R.x;
+ float bl=clamp(abs(t-D)/D*1.4,0.,1.)*smoothstep(.4,.05,px);px*=1.+bl*9.;
+ vec3 c;float d=box(s,SC,92.);vec3 tab=vec3(.455,.345,.905);
+ if(d<0.){c=screen(s,uv,px);float hole=length(s-vec2(0.,1085.))-26.;c=mix(c,vec3(.004),smoothstep(px,-px,hole));
+  float win=smoothstep(.9,-.2,abs((uv.x*.8+uv.y*.55)-.95+.25*sin(T*.4)))*.030;c+=vec3(1.,.98,1.)*win;
+  if(px<.12){vec2 q=s*1.7+vec2(uv.x,uv.y)*.55+3.;vec2 i=floor(q);vec2 r=vec2(h1(i),h1(i+9.));if(r.x>.86){float e=length(q-i-.5-(r-.5)*.5)/(.05+.10*r.y);c=mix(c,c*.35+vec3(.16,.15,.17),.55*exp(-e*e));}}}
+ else{float rim=box(s,SC+24.,116.),bod=box(s,SC+44.,134.);
+  if(rim<0.)c=vec3(.006);else if(bod<0.){float x=clamp(-bod/20.,0.,1.);float g=.5+.5*sin((s.x*.004+s.y*.0022)*6.);c=mix(vec3(.20,.20,.23),vec3(.86,.86,.92),smoothstep(0.,.35,x)*smoothstep(1.,.45,x)*(.45+.55*g));}
+  else{float sh=box(s-vec2(70.,-110.),SC+30.,140.);c=tab*(1.-.62*exp(-max(sh,0.)*max(sh,0.)/42000.))*(.97+.05*nz(s*.05));c*=1.-.25*smoothstep(46.,0.,bod);}
+  c=mix(c,vec3(.02),smoothstep(px,-px,bod)*0.);}
+ c*=1.-.14*dot(uv*vec2(.6,.42),uv*vec2(.6,.42));c=c*(1.+c*.10)/(1.+c*.38);c=pow(clamp(c*1.10,0.,1.),vec3(1./2.2));c+=(h1(gl_FragCoord.xy+T)-.5)*.010;O=vec4(c,1.);}
+</script><script>window.ready=false;
+const cv=document.getElementById('c'),g=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false}),sh=(t,s)=>{const q=g.createShader(t);g.shaderSource(q,s);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(q));return q},p=g.createProgram();
+g.attachShader(p,sh(g.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,document.getElementById('fs').textContent.trim()));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))console.error(g.getProgramInfoLog(p));g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+const U=(n,...v)=>g['uniform'+v.length+'f'](g.getUniformLocation(p,n),...v),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(t,a,b)=>{const k=cl((t-a)/(b-a));return k*k*(3-2*k)},sm=(t,a,b)=>{const k=cl((t-a)/(b-a));return k*k*k*(k*(6*k-15)+10)},mix=(a,b,k)=>a+(b-a)*k;
+const WH=[1,1,1],YE=[1,.72,0],FAR=770,NEAR=2.6,HOT=[163,208.5];
+window.seek=t=>{const k=sm(t,.7,3.6)*(1-sm(t,9.2,12.0)),Z=Math.exp(mix(Math.log(FAR),Math.log(NEAR),k));const aa=Z>40?2:1.5,W=1080*aa,H=1920*aa;if(cv.width!==W){cv.width=W;cv.height=H}g.viewport(0,0,W,H);U('R',W,H);U('T',t);U('Z',Z);
+ const kk=1-Math.pow(cl((Z-NEAR)/(FAR-NEAR)),1.25),dr=(t-6.2)*.22;U('C',mix(0,HOT[0]+dr,kk),mix(-20,HOT[1]+dr*.5,kk));U('TILT',mix(.10,.46,ss(k,.7,1)));U('ROLL',mix(-.16,.12,k));
+ let A=WH,B=WH,w=-9;if(t>=5&&t<6.7){A=WH;B=YE;w=mix(-2,9,ss(t,5.0,5.75))}else if(t>=6.7){A=t<7.9?YE:WH;B=WH;w=-9}U('HA',...A);U('HB',...B);U('WAVE',w);
+ const off=t<6.7?0:t<7.9?cl((t-6.7)/.10):1-ss(t,7.9,8.12);U('OFF',off);g.drawArrays(g.TRIANGLES,0,3);g.finish()};window.ready=!g.getError();</script>

@@ -1,0 +1,84 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#ff9f3f}body{width:1080px;height:1920px;overflow:hidden}canvas{width:1080px;height:1920px;display:block}</style><canvas id="c"></canvas>
+<script id="fs" type="x">#version 300 es
+precision highp float;out vec4 O;
+uniform vec2 R;uniform float T,Z,TILT,SH,CR,XI,YI,MARCH;uniform vec2 C;uniform float J,CURL,EDGE;uniform float ROLL;
+/* unit = distance between two warp threads. warp: along y, dyed blue. weft: along x, undyed. 3/1 twill: the warp lies on top of three wefts, then under one */
+const float P=1.42,WW=.455,WB=.40,FW=.60,FB=.44,A=.40,A2=.30;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){return .5*nz(p)+.25*nz(p*2.1+7.)+.125*nz(p*4.3+3.)+.0625*nz(p*8.7);}
+float ov(float i,float j){return mod(i+j,4.)<.5?-1.:1.;}                     // is warp i on top of weft j
+float lastY(){return (J-1.)*P;}
+float warpZ(float i,float y){float v=y/P,j=floor(v),f=v-j;f=f*f*(3.-2.*f);
+ if(j<J-1.)return A*mix(ov(i,j),ov(i,j+1.),f);
+ float d=y-lastY(),e=smoothstep(0.,7.,d),s=mix(ov(i,J-1.),ov(i,J),CR);return mix(A*ov(i,J-1.),SH*s+(s>0.?.25:0.),e);}
+float weftZ(float j,float x){float v=x-.5,i=floor(v),f=v-i;f=f*f*(3.-2.*f);float z=-A2*mix(ov(i,j),ov(i+1.,j),f);if(j>J-.5)z*=clamp(1.-(YI-J*P)/3.,0.,1.);return z;}
+float wob(float i){return .05*sin(i*7.3);}
+/* signed distance (about), k: 0 warp, 1 weft */
+vec2 map(vec3 q){float i=floor(q.x),dx=(q.x-i-.5-wob(i)*.3-.03*sin(q.y*.9+i*3.));float zw=warpZ(i,q.y);float a=(length(vec2(dx/WW,(q.z-zw)/WB))-1.)*WB*.86;
+ float j=floor(q.y/P+.5),yc=j*P,on=1.;if(j>J-.5){j=J;yc=YI;on=0.;}
+ float dy=q.y-yc-.04*sin(q.x*.7+j*2.);float zf=weftZ(j,q.x);float b=(length(vec2(dy/FW,(q.z-zf)/FB))-1.)*FB*.8;if(on<.5)b=(length(vec3(max(q.x-XI,0.)/FW,dy/FW,(q.z-zf)/FB))-1.)*FB*.8;
+ return a<b?vec2(a,0.):vec2(b,1.);}
+/* the yarn: twisted fibres, and the blue only on the skin of the thread */
+void yarn(vec3 q,float k,float back,out vec3 al,out float bmp){float i,al_,u;if(k<.5){i=floor(q.x);al_=q.y;u=(q.x-i-.5)/WW;}else{i=floor(q.y/P+.5)+50.;al_=q.x;u=(q.y-(i-50.)*P)/FW;if(i-50.>J-.5)u=(q.y-YI)/FW;}
+ u=clamp(u,-1.,1.);float s=asin(u*.98),tw=al_*(k<.5?1.9:1.5)+s*(k<.5?1.25:-1.2)+h1(vec2(i,k))*9.;float ply=.5+.5*cos(tw*6.2832*.5);
+ float fib=nz(vec2(tw*9.,al_*1.3+i*17.))*.6+nz(vec2(tw*23.,al_*2.6+i*5.))*.4;bmp=.045*ply+.085*(fib-.5);
+ float slub=nz(vec2(al_*.22+i*3.7,i*1.3));
+ if(k<.5){vec3 dk=vec3(.022,.058,.165),lt=vec3(.20,.36,.62);al=mix(dk,lt,clamp(.10+.42*pow(fib,2.2)+.30*slub*slub+.10*(h1(vec2(i,2.))-.5),0.,1.));}
+ else{al=mix(vec3(.62,.565,.465),vec3(.90,.86,.76),clamp(.15+.9*fib*.7+.35*slub,0.,1.));}
+ al*=.72+.42*ply*.6+.12;}
+vec3 lit(vec3 al,vec3 n,vec3 v,vec3 l,float sh,float ao){float d=max(dot(n,l),0.),w=max(dot(n,l)*.6+.4,0.);vec3 h=normalize(l+v);float sp=pow(max(dot(n,h),0.),14.)*.05;float rim=pow(1.-max(dot(n,v),0.),3.);
+ return al*(vec3(1.,.95,.88)*(2.15*d*sh+.25*w*sh)+vec3(.62,.72,.95)*.52*ao*(.6+.4*n.z))+sp*sh+rim*al*.35*ao;}
+/* seen straight from above, for the cloth from afar; back = 1: the inside of the leg */
+vec3 topw(vec2 p,float back,vec3 l,float px){float best=-9.,k=0.;vec2 e=vec2(.06,0.);
+ #define HT(pp,kk) hgt(pp,back,kk)
+ return vec3(0.);}
+float hgt(vec2 p,float back,out float k){float i=floor(p.x),dx=(p.x-i-.5)/WW,j=floor(p.y/P+.5),dy=(p.y-j*P)/FW;float s=back>.5?-1.:1.;
+ float v=p.y/P,j0=floor(v),f=v-j0;f=f*f*(3.-2.*f);float zw=A*mix(ov(i,j0),ov(i,j0+1.),f);v=p.x-.5;float i0=floor(v);f=v-i0;f=f*f*(3.-2.*f);float zf=-A2*mix(ov(i0,j),ov(i0+1.,j),f);
+ float a=abs(dx)<1.?s*zw+WB*sqrt(1.-dx*dx):-1.,b=abs(dy)<1.?s*zf+FB*sqrt(1.-dy*dy):-1.;k=a>b?0.:1.;return max(max(a,b),-.7);}
+vec3 cloth(vec2 p,float back,vec3 l,vec3 nn,float px){float k,kk;float h=hgt(p,back,k);float e=max(.05,px*.5);vec3 n=normalize(vec3(h-hgt(p+vec2(e,0),back,kk),h-hgt(p+vec2(0,e),back,kk),e));n.xy*=smoothstep(.55,.1,px)*.8+.2;n=normalize(n+vec3(nn.xy,0.));
+ float s=0.;for(int i=1;i<5;i++){float t=float(i)*.24;s=max(s,(hgt(p+l.xy*t/l.z*1.,back,kk)-h-t)*2.2);}vec3 al;float b;yarn(vec3(p,h),k,back,al,b);if(k<.5&&back>.5)al*=.8;
+ float ao=clamp(.55+.6*(h+.35),.25,1.);float big=fbm(p*.045);al*=.86+.32*big;return lit(al,n,vec3(0,0,1),l,1.-clamp(s,0.,.85),ao);}
+/* orange topstitching: two rows near the hem */
+float stitch(vec2 p,float y0,out vec3 n,out float body){float w=.62,L=6.6,x=mod(p.x,L)-L*.5,y=p.y-y0;float dx=max(abs(x)-L*.5+1.35,0.);float d=length(vec2(dx,y))/w;body=0.;n=vec3(0,0,1);if(d<1.){float z=sqrt(1.-d*d);float ends=smoothstep(L*.5-.4,L*.5-1.8,abs(x));n=normalize(vec3(dx*sign(x)*.8,y/w*1.1,z));body=mix(.35,1.,ends);return 1.;}return 0.;}
+vec3 sheet(vec2 p,float back,vec3 l,vec3 nn,float px){vec3 c=cloth(p,back,l,nn,px);for(int r=0;r<2;r++){float y0=EDGE+(r==0?26.:33.);vec3 n;float b;
+  float sy=p.y-y0;vec2 q=p-l.xy*1.1;vec3 n2;float b2;if(stitch(q,y0,n2,b2)>.5)c*=.55;c*=1.-.35*exp(-sy*sy*.8);
+  if(stitch(p,y0,n,b)>.5){float tw=.5+.5*cos((p.x*1.7+(p.y-y0)*2.4)*3.1);vec3 al=vec3(.86,.36,.06)*(.72+.36*tw)*b;n=normalize(n+vec3(.0,.18*(tw-.5),0.)+vec3(nn.xy,0.));c=lit(al,n,vec3(0,0,1),l,1.,1.)*1.0;}}return c;}
+vec3 far_(vec2 uv,float px){vec2 p=C+uv*Z;vec3 l=normalize(vec3(-.55,.62,.62));vec3 bg=vec3(1.,.345,.052);
+ /* the hem lies at y = EDGE; the cloth is above it. the cuff rolls up along a horizontal line */
+ float Rr=9.,c=CURL,s=c-p.y;                                                    // s > 0: below the fold line
+ float wrink=0.;vec3 nn=vec3(.0);vec2 wv=p*vec2(.011,.008);nn.x=(fbm(wv+vec2(.02,0))-fbm(wv-vec2(.02,0)))*2.2;nn.y=(fbm(wv+vec2(0,.02))-fbm(wv-vec2(0,.02)))*2.2;
+ if(c<=EDGE+.01){if(p.y<EDGE){float sd=EDGE-p.y;float sh=smoothstep(0.,14.,sd-1.);vec3 g=bg*(.40+.60*sh)*(.96+.05*nz(p*.5));return g;}
+   float ed=smoothstep(0.,3.,p.y-EDGE);nn.y-=(1.-ed)*.9;return sheet(p,0.,l,nn,px)*(.75+.25*ed);}
+ float L=c-EDGE;                                                                // how much is turned up
+ if(s>Rr){vec2 o=vec2(0.);float sd=s-Rr;float sh=smoothstep(0.,20.,sd);return bg*(.34+.66*sh)*(.96+.05*nz(p*.5));}
+ if(s>0.){float th=asin(clamp(s/Rr,0.,1.));float len=Rr*(3.14159-th);if(len<L){vec2 q=vec2(p.x,c-len);vec3 n=nn;n.y=-sin(th)*1.35;float dark=mix(1.,.45,smoothstep(.75,1.,s/Rr));return sheet(q,1.,l,n,px)*dark;}
+   float l2=Rr*th;if(l2<L){return sheet(vec2(p.x,c-l2),0.,l,vec3(0,-.6,0),px)*.6;}return bg*.4;}
+ float len=3.14159*Rr-s;if(len<L){float e=L-len;vec2 q=vec2(p.x,c-len);vec3 n=nn*.8;n.y+=(1.-smoothstep(0.,4.,e))*1.1;return sheet(q,1.,l,n,px)*(.82+.18*smoothstep(0.,3.,e));}
+ float gap=len-L;float sh=smoothstep(0.,13.,gap+1.5);return sheet(p,0.,l,nn,px)*(.42+.58*sh);}
+/* close up: a real march through the threads */
+vec3 near_(vec2 uv){float ct=cos(TILT),st=sin(TILT);float D=Z*4.2;vec3 ta=vec3(C,0.),ro=ta+D*vec3(0.,-st,ct),f=normalize(ta-ro),rt=vec3(cos(ROLL),sin(ROLL),0.),up=normalize(cross(rt,f));rt=normalize(cross(f,up));vec3 rd=normalize(f*4.2+uv.x*rt+uv.y*up);
+ float t=(SH+1.6-ro.z)/rd.z;t=max(t,0.);float tm=(-2.6-SH-ro.z)/rd.z;vec2 m=vec2(1,0);vec3 q;bool hit=false;for(int i=0;i<96;i++){q=ro+rd*t;m=map(q);if(m.x<.006){hit=true;break;}t+=clamp(m.x*.80,.006,.34);if(t>tm)break;}
+ vec3 l=normalize(vec3(-.62,.42,.66)),bg=vec3(.010,.016,.035);if(!hit){float g=clamp((q.y-lastY())/26.,0.,1.);return mix(bg,vec3(.02,.035,.08),g);}
+ vec2 e=vec2(.012,0);vec3 n=normalize(vec3(map(q+e.xyy).x-map(q-e.xyy).x,map(q+e.yxy).x-map(q-e.yxy).x,map(q+e.yyx).x-map(q-e.yyx).x));
+ vec3 al,a2;float b,bx,by;yarn(q,m.y,0.,al,b);vec3 tx=m.y<.5?vec3(0,1,0):vec3(1,0,0),ty=normalize(cross(n,tx));float ee=.022;yarn(q+tx*ee,m.y,0.,a2,bx);yarn(q+ty*ee,m.y,0.,a2,by);n=normalize(n-(tx*(bx-b)+ty*(by-b))/ee*.42);
+ float sh=1.,tt=.05;for(int i=0;i<22;i++){float d=map(q+n*.02+l*tt).x;sh=min(sh,d*7./tt+.0);if(sh<.02)break;tt+=clamp(d,.035,.28);if(tt>4.)break;}sh=clamp(sh,0.,1.);sh=sh*sh*(3.-2.*sh);if(m.y>.5&&q.y>lastY()+.8)sh=max(sh,.55);
+ float ao=0.,w=1.;for(int i=1;i<5;i++){float hr=.11*float(i);ao+=(hr-map(q+n*hr).x)*w;w*=.7;}ao=clamp(1.-1.25*ao,.06,1.);
+ vec3 c=lit(al,n,-rd,l,sh,ao);float fz=pow(1.-max(dot(n,-rd),0.),2.5);c+=al*fz*.55*(.4+.6*sh);return c;}
+void main(){vec2 uv=(gl_FragCoord.xy-R*.5)/R.x*2.;float px=Z*2./R.x;vec3 c=MARCH>.999?near_(uv):MARCH<.001?far_(uv,px):mix(far_(uv,px),near_(uv),MARCH);c*=1.-.16*dot(uv*vec2(.6,.42),uv*vec2(.6,.42));
+ c=c*(1.+c*.12)/(1.+c*.42);c=pow(clamp(c*1.12,0.,1.),vec3(1./2.2));c+=(h1(gl_FragCoord.xy+T)-.5)*.012;O=vec4(c,1.);}
+</script><script>window.ready=false;
+const cv=document.getElementById('c'),g=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false}),sh=(t,s)=>{const q=g.createShader(t);g.shaderSource(q,s);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(q));return q},p=g.createProgram();
+g.attachShader(p,sh(g.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,document.getElementById('fs').textContent.trim()));g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))console.error(g.getProgramInfoLog(p));g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+const U=(n,...v)=>g['uniform'+v.length+'f'](g.getUniformLocation(p,n),...v),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(t,a,b)=>{const k=cl((t-a)/(b-a));return k*k*(3-2*k)},sm=(t,a,b)=>{const k=cl((t-a)/(b-a));return k*k*k*(k*(6*k-15)+10)},mix=(a,b,k)=>a+(b-a)*k;
+const DUR=13,EDGE=-60,FAR=74,NEAR=5.4,P=1.42,PICK=[4.95,5.95,6.8,7.55,8.2],PL=[1,.85,.75,.65,.6],J0=90;            // seconds at which a weft goes in
+window.seek=t=>{const zi=sm(t,2.5,4.3),zo=sm(t,8.7,10.4),k=zi*(1-zo),Z=Math.exp(mix(Math.log(FAR),Math.log(NEAR),k));
+ const turn=t<6?sm(t,.35,1.55)*(1-sm(t,2.0,3.0)*0):1-0,cu=t<6?sm(t,.3,1.6):1-sm(t,11.2,12.5);
+ // near: the cloth is on the loom; far: it is finished
+ const near=Z<15,aa=near?1:2;const W=near?1080:2160,H=near?1920:3840;if(cv.width!==W){cv.width=W;cv.height=H}g.viewport(0,0,W,H);U('R',W,H);U('T',t);U('Z',Z);U('MARCH',cl((30-Z)/14));
+ let n=0;while(n<PICK.length&&t>=PICK[n]+PL[n])n++;const a=n<PICK.length?PICK[n]:1e9,L=PL[n]||1,u=(t-a)/L;let J=J0+n;const open=ss(t,3.9,4.7)*(1-ss(t,8.75,9.05));
+ const cr=n<PICK.length?ss(u,-.0,.26):0,xi=n<PICK.length?mix(-16,17,ss(u,.22,.68)):-99,yb=ss(u,.70,.98);const more=t>8.8?1:0;
+ U('J',t<3.7||t>8.8?400:J);U('CR',cr);U('SH',.4+1.25*open);U('XI',t<3.7||t>8.8?-99:xi+C0[0]);U('YI',mix(J*P+6.5,J*P,yb));
+ const cx=C0[0]+.35*Math.sin(t*.8)*k,cy=(J0+mix(0,n-1+cl(yb),1)*.75-0.2)*P+1.6;const nearC=[cx,cy],farC=[0,34];const kk=1-Math.pow(cl((Z-NEAR)/(FAR-NEAR)),1.6);U('C',mix(farC[0],nearC[0],kk),mix(farC[1],nearC[1],kk));
+ U('TILT',.52*ss(k,.62,1));U('ROLL',.10*ss(k,.62,1));U('EDGE',EDGE);U('CURL',mix(EDGE,EDGE+78,cu));g.drawArrays(g.TRIANGLES,0,3);g.finish()};
+const C0=[.5,0];window.ready=!g.getError();</script>
