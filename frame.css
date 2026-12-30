@@ -1,0 +1,34 @@
+/* kaapa: the same top bar and the same footer on every page. Colours come from the page: --kb footer ground, --ki footer ink */
+.kh{position:relative;z-index:30;background:#fff;color:#16110f;border-bottom:1px solid #e6dfdb}
+.kh .kw{max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;padding:14px max(5vw,16px);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,3vw,40px)}
+.kh .kl{display:block;line-height:0;color:#9e1b32}.kh .kl svg{height:28px;width:auto;display:block}
+.kh a{text-decoration:none;color:inherit}
+.kh .ks{display:flex;gap:4px}.kh .ks a{font-weight:600;font-size:15px;line-height:22px;padding:8px 12px;border-radius:999px}.kh .ks a:hover{background:#f4efec}
+.kh .kn{display:flex;gap:22px;font-weight:600;font-size:15px}.kh .kn a{padding:8px 0;border-bottom:2px solid transparent}.kh .kn a:hover,.kh .kn a[aria-current]{border-color:currentColor}
+@media(max-width:860px){.kh .kw{grid-template-columns:1fr auto;gap:10px 16px;padding-bottom:10px}.kh .ks{grid-column:1/-1;grid-row:2;justify-content:space-between;margin:0 -10px;overflow-x:auto;scrollbar-width:none}.kh .ks::-webkit-scrollbar{display:none}.kh .ks a{white-space:nowrap;font-size:14px;padding-inline:10px}.kh .kn{gap:16px;font-size:14px}}
+@media(max-width:400px){.kh .ks a{padding-inline:9px}.kh .kn{gap:12px}}
+.kf{background:var(--kb,#9e1b32);color:var(--ki,#fff);padding:clamp(40px,5vw,72px) 0 0;margin:0;overflow:hidden;max-width:none;font:400 16px/1.5 "Inter Tight",system-ui,sans-serif}
+.kf *{box-sizing:border-box}.kf .kw{max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;padding:0 max(5vw,16px)}
+.kf .kg{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:34px clamp(20px,3vw,48px)}
+.kf .kg p{margin:0;max-width:24ch;font:800 clamp(19px,1.9vw,25px)/1.22 Unbounded,sans-serif;letter-spacing:-.025em;opacity:1}
+.kf h3{margin:0 0 8px;padding:0;font:600 15px/1.4 "Inter Tight",sans-serif;opacity:.66;letter-spacing:0;color:inherit}
+.kf ul{list-style:none;margin:0;padding:0}.kf li{margin:0}
+.kf li a,.kf li button{display:inline-block;background:none;border:0;padding:5px 0;margin:0;color:inherit;font:600 16px/1.4 "Inter Tight",sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+.kf li a:hover,.kf li button:hover{text-decoration:underline;text-underline-offset:3px}.kf a:focus-visible,.kf button:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+.kf .kb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(20px,3vw,48px);margin-top:clamp(30px,4vw,52px);padding-top:18px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);font-size:13.5px;line-height:1.5}
+.kf .kb p{margin:0;max-width:62ch;opacity:.8}
+.kf .km{display:block;width:100%;height:auto;margin:clamp(26px,4vw,52px) 0 -3.2%;color:inherit}
+@media(max-width:860px){.kf .kg{grid-template-columns:1fr 1fr}.kf .kg>:first-child{grid-column:1/-1}.kf .kb{grid-template-columns:1fr}}
+/* the three coloured tops: name, sections, about, on one line and in the same place as on the clothes page */
+.bar{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);min-height:64px;padding:0}
+.bar>a{flex:none;line-height:0}.bar img{height:30px;width:auto;display:block;filter:var(--bl,brightness(0))}
+.bar .secsw{display:flex;margin:0;background:var(--bs,rgba(32,19,24,.1));border-radius:999px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}.bar .secsw::-webkit-scrollbar{display:none}
+.bar .secsw a{flex:none;color:inherit;text-decoration:none;font-weight:600;font-size:15px;line-height:22px;padding:9px 16px;border-radius:999px}.bar .secsw a[aria-current]{background:var(--ba,#201318);color:var(--bt,#fff)}
+.bar nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}.bar nav a{color:inherit;text-decoration:none;padding:8px 0}.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.bar{flex-wrap:wrap;gap:0 12px;padding:8px 0 0}.bar .secsw{order:3;width:100%;justify-content:space-between;margin-top:6px}.bar .secsw a{flex:auto;text-align:center;font-size:14px;padding:8px 6px}.bar .secsw .ua{display:none}.bar nav{gap:16px;font-size:14px}.bar nav a{padding:11px 0}}
+/* why two things are the same thing: a picture and the rules, one block for every section */
+.kz{background:var(--zg,#f7f3f1);padding:clamp(40px,6vw,88px) 0;margin-top:72px}.kz .kw{max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,6vw,96px);align-items:center}
+.kz img{display:block;width:100%;height:auto;border-radius:10px}.kz h2{font:800 clamp(26px,3.3vw,46px)/1.05 Unbounded,sans-serif;letter-spacing:-.035em;margin:0;text-wrap:balance}.kz .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;margin:16px 0 24px}
+.kz dl{margin:0;border-top:1px solid currentColor}.kz dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:2px 18px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}.kz dt{font-weight:700}.kz dd{margin:0}
+.km2{display:inline-block;margin-top:20px;font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px;color:inherit}
+@media(max-width:900px){.kz .kw{grid-template-columns:1fr}.kz img{aspect-ratio:1;object-fit:cover;object-position:50% 70%}}@media(max-width:480px){.kz dl div{grid-template-columns:1fr}}

@@ -1,0 +1,10 @@
+/* fills the numbers and the price lines on the information pages from data/par.json */
+(()=>{const nf=n=>Number(n).toLocaleString('lv-LV').replace(/\s/g,'\u00a0'),eur=n=>Number(n).toFixed(2).replace('.',',')+'\u00a0€',esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const K={apgerbi:'#9e1b32',elektronika:'#1F6BDB',riepas:'#FFC814',skaistums:'#EC8FA6'},box=document.getElementById('ln'),N=[...document.querySelectorAll('[data-n]')];if(!box&&!N.length)return;
+fetch('data/par.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{const R=Object.fromEntries(d.rows.map(r=>[r.id,r]));
+N.forEach(e=>{const [a,b]=e.dataset.n.split('.'),v=b?R[a]&&R[a][b]:d[a];if(v)e.textContent=nf(v)});
+if(!box)return;box.innerHTML=d.lines.map(l=>{const o=l.o,a=o[0][1],z=o[o.length-1][1],x=p=>((p-a)/(z-a)*100).toFixed(2);
+return `<a href="${esc(l.href)}" style="--k:${K[l.id]||'#9e1b32'}"><span class="ph"><img src="${esc(l.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="nm"><span style="color:inherit;font-size:inherit"><b>${esc(l.name)}</b> <span>${esc(l.note)}</span></span><em>starpība ${eur(z-a)}</em></span><span class="ax" role="img" aria-label="${esc(o.map(q=>q[0]+' '+eur(q[1])).join(', '))}">${o.map(q=>`<i style="left:${x(q[1])}%" title="${esc(q[0])} ${eur(q[1])}"></i>`).join('')}<u>${eur(a)} ${esc(o[0][0])}</u><u>${eur(z)} ${esc(o[o.length-1][0])}</u></span></a>`}).join('');
+box.querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>i.remove()))}).catch(()=>{const s=box&&box.closest('.s');if(s)s.remove()})})();
+/* privacy page: remove everything this site keeps in the browser */
+(()=>{const b=document.getElementById('forget');if(!b)return;b.onclick=async()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('kaapa')).forEach(k=>localStorage.removeItem(k))}catch(e){}try{for(const k of await caches.keys())if(k.startsWith('kaapa'))await caches.delete(k)}catch(e){}b.disabled=true;b.textContent='Izdzēsts';document.getElementById('fmsg').textContent='Šajā pārlūkā no kaapa.lv vairs nekas nav saglabāts.'}})();

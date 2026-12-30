@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../studio.css"><style>
+body{margin:0;width:1040px;height:1720px;overflow:hidden;position:relative;background:#fff;color:#1a1412;font:500 74px/1.36 'Inter Tight'}
+#d{position:absolute;left:84px;right:84px;top:440px}#d b{display:block;font:800 132px/1 Unbounded;letter-spacing:-.045em;margin:14px 0 44px}
+svg{position:absolute;left:84px;bottom:104px;width:872px;height:560px}
+.n{position:absolute;bottom:92px;font:500 66px/1 'Inter Tight';letter-spacing:.16em;width:380px;text-align:center}</style><div id="d">Modeļa numurs<b>48210-07</b>Rozā<br>Izmērs M</div><svg id="e" viewBox="0 0 95 27.2" preserveAspectRatio="none"></svg><div class="n" style="left:116px">048210</div><div class="n" style="left:548px">007011</div><script>window.ready=false;const q={i:'#1a1412',e:'2048210007011'},$=i=>document.getElementById(i);const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],P=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'],inv=s=>[...s].map(c=>c==='1'?'0':'1').join(''),rev=s=>[...s].reverse().join('');
+const c=q.e;let bits='101';for(let k=1;k<7;k++){const n=+c[k];bits+=P[+c[0]][k-1]==='L'?L[n]:rev(inv(L[n]))}bits+='01010';for(let k=7;k<13;k++)bits+=inv(L[+c[k]]);bits+='101';
+$('e').innerHTML=[...bits].map((v,i)=>v==='1'?`<rect x="${i}" y="0" width="1.02" height="${i<3||i>91||(i>44&&i<50)?25.6:22.6}" fill="${q.i}"/>`:'').join('');
+(async()=>{await document.fonts.load('700 104px "Inter Tight"','āžļ a');await document.fonts.load('800 262px Unbounded','0123456789,€');await document.fonts.ready;window.ready=true})()</script>

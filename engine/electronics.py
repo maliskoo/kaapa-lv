@@ -13,6 +13,7 @@ the same part number or the same barcode (EAN), never by name, so every comparis
 """
 import argparse
 import glob
+import html
 import json
 import os
 import re
@@ -830,6 +831,55 @@ def shown_offers(offers):
         live = [o for o in live if o["shop"] != bad]
 
 
+_KEEP = set("USB SSD HDD RAM LED LCD OLED QLED IPS HDMI NVME SATA RGB ATX ITX DDR DDR3 DDR4 DDR5 DDR3L SODIMM DIMM UHS SDHC SDXC WIFI LAN PCIE GAN PSU CPU GPU TWS ANC NFC HDR UHD QHD FHD VGA DVI RJ45 UTP FTP STP CAT5E CAT6 CAT6A AIO ARGB OEM BOX TB GB MB KVM NAS UPS POE PC TV XL XXL TKL EU UK US EN DE RU LV LT EE AC DC MM CM".split())
+
+
+def tidy(name, brand="", mpn=""):
+    """A shop's title without the leftovers of its warehouse system: "_123456 ", &amp;quot;, a comma at the end, the brand twice, capitals only."""
+    n = html.unescape(html.unescape(name or "")).replace("\u00a0", " ").strip()
+    n = re.sub(r"^_\d+\s+|^\d{5,}\s+(?=[A-Za-z])", "", n)
+    if n.count("|") > 1 and " | " not in n:
+        q = [x.strip() for x in n.split("|")]
+        n = " ".join(dict.fromkeys(x for x in q[:4] if x))
+    n = n.split(" | ")[0]
+    n = re.sub(r"(\d)\s*''", r'\1"', n)
+    if brand:
+        b = re.escape(brand)
+        n = re.sub(rf"^({b})\s+[-–]\s+", r"\1 ", n, flags=re.I)
+        n = re.sub(rf"^({b})\s+{b}\b", r"\1", n, flags=re.I)
+        if len(re.findall(rf"\b{b}\b", n, re.I)) > 1 and re.search(rf"[\s,]+{b}$", n, re.I):
+            n = re.sub(rf"[\s,]+{b}$", "", n, flags=re.I)
+    if mpn and len(mpn) > 5:
+        t = re.sub(rf"\s*/\s*{re.escape(mpn)}(?=\s|$)|[\s,]+[(\[]?{re.escape(mpn)}[)\]]?$", "", n, flags=re.I).strip()
+        if len(t) > 20 and re.search(r"\d", t):         # the code has its own line on the page
+            n = t
+    m = re.match(r"^(.{14,}?)\s+-\s+([A-ZĀČĒĢĪĶĻŅŠŪŽ][^\d,|]{3,44})$", n)
+    if m and len(m[2].split()) <= 5:                       # "... - Portatīvais dators": the page's category says it already
+        n = m[1]
+    L = [c for c in n if c.isalpha()]
+    if len(L) > 12 and sum(c.isupper() for c in L) > .8 * len(L):
+        n = re.sub(r"[A-ZĀČĒĢĪĶĻŅŠŪŽ]{4,}(?![\w-]*\d)", lambda k: k[0] if k[0] in _KEEP or re.search(r"[\d-]$", n[:k.start()]) else k[0].capitalize(), n)
+        if brand:
+            n = re.sub(rf"\b{re.escape(brand)}\b", brand, n, flags=re.I)
+    return re.sub(r"\s{2,}", " ", n).strip(" ,|;/-–")
+
+
+def best_name(p):
+    """The clearest of the names the shops give one part. The one we have stays unless another is plainly better."""
+    b, best = p["brand"], None
+    seen = [(p["name"], 1.5)] + [(o.get("title") or "", .6 if o["shop"] in ("euronics", "dateks") else 0) for o in p["offers"]]
+    for raw, bonus in seen:
+        n = tidy(raw, b, p.get("mpn", ""))
+        if len(n) < 6:
+            continue
+        L = [c for c in raw if c.isalpha()] or ["x"]
+        sc = bonus - 5 * (len(L) > 12 and sum(c.isupper() for c in L) > .8 * len(L)) - 4 * (raw.count("|") > 1) - 2 * raw.startswith("_")
+        sc += 1.5 * (b.lower() in n.lower()) - max(0, len(n) - 72) / 14 - max(0, 24 - len(n)) / 7
+        if best is None or sc > best[0]:
+            best = (sc, n)
+    return best[1] if best else p["name"]
+
+
 def build(pj=None):
     """data/elektronika/list.json: what the page shows (one row per part, cheapest first within it)."""
     pj = pj or load()
@@ -844,7 +894,7 @@ def build(pj=None):
                 continue
         if p["sub"] == "televizori" and re.search(r"soundbar|ska[nņ]as josla|ska[lļ]ru", p["name"], re.I):
             p["sub"] = "skalruni"
-        rows.append(dict(id=p["id"], brand=p["brand"], name=p["name"], sub=p["sub"], mpn=p["mpn"], image=p.get("image", ""),
+        rows.append(dict(id=p["id"], brand=p["brand"], name=best_name(p), sub=p["sub"], mpn=p["mpn"], image=p.get("image", ""),
                          **({"ean": p["eans"][0]} if p.get("eans") else {}),
                          offers=[dict(shop=o["shop"], price=o["price"], url=o["url"], stock=o.get("stock"), m=o.get("match", "B")) for o in offers]))
     owners = lambda r: len({Q.owner(o["shop"]) for o in r["offers"]})

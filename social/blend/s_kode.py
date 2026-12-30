@@ -1,0 +1,16 @@
+"""Still for the website: one shop tag with a barcode and the maker's number. Tag picture: posts/tag-site.html. Unit: centimetres."""
+from kit import *
+import s_tags as T
+DUR = 1; SPP = 110; SIZE = (1080, 1350); S = {}; W, H = T.W, T.H
+def scene():
+    world("studio", .62, rot=1.6, tint=(1., .98, .97)); sc = bpy.context.scene; sc.render.film_transparent = True; vs = sc.view_settings; vs.view_transform = "Khronos PBR Neutral"; vs.look = "None"
+    brass = mat("brass", (.92, .70, .38), .22, 1.); st = mat("string", "#efe6d6", .9, 0, Sheen_Weight=.5); m = mat("paper", (1, 1, 1), .72, 0, Specular_IOR_Level=.3); n, l, b = nodes(m); uv = N(n, "UVMap"); uv.uv_map = "UVMap"; t = N(n, "TexImage"); t.image = image(os.path.join(OUT, "tag-site.png"), False); t.extension = "EXTEND"; l.new(uv.outputs[0], t.inputs[0]); l.new(t.outputs[0], b.inputs["Base Color"])
+    c = N(n, "TexCoord"); q = N(n, "TexNoise"); q.inputs["Scale"].default_value = 34; q.inputs["Detail"].default_value = 5; l.new(c.outputs["Object"], q.inputs["Vector"]); B = N(n, "Bump"); B.inputs["Strength"].default_value = .16; B.inputs["Distance"].default_value = .02; l.new(q.outputs[0], B.inputs["Height"]); l.new(B.outputs[0], b.inputs["Normal"])
+    x, y, z, ry, rz = 0, -.6, 1.2, -.24, -.10
+    o = obj("tag", T.card(), m, 30); hole = obj("x", lathe([(0, -1), (.27, -1), (.27, 1), (0, 1)], 48)); hole.location = (0, H / 2 - .95, 0); bpy.context.view_layer.update(); mods(o, ("BOOLEAN", {"object": hole, "operation": "DIFFERENCE", "solver": "EXACT"})); D.objects.remove(hole); planar_uv(o, lambda c_: (c_.x / W + .5, c_.y / H + .5))
+    ey = obj("eye", lathe([(.24, -.07), (.25, .05), (.30, .085), (.42, .08), (.47, .045), (.47, .0), (.27, -.07)], 64), brass, 50); M = Matrix.Translation((x, y, z)) @ Euler((0, ry, rz)).to_matrix().to_4x4(); o.matrix_world = M; ey.matrix_world = M @ Matrix.Translation((0, H / 2 - .95, 0))
+    h = M @ Vector((0, H / 2 - .95, 0)); f = M.to_3x3() @ Vector((0, 0, 1)); k = h + Vector((.22, 2.1, 0)); T.cord([h - f * .10 + Vector((0, .02, 0)), h - f * .16 + Vector((-.12, .55, 0)), k + Vector((-.05, -.4, -.05)), k], .075, st); T.cord([h - f * .10, h + f * .10 + Vector((0, .1, 0)), h + f * .20 + Vector((.13, .6, 0)), k + Vector((.05, -.4, .05)), k], .075, st)
+    kn = obj("knot", lathe([(0, -.24), (.12, -.20), (.17, -.08), (.15, .06), (.17, .12), (.10, .22), (0, .24)], 24), st, 60); kn.rotation_euler = (-math.pi / 2, 0, 0); kn.location = k; T.cord([k, k + Vector((.1, 3, -.1)), k + Vector((.5, 8, -.25)), k + Vector((1.4, 20, -.6))], .085, st)
+    f = obj("wall", box(200, 200, .1), mat("wall", (.8, .8, .8), .9)); f.location.z = -1.4; f.is_shadow_catcher = True
+    area((-13, 12, 15), (0, 0, 0), 5, 3700, (1, .97, .93)); L = area((12, 2, 13), (0, 0, 0), 10, 900, (.93, .96, 1)); L.data.use_shadow = False; S["cam"] = Cam(20)
+def frame(t): S["cam"].at((1.6, -3.4, 34), (.25, .25, 0), 22.5, focus=(0, -1, 1.2), fstop=1.6)

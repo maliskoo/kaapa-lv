@@ -3,7 +3,21 @@ from kit import *
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 DUR = 1; SPP = 96; SIZE = (1080, 1350); S = {}; FT = os.path.join(HERE, "..", "fonts"); LW, LH = 8.0, 9.6; PX = 300
+def art_site():
+    """website version: maker's code and barcode are what matters, volts stay small"""
+    W, H = int(LW * PX), int(LH * PX); im = Image.new("L", (W, H), 0); d = ImageDraw.Draw(im); F = lambda n, s: ImageFont.truetype(f"{FT}/{n}.ttf", s); nb, nr, sb, dp = "LiberationSansNarrow-Bold", "LiberationSansNarrow-Regular", "LiberationSans-Bold", "kaapa-pdf-display"; x, X = 110, W - 110
+    d.text((X, 96), "AC ADAPTER", font=F(nb, 112), fill=255, anchor="ra"); d.text((X, 220), "65 W", font=F(nr, 92), fill=215, anchor="ra"); d.text((x, 96), "INPUT 100-240 V~  1.6 A", font=F(nr, 92), fill=225); d.text((x, 220), "OUTPUT 20 V  3.25 A", font=F(nr, 92), fill=225); d.line([(x, 390), (X, 390)], fill=235, width=7)
+    d.text((x, 480), "MODEL NO.", font=F(nb, 104), fill=235); f = F(sb, 300); d.text((x - 8, 610), "KP65-20325", font=f, fill=255); S["art"] = [(x, 900), (X, 900)]
+    d.line([(x, 1080), (X, 1080)], fill=235, width=7); bits = ean("2065032500179"); bw = (X - x) // 95; bx = x
+    for i, v in enumerate(bits):
+        if v == "1": d.rectangle([bx + i * bw, 1180, bx + (i + 1) * bw - 1, 1790 if i < 3 or i > 91 or 44 < i < 50 else 1690], fill=245)
+    f = F(nr, 128); d.text((bx + 24 * bw, 1712), "065032", font=f, fill=245, anchor="ma"); d.text((bx + 71 * bw, 1712), "500179", font=f, fill=245, anchor="ma"); im.filter(ImageFilter.GaussianBlur(1.6)).save("/tmp/adapter.png")
+def ean(c):
+    L = "0001101 0011001 0010011 0111101 0100011 0110001 0101111 0111011 0110111 0001011".split(); P = "LLLLLL LLGLGG LLGGLG LLGGGL LGLLGG LGGLLG LGGGLL LGLGLG LGLGGL LGGLGL".split(); inv = lambda s: "".join("10"[int(q)] for q in s)
+    return "101" + "".join(L[int(c[k])] if P[int(c[0])][k - 1] == "L" else inv(L[int(c[k])])[::-1] for k in range(1, 7)) + "01010" + "".join(inv(L[int(c[k])]) for k in range(7, 13)) + "101"
+SITE = os.environ.get("SITE")
 def art():
+    if SITE: return art_site()
     W, H = int(LW * PX), int(LH * PX); im = Image.new("L", (W, H), 0); d = ImageDraw.Draw(im); F = lambda n, s: ImageFont.truetype(f"{FT}/{n}.ttf", s); nb, nr, sb, dp = "LiberationSansNarrow-Bold", "LiberationSansNarrow-Regular", "LiberationSans-Bold", "kaapa-pdf-display"; x, X = 110, W - 110
     d.text((x, 60), "kaapa", font=F(dp, 210), fill=255); d.text((X, 118), "AC ADAPTER", font=F(nb, 112), fill=255, anchor="ra"); d.text((X, 242), "MODEL KP-65", font=F(nr, 92), fill=215, anchor="ra"); d.line([(x, 420), (X, 420)], fill=235, width=7)
     d.text((x, 470), "INPUT  100-240 V~  1.6 A  50/60 Hz", font=F(nr, 122), fill=225); d.line([(x, 660), (X, 660)], fill=235, width=5); 
