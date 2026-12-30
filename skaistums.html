@@ -281,4 +281,4 @@ addEventListener("hashchange",()=>{if(M&&!$("#dlg").open)fromHash()});
  $("#shops").innerHTML=M.shops.filter(s=>s.n).map(s=>`<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank">${esc(s.name)}</a><span>${nf(s.n)} ${pl(s.n,"prece","preces")}, nolasīts ${day(s.day)}</span></li>`).join("");
  get("toni.json").then(t=>{T=t;palette();openCase();let c=getComputedStyle($("#tray")).getPropertyValue("--c");addEventListener("resize",()=>{const n=getComputedStyle($("#tray")).getPropertyValue("--c");if(n!==c){c=n;palette()}})}).catch(()=>{});
  const last=store("kaapa-beauty"),has=k=>M.kinds.some(a=>a[0]===k&&a[3]);if(!await fromHash())open(has(last)?last:(M.kinds.slice().sort((a,b)=>(b[1]==="grims"&&b[3]>5)-(a[1]==="grims"&&a[3]>5)||b[3]-a[3]||b[4]-a[4])[0])[0])})();
-</script><script src="pages.js?v=10" defer></script><script src="smear.js?v=1" defer></script></body></html>
+</script><script src="pages.js?v=10" defer></script><script src="smear.js?v=2" defer></script></body></html>
