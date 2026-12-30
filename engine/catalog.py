@@ -179,15 +179,18 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", N.norm_text(s)).strip("-")
 
 
+OWN_NUMBERS = re.compile(r"//(?:www\.)?(?:aboutyou|zalando)[a-z-]*\.")   # these shops print their own number, not the maker's
+
+
 def article_code(brand: str, *texts: str) -> str:
     # a shop's own product id at the end of an address ("...-31976076", "-1115299.html") is not the maker's number
     texts = [re.sub(r"[-/]\d{6,}(?:\.html)?/?(?:[?#].*)?$", " ", t or "") for t in texts]
     a, b = N.parse_style_code(brand, *[re.sub(r"[_/.]", " ", t or "") for t in texts])
     if not a:
         return ""
-    if brand in ("nike", "levis", "jordan", "puma", "under armour") and b:
+    if brand in ("nike", "levis", "jordan", "puma") and b:
         return f"{a}-{b}"
-    if brand in ("new balance", "vans", "geox", "ecco", "didriksons", "lenne") and b:
+    if brand in ("new balance", "vans", "geox", "ecco", "didriksons", "lenne", "rieker", "remonte", "skechers", "champion", "icepeak", "luhta", "rukka") and b:
         return a + b
     return a
 
@@ -263,6 +266,6 @@ def make_product(r: dict, url: str, existing_ids: set, allow_unlisted: bool = Fa
         pid, i = f"{base}-{i}", i + 1
     p = dict(id=pid, fam=fam, brand=display or BRANDS.get(brand, brand), name=name, cat=cat,
              color=f"{color}/{color2}" if color2 else color, hex=HEX.get(color, ["#9a9a9a", "#7d7d82", "#e9e6df"]),
-             code=article_code(brand, r.get("mpn", ""), r.get("name", ""), url), eans=list(r.get("gtins") or ([r["gtin"]] if r.get("gtin") else [])),
+             code=article_code(brand, "" if OWN_NUMBERS.search(url or "") else r.get("mpn", ""), r.get("name", ""), url), eans=list(r.get("gtins") or ([r["gtin"]] if r.get("gtin") else [])),
              image=r["image"], auto=True, offers=[])
     return p, ""
