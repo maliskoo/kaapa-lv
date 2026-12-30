@@ -5,14 +5,14 @@ from s_velcro import tubes
 DUR = 1; SPP = 72; SIZE = (1080, 1350); S = {}; PT = 5.6; CUT = 3.2; rng = np.random.default_rng(8)
 def field(seed, fx, fy, k=5):
     r = np.random.default_rng(seed); W = [(fx * 1.9 ** (i / 2) * r.uniform(.7, 1.3), fy * 1.9 ** (i / 2) * r.uniform(-1.2, 1.2), r.uniform(0, 6.28), 1 / (1 + i * .45)) for i in range(k * 2)]; n = math.sqrt(sum(w[3] ** 2 for w in W) / 2); return lambda x, y: sum(a * np.sin(p * x + q * y + c) for p, q, c, a in W) / n
-big, cr1, cr2, sm, cr3 = field(1, .35, .30), field(2, .95, .015, 3), field(3, 2.8, .05, 3), field(4, 5.5, 1.6), field(6, .55, .12, 3)
+big, cr1, cr2, sm, cr3 = field(1, .35, .30), field(2, 1.25, .012, 4), field(3, 2.8, .05, 3), field(4, 5.5, 1.6), field(6, .55, .12, 3)
 def prof(y, front):
     s = np.abs(np.sin(np.pi * y / PT)); return .07 + 2.55 * s ** .60 if front else -.07 - 1.25 * s ** .66
 def surf(x, y, front):
-    s = np.abs(np.sin(np.pi * y / PT)); row = np.floor(y / PT) * 2 + (np.sin(2 * np.pi * y / PT) > 0); z = prof(y, front); e = np.exp(-s * 2.9) * np.minimum(1, s * 6) * np.clip((1.02 - s) * 3.2, 0, 1); c = cr1(x + row * 7.3, y * .3) ; k = .55 - np.sqrt(c * c + .05) * .62 + .07 * cr2(x + row * 3.1, y * .4)
-    return z + (1 if front else -.6) * (e * k * .85 + (.15 * big(x, y) - .07 * np.sqrt(cr3(x + np.floor(y / PT) * 5, y) ** 2 + .04) + .004 * sm(x, y)) * np.minimum(1, s * 1.6))
+    s = np.abs(np.sin(np.pi * y / PT)); row = np.floor(y / PT) * 2 + (np.sin(2 * np.pi * y / PT) > 0); z = prof(y, front); e = np.exp(-(s * 2.0) ** 1.6) * np.minimum(1, s * 7) * np.clip((1 - s) * 3.5, 0, 1); c = cr1(x + row * 7.3, y * .3) ; k = .50 - np.sqrt(c * c + .012) * .66 + .10 * cr2(x + row * 3.1, y * .4)
+    d = 1 if front else -.6; q = z + (1 if front else -.6) * (e * k * 1.05 + (.24 * big(x + np.floor(y / PT) * 3, y) + .05 * cr3(x + np.floor(y / PT) * 5, y)) * np.minimum(1, s * 1.5)); return np.maximum(q, .06) if front else np.minimum(q, -.06)
 def shell(front, m, x1, wob=.0):
-    nx, ny = 640, 800; x = np.linspace(-17, x1, nx); y = np.linspace(-PT, 16.7, ny); X, Y = np.meshgrid(x, y); Z = surf(X, Y, front); X = X + wob * np.clip((X - x1 + 1.5) / 1.5, 0, 1) * (.05 * np.sin(Y * 2.1) + .025 * np.sin(Y * 5.7 + 1)); o = fast(np.stack([X, Y, Z], -1).reshape(-1, 3), lattice(ny, nx, False), "shell", m); md = o.modifiers.new("s", "SOLIDIFY"); md.thickness = .045; md.offset = 1 if front else -1; return o
+    nx, ny = 900, 900; x = np.linspace(-17, x1, nx); y = np.linspace(-PT, 16.7, ny); X, Y = np.meshgrid(x, y); Z = surf(X, Y, front); X = X + wob * np.clip((X - x1 + 1.5) / 1.5, 0, 1) * (.05 * np.sin(Y * 2.1) + .025 * np.sin(Y * 5.7 + 1)); o = fast(np.stack([X, Y, Z], -1).reshape(-1, 3), lattice(ny, nx, False), "shell", m); md = o.modifiers.new("s", "SOLIDIFY"); md.thickness = .045; md.offset = 1 if front else -1; return o
 def tuft(c, n, L, curl=.42, k=10):
     """soft threads that wander outwards from a point"""
     d = rng.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True); st = (L * rng.uniform(.5, 1.05, n) / (k - 1))[:, None]; P = np.zeros((n, k, 3)); P[:, 0] = c; b = rng.normal(size=(n, 3)) * .28
@@ -20,9 +20,9 @@ def tuft(c, n, L, curl=.42, k=10):
     return P
 def scene():
     world("studio", .60, rot=2.0, tint=(1., .99, .98)); sc = bpy.context.scene; sc.render.film_transparent = True; vs = sc.view_settings; vs.view_transform = "Khronos PBR Neutral"; vs.look = "None"
-    ny = mat("nylon", "#e8361f", .40, 0, Coat_Weight=.12, Coat_Roughness=.25, Sheen_Weight=.25); n, l, b = nodes(ny); c = N(n, "TexCoord"); sp = N(n, "SeparateXYZ"); l.new(c.outputs["Object"], sp.inputs[0]); a_ = None      # fine ripstop squares pressed into the cloth
-    def line(i): q = N(n, "Math"); q.operation = "PINGPONG"; q.inputs[1].default_value = .14; l.new(sp.outputs[i], q.inputs[0]); r_ = N(n, "MapRange"); r_.inputs[1].default_value = 0; r_.inputs[2].default_value = .022; r_.inputs[3].default_value = 1; r_.inputs[4].default_value = 0; l.new(q.outputs[0], r_.inputs[0]); return r_.outputs[0]
-    mx = N(n, "Math"); mx.operation = "MAXIMUM"; l.new(line(0), mx.inputs[0]); l.new(line(1), mx.inputs[1]); B = N(n, "Bump"); B.inputs["Strength"].default_value = .22; B.inputs["Distance"].default_value = .02; l.new(mx.outputs[0], B.inputs["Height"]); l.new(B.outputs[0], b.inputs["Normal"])
+    ny = mat("nylon", "#e8361f", .50, 0, Coat_Weight=0., Sheen_Weight=.35, Sheen_Roughness=.4, Specular_IOR_Level=.42); n, l, b = nodes(ny); c = N(n, "TexCoord"); sp = N(n, "SeparateXYZ"); l.new(c.outputs["Object"], sp.inputs[0]); a_ = None      # fine ripstop squares pressed into the cloth
+    def line(i): q = N(n, "Math"); q.operation = "PINGPONG"; q.inputs[1].default_value = .085; l.new(sp.outputs[i], q.inputs[0]); r_ = N(n, "MapRange"); r_.inputs[1].default_value = 0; r_.inputs[2].default_value = .014; r_.inputs[3].default_value = 1; r_.inputs[4].default_value = 0; l.new(q.outputs[0], r_.inputs[0]); return r_.outputs[0]
+    mx = N(n, "Math"); mx.operation = "MAXIMUM"; l.new(line(0), mx.inputs[0]); l.new(line(1), mx.inputs[1]); B = N(n, "Bump"); B.inputs["Strength"].default_value = .12; B.inputs["Distance"].default_value = .02; l.new(mx.outputs[0], B.inputs["Height"]); l.new(B.outputs[0], b.inputs["Normal"])
     lin = mat("lining", "#23304f", .42, 0, Sheen_Weight=.4); dn = mat("down", (.93, .92, .90), .8, 0, Sheen_Weight=.6, Subsurface_Weight=.0); core = mat("core", (.86, .85, .83), .95, 0, Sheen_Weight=.8); th = mat("thread", "#b3200f", .6); quill = mat("quill", (.86, .80, .70), .4); barb = mat("barb", (.90, .88, .84), .7, 0, Sheen_Weight=.5)
     shell(True, ny, CUT, 1.); shell(False, lin, CUT + .35, 1.)
     # stitches along the lines where both cloths meet

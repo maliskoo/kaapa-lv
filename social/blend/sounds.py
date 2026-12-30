@@ -15,20 +15,17 @@ def cross(f, a, b, step=.5):
         if math.floor(w / step) != math.floor(v / step): r.append((round(t + dt, 4), abs(w - v) / dt))
         v = w; t += dt
     return r
+Q = "sfx/real/"                       # recordings of the real thing (LICENSE.txt); levels are written out, nothing is turned up afterwards
+def ride(f, a, b, src, r, **k):
+    """a recording that follows the speed of a movement f(t)"""
+    n = 28; h = (b - a) / n; v = [abs(f(a + h * (i + .5)) - f(a + h * (i - .5))) / h for i in range(n + 1)]; m = max(v) or 1; return ["grain", a, b, Q + src + ".ogg", {"r": r, "v": [[i / n, round(min(1, (x / m) ** .7), 3)] for i, x in enumerate(v)], "in": .03, "out": .05, **k}]
+def hit(t, name, g, **k): return ["file", round(t, 3), Q + name + ".ogg" if "/" not in name else name + ".ogg", {"g": g, **k}]
 def zipper():
-    T = []
-    def run(f, a, b, g, cut=0., s=1.):
-        ev = cross(f, a, b)
-        for t, v in ev:
-            if t < cut: continue
-            T.append(["tooth", t, {"g": round(g * min(1.15, .7 + v / 22) * R.uniform(.75, 1.1), 3), "s": s * R.uniform(.96, 1.04), "pan": round(R.uniform(-.18, .18), 2), "room": .1}])
-        m = max(v for _, v in ev); n = 24; T.append(["rub", a, b, {"g": g * .085, "lo": 420, "hi": 3000, "v": [[i / n, max(0., min(1, abs(f(a + (b - a) * (i + .5) / n + .01) - f(a + (b - a) * (i + .5) / n - .01)) / .02 / m))] for i in range(n + 1)], "in": .02, "out": .05}])
-    run(lambda t: keys(t, (-.3, -17.), (2.8, 8.)), .0, 2.8, .42)
-    T += [["ring", 2.97, {"g": .12, "f": 1900}], ["rub", 2.95, 3.4, {"g": .035, "lo": 1800, "hi": 6000}], ["room", 0, 15., {"g": .02, "in": .3, "out": .4}]]
-    run(lambda t: keys(t - 2.8, (0, 8.), (1., 8.), (3.8, 12.6)), 3.8, 6.6, .60, s=.86); run(lambda t: keys(t - 6.6, (0, 12.), (3.2, 15.2)), 6.62, 9.8, .72, s=.72)
-    run(lambda t: keys(t - 9.8, (0, 15.), (.25, 15.), (2.1, 3.)), 10.0, 11.9, .40, s=.97); run(lambda t: keys(t - 11.9, (0, -14.), (1.15, 4.)), 11.9, 13.05, .40, s=1.05)
-    T += [["ring", 13.27, {"g": .36, "f": 2500, "room": .2}], ["ring", 14.26, {"g": .13, "f": 2600, "room": .2}], ["file", .0, "sfx/cloth2.ogg", {"g": .10}], ["file", 11.88, "sfx/cloth1.ogg", {"g": .12}]]
-    return {"dur": 15., "tail": .35, "drive": 1.0, "tracks": T}
+    T = [["room", 0, 15., {"g": .010, "in": .4, "out": .5}]]
+    T.append(ride(lambda t: keys(t, (-.3, -17.), (2.8, 8.)), 0, 2.8, "zip", .040, lp=7000)); T.append(ride(lambda t: keys(t - 2.8, (0, 8.), (1., 8.), (3.8, 12.6)), 3.8, 6.6, "zip-slow", .034, rate=.86, lp=6000))
+    T.append(ride(lambda t: keys(t - 6.6, (0, 12.), (3.2, 15.2)), 6.62, 9.8, "zip-slow", .036, rate=.74, lp=5200)); T.append(ride(lambda t: keys(t - 9.8, (0, 15.), (.25, 15.), (2.1, 3.)), 10.0, 11.9, "zip", .032, lp=7000)); T.append(ride(lambda t: keys(t - 11.9, (0, -14.), (1.15, 4.)), 11.9, 13.05, "zip", .042, lp=7500))
+    T += [hit(2.95, "sfx/metalClick", .035, lp=5000), hit(13.25, "sfx/metalClick", .06, lp=6000), hit(0, "sfx/cloth2", .05, lp=4000), hit(11.88, "sfx/cloth1", .06, lp=4000)]
+    return {"dur": 15., "tail": .25, "drive": 1., "abs": True, "gain": 2.2, "tracks": T}
 def key():
     T = [["room", 0, 14.4, {"g": .02, "in": .3, "out": .4}]]; d = [1, 3, 2, 4, 6]; u = [1, 2, 3, 1, 2]
     def hit(t, i, down, hold, up, g=.6, pan=0.):
@@ -58,65 +55,38 @@ def knit():
     T.append(["file", 4.3, "sfx/real/jacket.ogg", {"g": 1, "r": .024, "from": 2.6, "hp": 260, "lp": 3600, "len": 8.2, "in": 1.2, "out": 1.0}]); soft(12.25, 13.0, .022, 3600)
     return {"dur": 14.6, "tail": .2, "drive": 1., "abs": True, "tracks": T}
 def valve():
-    T = [["room", 0, 14.4, {"g": .02, "in": .3, "out": .4}]]
-    for a, b in ((.35, 1.75), (12.7, 13.8)):                       # plastic cap on a brass thread
-        T.append(["rub", a, b, {"g": .13, "lo": 900, "hi": 5200, "v": [[0, 0], [.3, 1], [.7, 1], [1, 0]]}]); T += [["tick", round(t, 3), {"g": .06 * R.uniform(.7, 1.2), "lp": 4500}] for t, _ in cross(lambda t: keys(t, (a, 0.), (b, 5.2)), a, b, .5)]
-    T += [["snap", 1.78, {"g": .20, "f": 700}], ["rub", 2.76, 3.7, {"g": .035, "lo": 500, "hi": 2600}], ["rub", 6.0, 6.7, {"g": .10, "lo": 250, "hi": 1500, "v": [[0, 0], [.6, 1], [1, .2]]}], ["thock", 6.70, {"g": .42, "f": 230}], ["ring", 6.72, {"g": .10, "f": 1700}]]
-    T += [["hiss", 6.62, 9.72, {"g": .34, "v": [[0, 0], [.03, 1.], [.08, .78], [1, .72]], "in": .01, "out": .02}], ["hiss", 9.70, 10.32, {"g": .30, "v": [[0, .72], [.60, .8], [.80, 1.5], [1, 0]], "in": .01, "out": .02}], ["tick", 10.31, {"g": .42}], ["ring", 10.32, {"g": .10, "f": 3100}], ["snap", 10.44, {"g": .22, "f": 420}]]
-    T += [["rub", 11.72, 12.5, {"g": .03, "lo": 500, "hi": 2600}], ["thock", 12.74, {"g": .16, "f": 420}], ["thock", 13.80, {"g": .26, "f": 330}]]
-    return {"dur": 14.4, "tail": .3, "drive": 1., "tracks": T}
+    T = [["room", 0, 14.4, {"g": .010, "in": .4, "out": .5}]]
+    for a, b in ((.35, 1.75), (12.7, 13.8)): T.append(["grain", a, b, Q + "cloth-slide.ogg", {"r": .020, "hp": 500, "lp": 4200, "v": [[0, 0], [.15, 1], [.32, .15], [.48, 1], [.64, .15], [.8, 1], [1, 0]]}])       # three twists of the cap
+    T += [hit(1.76, "sfx/click_003", .05, lp=4000), hit(6.0, "sfx/handleSmallLeather", .07, lp=3500), hit(6.68, "sfx/metalLatch", .10, lp=4500)]
+    T += [["grain", 6.66, 9.74, Q + "air.ogg", {"r": .040, "hp": 300, "lp": 6500, "in": .03, "out": .06, "size": .16, "v": [[0, .3], [.04, 1], [.3, .8], [1, .7]]}], ["grain", 9.70, 10.34, Q + "air.ogg", {"r": .034, "hp": 500, "lp": 7500, "in": .02, "out": .05, "v": [[0, .8], [.6, 1], [.85, .6], [1, 0]]}], hit(10.31, "sfx/metalClick", .07, lp=6000), hit(10.45, "sfx/handleSmallLeather", .05, lp=3500), hit(13.80, "sfx/click_003", .05, lp=3500)]
+    return {"dur": 14.4, "tail": .25, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
 def velcro():
-    T = [["room", 0, 13.6, {"g": .02, "in": .3, "out": .4}], ["file", .1, "sfx/cloth1.ogg", {"g": .08}]]
-    T += [["rip", 1.2, 2.75, {"g": .16, "rate": 160, "v": [[0, 0], [.55, .4], [.85, 1], [1, 0]]}], ["thud", 2.45, {"g": .14, "lp": 500}], ["rub", 3.0, 5.4, {"g": .012, "lo": 600, "hi": 2600}]]
-    T += [["rip", 6.75, 11.05, {"g": .62, "rate": 430, "v": [[0, 0], [.08, .5], [.2, 1], [.5, .85], [.8, 1.05], [.96, .9], [1, 0]], "in": .01, "out": .03}], ["file", 11.0, "sfx/cloth2.ogg", {"g": .14}]]
-    return {"dur": 13.6, "tail": .3, "drive": 1., "tracks": T}
+    T = [["room", 0, 13.6, {"g": .010, "in": .4, "out": .5}], hit(.1, "sfx/cloth1", .05, lp=4000), ["grain", 1.2, 2.75, Q + "velcro-soft.ogg", {"r": .016, "lp": 3600, "rate": .8, "v": [[0, 0], [.55, .5], [.85, 1], [1, 0]]}], hit(2.4, "sfx/cloth4", .07, lp=2500)]
+    T += [["grain", 6.75, 11.05, Q + "velcro-long.ogg", {"r": .050, "hp": 120, "lp": 6500, "rate": .86, "size": .12, "in": .05, "out": .06, "v": [[0, .05], [.08, .5], [.2, .95], [.5, .85], [.8, 1.], [.96, .8], [1, 0]]}], hit(11.0, "sfx/cloth2", .07, lp=4000)]
+    return {"dur": 13.6, "tail": .25, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
 def usbc():
-    T = [["room", 0, 15.2, {"g": .02, "in": .3, "out": .4}], ["file", .05, "sfx/cloth1.ogg", {"g": .05}]]
-    def into(a, b, g=1., many=0): 
-        m = a + (b - a) * .46; T.append(["rub", round(m, 3), b, {"g": .085 * g, "lo": 1400, "hi": 7000, "v": [[0, .2], [.7, 1], [1, .4]]}]); T.extend([["snap", b - .012, {"g": .40 * g, "f": 780}], ["tick", b - .004, {"g": .40 * g}], ["thock", b, {"g": .34 * g, "f": 240}], ["ring", b + .003, {"g": .07 * g, "f": 3300}]])
-        for k in range(many): T.append(["tick", round(a + (b - a) * (.60 + .12 * k / many), 3), {"g": .10 * R.uniform(.7, 1.2), "lp": 6500, "pan": round(-.2 + .4 * k / many, 2)}])
-    def outof(a, b, g=1.): T.extend([["tick", a + .10, {"g": .26 * g}], ["snap", a + .11, {"g": .20 * g, "f": 620}], ["rub", a + .1, a + (b - a) * .62, {"g": .07 * g, "lo": 1400, "hi": 7000, "v": [[0, 1], [1, .1]]}]])
-    into(.45, 1.0); T.append(["buzz", 1.12, 1.36, {"g": .19}]); outof(2.15, 2.55); T.append(["rub", 2.5, 3.1, {"g": .018, "lo": 500, "hi": 2600}]); into(3.05, 3.55); T.append(["buzz", 3.66, 3.90, {"g": .19}])
-    T.append(["rub", 5.95, 6.95, {"g": .02, "lo": 500, "hi": 2600, "v": [[0, 0], [.5, 1], [1, 0]]}]); into(7.75, 8.75, 1.1, 12); outof(9.75, 10.35, 1.05); T.append(["rub", 10.3, 11.0, {"g": .02, "lo": 500, "hi": 2600}]); into(10.95, 11.75, 1.1, 12)
-    T += [["hum", 8.82, 9.76, {"g": .035, "in": .08, "out": .06}], ["hum", 11.82, 12.9, {"g": .035, "in": .08, "out": .06}]]; outof(14.35, 14.8)
-    return {"dur": 15.2, "tail": .3, "drive": 1., "tracks": T}
+    T = [["room", 0, 15.2, {"g": .010, "in": .4, "out": .5}]]
+    def into(a, b, g=.15): m = a + (b - a) * .46; T.append(["grain", round(m, 3), b, Q + "cloth-slide.ogg", {"r": .012, "hp": 900, "lp": 7000, "in": .04, "out": .03}]); T.append(hit(b - .10, "usb-in", g))
+    def outof(a, b, g=.10): T.append(hit(a + .04, "usb-in", g, rate=1.18, lp=6000)); T.append(["grain", a + .12, a + (b - a) * .62, Q + "cloth-slide.ogg", {"r": .010, "hp": 900, "lp": 7000}])
+    into(.45, 1.0); T.append(["buzz", 1.12, 1.36, {"g": .040}]); outof(2.15, 2.55); into(3.05, 3.55); T.append(["buzz", 3.66, 3.90, {"g": .040}]); into(7.75, 8.75, .16); outof(9.75, 10.35); into(10.95, 11.75, .16); outof(14.35, 14.8)
+    for a, b in ((2.5, 3.1), (5.95, 6.95), (10.3, 11.0)): T.append(["grain", a, b, Q + "cloth-slide.ogg", {"r": .007, "hp": 300, "lp": 2600, "v": [[0, 0], [.5, 1], [1, 0]]}])
+    return {"dur": 15.2, "tail": .22, "drive": 1., "abs": True, "gain": 2.0, "tracks": T}
 def stitch():
-    D = 14.8; SP = [(0, 4.6), (1.7, 4.6), (2.75, .13), (9.6, .13), (11.2, .9), (12.9, 4.6), (14.8, 4.6)]; ts = [i * .001 for i in range(int(D * 1000) + 1)]; v = [keys(t, *SP) for t in ts]; n = [0.]      # the same speed curve as s_stitch.py
-    for a, b in zip(v, v[1:]): n.append(n[-1] + (a + b) / 2 * .001)
-    off = n[2750]; n = [x - off + math.ceil(off) + .17 for x in n]; T = [["room", 0, D, {"g": .02, "in": .3, "out": .4}], ["motor", 0, 3.0, {"g": .10, "v": [[i / 30, max(0, (v[min(len(v) - 1, i * 100)] - .13) / 4.5)] for i in range(31)], "in": .01, "out": .1}], ["motor", 10.2, D, {"g": .10, "v": [[i / 40, max(0, (v[min(len(v) - 1, int(10200 + i * 115))] - .13) / 4.5)] for i in range(41)], "in": .1, "out": .02}]]
-    def at(u0):
-        r = []; m = math.floor(n[0] - u0)
-        for i in range(1, len(n)):
-            k = math.floor(n[i] - u0)
-            if k != m: r.append((ts[i], v[i])); m = k
-        return r
-    for t, q in at(.56): f = min(1, q / 3); T += [["thock", round(t, 3), {"g": .30 + .16 * f, "f": 150 + 40 * f}], ["tick", round(t + .004, 3), {"g": .05 + .15 * f}]]
-    for t, q in at(.06): f = min(1, q / 3); T += [["thock", round(t, 3), {"g": .16 + .14 * f, "f": 230}], ["ring", round(t, 3), {"g": .03 + .05 * f, "f": 2600}]]
-    for t, q in at(.31):
-        if q < 1.5: T += [["pluck", round(t, 3), {"g": .42, "f": 180}], ["rub", round(t, 3), round(t + .5, 3), {"g": .10, "lo": 400, "hi": 2600}], ["thud", round(t, 3), {"g": .16, "lp": 600}]]
-        else: T.append(["pluck", round(t, 3), {"g": .16, "f": 240}])
-    for t, q in at(.02):
-        if q > 1.5: T.append(["snap", round(t, 3), {"g": .12, "f": 520}])
-    T += [["rub", 6.62, 8.45, {"g": .07, "lo": 900, "hi": 5200, "v": [[0, 0], [.1, .6], [.6, 1], [1, .3]]}], ["ring", 6.66, {"g": .16, "f": 2900}], ["snap", 8.30, {"g": .22, "f": 700}], ["rub", 8.45, 9.05, {"g": .10, "lo": 600, "hi": 4200, "v": [[0, .3], [.8, 1], [1, 0]]}], ["pluck", 9.06, {"g": .5, "f": 330}], ["rub", 9.15, 10.6, {"g": .05, "lo": 300, "hi": 1800}]]
-    return {"dur": D, "tail": .3, "drive": 1., "tracks": T}
+    # a sewing machine recorded while it stops and starts; in between only thread and cloth
+    T = [["room", 0, 14.8, {"g": .010, "in": .4, "out": .5}], ["file", 0, Q + "sew-stop.ogg", {"g": 1, "r": .050, "lp": 6500, "len": 2.85, "in": .05, "out": .5}], ["file", 10.75, Q + "sew-start.ogg", {"g": 1, "r": .050, "lp": 6500, "len": 4.05, "in": .35, "out": .3, "v": [[0, .25], [.25, .5], [.55, 1], [1, 1]]}]]
+    T += [["grain", 4.05, 5.6, Q + "cloth-slide.ogg", {"r": .020, "hp": 200, "lp": 2800, "v": [[0, 0], [.12, 1], [.4, .5], [1, .1]]}], hit(4.12, "sfx/cloth4", .07, lp=2600), ["grain", 6.62, 8.5, Q + "cloth-slide.ogg", {"r": .016, "hp": 500, "lp": 4200, "v": [[0, 0], [.2, .7], [.6, 1], [1, .2]]}], hit(6.64, "sfx/metalClick", .022, lp=4500), ["grain", 8.45, 9.1, Q + "cloth-slide.ogg", {"r": .022, "hp": 400, "lp": 3600, "v": [[0, .3], [.8, 1], [1, 0]]}], hit(9.0, "sfx/cloth3", .06, lp=3000), ["grain", 9.6, 10.8, Q + "jacket.ogg", {"r": .010, "lp": 2400}]]
+    return {"dur": 14.8, "tail": .22, "drive": 1., "abs": True, "gain": 0.75, "tracks": T}
 def lock():
-    sys.path.insert(0, HERE); import s_lock as K; D = 15.; T = [["room", 0, D, {"g": .02, "in": .3, "out": .4}]]; H = [[], [], [], [], []]; ts = [1.62 + i * .002 for i in range(int((9.3 - 1.62) / .002))]
-    for t in ts:
-        k, o, _ = K.state(t); [H[i].append(h) for i, h in enumerate(K.lift(k, o))]
-    for i in range(5):                                             # a pin drops off a tooth into the next cut
-        last = -1.
-        for j in range(2, len(ts) - 20):
-            if H[i][j] > H[i][j - 1] + 1e-5 and H[i][j + 1] <= H[i][j] + 1e-5: pk = H[i][j]
-            if H[i][j - 1] > H[i][j] + 1e-4 and H[i][j + 1] >= H[i][j] - 1e-4 and ts[j] - last > .06: last = ts[j]; T.append(["tooth", round(ts[j], 3), {"g": round(.42 * R.uniform(.75, 1.1), 3), "s": R.uniform(.62, .74), "pan": round(-.25 + .1 * i, 2), "room": .14}])
-    for a, b in ((1.5, 3.7), (5.45, 6.2), (6.9, 9.1)): T.append(["rub", a, b, {"g": .055, "lo": 1200, "hi": 6500, "v": [[0, .3], [.5, 1], [1, .2]]}])
-    T += [["ring", 1.5, {"g": .12, "f": 2700}], ["thock", 3.74, {"g": .30, "f": 300}], ["ring", 3.75, {"g": .14, "f": 2300}], ["ring", 6.88, {"g": .10, "f": 2700}], ["thock", 9.14, {"g": .34, "f": 290}], ["ring", 9.15, {"g": .15, "f": 2400}]]
-    for i in range(5): t = 4.0 + .13 + i * .26; T += [["thock", round(t, 3), {"g": .34 * (1 - .12 * abs(i - 2)), "f": 340}], ["tick", round(t, 3), {"g": .16}]]           # it will not turn
-    T += [["rub", 9.8, 11.0, {"g": .07, "lo": 700, "hi": 3800, "v": [[0, 0], [.4, 1], [1, .3]]}], ["snap", 10.0, {"g": .16, "f": 900}], ["rub", 11.68, 12.35, {"g": .07, "lo": 700, "hi": 3800}], ["thunk", 12.38, {"g": .5}], ["thock", 12.38, {"g": .5, "f": 150}], ["ring", 12.40, {"g": .16, "f": 1500}], ["file", 12.85, "sfx/creak1.ogg", {"g": .26, "len": 1.9}]]
-    return {"dur": D, "tail": .35, "drive": 1., "tracks": T}
+    # a key in a front door lock, recorded
+    T = [["room", 0, 15., {"g": .010, "in": .4, "out": .5}]]
+    for a, b, r in ((1.5, 3.75, .030), (5.40, 6.25, .024), (6.9, 9.15, .030)): T.append(["grain", a, b, Q + "key-teeth.ogg", {"r": r, "lp": 7500, "size": .14, "in": .08, "out": .06, "v": [[0, .4], [.3, .8], [.9, 1], [1, .5]]}])
+    T += [hit(1.42, "key-in", .10, lp=6500), hit(3.72, "key-turn2", .10, len=.22, lp=6000), hit(4.08, "lock-rattle", .16, lp=5000), hit(4.72, "lock-rattle", .12, rate=.94, lp=5000), hit(6.82, "key-in", .09, lp=6500), hit(9.12, "key-turn2", .11, len=.22, lp=6000), hit(9.95, "key-turn", .16, lp=6500), hit(12.28, "bolt", .24, lp=7000), hit(12.72, "sfx/doorOpen_1", .10, lp=5000)]
+    return {"dur": 15., "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def flap():
-    sys.path.insert(0, HERE); import s_flap as K; P, fl = K.plan(); T = [["room", 0, 12., {"g": .02, "in": .3, "out": .4}]]
+    # single cards flicked by hand, one for every leaf that lands
+    sys.path.insert(0, HERE); import s_flap as K; P, fl = K.plan(); T = [["room", 0, 12., {"g": .010, "in": .3, "out": .4}]]
     for (r, c), L in P.items():
-        for t, a, b in L: T.append(["flapk", round(t + fl * .92, 4), {"g": round(.085 * R.uniform(.55, 1.2), 3), "f": round(R.uniform(430, 760)), "pan": round((c - 5) * .07, 2), "room": .2}])
-    return {"dur": 12., "tail": .4, "drive": 1.3, "tracks": T}
+        for t, a, b in L: T.append(hit(t + fl * .92 - .028, f"card{R.randint(1, 7)}", round(.018 * R.uniform(.5, 1.25), 4), rate=round(R.uniform(1.0, 1.35), 2), lp=6500, pan=round((c - 5) * .07, 2), room=.18))
+    return {"dur": 12., "tail": .35, "drive": 1., "abs": True, "gain": 3.4, "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")

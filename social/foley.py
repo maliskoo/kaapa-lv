@@ -92,8 +92,14 @@ def motor(d, o):   # the small brushed motor of a sewing machine; v = speed 0..1
 def flapk(d, o):   # one plastic leaf of a split-flap board landing
     t = T(.05); f = o.get("f", 560); return norm(bp(nz(.05), 700, 5600) * np.exp(-t * 190) + .7 * np.sin(2 * np.pi * f * t) * np.exp(-t * 130) + .3 * np.sin(2 * np.pi * f * 2.7 * t) * np.exp(-t * 220))
 def pop(d, o): return norm(bubble(o.get("f", 420), .11))
+import functools
+@functools.lru_cache(None)
 def load(path):
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout; return np.frombuffer(r, np.float32).astype(float)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout; assert len(r) > 400, path + " is empty or missing"; return np.frombuffer(r, np.float32).astype(float)
+def grain(d, o, src):   # a real recording stretched over d seconds without changing its colour; v: loudness over time, r: level
+    q = o.get("rate", 1.); src = np.interp(np.arange(0, len(src) - 1, q), np.arange(len(src)), src) if q != 1 else src; G = N(o.get("size", .09)); h = np.hanning(G); st = G // 3; n = N(d); x = np.zeros(n + 2 * G); w = np.zeros(n + 2 * G); m = max(1, len(src) - G - 1)
+    for i in range(0, n + G, st): p = int(np.clip(i / (n + G) * m + rng.normal() * G * .8, 0, m)); g = src[p:p + G]; x[i:i + G] += g * h; w[i:i + G] += h ** 2
+    x = (x / np.sqrt(np.maximum(w, .2)))[G // 2:G // 2 + n]; x = bp(x, o["hp"]) if "hp" in o else x; x = bp(x, None, o["lp"]) if "lp" in o else x; x = x / (np.sqrt((x ** 2).mean()) + 1e-9); x = np.tanh(x / 3.2) * 3.2 * o.get("r", .03); return x * (np.interp(np.linspace(0, 1, n), *zip(*o["v"])) if "v" in o else 1)
 if __name__ == "__main__":
     film, out, S = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])); D = S["dur"]; L = np.zeros(N(D) + SR * 6); R = L.copy(); wet = L.copy()
     long = {"rain", "tyres", "engine", "flow", "grass", "jet", "spin", "scrape", "whoosh", "hum", "wind", "crickets", "splash", "rub", "room", "slurp", "breath", "hiss", "rip", "buzz", "motor"}
@@ -101,12 +107,13 @@ if __name__ == "__main__":
         k = tr[0]; o = tr[-1] if isinstance(tr[-1], dict) else {}; at = tr[1]
         if k == "file":
             x = load(tr[2]); x = x[N(o.get("from", 0)):]; x = x[:N(o["len"])] if "len" in o else x; r_ = o.get("rate", 1.); x = np.interp(np.arange(0, len(x) - 1, r_), np.arange(len(x)), x) if r_ != 1 else x; x = bp(x, o["hp"]) if "hp" in o else x; x = bp(x, None, o["lp"]) if "lp" in o else x; x = norm(x) if "r" not in o else (lambda y: np.tanh(y / 3.2) * 3.2 * o["r"])(x / (np.sqrt((x ** 2).mean()) + 1e-9)); x = x * (np.interp(np.linspace(0, 1, len(x)), *zip(*o["v"])) if "v" in o else 1); x = fade(x, o.get("in", .005), o.get("out", .05))
+        elif k == "grain": x = grain(tr[2] - at, o, load(tr[3])); x = fade(x, o.get("in", .05), o.get("out", .08))
         elif k in long: d = tr[2] - at; x = fade(globals()[k](d, o), o.get("in", .05), o.get("out", .08)); y = fade(globals()[k](d, o), o.get("in", .05), o.get("out", .08)) if k in ("rain", "wind", "room") else x
         else: x = globals()[k](0, o)
         if k not in ("rain", "wind", "room"): y = x
-        if "lp" in o and k not in ("engine", "file"): x = bp(x, None, o["lp"]); y = bp(y, None, o["lp"])
+        if "lp" in o and k not in ("engine", "file", "grain"): x = bp(x, None, o["lp"]); y = bp(y, None, o["lp"])
         g = o.get("g", .4); p = o.get("pan", 0); i = N(at); n = len(x); L[i:i + n] += (x * g * min(1, 1 - p))[:len(L) - i]; R[i:i + n] += (y * g * min(1, 1 + p))[:len(R) - i]; wet[i:i + n] += (x * g * o.get("room", .12))[:len(wet) - i]
     ir = lambda: bp(nz(S.get("tail", .5)), 200, 6000, 1) * np.exp(-T(S.get("tail", .5)) * 9 / S.get("tail", .5)); a, b = ir(), ir(); a /= np.sqrt((a ** 2).sum()); b /= np.sqrt((b ** 2).sum())
-    L += fftconvolve(wet, a)[:len(L)]; R += fftconvolve(wet, b)[:len(R)]; m = np.stack([L, R], 1)[:N(D)]; m[-N(.35):] *= np.linspace(1, 0, N(.35))[:, None]; m = np.tanh(m * S.get("drive", 1.1)); m = m if S.get("abs") else m / np.abs(m).max() * S.get("peak", .89)      # abs: levels as written, for quiet scenes
+    L += fftconvolve(wet, a)[:len(L)]; R += fftconvolve(wet, b)[:len(R)]; m = np.stack([L, R], 1)[:N(D)]; m[-N(.35):] *= np.linspace(1, 0, N(.35))[:, None]; m = np.tanh(m * S.get("drive", 1.1)); m = np.tanh(m * S.get("gain", 1.)) if S.get("abs") else m / np.abs(m).max() * S.get("peak", .89)      # abs: levels as written, for quiet scenes
     with wave.open("/tmp/_f.wav", "w") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype("<i2").tobytes())
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", film, "-i", "/tmp/_f.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
