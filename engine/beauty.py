@@ -71,7 +71,7 @@ KINDS = [  # id, group, name, words; within the shop's own group the first match
     ("nagu-lakas", "grims", "Nagu lakas", r"nagu|nagiem|manikīr|gēla lak|gēllak"),
     ("paletes", "grims", "Paletes un komplekti", r"palet|komplekt"),
     ("otas", "grims", "Otas un sūkļi", r"\bota|\botas|\botu|sūkl|švamm|brush"),
-    ("spf", "seja", "Saules aizsardzība", r"saules aizsardz|sauļoš|pret saul|\bspf ?\d|pašiedeg|sun ?(screen|protect)"),
+    ("spf", "seja", "Saules aizsardzība", r"saules aizsardz|sauļoš|pret saul|\bspf ?\d|pašiedeg|paštonē|sun ?(screen|protect)"),
     ("acu-kremi", "seja", "Ādai ap acīm", r"acu krēm|ap acīm|acu zon|acu serum|acu mask|acu gēl|zem acīm|eye cream"),
     ("serumi", "seja", "Serumi", r"serum|eliksīr|koncentrāt|ampul|booster"),
     ("sejas-maskas", "seja", "Maskas", r"mask"),
@@ -97,14 +97,14 @@ TOP = [  # the shop's own section -> our group
     ("smarzas", r"smarž|parfim|parfīm|smarzas"),
     ("mati", r"\bmati\b|\bmatu\b|\bmatiem\b"),
     ("grims", r"dekorat|make ?up|grims|kosmetika (acim|lupam|sejai|nagiem)|\bacis\b|\blūpas\b|\bnagi\b|\bnagiem\b|skropst|acu ēn|lūpu krās|vaigu|tonāl|pūder"),
-    ("kermenis", r"ķermen|kermen|vanna|roku|kāju|dezodor"),
+    ("kermenis", r"ķermen|kermen|vanna|roku|rokām|kāju|kājām|dezodor|\bdušas\b|\bdušai\b"),
     ("seja", r"sej|ādas kopš|dermo"),
 ]
 TOP = [(g, re.compile(fold(rx))) for g, rx in TOP]
 # Not beauty, or not a new full product: left out by the shop's section or the name
 OUT = re.compile(fold(r"erotik|erotisk|vibrat|dildo|lubrik|seksa|\bseks|masturb|prezerv|intīmpre|intīma higi|uztura bagāt|diētisk|zobu|mutes dobum|zobiem|"
                       r"dzīvniek|suņiem|kaķiem|\bsvece|aromātisk\w* (svec|nūj|lamp)|mājas (aromāt|smarž)|difuzor|gaisa atsvaid|auto smarž|matu (žāvēt|fēn|taisnot|griežam)|"
-                      r"\bfēn[sui]\b|lokšķēr|epilator|skuvekl|\bautiņ|rotaļ|apģērb|higiēniskās|tampon|inkontinen|\bbērn|zīdaiņ|intīm|medikament|\bzāles\b|dzīvniek"))
+                      r"\bfēn[sui]\b|lokšķēr|epilator|skuvekl|\bautiņ|rotaļ|apģērb|higiēniskās|tampon|inkontinen|\bbērn|zīdaiņ|intīm|automašīn|matu gumij|aksesuār|īpašs instrument|medikament|\bzāles\b|dzīvniek"))
 WORN = re.compile(fold(r"\btester|paraug|\bsample|bojāt\w* (iepak|kast)|bez (kast|iepak)|\bdemo\b|\bvial\b|atlējum"))
 MOVE = [("dezodoranti", r"dezodor|antiperspir"), ("dusai", r"dušas|dušai|vannas"), ("kermena-kremi", r"ķermeņa (losjon|krēm|pien|eļļ|sviest|sprej)|losjon")]   # scented care filed under perfume
 MOVE = [(k, re.compile(fold(rx))) for k, rx in MOVE]
@@ -128,6 +128,8 @@ def kind(crumbs, text, gender=""):
         if gender in ("man", "woman", "unisex"):
             return {"man": "smarzas-viriesiem", "woman": "smarzas-sievietem", "unisex": "smarzas-unisex"}[gender]
         last = path + " " + text
+    if group in ("seja", "kermenis") and KIND["spf"][2].search(last):
+        return "spf"
     if group == "seja" and re.search(r"lupu|lupam", last):
         return "lupu-balzami"
     for where in (last, text):   # the section's own name is surer than the description
@@ -324,13 +326,29 @@ def douglas_row(d, url, img, vol, path):
     name, cat = none(d.get("master_name")) or none(d.get("name")), re.sub(r"\s*\(\d+\)$", "", none(d.get("main_category")))
     if not e or not price or WORN.search(fold(f'{name} {d.get("classification") or ""} {d.get("variant_name") or ""}')):
         return None
-    kd = kind([path, none(d.get("classification"))], "") or kind([path, cat], f'{none(d.get("classification"))} {name}')
+    who = next((g for w, g in (("sieviesu", "woman"), ("viriesu", "man"), ("unisex", "unisex")) if w in path), "")
+    kd = kind([path, none(d.get("classification"))], "", who) or kind([path, cat], f'{none(d.get("classification"))} {name}', who)
     if not kd:
         return None
     q = next((a for a in (amount(none(d.get("size"))), amount(vol)) if a and a[1] != "gab"), None)
     shade = none(d.get("color")) or none(d.get("variant_name"))
     return dict(e=e, z=z, b=none(d.get("brand")), n=strip_brand(name, d.get("brand") or ""), t=none(d.get("classification")).replace(" | ", ", "), v="" if amount(shade) and not shade_of(shade) else shade_of(shade), q=show_amount(q), k=kd,
                 g=f'd{d.get("master_id") or d.get("id")}', u=url, p=round(price, 2), i=img, s=0 if d.get("status") and "vail" not in d["status"] else 1, d=TODAY)
+
+
+PATHS = {"grims": "make-up", "seja": "adas-kopsana", "kermenis": "adas-kopsana", "mati": "matu-kopsana", "smarzas": "smarzas"}
+MAN, WOMAN = re.compile(r"\b(men|man|him|homme|uomo|male|his)\b"), re.compile(r"\b(woman|women|her|femme|donna|girl|lady|miss|mademoiselle|madame|elle|she)\b")
+
+
+def douglas_old(rows):
+    """Rows read before 30 December 18:00 have no "z" and a coarser kind: both follow from what is there."""
+    for r in rows:
+        if "z" not in r:
+            r["z"], r["t"] = r["e"][:12], r["t"].replace(" | ", ", ")
+            n = plain(r["n"])
+            who = "man" if MAN.search(n) else "woman" if WOMAN.search(n) else ""
+            r["k"] = "" if OUT.search(fold(r["t"])) else kind([PATHS[KIND[r["k"]][0]], r["t"]], "", who) or r["k"]
+    return [r for r in rows if r["k"]]
 
 
 def douglas_list(html, path):
@@ -537,7 +555,8 @@ def read_douglas(P, book, st, other, brands):
         book.stats["new"] += r["e"] not in book.pages[r["g"]]
         book.pages[r["g"]][r["e"]] = r
         byitem[r["u"]] = r
-    for top in ("make-up", "smarzas", "adas-kopsana", "matu-kopsana"):
+    # the lists that say for whom a perfume is come last, so that their answer stays
+    for top in ("make-up", "adas-kopsana", "matu-kopsana", "smarzas/nisas-aromati", "smarzas/unisex", "smarzas/viriesu-smarzas", "smarzas/sieviesu-smarzas"):
         n, last = 1, 1
         while n <= last and P.blocks < 2 and not P.out_of_time():
             html = P.get(f"{base}/lv/katalogs/{top}/" + (f"?page={n}" if n > 1 else ""))
@@ -710,7 +729,7 @@ def items(day=TODAY):
     cut = (date.fromisoformat(day) - timedelta(days=KEEP_DAYS)).isoformat()
     by, meta, odd = defaultdict(dict), {}, 0
     for shop in BSHOPS:
-        for r in settle_upc(load_rows(shop)):
+        for r in settle_upc(douglas_old(load_rows(shop)) if shop == "douglas" else load_rows(shop)):
             meta.setdefault(r["e"], dict(r, shop=shop))   # also when that shop has sold out: the shades stay together
             if not r.get("s") or r["d"] < cut:
                 continue
