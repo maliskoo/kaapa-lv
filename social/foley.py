@@ -70,19 +70,25 @@ def thock(d, o):   # soft low body of a keyboard under the click
     t = T(.12); f = o.get("f", 210) * rng.uniform(.95, 1.06); return norm(np.sin(2 * np.pi * f * t) * np.exp(-t * 46) + .5 * np.sin(2 * np.pi * f * 2.35 * t) * np.exp(-t * 74) + bp(nz(.12), 300, 1400) * np.exp(-t * 110) * .7)
 def pluck(d, o):   # a wool stitch letting go: dull, short, a trace of pitch
     t = T(.11); f = o.get("f", 300) * rng.uniform(.9, 1.12); return norm(bp(nz(.11), 350, 2600) * np.exp(-t * 95) + .55 * np.sin(2 * np.pi * (f * t + 5 * np.exp(-t * 45))) * np.exp(-t * 58))
+def room(d, o): x = np.cumsum(rng.standard_normal(N(d))); x = bp(x, 45, 500, 1); return norm(x) + .25 * norm(bp(nz(d), 300, 2500, 1))      # the air of a quiet room, so that nothing is digitally silent
+def slurp(d, o):   # a careful sip of hot tea
+    t = T(d); f = 750 + 1500 * (t / d) ** 1.4; ph = 2 * np.pi * np.cumsum(f) / SR; n = bp(nz(d), 500, 6500, 1); x = n * (.45 + .55 * np.abs(np.sin(2 * np.pi * np.cumsum(17 + 9 * slow(d, 5, .5)) / SR))) * (.5 + .5 * np.sin(ph)) * np.sin(np.pi * (t / d) ** .7) ** .6
+    for _ in range(int(d * 34)): b = bubble(rng.uniform(500, 1500), .03); i = rng.integers(0, max(1, len(x) - len(b))); x[i:i + len(b)] += b * .16 * rng.random()
+    return norm(x)
+def breath(d, o): t = T(d); x = bp(nz(d), 350, 1100, 1) + .5 * bp(nz(d), 1500, 2800, 1); return norm(x) * np.sin(np.pi * (t / d) ** .5) ** 1.5
 def pop(d, o): return norm(bubble(o.get("f", 420), .11))
 def load(path):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout; return np.frombuffer(r, np.float32).astype(float)
 if __name__ == "__main__":
     film, out, S = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])); D = S["dur"]; L = np.zeros(N(D) + SR * 6); R = L.copy(); wet = L.copy()
-    long = {"rain", "tyres", "engine", "flow", "grass", "jet", "spin", "scrape", "whoosh", "hum", "wind", "crickets", "splash", "rub"}
+    long = {"rain", "tyres", "engine", "flow", "grass", "jet", "spin", "scrape", "whoosh", "hum", "wind", "crickets", "splash", "rub", "room", "slurp", "breath"}
     for tr in S["tracks"]:
         k = tr[0]; o = tr[-1] if isinstance(tr[-1], dict) else {}; at = tr[1]
         if k == "file":
             x = norm(load(tr[2])); x = x[N(o.get("from", 0)):]; x = x[:N(o["len"])] if "len" in o else x; x = fade(x, .005, .05)
-        elif k in long: d = tr[2] - at; x = fade(globals()[k](d, o), o.get("in", .05), o.get("out", .08)); y = fade(globals()[k](d, o), o.get("in", .05), o.get("out", .08)) if k in ("rain", "wind") else x
+        elif k in long: d = tr[2] - at; x = fade(globals()[k](d, o), o.get("in", .05), o.get("out", .08)); y = fade(globals()[k](d, o), o.get("in", .05), o.get("out", .08)) if k in ("rain", "wind", "room") else x
         else: x = globals()[k](0, o)
-        if k not in ("rain", "wind"): y = x
+        if k not in ("rain", "wind", "room"): y = x
         if "lp" in o and k != "engine": x = bp(x, None, o["lp"]); y = bp(y, None, o["lp"])
         g = o.get("g", .4); p = o.get("pan", 0); i = N(at); n = len(x); L[i:i + n] += (x * g * min(1, 1 - p))[:len(L) - i]; R[i:i + n] += (y * g * min(1, 1 + p))[:len(R) - i]; wet[i:i + n] += (x * g * o.get("room", .12))[:len(wet) - i]
     ir = lambda: bp(nz(S.get("tail", .5)), 200, 6000, 1) * np.exp(-T(S.get("tail", .5)) * 9 / S.get("tail", .5)); a, b = ir(), ir(); a /= np.sqrt((a ** 2).sum()); b /= np.sqrt((b ** 2).sum())

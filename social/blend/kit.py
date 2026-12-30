@@ -117,6 +117,11 @@ def tube(pts, r, name="tube", cyclic=False, res=8, m=None, taper=None):
     s.use_cyclic_u = cyclic; s.use_smooth = True; o = link(D.objects.new(name, c))
     if m: c.materials.append(m)
     return o
+def spline(P, n=14):
+    """smooth curve through the points (Catmull-Rom)"""
+    P = [Vector(p) for p in P]; Q = [2 * P[0] - P[1]] + P + [2 * P[-1] - P[-2]]; r = []
+    for a, b, c, d in zip(Q, Q[1:], Q[2:], Q[3:]): r += [tuple(.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)) for t in (i / n for i in range(n))]
+    return r + [tuple(P[-1])]
 def grid(nx, ny, name="grid"):
     """nx * ny vertices, uv 0..1; positions are set with setv()"""
     me = D.meshes.new(name); f = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]; me.from_pydata([(0, 0, 0)] * (nx * ny), [], f); uv = me.uv_layers.new(name="UVMap")
@@ -142,3 +147,20 @@ def planar_uv(o, fn, name="UVMap"):
     for lo in me.loops: uv.data[lo.index].uv = fn(me.vertices[lo.vertex_index].co)
     return o
 def render(path, w=None): bpy.context.scene.render.filepath = path; bpy.ops.render.render(write_still=True)
+_F = {}
+def text(s, size=1., font="LiberationSansNarrow-Bold.ttf", depth=.05, bevel=.012, track=1., name="text", align="CENTER", res=5):
+    """letters as a solid, lying in x-y, centred on the cap height; size = cap height"""
+    p = os.path.join(HERE, "..", "fonts", font); f = _F.get(p)
+    try: f and f.name
+    except ReferenceError: f = None
+    if f is None: f = _F[p] = D.fonts.load(p)
+    c = D.curves.new(name, "FONT"); c.body = s; c.font = f; c.size = size / .70; c.align_x = align; c.space_character = track; c.resolution_u = res; c.extrude = depth / 2; c.bevel_depth = bevel; c.bevel_resolution = 2; c.offset = -bevel; o = link(D.objects.new(name, c)); bpy.context.view_layer.update()
+    me = D.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); D.objects.remove(o); me.transform(Matrix.Translation((0, -size / 2, depth / 2))); return me
+def warp(me, fn):
+    """moves every vertex: fn(array n x 3) -> array n x 3"""
+    import numpy as np
+    co = np.empty(len(me.vertices) * 3, "f4"); me.vertices.foreach_get("co", co); me.vertices.foreach_set("co", np.asarray(fn(co.reshape(-1, 3).astype("f8")), "f4").ravel()); me.update(); return me
+def where(pts):
+    """picture coordinates 0..1 (from the top left) of points in the scene, for thin callout lines"""
+    from bpy_extras.object_utils import world_to_camera_view as w
+    s = bpy.context.scene; bpy.context.view_layer.update(); return [(round(q.x, 4), round(1 - q.y, 4)) for q in (w(s, s.camera, Vector(p)) for p in pts)]
