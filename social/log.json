@@ -20,16 +20,52 @@
    "cream wool"
   ],
   [
+   "2026-12-30 20:20",
+   "film",
+   "stitch",
+   "light blue"
+  ],
+  [
    "2026-12-30 21:00",
    "film",
    "valve",
    "yellow"
   ],
   [
-   "2026-12-31 09:30",
+   "2026-12-30 21:30",
    "picture",
    "palette (63 real shades, the beauty section opens)",
    "pink"
+  ],
+  [
+   "2026-12-30 22:00",
+   "film (WebGL)",
+   "denim",
+   "blue and orange"
+  ],
+  [
+   "2026-12-30 22:40",
+   "film",
+   "zipper",
+   "carmine and brass"
+  ],
+  [
+   "2026-12-30 23:10",
+   "picture",
+   "spf (SPF 30 or 50, cream over yellow bars)",
+   "sky blue"
+  ],
+  [
+   "2026-12-30 23:40",
+   "film (WebGL)",
+   "shades (the compact, three shades with prices 30 Dec)",
+   "pink"
+  ],
+  [
+   "2026-12-31 09:30",
+   "picture",
+   "jack (rings on a headphone plug)",
+   "amber"
   ],
   [
    "2026-12-31 11:00",
@@ -52,8 +88,8 @@
   [
    "2026-12-31 16:30",
    "film",
-   "zipper",
-   "carmine and brass"
+   "usbc",
+   "teal"
   ],
   [
    "2026-12-31 18:00",
@@ -99,9 +135,9 @@
   ],
   [
    "2027-01-02 18:00",
-   "film",
-   "stitch",
-   "light blue"
+   "film (WebGL)",
+   "pixel (red, green, blue dots of a phone screen)",
+   "purple"
   ],
   [
    "2027-01-03 11:00",
@@ -120,6 +156,12 @@
    "picture",
    "balls (5 % cashmere)",
    "pink"
+  ],
+  [
+   "2027-01-03 20:00",
+   "picture",
+   "scent",
+   "lilac"
   ],
   [
    "2027-01-04 11:00",
@@ -249,7 +291,11 @@
    "knit",
    "stitch",
    "bench",
-   "flap (YouTube only: TikTok wants own-brand posts marked)"
+   "flap (YouTube only: TikTok wants own-brand posts marked)",
+   "shades (YouTube only, own brand)",
+   "denim",
+   "pixel (TikTok, YouTube to follow)",
+   "usbc (TikTok, YouTube to follow)"
   ]
  }
 }
