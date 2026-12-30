@@ -35,9 +35,9 @@ BSHOPS = {   # the order is also whose names are used first
     # Stockmann: ~8,900 beauty products in one list (start=, sz=); the page names the barcode, every shade's picture carries its own
     "stockmann": dict(name="Stockmann", base="https://www.stockmann.lv"),
     # the pharmacies' beauty shelves: schema.org Product with gtin13 (Euroaptieka writes the price in cents)
-    "euroaptieka": dict(name="Euroaptieka", base="https://www.euroaptieka.lv", maps=["/sitemap/products.xml"], product=r"^/p/[^/?#]+$"),
+    "euroaptieka": dict(hold=True, name="Euroaptieka", base="https://www.euroaptieka.lv", maps=["/sitemap/products.xml"], product=r"^/p/[^/?#]+$"),
     "benu": dict(name="BENU Aptieka", base="https://www.benu.lv", maps=["/sitemap.xml"], sub=r"/products/", product=r"^/p/[^/?#]+$"),
-    "internetaptieka": dict(name="Internetaptieka", base="https://internetaptieka.lv", maps=["/sitemap/sitemap.xml"], sub=r"/products-lv", product=r"^/(?:lv/)?[^/?#]+$"),
+    "internetaptieka": dict(hold=True, name="Internetaptieka", base="https://internetaptieka.lv", maps=["/sitemap/sitemap.xml"], sub=r"/products-lv", product=r"^/(?:lv/)?[^/?#]+$"),
     # Tradehouse: hair and nail professionals' shop; the barcode is the end of the picture's file name; robots.txt asks for 25 s a page
     "tradehouse": dict(name="Tradehouse", base="https://tradehouse.lv", maps=["/sitemap/products.xml"], product=r"^/products/\d+-[^?#]+\?lang=lv$"),
 }
@@ -738,6 +738,8 @@ def items(day=TODAY):
     cut = (date.fromisoformat(day) - timedelta(days=KEEP_DAYS)).isoformat()
     by, meta, odd = defaultdict(dict), {}, 0
     for shop in BSHOPS:
+        if BSHOPS[shop].get("hold"):     # read, but not shown until its sale prices are read right
+            continue
         for r in settle_upc(douglas_old(load_rows(shop)) if shop == "douglas" else load_rows(shop)):
             meta.setdefault(r["e"], dict(r, shop=shop))   # also when that shop has sold out: the shades stay together
             if not r.get("s") or r["d"] < cut:
