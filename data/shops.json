@@ -934,6 +934,31 @@
    }
   },
   {
+   "id": "soliver",
+   "name": "s.Oliver",
+   "type": "web",
+   "url": "https://www.soliver.eu",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "soliver",
+   "note": "s.Oliver grupas oficiālais Eiropas interneta veikals (s.Oliver, QS, comma), piegādā uz Latviju. Cenas nolasām no soliver.eu.",
+   "note_en": "The s.Oliver Group's official European online shop (s.Oliver, QS, comma), delivers to Latvia. Prices read from soliver.eu.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
    "id": "armani",
    "name": "Armani",
    "type": "web",

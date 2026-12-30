@@ -41,7 +41,7 @@ BRANDS = {
     "vila": "VILA", "pieces": "Pieces", "noisy may": "Noisy May", "name it": "name it", "jjxx": "JJXX", "mango": "MANGO",
     "hugo": "HUGO", "michael kors": "Michael Kors", "armani exchange": "Armani Exchange", "emporio armani": "Emporio Armani",
     "ea7": "EA7 Emporio Armani", "liu jo": "Liu Jo", "desigual": "Desigual", "marc o'polo": "Marc O'Polo", "marc opolo": "Marc O'Polo",
-    "s.oliver": "s.Oliver", "esprit": "Esprit", "mavi": "Mavi", "replay": "Replay", "scotch & soda": "Scotch & Soda",
+    "s.oliver": "s.Oliver", "comma": "comma", "qs": "QS", "liebeskind": "Liebeskind Berlin", "esprit": "Esprit", "mavi": "Mavi", "replay": "Replay", "scotch & soda": "Scotch & Soda",
     "barbour": "Barbour", "woolrich": "Woolrich", "karl lagerfeld": "Karl Lagerfeld", "dkny": "DKNY", "tom tailor": "Tom Tailor",
     "jack wills": "Jack Wills", "new era": "New Era", "von dutch": "Von Dutch", "converse x": "Converse", "lindex": "Lindex",
     "trussardi": "Trussardi", "versace jeans couture": "Versace Jeans Couture", "moschino": "Moschino", "love moschino": "Love Moschino",

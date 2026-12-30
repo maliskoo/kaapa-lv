@@ -110,6 +110,11 @@ SHOPS = {
     # Steve Madden's EU shop (one EUR price list, delivers to Latvia); barcodes per size
     "stevemadden": dict(base="https://stevemadden.eu", sitemaps=["https://stevemadden.eu/sitemap.xml"], render="static", all_pages=True,
                         product=r"^https://stevemadden\.eu/products/[a-z0-9-]+$"),
+    # s.Oliver Group's EU shop (soliver.eu: EUR prices with VAT, delivers to Latvia, terms page lists it): s.Oliver, BLACK LABEL,
+    # QS, comma, Liebeskind. JSON-LD gives the style + colour code ("2170500.4061"); the size barcodes, stock and prices sit in
+    # the page's Nuxt data (one variant per size, "2170500.4061.36"); About You lists the same barcodes (4099...).
+    "soliver":  dict(base="https://www.soliver.eu", sitemaps=["https://www.soliver.eu/sitemap-products.xml"], render="static", all_pages=True,
+                     product=r"^https://www\.soliver\.eu/p/[a-z0-9-]+-\d+/$"),
     # Armani's own shop for Latvia: EA7, Emporio Armani and Armani Exchange only (the lines other shops here sell)
     "armani":   dict(base="https://www.armani.com", sitemaps=["https://www.armani.com/en-lv/sitemap_index.xml"], render="static", all_pages=True,
                      product=r"^https://www\.armani\.com/en-lv/(?:ea7|emporio-armani|armani-exchange)/[^?#]+-cod-[A-Z0-9]+-[A-Z0-9]+-[A-Z0-9]+/$"),
@@ -542,6 +547,112 @@ def _pinko(html, url):
     return None
 
 
+def _nuxt(html):
+    """The page's __NUXT_DATA__ (Nuxt "devalue" array: objects hold indexes into the array) as plain Python values."""
+    m = re.search(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    if not m:
+        return None
+    try:
+        a = json.loads(m.group(1))
+    except ValueError:
+        return None
+    memo = {}
+
+    def res(i, depth=0):
+        if not isinstance(i, int) or i < 0 or i >= len(a) or depth > 40:
+            return None
+        if i in memo:
+            return memo[i]
+        x = a[i]
+        if isinstance(x, dict):
+            out = memo[i] = {}
+            out.update({k: res(v, depth + 1) for k, v in x.items()})
+        elif isinstance(x, list):
+            if x and isinstance(x[0], str) and x[0] in ("ShallowReactive", "Reactive", "Ref", "ShallowRef", "EmptyRef", "EmptyShallowRef"):
+                out = memo[i] = res(x[1], depth + 1) if len(x) > 1 else None
+            else:
+                out = memo[i] = []
+                out.extend(res(v, depth + 1) for v in x)
+        else:
+            out = memo[i] = x
+        return out
+    return a, res
+
+
+def _soliver_ld(html, url):
+    """s.Oliver pages with several colours hold a ProductGroup whose own colour is a separate Product node (@id "...#product"):
+    keep only the breadcrumb and that Product, so the page reads like a one-colour page."""
+    keep, own = [], None
+    for block in LD_RE.findall(html):
+        try:
+            data = json.loads(block.strip())
+        except ValueError:
+            continue
+        nodes = data.get("@graph") if isinstance(data, dict) and isinstance(data.get("@graph"), list) else [data]
+        for d in nodes:
+            if not isinstance(d, dict):
+                continue
+            if d.get("@type") == "BreadcrumbList":
+                keep.append(d)
+            elif d.get("@type") == "Product" and (own is None or str(d.get("url") or "").rstrip("/") == url.rstrip("/")):
+                own = d
+    if own is None:
+        return html
+    page = "".join('<script type="application/ld+json">' + json.dumps(d) + "</script>" for d in keep + [own])
+    m = re.search(r'<script[^>]*id="__NUXT_DATA__"[^>]*>.*?</script>', html, re.S)
+    return page + (m.group(0) if m else "")
+
+
+def _soliver(r, html):
+    """s.Oliver: the page's own colour's size variants ("<style>.<colour>.<size>") from the Nuxt data: barcode, size, stock, price."""
+    style = (r.get("mpn") or "").strip()
+    if not re.fullmatch(r"\d{6,8}\.[0-9A-Z]{2,6}", style):
+        return None
+    nx = _nuxt(html)
+    if not nx:
+        return None
+    a, res = nx
+    gt, sizes, prices, live = set(), {}, [], []
+    seen = set()
+    for i, x in enumerate(a):
+        if not (isinstance(x, dict) and "referenceKey" in x and "attributes" in x and "price" in x):
+            continue
+        v = res(i)
+        key = str(v.get("referenceKey") or "")
+        if not key.startswith(style + ".") or key in seen:
+            continue
+        seen.add(key)
+        attrs = v.get("attributes") or {}
+        def val(k):
+            t = (attrs.get(k) or {}).get("values")
+            t = t[0] if isinstance(t, list) and t else t
+            return str((t or {}).get("value") or "") if isinstance(t, dict) else ""
+        g = Q.gtin(val("ean"))
+        if g:
+            gt.add(g)
+        qty = ((v.get("stock") or {}).get("quantity") or 0)
+        ok = isinstance(qty, (int, float)) and qty > 0
+        pr = (v.get("price") or {}).get("withTax")
+        if isinstance(pr, (int, float)) and pr > 0 and ((v.get("price") or {}).get("currencyCode") in (None, "EUR")):
+            prices.append(pr / 100)
+            live.append(ok)
+        raw = val("size") or key.rsplit(".", 1)[-1]
+        # women's EU sizes ("36", "46") stay as written: the clothing size table reads 46 as a men's jacket size (S)
+        z = raw if re.fullmatch(r"\d{2}(?:/\d{2})?", raw) else N.norm_size(raw, "clothing")
+        if z:
+            sizes[z] = ok or sizes.get(z, False)
+    if not gt:
+        return None
+    r["gtins"] = sorted(gt)
+    r["gtin"] = r["gtins"][0]
+    if sizes:
+        r["sizes"] = sizes
+    if prices:
+        inst = [p for p, ok in zip(prices, live) if ok]
+        r["price"], r["in_stock"] = round(min(inst or prices), 2), bool(inst)
+    return r
+
+
 def _brand_shop(r, html, url):
     """Details the brands' own shops keep outside the JSON-LD: Liu Jo's style + colour code, Armani's code and colour name."""
     if "www.liujo.com/" in url:
@@ -638,6 +749,9 @@ def parse_page(html, url, cat="shoes"):
         return _eiropas(r, html) if r else r
     if isinstance(html, str) and "www.pinko.com/" in (url or ""):
         return _pinko(html, url)
+    if isinstance(html, str) and "//www.soliver.eu/" in (url or ""):
+        r = _parse_page(_soliver_ld(html, url), url, cat)
+        return _soliver(r, html) if r else None
     r = _parse_page(html, url, cat)
     if r:
         m = re.search(r"//www\.(?:only|veromoda|jackjones|onlyandsons|jjxx|selected)\.com/.*/product/\d+_(\d+)", url or "")
