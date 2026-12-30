@@ -42,8 +42,10 @@ def area(loc, target=(0, 0, 0), size=2., power=100., color=(1, 1, 1), size_y=Non
 class Cam:
     def __init__(s, fov=35):
         s.c = D.cameras.new("c"); s.o = link(D.objects.new("c", s.c)); bpy.context.scene.camera = s.o; s.c.clip_start = .01; s.c.clip_end = 5000; s.c.sensor_fit = "VERTICAL"; s.c.angle = math.radians(fov)
-    def at(s, loc, target, fov=None, focus=None, fstop=None, roll=0., up="Y"):
+    def at(s, loc, target, fov=None, focus=None, fstop=None, roll=0., up="Y", upv=None):
         s.o.location = loc; q = (Vector(target) - Vector(loc)).to_track_quat("-Z", up); s.o.rotation_mode = "QUATERNION"; s.o.rotation_quaternion = q @ Quaternion((0, 0, 1), roll)
+        if upv is not None:                                       # looking along z: say which way is up
+            f = (Vector(target) - Vector(loc)).normalized(); r = f.cross(Vector(upv)).normalized(); s.o.rotation_quaternion = Matrix((r, r.cross(f), -f)).transposed().to_quaternion() @ Quaternion((0, 0, 1), roll)
         if fov: s.c.angle = math.radians(fov)
         s.c.dof.use_dof = fstop is not None
         if fstop is not None: s.c.dof.aperture_fstop = fstop; s.c.dof.aperture_blades = 0; s.c.dof.focus_distance = (Vector(focus if focus is not None else target) - Vector(loc)).length

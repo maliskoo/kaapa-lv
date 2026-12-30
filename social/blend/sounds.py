@@ -49,15 +49,14 @@ def bench():
     T += [["file", 7.50, "sfx/cloth1.ogg", {"g": .22, "pan": -.15}], ["file", 8.62, "sfx/cloth3.ogg", {"g": .20, "pan": -.1}], ["file", 9.75, "sfx/cloth2.ogg", {"g": .14}], ["file", 11.2, "sfx/cloth4.ogg", {"g": .12}], ["slurp", 11.65, 12.45, {"g": .42, "in": .03, "out": .06}]]
     return {"dur": 12.8, "tail": .35, "drive": 1., "tracks": T}
 def knit():
-    T = [["room", 0, 14.6, {"g": .02, "in": .3, "out": .4}], ["file", 0., "sfx/cloth1.ogg", {"g": .10}]]; TOP, LOW = 21, -5
-    for j in range(TOP, LOW - 1, -1):                       # the same start times as drop() in s_knit.py
-        n = TOP - j; t = .55 + (n * .10 if n < 9 else .9 + (n - 9) * .12) + ((LOW + 3 - j) * .16 if j <= LOW + 2 else 0); g = .26 + .34 * min(1, n / 9)
-        T.append(["pluck", round(t + .03, 3), {"g": g * R.uniform(.8, 1.1), "f": R.uniform(250, 360), "pan": R.uniform(-.1, .1)}])
+    # recordings only and quiet: cloth sliding under a hand follows the hook, nothing clicks (sfx/real, see LICENSE.txt)
+    T = [["room", 0, 14.6, {"g": .011, "in": .5, "out": .6}], ["file", .35, "sfx/real/jacket.ogg", {"g": 1, "r": .028, "hp": 140, "lp": 2400, "len": 2.7, "in": .5, "out": 1.1, "v": [[0, .3], [.4, 1], [1, .2]]}]]
     P = [(5.2, 0), (6.35, 1), (7.3, 2), (8.05, 3), (8.65, 4)]; at = lambda r: next((a + (r - n) * (b - a) for (a, n), (b, _) in zip(P, P[1:]) if r < n + 1), 8.65 + (r - 4) * .36)
-    for n in range(14):
-        a, b = at(n + .36), at(n + .70); T += [["rub", round(a, 3), round(b, 3), {"g": .10, "lo": 500, "hi": 3600}], ["pluck", round(b, 3), {"g": .30 * R.uniform(.85, 1.1), "f": R.uniform(190, 260)}], ["tick", round(at(n + .33), 3), {"g": .07, "lp": 5000}]]
-    T += [["file", 3.95, "sfx/cloth3.ogg", {"g": .08}], ["file", 12.35, "sfx/cloth2.ogg", {"g": .16}], ["file", 13.2, "sfx/cloth4.ogg", {"g": .10}]]
-    return {"dur": 14.6, "tail": .3, "drive": 1., "tracks": T}
+    def soft(a, b, g, lp): d = b - a; T.append(["file", round(a, 3), "sfx/real/cloth-slide.ogg", {"g": 1, "r": round(g * R.uniform(.8, 1.15), 4), "from": round(R.uniform(.08, max(.1, 1.45 - d)), 2), "len": round(d, 3), "hp": 420, "lp": round(lp * R.uniform(.85, 1.15)), "in": round(d * .45, 3), "out": round(d * .5, 3), "pan": round(R.uniform(-.12, .12), 2)}])
+    soft(4.15, 5.25, .030, 2600)
+    for n in range(14): soft(at(n + .02), at(n + .40), .018, 4200); soft(at(n + .36), at(n + .88), .036, 4800)
+    T.append(["file", 4.3, "sfx/real/jacket.ogg", {"g": 1, "r": .024, "from": 2.6, "hp": 260, "lp": 3600, "len": 8.2, "in": 1.2, "out": 1.0}]); soft(12.25, 13.0, .022, 3600)
+    return {"dur": 14.6, "tail": .2, "drive": 1., "abs": True, "tracks": T}
 def valve():
     T = [["room", 0, 14.4, {"g": .02, "in": .3, "out": .4}]]
     for a, b in ((.35, 1.75), (12.7, 13.8)):                       # plastic cap on a brass thread
@@ -100,5 +99,24 @@ def stitch():
         if q > 1.5: T.append(["snap", round(t, 3), {"g": .12, "f": 520}])
     T += [["rub", 6.62, 8.45, {"g": .07, "lo": 900, "hi": 5200, "v": [[0, 0], [.1, .6], [.6, 1], [1, .3]]}], ["ring", 6.66, {"g": .16, "f": 2900}], ["snap", 8.30, {"g": .22, "f": 700}], ["rub", 8.45, 9.05, {"g": .10, "lo": 600, "hi": 4200, "v": [[0, .3], [.8, 1], [1, 0]]}], ["pluck", 9.06, {"g": .5, "f": 330}], ["rub", 9.15, 10.6, {"g": .05, "lo": 300, "hi": 1800}]]
     return {"dur": D, "tail": .3, "drive": 1., "tracks": T}
+def lock():
+    sys.path.insert(0, HERE); import s_lock as K; D = 15.; T = [["room", 0, D, {"g": .02, "in": .3, "out": .4}]]; H = [[], [], [], [], []]; ts = [1.62 + i * .002 for i in range(int((9.3 - 1.62) / .002))]
+    for t in ts:
+        k, o, _ = K.state(t); [H[i].append(h) for i, h in enumerate(K.lift(k, o))]
+    for i in range(5):                                             # a pin drops off a tooth into the next cut
+        last = -1.
+        for j in range(2, len(ts) - 20):
+            if H[i][j] > H[i][j - 1] + 1e-5 and H[i][j + 1] <= H[i][j] + 1e-5: pk = H[i][j]
+            if H[i][j - 1] > H[i][j] + 1e-4 and H[i][j + 1] >= H[i][j] - 1e-4 and ts[j] - last > .06: last = ts[j]; T.append(["tooth", round(ts[j], 3), {"g": round(.42 * R.uniform(.75, 1.1), 3), "s": R.uniform(.62, .74), "pan": round(-.25 + .1 * i, 2), "room": .14}])
+    for a, b in ((1.5, 3.7), (5.45, 6.2), (6.9, 9.1)): T.append(["rub", a, b, {"g": .055, "lo": 1200, "hi": 6500, "v": [[0, .3], [.5, 1], [1, .2]]}])
+    T += [["ring", 1.5, {"g": .12, "f": 2700}], ["thock", 3.74, {"g": .30, "f": 300}], ["ring", 3.75, {"g": .14, "f": 2300}], ["ring", 6.88, {"g": .10, "f": 2700}], ["thock", 9.14, {"g": .34, "f": 290}], ["ring", 9.15, {"g": .15, "f": 2400}]]
+    for i in range(5): t = 4.0 + .13 + i * .26; T += [["thock", round(t, 3), {"g": .34 * (1 - .12 * abs(i - 2)), "f": 340}], ["tick", round(t, 3), {"g": .16}]]           # it will not turn
+    T += [["rub", 9.8, 11.0, {"g": .07, "lo": 700, "hi": 3800, "v": [[0, 0], [.4, 1], [1, .3]]}], ["snap", 10.0, {"g": .16, "f": 900}], ["rub", 11.68, 12.35, {"g": .07, "lo": 700, "hi": 3800}], ["thunk", 12.38, {"g": .5}], ["thock", 12.38, {"g": .5, "f": 150}], ["ring", 12.40, {"g": .16, "f": 1500}], ["file", 12.85, "sfx/creak1.ogg", {"g": .26, "len": 1.9}]]
+    return {"dur": D, "tail": .35, "drive": 1., "tracks": T}
+def flap():
+    sys.path.insert(0, HERE); import s_flap as K; P, fl = K.plan(); T = [["room", 0, 12., {"g": .02, "in": .3, "out": .4}]]
+    for (r, c), L in P.items():
+        for t, a, b in L: T.append(["flapk", round(t + fl * .92, 4), {"g": round(.085 * R.uniform(.55, 1.2), 3), "f": round(R.uniform(430, 760)), "pan": round((c - 5) * .07, 2), "room": .2}])
+    return {"dur": 12., "tail": .4, "drive": 1.3, "tracks": T}
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")

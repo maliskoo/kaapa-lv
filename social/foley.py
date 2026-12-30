@@ -89,6 +89,8 @@ def buzz(d, o):    # a phone's vibration motor on a table top
     t = T(d); e = np.minimum(1, t / .025) * np.minimum(1, (d - t) / .035); f = 172 + 6 * np.sin(2 * np.pi * 7 * t); ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sin(ph) + .5 * np.sin(2 * ph + .4) + .22 * np.sin(3 * ph); r = bp(nz(d), 700, 3200) * (np.maximum(0, np.sin(ph)) ** 6); return norm(x * e + .55 * norm(r) * e)
 def motor(d, o):   # the small brushed motor of a sewing machine; v = speed 0..1 over time
     v = ramp(d, o["v"]); ph = 2 * np.pi * np.cumsum(70 + 150 * v) / SR; x = np.sin(ph) + .55 * np.sin(2 * ph + .7) + .35 * np.sin(3 * ph) + .2 * np.sin(5 * ph) + .5 * norm(bp(nz(d), 900, 4200, 1)) * (1 + .5 * np.sin(ph)); return norm(x) * v ** .8
+def flapk(d, o):   # one plastic leaf of a split-flap board landing
+    t = T(.05); f = o.get("f", 560); return norm(bp(nz(.05), 700, 5600) * np.exp(-t * 190) + .7 * np.sin(2 * np.pi * f * t) * np.exp(-t * 130) + .3 * np.sin(2 * np.pi * f * 2.7 * t) * np.exp(-t * 220))
 def pop(d, o): return norm(bubble(o.get("f", 420), .11))
 def load(path):
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout; return np.frombuffer(r, np.float32).astype(float)
@@ -98,13 +100,13 @@ if __name__ == "__main__":
     for tr in S["tracks"]:
         k = tr[0]; o = tr[-1] if isinstance(tr[-1], dict) else {}; at = tr[1]
         if k == "file":
-            x = norm(load(tr[2])); x = x[N(o.get("from", 0)):]; x = x[:N(o["len"])] if "len" in o else x; x = fade(x, .005, .05)
+            x = load(tr[2]); x = x[N(o.get("from", 0)):]; x = x[:N(o["len"])] if "len" in o else x; r_ = o.get("rate", 1.); x = np.interp(np.arange(0, len(x) - 1, r_), np.arange(len(x)), x) if r_ != 1 else x; x = bp(x, o["hp"]) if "hp" in o else x; x = bp(x, None, o["lp"]) if "lp" in o else x; x = norm(x) if "r" not in o else (lambda y: np.tanh(y / 3.2) * 3.2 * o["r"])(x / (np.sqrt((x ** 2).mean()) + 1e-9)); x = x * (np.interp(np.linspace(0, 1, len(x)), *zip(*o["v"])) if "v" in o else 1); x = fade(x, o.get("in", .005), o.get("out", .05))
         elif k in long: d = tr[2] - at; x = fade(globals()[k](d, o), o.get("in", .05), o.get("out", .08)); y = fade(globals()[k](d, o), o.get("in", .05), o.get("out", .08)) if k in ("rain", "wind", "room") else x
         else: x = globals()[k](0, o)
         if k not in ("rain", "wind", "room"): y = x
-        if "lp" in o and k != "engine": x = bp(x, None, o["lp"]); y = bp(y, None, o["lp"])
+        if "lp" in o and k not in ("engine", "file"): x = bp(x, None, o["lp"]); y = bp(y, None, o["lp"])
         g = o.get("g", .4); p = o.get("pan", 0); i = N(at); n = len(x); L[i:i + n] += (x * g * min(1, 1 - p))[:len(L) - i]; R[i:i + n] += (y * g * min(1, 1 + p))[:len(R) - i]; wet[i:i + n] += (x * g * o.get("room", .12))[:len(wet) - i]
     ir = lambda: bp(nz(S.get("tail", .5)), 200, 6000, 1) * np.exp(-T(S.get("tail", .5)) * 9 / S.get("tail", .5)); a, b = ir(), ir(); a /= np.sqrt((a ** 2).sum()); b /= np.sqrt((b ** 2).sum())
-    L += fftconvolve(wet, a)[:len(L)]; R += fftconvolve(wet, b)[:len(R)]; m = np.stack([L, R], 1)[:N(D)]; m[-N(.35):] *= np.linspace(1, 0, N(.35))[:, None]; m = np.tanh(m * S.get("drive", 1.1)); m = m / np.abs(m).max() * .89
+    L += fftconvolve(wet, a)[:len(L)]; R += fftconvolve(wet, b)[:len(R)]; m = np.stack([L, R], 1)[:N(D)]; m[-N(.35):] *= np.linspace(1, 0, N(.35))[:, None]; m = np.tanh(m * S.get("drive", 1.1)); m = m if S.get("abs") else m / np.abs(m).max() * S.get("peak", .89)      # abs: levels as written, for quiet scenes
     with wave.open("/tmp/_f.wav", "w") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype("<i2").tobytes())
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", film, "-i", "/tmp/_f.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)

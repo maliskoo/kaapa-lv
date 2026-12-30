@@ -2,3 +2,6 @@ Sounds by Kenney (kenney.nl), CC0 1.0, via github.com/zuujis-cc0/opengameart-ken
 crowd.ogg: 'Shopping mall less crowded', Wikimedia Commons, public domain
 
 key-d1..d6.ogg, key-u1..u3.ogg: single strokes cut from "Typing - Model F 122 1984.ogg" and "Typing - Model M 1986.ogg", Wikimedia Commons, CC0.
+
+real/: clips from the FSD50K dataset (Fonseca et al., huggingface.co/datasets/Fhrozen/FSD50k), only sounds that their authors put on Freesound under CC0 1.0. File: Freesound number
+cloth-slide 14186 | jacket 97171
