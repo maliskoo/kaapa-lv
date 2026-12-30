@@ -12,9 +12,10 @@ window.item=async t=>{const i=await till(()=>[...document.querySelectorAll('tp-y
 window.hov=r=>{for(const e of [r,...r.querySelectorAll('td,#cell-container,[class*=cell]')])for(const t of ['pointerenter','mouseenter','pointerover','mouseover','mousemove'])e.dispatchEvent(new MouseEvent(t,{bubbles:/over|move/.test(t),composed:true}))};
 window.pub=async(t,d)=>{const A=await till(()=>{const a=[...document.querySelectorAll('textarea')].filter(vis);return a.length===4&&a}),T=A.filter(x=>!x.disabled&&!x.readOnly);fil(T[0],t);await zz(150);fil(T[1],d);await zz(300);
  (await till(()=>{const b=btn('Publicēt');return b&&!b.disabled&&!b.hasAttribute('disabled')&&b})).click();await till(()=>![...document.querySelectorAll('textarea')].filter(vis).length,60)};
-window.run=async key=>{window.LOG=[key];try{window.TR=await(await fetch('https://raw.githubusercontent.com/maliskoo/kaapa-lv/texts/social/translations.json',{cache:'no-store'})).json();
+window.run1=async key=>{try{window.TR=await(await fetch('https://raw.githubusercontent.com/maliskoo/kaapa-lv/texts/social/translations.json',{cache:'no-store'})).json();
  if(!btn('Pievienot valodu')){const dd=await till(()=>[...document.querySelectorAll('ytcp-dropdown-trigger')].filter(vis).find(e=>/Iestatīt valodu/.test(e.innerText)));dd.click();await item('latviešu');(await till(()=>btn('Apstiprināt'))).click();await till(()=>btn('Pievienot valodu'),60);LOG.push('lv set')}
  for(const [k,[t,d]] of Object.entries(TR[key])){const l=LN[k];let r=rowOf(l);if(r&&/Publicēts/.test(r.innerText)){LOG.push(k+' has');continue}
   if(!r){(await till(()=>btn('Pievienot valodu'))).click();await zz(600);await item(l);await till(()=>rowOf(l),60);await zz(500)}
   (await till(()=>{const w=rowOf(l);if(!w)return;hov(w);return [...w.querySelectorAll('#metadata-add,#metadata-edit')].filter(vis)[0]})).click();await pub(t,d);LOG.push(k);await zz(1500)}
- LOG.push('done')}catch(e){LOG.push('ERR '+k0(e))}};window.k0=e=>String(e.message).slice(0,80);
+ LOG.push('done');return true}catch(e){LOG.push('ERR '+k0(e));return false}};
+window.run=async key=>{window.LOG=[key];for(let n=0;n<6;n++){if(await run1(key))return;const c=btn('Atcelt');c&&c.click();await zz(2500)}};window.k0=e=>String(e.message).slice(0,80);
