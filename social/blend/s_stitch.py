@@ -48,12 +48,13 @@ def red(u):
     else:
         C, psi = loop(max(a, 3)); H1 = np.array([-.45, .1, ZB - .1]); below = clip((-e + ZB) / 2.); H2 = lerp(np.array([.45, .1, ZB - .1]), np.array([.05, .3, max(-14., e + .3)]), below); w1 = np.array([io(clip(p / 1.15)) for p in psi])[:, None]; w2 = np.array([io(clip((2 * np.pi - p) / 1.15)) for p in psi])[:, None]; C = H1 + (C - H1) * w1 if 0 else C * (w1 * w2) + H1 * (1 - w1) + H2 * (1 - w2)
         if tau > 0: k = np.linspace(0, 1, len(C))[:, None]; U = np.array(soft(redlock(0)[2:7], len(C), 6)); C = C + (U - C) * tau
+        S["q"] = C[len(C) // 2].copy()
         P += [np.array([(-1.1, -.3, TOPZ), (-.62, -.1, TOPZ - .1), (-.45, .0, -.7)]), C]
         if e > ZB: P += [np.array([h for h in ((.42, .0, -.7), (.5, -.1, TOPZ)) if h[2] < e - .2] or [(.1, .1, e)])]
         P.append(E[None])
     n_ = 26.; P.append(np.array([(0, -.45, e + .2), (0, -.84, e + 1.3), (0, -.86, e + 6), (0, -.86, e + n_), (.4, -1.2, e + n_ + 3), (.4, -1.2, 60.)])); return soft(np.concatenate(P), 520, 4, 2)
 def blue(u):
-    f = feed(u); xl = -P_ * f; tau = tight(u); A = bluelock(xl)[4:]; b = np.array(A[-1]); X = np.array(X0); L = np.array([b + (X - b) * q + np.array([0, 0, -.9 * math.sin(math.pi * q) * (1 - tau)]) for q in np.linspace(.08, 1, 24)]); K = np.array(soft(bluelock(0)[:8] + [(.5, -.2, BOTZ - .8), tuple(X * .5 + np.array((.4, .2, BOTZ)) * .5), tuple(X)], 24, 2)); L = L + (K - L) * tau; return soft(np.concatenate([np.array(A), L, np.array([X + (-.5, .5, -.6)])]), 200, 3, 2)
+    f = feed(u); xl = -P_ * f; tau = tight(u); A = bluelock(xl)[4:]; b = np.array(A[-1]); X = np.array(X0); w = io(clip((alpha(u) - 335) / 23)); M = b + (X - b) * .93; M = M + (S["q"] + np.array([0, -.1, .12]) - M) * w if w > 0 else M; L = np.array([b + (M - b) * q + np.array([0, 0, -.9 * math.sin(math.pi * q) * (1 - tau)]) for q in np.linspace(.08, 1, 17)] + [M + (X - M) * q for q in np.linspace(.14, 1, 7)]); K = np.array(soft(bluelock(0)[:8] + [(.5, -.2, BOTZ - .8), tuple(X * .5 + np.array((.4, .2, BOTZ)) * .5), tuple(X)], 24, 2)); L = L + (K - L) * tau ** 3; return soft(np.concatenate([np.array(A), L, np.array([X + (-.5, .5, -.6)])]), 200, 3, 2)
 def weave(m, sc, c2, k=.35):
     """canvas: threads over and under"""
     n, l, b = nodes(m); c = N(n, "TexCoord"); sp = N(n, "SeparateXYZ"); l.new(c.outputs["Object"], sp.inputs[0]); ck = N(n, "TexChecker"); ck.inputs["Scale"].default_value = sc; l.new(c.outputs["Object"], ck.inputs["Vector"])
