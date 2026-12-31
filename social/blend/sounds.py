@@ -107,6 +107,13 @@ def snap():
     T = [["room", 0, 12.4, {"g": .008, "in": .4, "out": .5}], J(.15, 1.2, .85, .0075), J(5.12, 3.1, .55, .0060), J(6.0, 4.4, 1.6, .0050), J(11.62, 6.2, .75, .0075)]
     T += [clip(1.00, "popper-close", .050, 0, .38, 12000, 90), clip(5.01, "popper-open", .050, 0, .34, 12000, 90), clip(7.71, "popper-close2", .054, 0, .35, 12000, 90), clip(8.67, "popper-open2", .042, 0, .30, 12000, 90), clip(9.12, "popper-close", .042, 0, .38, 12000, 90, rate=1.03), clip(11.57, "popper-open", .048, 0, .34, 12000, 90, rate=.98)]
     return {"dur": 12.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
+def tick():
+    # one pocket watch: as it runs while we look at the dial, then single ticks of the same recording where the wheel stops at a ruby; at midnight fireworks heard through a window
+    sys.path.insert(0, HERE); import s_tick as K; T = [["room", 0, 14.9, {"g": .006, "in": .4, "out": .5}], clip(0., "watch-run", .020, 0, 2.52, 12000, 300, **{"in": .02, "out": .02})]
+    for k, t in enumerate(K.TK):
+        if 2.55 < t < 14.8: g = .034 + .020 * max(0, 1 - abs(t - 7.3) / 2.6); g = .016 if t > 12.2 else g; T.append(clip(t - .014, "watch-tick" if (k + 1) % 2 else "watch-tock", g, 0, .080, 12000, 300, **{"in": .003, "out": .055}))
+    T.append(clip(12.47, "fireworks-window", .017, 0, 2.40, 6500, 60, **{"in": .01, "out": .5}))
+    return {"dur": 14.9, "tail": .3, "drive": 1., "abs": True, "gain": 1.3, "tracks": T}
 def sequin():
     # ball over sequins: a fine dry rustle of thin foil and a soft roll under it
     g = lambda a, b, n, r, v, **k: ["grain", a, b, Q + n + ".ogg", {"r": r, "in": .06, "out": .10, "v": v, **k}]
