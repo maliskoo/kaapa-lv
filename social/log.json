@@ -416,6 +416,12 @@
 "yellow"
 ],
 [
+"2027-01-11 12:30",
+"film",
+"touch",
+"lavender, green glove (why a phone does not feel a glove); TikTok 2027-01-09 18:30"
+],
+[
 "2027-01-11 18:00",
 "film",
 "escalator",
@@ -525,7 +531,8 @@
 "pleat 9 Jan 18:00",
 "tilt 10 Jan 12:00",
 "sipe 10 Jan 18:00",
-"heel 11 Jan 12:00"
+"heel 11 Jan 12:00",
+"touch 11 Jan 18:00"
 ]
 },
 "2027-01-07": [
@@ -537,7 +544,8 @@
 "sipe (TikTok 18:30)"
 ],
 "2027-01-09": [
-"heel (TikTok 12:30)"
+"heel (TikTok 12:30)",
+"touch (TikTok 18:30)"
 ]
 }
 }
