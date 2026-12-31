@@ -291,6 +291,12 @@ def static():
     T += [Z(3.62, "static-b", .0060, 1.0), Z(4.72, "static-c", .0055, .8), clip(5.92, "soft-stroke", .014, 0, .62, 8000, 120), Z(6.56, "static-a", .0060, .5), clip(6.95, "soft-stroke2", .014, 0, .62, 8000, 120), Z(7.60, "static-c", .0050, .4, .3), clip(7.74, "woman-sigh", .013, 0, .62, 7000, 160, **{"in": .04, "out": .2})]
     T += [clip(8.47, "spray-hair1", .020, 0, .5, 11000, 200), clip(8.98, "spray-hair2", .020, 0, .5, 11000, 200), clip(9.60, "soft-stroke", .008, 0, .6, 7000, 120), clip(10.98, "sweater-b", .010, 0, .8, 9000, 120, **{"in": .04, "out": .25}), Z(11.12, "static-c", .0085, .75), clip(11.88, "woman-giggle", .014, 0, .52, 8000, 160), clip(12.44, "cat-meow", .022, 0, .7, 9000, 200)]
     return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
+def robot():
+    # one robot vacuum cleaner at work, recorded in a room: near, nearer, then from the ceiling; a chirp of the cat at the red dot, the dog panting
+    H = lambda t, a, d, r, lp, i=.03, o=.03, n="robot-hum": clip(t, n, r, a, d, lp, 80, **{"in": i, "out": o})
+    T = [["room", 0, 13.4, {"g": .006, "in": .4, "out": .5}], H(0., 0., 3.14, .0125, 6500, .5), H(3.10, 3.10, 2.92, .0150, 8000), H(5.98, 5.98, 3.88, .0080, 3600), H(9.82, 0., 3.55, .0100, 5500, .04, .5, "robot-hum2")]
+    T += [clip(4.60, "cat-trill", .020, 0, .8, 8000, 200), clip(11.34, "dog-pant2", .014, 0, 1.55, 9000, 120, **{"in": .1, "out": .3})]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
