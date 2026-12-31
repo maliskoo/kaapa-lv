@@ -71,6 +71,8 @@ SUBS = [
     ("akumulatori", "Ārējie akumulatori", r"power ?bank|[aā]r[eē]jais akumulator|portable battery"),
     ("atminas", "Atmiņas kartes un USB", r"atmi[nņ]as karte|micro ?sd|\bsdxc\b|\bsdhc\b|usb (zibatmi|flash)|zibatmi|flash drive|pendrive"),
     ("kameras", "Web kameras", r"web ?kamer|webcam"),
+    ("piederumi", "Vāciņi, stikli un somas", r"(?!)"),        # filled by settle(), never by a shop's category
+    ("dalas", "Rezerves daļas un garantijas", r"(?!)"),
 ]
 SUB_RX = [(k, n, re.compile(rx, re.I)) for k, n, rx in SUBS]
 SUB_NAMES = {k: n for k, n, _ in SUBS}
@@ -180,6 +182,30 @@ ACCESSORY = re.compile(r"v[aā]ci[nņ]|maci[nņ]|\bcase\b|\bcover\b|aizsargstikl
                        r"siksni|\bstrap\b|\bband\b|\bsoma\b|\bbag\b|mugursom|backpack|stat[iī]v|\bstand\b|turet[aā]j|holder|dokstacij|"
                        r"docking|l[aā]d[eē]t[aā]j|charger|adapter|kabel|cable|\bdock\b|kontrolier|controller|pult|toneris|toner|"
                        r"kasetne|cartridge|tinte|\bink\b|papīrs|paper|sienas kronšt|wall mount|kronšteins|tālvadības|remote|stiprin|\\bmount\\b|statn|floor stand", re.I)
+
+
+PARTS = re.compile(r"rezerves da[lļ]|spare part|replacement (?:part|lcd|screen|battery)|litija jonu akumulators|\b\d{2}(?:\.\d+)? ?wh\b.*akumulator|akumulators? .*(?:klēpjdator|šūn)", re.I)
+SERVICE = re.compile(r"warranty|garantij|care ?pack|premium ?care|premier support|on-?site|next business day|\bnbd\b|\bdepot\b|accidental damage|keep your drive|prosupport", re.I)
+COVERS = re.compile(r"\b3mk\b|magcase|flexible ?glass|comfortduo|\bfolio\b|aizsargstikl|aizsargpl[eē]v|screen protector|ekr[aā]na aizsarg|tempered|v[aā]ci[nņ]|maci[nņ]|"
+                    r"priv[aā]tuma (?:& \w+ )?filtr|privacy filter|\bsleeve\b|\bsoma\b|mugursom|backpack|\b(?:back|book|flip|smart|silicone|clear) (?:case|cover)\b", re.I)
+SPECS = re.compile(r"\d ?[GT]B\b|\bSSD\b|\bW1[01]", re.I)
+
+
+def settle(p):
+    """What stands in a device's row but is not one: covers and glass, spare parts and service plans get their own two rows."""
+    n, s = p["name"], p["sub"]
+    if PARTS.search(n) and s != "akumulatori":
+        return "dalas"
+    if SERVICE.search(n) and not SPECS.search(n):
+        return "dalas"
+    if COVERS.search(n) and s in DEVICES | {"monitori", "austinas", "ladetaji", "akumulatori"}:
+        return "piederumi"
+    if s in DEVICES and not SPECS.search(n):
+        if re.search(r"power supply|baro[sš]anas (?:bloks|avot)", n, re.I):
+            return "barosana"
+        if re.search(r"tastat[uū]r|klaviat[uū]r|keyboard", n, re.I):
+            return "tastaturas"
+    return s
 
 
 def sub_of(*texts):
@@ -871,6 +897,7 @@ def build(pj=None):
         offers = shown_offers(p["offers"])
         if not offers:
             continue
+        p["sub"] = settle(p)
         if p["sub"] in DEVICES and ACCESSORY.search(p["name"]):  # a mount or case filed under its device's category
             p["sub"] = sub_of(p["name"])
             if not p["sub"]:

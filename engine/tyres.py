@@ -613,8 +613,24 @@ def outliers(offers):
     return out
 
 
+SOFT = re.compile(r"mīkst\w* sast|ziemelvalstu|\bnordic compound\b|\bsoft compound\b")
+MARKS = dict(x=re.compile(r"\bxl\b"), p=re.compile(r"\b(?:fr|rp|rpb|mfs|fsl|rfp)\b"), e=re.compile(r"\b(?:ev|elect|elt)\b"),
+             n=re.compile(r"\b(?:p?ncs|contisilent|silent|acoustic)\b"), g=re.compile(r"\b(?:contiseal|seal|self ?seal|seal inside)\b"))
+
+
+def words(r):
+    return (r["t"] + " " + r["u"].rsplit("/", 1)[-1].replace("-", " ")).lower()
+
+
 def build(rows, day=TODAY):
     shops = list(TSHOPS)
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["w"], r["h"], r["d"])].append(r["p"])
+    top = {k: 6 * sorted(v)[len(v) // 2] for k, v in by.items() if len(v) >= 30}   # a 870 € budget tyre among 70 € ones is the shop's slip, not an offer
+    n0 = len(rows)
+    rows = [r for r in rows if r["p"] <= top.get((r["w"], r["h"], r["d"]), 1e9)]
+    print(f"left out {n0 - len(rows)} prices over six times the middle of their size")
     groups = group(rows)
     vote = defaultdict(Counter)    # a model's season by all shops and sizes; MMK files many winter tyres under "all-season"
     for r in rows:
@@ -624,6 +640,14 @@ def build(rows, day=TODAY):
     for f in glob.glob(os.path.join(TDATA, "s", "*.json")):
         for t in json.load(open(f, encoding="utf-8"))["t"]:
             old[t["id"]] = t.get("h") or []
+    # what only some shops say, but is true of the whole model: the snow mark (three peaks and a snowflake) and the soft northern compound
+    snow, soft = defaultdict(Counter), defaultdict(Counter)
+    for r in rows:
+        x = words(r)
+        if "3pmsf" in x or r["k"] == "riepubode":
+            snow[(r["b"], r["_k"])]["3pmsf" in x] += 1
+        if r["k"] == "amiriepas" or SOFT.search(x):
+            soft[(r["b"], r["_k"])][bool(SOFT.search(x))] += 1
     sizes, ids, total, compared, pairs = defaultdict(list), set(), 0, 0, Counter()
     for g in groups:
         per = {}
@@ -647,6 +671,14 @@ def build(rows, day=TODAY):
         while i in ids:
             i, n = f"{id0}-{n}", n + 1
         ids.add(i)
+        ks = {(r["b"], r["_k"]) for r in g}
+        sw, sf = sum((snow[k] for k in ks), Counter()), sum((soft[k] for k in ks), Counter())
+        if s in ("z", "a") and sw[True] and (sw[True] * 4 > sw[False] or s == "z") or sw[True] > sw[False]:
+            flag += "w"
+        if s == "z" and "s" not in flag and sf[True] > sf[False]:
+            flag += "m"
+        said = [words(r) for r in g if r["k"] in ("amiriepas", "mmkriepas", "riepubode")]
+        flag += "".join(c for c, rx in MARKS.items() if said and 2 * sum(bool(rx.search(x)) for x in said) >= len(said))
         lo = best(offers)["p"]
         h = list(old.get(i, []))
         if h and h[-1][0] == day:

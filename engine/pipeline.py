@@ -883,7 +883,7 @@ def write_drops_page(deals, updated):
 <main><section class="o"><div class="w"><h1>Cenu kritumi šodien</h1><p class="lead">Tikai tās preces, kas maksā mazāk, nekā tas pats veikals prasīja iepriekš. Atjaunots {lvd}</p></div></section>
 <div class="w dr">{cards or '<p>Šodien īstu atlaižu nav. Paskaties rīt.</p>'}</div>
 <section class="s"><div class="w"><div class="sh"><h2>Saņem tos automātiski</h2></div><div class="sb"><p>Ja lieto ziņu lasītāju, piemēram, Feedly vai Inoreader, iekopē tajā šo adresi, un jaunie cenu kritumi parādīsies tur.</p><pre>{SITE}/feed.xml</pre><p><button class="bt" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('{SITE}/feed.xml').then(()=>this.textContent='Nokopēts')">Kopēt adresi</button></p></div></div></section></main>
-{FR.foot("apgerbi").replace('<li><button data-act="ck-open">Sīkdatņu iestatījumi</button></li><li><button data-act="ck-forget">Dzēst saglabātos datus</button></li><li><button data-act="report" data-v="">Ziņot par kļūdu</button></li>', "")}<script src="pages.js?v=12" defer></script></body></html>'''
+{FR.foot("apgerbi").replace('<li><button data-act="ck-open">Sīkdatņu iestatījumi</button></li><li><button data-act="ck-forget">Dzēst saglabātos datus</button></li><li><button data-act="report" data-v="">Ziņot par kļūdu</button></li>', f"<li>{FR.RPT}</li>")}<script src="report.js?v=1" defer></script><script src="pages.js?v=12" defer></script></body></html>'''
     with open(os.path.join(ROOT, "cenu-kritumi.html"), "w", encoding="utf-8") as f:
         f.write(html)
 

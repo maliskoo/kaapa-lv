@@ -1,0 +1,27 @@
+/* "Ziņot par kļūdu" as a window on every page except the front page, which has its own. Opens from any [data-report]; data-report="ID" with data-name names the item.
+   Reports go to the same table as from the front page (insert only, public key). */
+(()=>{const API="https://wvwfqetrttyizuoreqfn.supabase.co/rest/v1/kaapa_reports",KEY="sb_publishable_DvKqFUr7INAnUMS187U4bQ_1fVMpj7l";
+const ITEM=[["match","Tā nav tā pati prece"],["price","Nepareiza cena"],["stock","Prece izpārdota vai nav pieejama"],["link","Saite uz veikalu nestrādā"],["photo","Nepareiza bilde vai krāsa"],["other","Cits"]],
+ PAGE=[["broken","Lapa nestrādā vai izskatās salauzta"],["match","Blakus ir divas dažādas preces"],["price","Nepareiza cena"],["shop","Trūkst veikala vai zīmola"],["other","Cits"]];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));let d=null,id="",name="",sent=0;
+const css=`dialog.krp{--i:light-dark(#16110f,#f4efed);--b:light-dark(#fff,#1d1718);--l:light-dark(#d9d3d0,#4a3f41);--m:light-dark(#6a605d,#b9adaa);--a:var(--i);--ai:var(--b);border:0;border-radius:14px;padding:0;width:min(480px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:var(--b);color:var(--i);font:16px/1.45 "Inter Tight",sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.32)}
+dialog.krp.r{--a:#9e1b32;--ai:#fff}dialog.krp::backdrop{background:rgba(16,12,14,.5)}
+.krp form{display:grid;gap:14px;padding:24px;margin:0}.krp h2{font:800 22px/1.15 Unbounded,sans-serif;letter-spacing:-.03em;margin:0;padding:0;color:inherit}.krp p{margin:0;max-width:none}
+.krp .i{color:var(--m);font-size:15px}.krp fieldset{border:0;margin:0;padding:0;min-width:0}.krp legend,.krp .t{font-weight:600;padding:0;margin:0 0 4px;display:block}
+.krp fieldset label{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--l);cursor:pointer}.krp input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--a);flex:none}
+.krp textarea{display:block;width:100%;min-height:88px;border:1px solid var(--l);border-radius:8px;padding:10px 12px;font:inherit;background:transparent;color:inherit;resize:vertical;box-sizing:border-box}
+.krp .hp{position:absolute;left:-9999px;width:1px;height:1px}.krp .e{color:light-dark(#b3261e,#ff9d94);font-size:15px}.krp .e:empty{display:none}
+.krp .g{display:grid;grid-template-columns:auto 1fr;gap:10px}.krp button{font:700 16px/1.2 "Inter Tight",sans-serif;border-radius:10px;min-height:50px;padding:0 20px;cursor:pointer;border:1px solid var(--l);background:transparent;color:inherit;width:auto}.krp button.s{background:var(--a);color:var(--ai);border-color:var(--a)}.krp button:disabled{opacity:.5}
+.krp :focus-visible{outline:2px solid var(--a);outline-offset:2px}@media(max-width:560px){dialog.krp{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:16px 16px 0 0}.krp form{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}}`;
+function open(){if(!d){const st=document.createElement("style");st.textContent=css;document.head.append(st);d=document.createElement("dialog");d.className="krp";d.setAttribute("aria-labelledby","krph");document.body.append(d);
+  d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()});d.addEventListener("submit",send)}
+ d.classList.toggle("r",/f7ebe7/i.test(document.querySelector(".kf")?.getAttribute("style")||""));
+ d.innerHTML=`<form novalidate><h2 id="krph">Ziņot par kļūdu</h2>${name?`<p class="i">${esc(name)}</p>`:""}<fieldset><legend>Kas nav kārtībā?</legend>${(id?ITEM:PAGE).map(([k,t])=>`<label><input type="radio" name="k" value="${k}">${t}</label>`).join("")}</fieldset>
+ <label><span class="t">Apraksts (nav obligāts)</span><textarea maxlength="1000" placeholder="${id?"Piemēram, kurā veikalā un kas tieši nesakrīt":"Piemēram, kurā vietā un ko darīji pirms tam"}"></textarea></label><input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="e" role="status"></p>
+ <div class="g"><button type="button" data-x>Atcelt</button><button class="s">Nosūtīt</button></div></form>`;d.open||d.showModal()}
+async function send(e){e.preventDefault();const f=e.target,k=f.k.value,m=f.querySelector(".e"),b=f.querySelector(".s");if(!k){m.textContent="Izvēlies, kas nav kārtībā.";return}if(f.querySelector(".hp").value){d.close();return}
+ if(Date.now()-sent<20000){m.textContent="Ziņojums jau nosūtīts. Pagaidi mirkli pirms nākamā.";return}b.disabled=true;
+ try{const r=await fetch(API,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({kind:k,text:f.querySelector("textarea").value.trim().slice(0,1000),product:id.slice(0,120)||null,product_name:name.slice(0,200)||null,page:(location.pathname+location.hash).slice(0,300),lang:document.documentElement.lang,agent:navigator.userAgent.slice(0,200)})});if(!r.ok)throw 0;sent=Date.now();
+  f.innerHTML='<h2 id="krph">Paldies!</h2><p>Ziņojums nosūtīts. Apskatīsim un izlabosim.</p><div><button type="button" class="s" data-x>Aizvērt</button></div>';f.querySelector("button").focus()}catch(x){m.textContent="Neizdevās nosūtīt. Pamēģini vēlreiz pēc brīža.";b.disabled=false}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-report]");if(!b)return;e.preventDefault();const u=/\/([pes])\/([^/]+)\.html$/.exec(location.pathname);id=b.dataset.report||(u?u[2]:"");name=b.dataset.name||(u?document.querySelector("h1")?.textContent||"":"");open()});
+})();
