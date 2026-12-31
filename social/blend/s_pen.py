@@ -2,7 +2,7 @@
 from kit import *
 import numpy as np, s_key as K
 from s_key import halves
-DUR = 14.4; SPP = 44; SHUTTER = .4; S = {}; BG = "#f7785a"; Z0 = 118.; SL = .055; UP = 8.2; NOSE = 6.
+DUR = 14.4; SPP = 36; SHUTTER = .4; S = {}; BG = "#f7785a"; Z0 = 118.; SL = .055; UP = 8.2; NOSE = 6.
 C0 = 2.2; SLOTW = 11.6; WALL = 56.
 def guide(a):
     """lower edge of the fixed crown at angle a (degrees): a deep slot, a slope up to a step, a slope into the next slot"""

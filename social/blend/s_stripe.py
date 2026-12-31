@@ -1,7 +1,7 @@
 """How stripes get on toothpaste: a ribbon on the brush, then the tube cut open. White paste runs through an inner pipe, blue paste waits round the pipe and comes in through six small holes. Unit 1 cm, nozzle at the origin pointing down."""
 from kit import *
 import numpy as np
-DUR = 13.4; SPP = 44; SHUTTER = .5; S = {}; CUTS = (0., 2.72, 9.72); BG = "#ffc62e"; RT, RP, RC, ZH, ZTOP, ZI = 1.90, .56, .42, 1.62, 3.42, 3.05; HA = [math.radians(a) for a in (0, 60, 120, 180, 240, 300)]; SW = .20; ZB = -1.55
+DUR = 13.4; SPP = 36; SHUTTER = .5; S = {}; CUTS = (0., 2.72, 9.72); BG = "#ffc62e"; RT, RP, RC, ZH, ZTOP, ZI = 1.90, .56, .42, 1.62, 3.42, 3.05; HA = [math.radians(a) for a in (0, 60, 120, 180, 240, 300)]; SW = .20; ZB = -1.55
 def sm(x, a, b): x = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
 def shot(t): return 0 if t < CUTS[1] - 1e-6 else (1 if t < CUTS[2] - 1e-6 else 2)
 def flow(t):

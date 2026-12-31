@@ -1,7 +1,7 @@
 """Why a rain jacket keeps water out and lets vapour through: drops on the cloth, the cloth cut open, the white web inside; a drop is far too big for its holes, vapour is not. Cloth in mm, web in its own scale (moved to x = 400)."""
 from kit import *
 import numpy as np
-DUR = 13.6; SPP = 48; SHUTTER = .5; S = {}; CUTS = (0., 3.3, 5.95, 10.4); BG = "#cfe0e6"; OX = 400.; PIT = .92; SL = math.radians(24)
+DUR = 13.6; SPP = 36; SHUTTER = .5; S = {}; CUTS = (0., 3.3, 5.95, 10.4); BG = "#cfe0e6"; OX = 400.; PIT = .92; SL = math.radians(24)
 def sm(x, a, b): x = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
 def shot(t): return max(i for i, c in enumerate(CUTS) if t >= c - 1e-6)
 def hill(x, y): return .55 * np.sin(x * .16 + .6) + .40 * np.sin(y * .13 + x * .05) + .9 * np.exp(-((y - 16 + .25 * x) / 5.) ** 2)

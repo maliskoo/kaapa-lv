@@ -3,7 +3,7 @@ from kit import *
 import numpy as np
 from s_lash import sm
 from s_knit import yarnmat
-DUR = 13.6; SPP = 30; SHUTTER = .4; S = {}; CUTS = (0., 3.2, 5.7, 10.5); BG = "#b9a6ee"; OX = 1000.; HC = np.array((0., 16.)); PIT = 5.; WOOL = 2.5
+DUR = 14.2; SPP = 30; SHUTTER = .4; S = {}; CUTS = (0., 3.2, 5.7, 10.5); BG = "#b9a6ee"; OX = 1000.; HC = np.array((0., 16.)); PIT = 5.; WOOL = 2.5
 def unit(v): v = np.array(v, float); return v / np.linalg.norm(v)
 def base(d): """finger pose: columns = side, back of the finger, tip to knuckle"""; Z = unit(d); Y = unit(np.array((0, 0, 1.)) - Z[2] * Z); return np.stack([np.cross(Y, Z), Y, Z], 1)
 def shape(s, a, add=0.):

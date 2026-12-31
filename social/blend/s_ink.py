@@ -3,7 +3,7 @@ Paper: 1 unit = 1 dot, x right, y up, row 0 on top. Head: its own scale, moved t
 from kit import *
 import numpy as np
 from PIL import Image
-DUR = 13.6; SPP = 40; SHUTTER = .3; S = {}; CUTS = (0., 2.64, 7.36); NX, NY = 384, 683; EX, ER = 176., 250.; HX = 5000.; CMYK = ("c", "m", "y", "k")
+DUR = 13.6; SPP = 36; SHUTTER = .3; S = {}; CUTS = (0., 2.64, 7.36); NX, NY = 384, 683; EX, ER = 176., 250.; HX = 5000.; CMYK = ("c", "m", "y", "k")
 INK = dict(c=(.0, .40, .82), m=(.80, .010, .26), y=(1., .72, .0), k=(.012, .012, .016)); OFF = dict(c=(0., 0.), m=(.5, .5), y=(.5, 0.), k=(0., .5))
 # every pass of the head: from second, to second, first row, last row, direction, x from, x to
 PS = [(.10 + (0, .64, 1.28, 1.95)[i], .10 + (.60, 1.24, 1.88, 2.54)[i], 234 + 5 * i, 239 + 5 * i, 1 - 2 * (i % 2), EX - (1 - 2 * (i % 2)) * 32, EX + (1 - 2 * (i % 2)) * 32) for i in range(4)] + [(7.40, 7.72, 254, 262, 1, EX - 32, EX + 32), (7.75, 8.07, 262, 270, -1, EX + 32, EX - 32)]; NM = len(PS); _t, _r, _d = 8.10, 270, 1

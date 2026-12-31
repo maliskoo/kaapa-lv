@@ -140,9 +140,9 @@ def kettle():
 def touch():
     # a finger stroking something smooth, a knock on a touchscreen, a wool sleeve moving; the wool finger knocks through its wool, so duller
     F = lambda t, a, d, g=.017: clip(t, "finger-strokes", g, a, d, 10000, 200, **{"in": .04, "out": .10}); K = lambda t, g, lp: clip(t - .05, "glass-tap", g, 0, .5, lp, 60, **{"in": .01, "out": .2}); W = lambda t, a, d, g=.014: clip(t, "wool-strokes", g, a, d, 7000, 100, **{"in": .10, "out": .22})
-    T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], K(.41, .016, 8000), F(.44, 0, .78), F(1.20, 4.68, .80), F(1.96, 1.62, .82), K(3.49, .012, 1600), W(3.50, 7.55, 1.32), K(5.22, .014, 1600), K(5.67, .010, 1600)]
+    T = [["room", 0, 14.2, {"g": .006, "in": .3, "out": .5}], K(.41, .016, 8000), F(.44, 0, .78), F(1.20, 4.68, .80), F(1.96, 1.62, .82), K(3.49, .012, 1600), W(3.50, 7.55, 1.32), K(5.22, .014, 1600), K(5.67, .010, 1600)]
     T += [K(6.72, .016, 7000), K(8.93, .013, 1300), W(8.90, 7.55, .8, .008), K(10.91, .012, 1600), W(10.92, .10, 2.55)]
-    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
+    return {"dur": 14.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
 def pulse():
     # a small thing turned in the hand and laid on skin; inside the arm a recorded heart, its first sound just before every wave in the picture
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(.1, "phone-handling", .013, 0, 2.6, 9000, 120, **{"in": .12, "out": .3}), clip(2.62, "skin-rub", .010, .2, .7, 5000, 150, **{"in": .1, "out": .25}), clip(3.4, "heart", .040, 0, 6.5, 900, 28, **{"in": .06, "out": .05}), clip(9.88, "heart", .026, 6.48, 3.7, 900, 28, **{"in": .05, "out": .5})]
