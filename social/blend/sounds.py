@@ -227,6 +227,12 @@ def iron():
     T += [clip(4.52, "steam-iron", .017, .15, 4.1, 7000, 150, v=[[0, .5], [.3, 1], [.8, .8], [1, .4]], **{"in": .25, "out": .5}), clip(5.6, "cloth-glide", .010, 0, 1.6, 5000, 150, **{"in": .3, "out": .5})]
     T += [clip(8.72, "iron-steam", .022, .1, 1.75, 8000, 130, v=[[0, .6], [.4, 1], [1, .3]], **{"in": .1, "out": .4}), clip(11.60, "iron-down", .026, 0, .75, 6000, 60, **{"in": .01, "out": .3}), clip(11.8, "steam-iron", .013, .3, 1.5, 7000, 200, v=[[0, .3], [.3, 1], [1, .1]], **{"in": .1, "out": .6})]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+def pills():
+    # a small electric shaver on cloth, softly; leather rubbing at the turns of the strap; the shaver lifted off and further away
+    T = [["room", 0, 13.2, {"g": .006, "in": .3, "out": .5}], clip(0, "shaver-runs", .0125, 0, 4.72, 3800, 160, v=[[0, .7], [.08, 1], [.42, .9], [.5, .6], [.58, 1], [.95, .9], [1, .5]], **{"in": .08, "out": .1})]
+    for i, n in enumerate(("leather-rub1", "leather-rub2", "leather-rub3", "leather-rub1")): T.append(clip(4.7 + .876 + .7353 * i - .17, n, (.018, .022, .022, .015)[i], 0, .35, 4200, 130, **{"in": .08, "out": .14}))
+    T += [clip(5.3, "cloth-glide", .007, 0, 1.6, 4000, 150, **{"in": .4, "out": .5}), clip(9.1, "shaver-runs2", .0125, 0, 4.1, 3800, 160, v=[[0, .8], [.1, 1], [.45, 1], [.56, .7], [.72, .42], [1, .25]], **{"in": .06, "out": .6})]
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
