@@ -114,6 +114,12 @@ def tick():
         if 2.55 < t < 14.8: g = .034 + .020 * max(0, 1 - abs(t - 7.3) / 2.6); g = .016 if t > 12.2 else g; T.append(clip(t - .014, "watch-tick" if (k + 1) % 2 else "watch-tock", g, 0, .080, 12000, 300, **{"in": .003, "out": .055}))
     T.append(clip(12.47, "fireworks-window", .017, 0, 2.40, 6500, 60, **{"in": .01, "out": .5}))
     return {"dur": 14.9, "tail": .3, "drive": 1., "abs": True, "gain": 1.3, "tracks": T}
+def trio():
+    # a photograph with a self-timer: the dog waits, slippers on a wooden floor, a camera, a cat that was not asked, one lick, the frame on the wall
+    T = [["room", 0, 13.2, {"g": .007, "in": .4, "out": .5}], clip(.42, "dog-pant2", .016, 0, 1.12, 9000, 120, **{"in": .08, "out": .2})] + [clip(t - .05, "cam-shutter", .030, 0, .44, 11000, 120) for t in (1.60, 4.96, 9.92)]
+    T += [clip(1.785, "slippers", .024, 0, 1.75, 9000, 70, **{"in": .05, "out": .15}), clip(3.50, "sweater-a", .012, 0, .75, 8000), clip(4.05, "dog-pant2", .010, 1.2, .85, 9000, 120, **{"in": .1, "out": .2}), clip(5.25, "sweater-b", .010, 0, .8, 8000), clip(5.98, "cat-annoyed", .024, 0, 1.45, 7000, 200, **{"in": .03, "out": .3}), clip(7.16, "sweater-d", .008, 0, .5, 8000)]
+    T += [clip(7.85, "dog-sniff", .012, 0, 1.0, 9000), clip(9.40, "dog-lick", .020, 0, .50, 9000, 200, **{"in": .03, "out": .10}), clip(10.12, "frame-knock", .018, 0, .28, 8000, 80), clip(10.75, "man-laugh", .016, 0, 1.45, 5500, 120, **{"in": .05, "out": .3})]
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.3, "tracks": T}
 def sequin():
     # ball over sequins: a fine dry rustle of thin foil and a soft roll under it
     g = lambda a, b, n, r, v, **k: ["grain", a, b, Q + n + ".ogg", {"r": r, "in": .06, "out": .10, "v": v, **k}]
