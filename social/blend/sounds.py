@@ -47,7 +47,7 @@ def pen():
     T = [["room", 0, 14.4, {"g": .008, "in": .3, "out": .5}]]
     for t in P.FAST: T += [clip(t + .075, "pen-down", .024, 0, .20, 7000), clip(t + .205, "pen-up", .026, 0, .22, 7000)]
     T += [clip(4.86, "pen-down", .024, 0, .20, 5200), clip(6.16, "pen-up", .024, 0, .22, 5000), clip(7.93, "pen-down", .024, 0, .20, 5200), clip(9.36, "pen-up", .030, 0, .24, 6000), clip(11.66, "pen-writes", .020, 0, 2.6, 10000, 150, **{"in": .06, "out": .2})]
-    return {"dur": 14.4, "tail": .3, "drive": 1., "abs": True, "gain": 2.0, "tracks": T}
+    return {"dur": 14.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def tube():
     # a bathroom: thin plastic, scissors, wet cream, a dressing gown; recordings only
     c = lambda a, b, r, v=((0, 0), (.4, 1), (1, 0)): ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 220, "lp": 3000, "in": .05, "out": .08, "v": [list(x) for x in v]}]
@@ -137,6 +137,12 @@ def kettle():
     # one uncut recording of a kettle: it boils, switches itself off (the click is at 8.34 s, like in the picture) and calms down; softer while we are inside the handle
     v = [[0, .62], [.18, 1], [.32, .85], [.44, .55], [.60, .50], [.615, .62], [.70, .62], [.86, 1], [1, 1]]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.3, "tracks": [["room", 0, 13.4, {"g": .005, "in": .3, "out": .5}], clip(0., "kettle", .026, 0, 13.38, 11000, 60, **{"in": .25, "out": .7, "v": v})]}
+def touch():
+    # a finger stroking something smooth, a knock on a touchscreen, a wool sleeve moving; the wool finger knocks through its wool, so duller
+    F = lambda t, a, d, g=.017: clip(t, "finger-strokes", g, a, d, 10000, 200, **{"in": .04, "out": .10}); K = lambda t, g, lp: clip(t - .05, "glass-tap", g, 0, .5, lp, 60, **{"in": .01, "out": .2}); W = lambda t, a, d, g=.014: clip(t, "wool-strokes", g, a, d, 7000, 100, **{"in": .10, "out": .22})
+    T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], K(.41, .016, 8000), F(.44, 0, .78), F(1.20, 4.68, .80), F(1.96, 1.62, .82), K(3.49, .012, 1600), W(3.50, 7.55, 1.32), K(5.22, .014, 1600), K(5.67, .010, 1600)]
+    T += [K(6.72, .016, 7000), K(8.93, .013, 1300), W(8.90, 7.55, .8, .008), K(10.91, .012, 1600), W(10.92, .10, 2.55)]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
