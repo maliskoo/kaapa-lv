@@ -2999,5 +2999,55 @@
    "ファスナーが引っかかる？",
    "歯に普通の鉛筆をこすりつけます。黒鉛はすべりやすいので、スライダーがまた軽く動きます。金属ファスナー向け。明るい色の布は跡が付くことがあるので注意。"
   ]
+ },
+ "cold": {
+  "en": [
+   "Why do tyres go soft in the frost?",
+   "Air shrinks in the cold: about 0.1 bar less for every 10 degrees. The tyre then rests on its edges and the middle lifts. Check the pressure while the tyres are cold."
+  ],
+  "zh-Hans": [
+   "为什么天冷时轮胎会变软？",
+   "空气遇冷收缩，每降10度胎压约下降0.1巴。这时轮胎靠两侧着地，中间抬起。请在轮胎冷却时检查胎压。"
+  ],
+  "hi": [
+   "ठंड में टायर नरम क्यों हो जाते हैं?",
+   "ठंड में हवा सिकुड़ती है: हर 10 डिग्री पर दबाव करीब 0.1 बार घटता है। तब टायर किनारों पर टिकता है और बीच का हिस्सा उठ जाता है। दबाव ठंडे टायर में जाँचो।"
+  ],
+  "es": [
+   "¿Por qué se ablandan los neumáticos con el frío?",
+   "El aire se encoge con el frío: unos 0,1 bar menos por cada 10 grados. El neumático se apoya en los bordes y el centro se levanta. Mide la presión con los neumáticos fríos."
+  ],
+  "ar": [
+   "لماذا تلين الإطارات في البرد؟",
+   "ينكمش الهواء في البرد، فينخفض الضغط نحو 0.1 بار لكل 10 درجات. عندها يستند الإطار على حوافه ويرتفع وسطه. افحص الضغط والإطارات باردة."
+  ],
+  "fr": [
+   "Pourquoi les pneus ramollissent-ils quand il gèle ?",
+   "L'air se contracte au froid : environ 0,1 bar de moins tous les 10 degrés. Le pneu s'appuie sur ses bords et le milieu se soulève. Vérifie la pression pneus froids."
+  ],
+  "bn": [
+   "শীতে টায়ার নরম হয়ে যায় কেন?",
+   "ঠান্ডায় বাতাস সংকুচিত হয়: প্রতি ১০ ডিগ্রিতে চাপ প্রায় ০.১ বার কমে। তখন টায়ার কিনারায় ভর দেয় আর মাঝখান উঠে যায়। টায়ার ঠান্ডা থাকতে চাপ মাপো।"
+  ],
+  "pt": [
+   "Por que os pneus murcham no frio?",
+   "O ar encolhe no frio: cerca de 0,1 bar a menos a cada 10 graus. O pneu passa a se apoiar nas bordas e o meio levanta. Verifique a pressão com os pneus frios."
+  ],
+  "ru": [
+   "Почему в мороз шины становятся мягче?",
+   "На холоде воздух сжимается: примерно минус 0,1 бара на каждые 10 градусов. Шина опирается на края, а середина приподнимается. Проверяй давление на холодных шинах."
+  ],
+  "id": [
+   "Mengapa ban melunak saat dingin?",
+   "Udara menyusut saat dingin: sekitar 0,1 bar lebih rendah tiap 10 derajat. Ban lalu bertumpu pada tepinya dan bagian tengah terangkat. Periksa tekanan saat ban dingin."
+  ],
+  "de": [
+   "Warum werden Reifen bei Frost weich?",
+   "Luft zieht sich bei Kälte zusammen: etwa 0,1 bar weniger je 10 Grad. Der Reifen steht dann auf den Rändern, die Mitte hebt sich. Prüfe den Druck bei kalten Reifen."
+  ],
+  "ja": [
+   "寒いとタイヤがやわらかくなるのはなぜ？",
+   "空気は冷えると縮み、10度下がるごとに約0.1バール減ります。するとタイヤは端で支えられ、中央が浮きます。空気圧はタイヤが冷えているときに測りましょう。"
+  ]
  }
 }

@@ -4,7 +4,7 @@ import numpy as np
 import s_zipper as Z
 DUR = 12.4; SPP = 38; SHUTTER = .45; S = {}; CUTS = (0., 3.1, 8.1); S1 = 2.0
 RP = 2.25                                                            # half of the pencil, flat to flat
-def tug(t): return sum(a * math.exp(-((t - b) / .10) ** 2) * (1 if t < b else 1) + .10 * cl((t - b) / .1) for a, b in ((.34, .55), (.42, 1.12), (.38, 1.55), (.52, 2.22)))
+def tug(t): return sum(a * math.exp(-((t - b) / .10) ** 2) * (1 if t < b else 1) + .10 * cl((t - b) / .1) for a, b in ((.70, .55), (.85, 1.12), (.75, 1.55), (1.10, 2.22)))
 def scene():
     Z.scene(); W = Z.S0; vs = bpy.context.scene.view_settings; vs.view_transform = "Khronos PBR Neutral"; vs.look = "None"
     for m in D.materials:
