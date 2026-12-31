@@ -1599,5 +1599,355 @@
    "着信中のスマホはなぜ机の上を動くの？",
    "中にばねで支えられた小さなおもりがあります。電磁石が1秒間に150〜300回左右に引っぱるので、スマホ全体が震えます。"
   ]
+ },
+ "tick": {
+  "en": [
+   "What ticks inside a watch?",
+   "Two tiny rubies take turns stopping the gears. Every tick is a tooth hitting a ruby. Happy New Year!"
+  ],
+  "zh-Hans": [
+   "手表里滴答响的是什么？",
+   "两颗小小的红宝石轮流挡住齿轮。每一声滴答，都是齿碰到红宝石的声音。新年快乐！"
+  ],
+  "hi": [
+   "घड़ी के अंदर टिक-टिक क्या करता है?",
+   "दो नन्हे रूबी बारी-बारी से गियर को रोकते हैं। हर टिक एक दाँते के रूबी से टकराने की आवाज़ है। नया साल मुबारक!"
+  ],
+  "es": [
+   "¿Qué hace tictac dentro de un reloj?",
+   "Dos rubíes diminutos frenan los engranajes por turnos. Cada tictac es un diente que choca con un rubí. ¡Feliz Año Nuevo!"
+  ],
+  "ar": [
+   "ما الذي يتكتك داخل الساعة؟",
+   "ياقوتتان صغيرتان توقفان التروس بالتناوب. كل تكّة هي سنّ يصطدم بياقوتة. سنة جديدة سعيدة!"
+  ],
+  "fr": [
+   "Qu'est-ce qui fait tic-tac dans une montre ?",
+   "Deux minuscules rubis arrêtent les engrenages à tour de rôle. Chaque tic est une dent qui heurte un rubis. Bonne année !"
+  ],
+  "bn": [
+   "ঘড়ির ভেতরে টিকটিক করে কী?",
+   "দুটি ছোট্ট রুবি পালা করে গিয়ার থামায়। প্রতিটি টিক হলো একটি দাঁতের রুবিতে ঠোকা লাগার শব্দ। শুভ নববর্ষ!"
+  ],
+  "pt": [
+   "O que faz tique-taque dentro do relógio?",
+   "Dois rubis minúsculos param as engrenagens, um de cada vez. Cada tique é um dente batendo num rubi. Feliz Ano Novo!"
+  ],
+  "ru": [
+   "Что тикает в часах?",
+   "Два крошечных рубина по очереди останавливают шестерёнки. Каждый тик: зубец ударяет о рубин. С Новым годом!"
+  ],
+  "id": [
+   "Apa yang berdetak di dalam jam?",
+   "Dua batu rubi kecil bergantian menahan roda gigi. Setiap detak adalah gigi yang membentur rubi. Selamat Tahun Baru!"
+  ],
+  "de": [
+   "Was tickt in einer Uhr?",
+   "Zwei winzige Rubine stoppen abwechselnd die Zahnräder. Jedes Ticken ist ein Zahn, der auf einen Rubin trifft. Frohes neues Jahr!"
+  ],
+  "ja": [
+   "時計の中で「チクタク」鳴るのは何？",
+   "2つの小さなルビーが交互に歯車を止めています。チクタクは、歯がルビーに当たる音です。よいお年を！"
+  ]
+ },
+ "trio": {
+  "en": [
+   "He bought the same jumper again",
+   "And one for the cat."
+  ],
+  "zh-Hans": [
+   "他又买了一件一模一样的毛衣",
+   "猫也有一件。"
+  ],
+  "hi": [
+   "उसने वही स्वेटर फिर से खरीदा",
+   "और बिल्ली के लिए भी एक।"
+  ],
+  "es": [
+   "Compró el mismo jersey otra vez",
+   "Y otro para el gato."
+  ],
+  "ar": [
+   "اشترى السترة نفسها مرة أخرى",
+   "وواحدة للقطة أيضًا."
+  ],
+  "fr": [
+   "Il a racheté exactement le même pull",
+   "Et un pour le chat aussi."
+  ],
+  "bn": [
+   "সে আবার ঠিক একই সোয়েটার কিনল",
+   "বিড়ালের জন্যও একটা।"
+  ],
+  "pt": [
+   "Ele comprou o mesmo suéter de novo",
+   "E um para o gato também."
+  ],
+  "ru": [
+   "Он купил точно такой же свитер ещё раз",
+   "И коту тоже."
+  ],
+  "id": [
+   "Dia membeli sweter yang sama lagi",
+   "Kucingnya juga dapat satu."
+  ],
+  "de": [
+   "Er hat genau denselben Pullover noch einmal gekauft",
+   "Und einen für die Katze."
+  ],
+  "ja": [
+   "まったく同じセーターをもう一度買いました",
+   "猫の分もあります。"
+  ]
+ },
+ "stripe": {
+  "en": [
+   "How do stripes get into toothpaste?",
+   "White paste runs through a small pipe in the middle of the tube, and the blue one joins it through tiny holes. The trick was invented in 1955."
+  ],
+  "zh-Hans": [
+   "牙膏里的条纹是怎么来的？",
+   "白色牙膏从管子中间的小管流出，蓝色牙膏从小孔里加进来。这个办法是1955年发明的。"
+  ],
+  "hi": [
+   "टूथपेस्ट में धारियाँ कैसे बनती हैं?",
+   "सफ़ेद पेस्ट ट्यूब के बीच की पतली नली से निकलता है और नीला छोटे-छोटे छेदों से उसमें जुड़ता है। यह तरकीब 1955 में खोजी गई थी।"
+  ],
+  "es": [
+   "¿Cómo salen las rayas en la pasta de dientes?",
+   "La pasta blanca pasa por un tubito en el centro y la azul se le une por unos agujeritos. El truco se inventó en 1955."
+  ],
+  "ar": [
+   "كيف تظهر الخطوط في معجون الأسنان؟",
+   "يمر المعجون الأبيض عبر أنبوب صغير في الوسط، وينضم إليه الأزرق من ثقوب صغيرة. اختُرعت هذه الطريقة عام 1955."
+  ],
+  "fr": [
+   "Comment les rayures arrivent-elles dans le dentifrice ?",
+   "La pâte blanche passe par un petit tuyau au milieu, et la bleue la rejoint par de petits trous. L'astuce date de 1955."
+  ],
+  "bn": [
+   "টুথপেস্টে ডোরাকাটা দাগ আসে কীভাবে?",
+   "সাদা পেস্ট মাঝের সরু নল দিয়ে আসে, আর নীলটা ছোট ছোট ছিদ্র দিয়ে তাতে মেশে। কৌশলটি ১৯৫৫ সালে আবিষ্কৃত।"
+  ],
+  "pt": [
+   "Como as listras vão parar na pasta de dente?",
+   "A pasta branca passa por um caninho no meio do tubo e a azul entra por furinhos. O truque foi inventado em 1955."
+  ],
+  "ru": [
+   "Откуда в зубной пасте полоски?",
+   "Белая паста идёт по трубочке в середине тюбика, а синяя добавляется через маленькие дырочки. Этот способ придумали в 1955 году."
+  ],
+  "id": [
+   "Bagaimana garis-garis masuk ke pasta gigi?",
+   "Pasta putih mengalir lewat pipa kecil di tengah, dan pasta biru bergabung lewat lubang-lubang kecil. Cara ini ditemukan pada 1955."
+  ],
+  "de": [
+   "Wie kommen die Streifen in die Zahnpasta?",
+   "Die weiße Paste fließt durch ein Röhrchen in der Mitte, die blaue kommt durch kleine Löcher dazu. Der Trick stammt von 1955."
+  ],
+  "ja": [
+   "歯みがき粉のしま模様はどうやってできる？",
+   "白いペーストは真ん中の細い管を通り、青いペーストは小さな穴から加わります。1955年に発明された仕組みです。"
+  ]
+ },
+ "rain": {
+  "en": [
+   "How does a jacket keep rain out and still breathe?",
+   "Under the fabric is a thin membrane with tiny pores. They are far too small for a raindrop, but water vapour gets through."
+  ],
+  "zh-Hans": [
+   "雨衣为什么防雨又透气？",
+   "面料下面有一层带微孔的薄膜。孔比雨滴小得多，但汗水的水汽能通过。"
+  ],
+  "hi": [
+   "जैकेट बारिश रोकती है और फिर भी साँस कैसे लेती है?",
+   "कपड़े के नीचे बारीक छिद्रों वाली पतली झिल्ली होती है। बूँद के लिए वे बहुत छोटे हैं, पर पसीने की भाप निकल जाती है।"
+  ],
+  "es": [
+   "¿Cómo frena la lluvia una chaqueta y aun así transpira?",
+   "Bajo la tela hay una membrana fina con poros diminutos. Son demasiado pequeños para una gota, pero el vapor sí pasa."
+  ],
+  "ar": [
+   "كيف تمنع السترة المطر وتبقى قابلة للتنفس؟",
+   "تحت القماش غشاء رقيق بمسام دقيقة. هي أصغر بكثير من قطرة المطر، لكن بخار العرق يمر منها."
+  ],
+  "fr": [
+   "Comment une veste arrête la pluie et respire quand même ?",
+   "Sous le tissu, une fine membrane aux pores minuscules. Trop petits pour une goutte, mais la vapeur passe."
+  ],
+  "bn": [
+   "জ্যাকেট বৃষ্টি আটকায়, আবার বাতাসও ছাড়ে কীভাবে?",
+   "কাপড়ের নিচে সূক্ষ্ম ছিদ্রযুক্ত পাতলা পর্দা থাকে। বৃষ্টির ফোঁটার জন্য ছিদ্র খুব ছোট, কিন্তু ঘামের বাষ্প বেরিয়ে যায়।"
+  ],
+  "pt": [
+   "Como a jaqueta barra a chuva e ainda respira?",
+   "Sob o tecido há uma membrana fina com poros minúsculos. São pequenos demais para uma gota, mas o vapor passa."
+  ],
+  "ru": [
+   "Как куртка не пропускает дождь, но дышит?",
+   "Под тканью тонкая мембрана с крошечными порами. Для капли они слишком малы, а пар от пота проходит."
+  ],
+  "id": [
+   "Bagaimana jaket menahan hujan tapi tetap bernapas?",
+   "Di bawah kain ada membran tipis berpori halus. Terlalu kecil untuk tetes hujan, tetapi uap keringat bisa lewat."
+  ],
+  "de": [
+   "Wie hält eine Jacke Regen ab und atmet trotzdem?",
+   "Unter dem Stoff liegt eine dünne Membran mit winzigen Poren. Für einen Regentropfen viel zu klein, Wasserdampf kommt durch."
+  ],
+  "ja": [
+   "雨を防ぐのに蒸れないジャケットの仕組みは？",
+   "生地の下に、とても小さな穴のあいた薄い膜があります。雨粒は通れませんが、汗の蒸気は抜けていきます。"
+  ]
+ },
+ "ink": {
+  "en": [
+   "How does a printer make a picture from four colours?",
+   "A tiny heater boils a bubble in the ink, and the bubble pushes out a drop. Up close there are only dots, from a distance it is a dog."
+  ],
+  "zh-Hans": [
+   "打印机怎么用四种颜色打出照片？",
+   "微小的加热器在墨水里烧出一个气泡，气泡把一滴墨推出去。近看只有点，远看是一只狗。"
+  ],
+  "hi": [
+   "प्रिंटर चार रंगों से तस्वीर कैसे बनाता है?",
+   "एक नन्हा हीटर स्याही में बुलबुला उबालता है और बुलबुला एक बूँद बाहर धकेलता है। पास से सिर्फ़ बिंदु, दूर से एक कुत्ता।"
+  ],
+  "es": [
+   "¿Cómo hace una impresora una foto con cuatro colores?",
+   "Un calentador diminuto crea una burbuja en la tinta y la burbuja expulsa una gota. De cerca solo hay puntos, de lejos es un perro."
+  ],
+  "ar": [
+   "كيف تصنع الطابعة صورة من أربعة ألوان؟",
+   "سخان صغير جدًا يصنع فقاعة في الحبر، فتدفع الفقاعة قطرة إلى الخارج. من قريب ترى نقاطًا فقط، ومن بعيد كلبًا."
+  ],
+  "fr": [
+   "Comment une imprimante fait-elle une photo avec quatre couleurs ?",
+   "Un minuscule chauffage crée une bulle dans l'encre, et la bulle éjecte une goutte. De près, des points. De loin, un chien."
+  ],
+  "bn": [
+   "প্রিন্টার চার রঙে ছবি বানায় কীভাবে?",
+   "ক্ষুদ্র হিটার কালিতে একটি বুদবুদ তৈরি করে, আর বুদবুদ একটি ফোঁটা ঠেলে বের করে। কাছ থেকে শুধু বিন্দু, দূর থেকে একটি কুকুর।"
+  ],
+  "pt": [
+   "Como a impressora faz uma foto com quatro cores?",
+   "Um aquecedor minúsculo ferve uma bolha na tinta, e a bolha empurra uma gota para fora. De perto são só pontos, de longe é um cachorro."
+  ],
+  "ru": [
+   "Как принтер делает картинку из четырёх красок?",
+   "Крошечный нагреватель вскипает пузырёк в чернилах, и пузырёк выталкивает каплю. Вблизи одни точки, издалека это собака."
+  ],
+  "id": [
+   "Bagaimana printer membuat gambar dari empat warna?",
+   "Pemanas mungil mendidihkan gelembung di dalam tinta, lalu gelembung itu mendorong setetes tinta keluar. Dari dekat hanya titik, dari jauh seekor anjing."
+  ],
+  "de": [
+   "Wie macht ein Drucker aus vier Farben ein Bild?",
+   "Eine winzige Heizung erzeugt eine Blase in der Tinte, und die Blase drückt einen Tropfen heraus. Nah sind es nur Punkte, von weitem ein Hund."
+  ],
+  "ja": [
+   "プリンターは4色でどうやって写真を作る？",
+   "小さなヒーターがインクの中に泡を作り、泡がインクを1滴押し出します。近くで見ると点だけ、離れると犬です。"
+  ]
+ },
+ "lash": {
+  "en": [
+   "Why does a mascara brush come out almost clean?",
+   "There is a soft ring in the neck of the tube. It wipes off the extra mascara so the lashes don't clump."
+  ],
+  "zh-Hans": [
+   "睫毛膏的刷子拿出来为什么几乎是干净的？",
+   "管口里有一个软圈，会刮掉多余的膏体，睫毛才不会结块。"
+  ],
+  "hi": [
+   "मस्कारा का ब्रश लगभग साफ़ क्यों निकलता है?",
+   "ट्यूब के मुँह में एक नरम छल्ला होता है। वह फ़ालतू मस्कारा पोंछ देता है ताकि पलकें आपस में न चिपकें।"
+  ],
+  "es": [
+   "¿Por qué el cepillo del rímel sale casi limpio?",
+   "En el cuello del tubo hay un anillo blando que retira el exceso para que las pestañas no se peguen."
+  ],
+  "ar": [
+   "لماذا تخرج فرشاة الماسكارا شبه نظيفة؟",
+   "في عنق الأنبوب حلقة لينة تمسح الزائد حتى لا تلتصق الرموش."
+  ],
+  "fr": [
+   "Pourquoi la brosse du mascara ressort-elle presque propre ?",
+   "Un anneau souple dans le col du tube essuie le surplus, pour que les cils ne collent pas."
+  ],
+  "bn": [
+   "মাসকারার ব্রাশ প্রায় পরিষ্কার হয়ে বের হয় কেন?",
+   "টিউবের মুখে একটি নরম রিং থাকে। সেটি বাড়তি মাসকারা মুছে দেয়, যাতে পাপড়ি জট না বাঁধে।"
+  ],
+  "pt": [
+   "Por que a escova do rímel sai quase limpa?",
+   "No gargalo do tubo há um anel macio que tira o excesso, para os cílios não grudarem."
+  ],
+  "ru": [
+   "Почему щёточка туши выходит почти чистой?",
+   "В горлышке тюбика есть мягкое кольцо. Оно снимает лишнюю тушь, чтобы ресницы не слипались."
+  ],
+  "id": [
+   "Kenapa sikat maskara keluar hampir bersih?",
+   "Di leher tabung ada cincin lunak yang menyeka maskara berlebih supaya bulu mata tidak menggumpal."
+  ],
+  "de": [
+   "Warum kommt die Mascarabürste fast sauber heraus?",
+   "Im Hals der Hülse sitzt ein weicher Ring. Er streift ab, was zu viel ist, damit die Wimpern nicht verkleben."
+  ],
+  "ja": [
+   "マスカラのブラシがほぼきれいに出てくるのはなぜ？",
+   "容器の口にやわらかいリングがあり、余分なマスカラをぬぐってダマを防いでいます。"
+  ]
+ },
+ "kettle": {
+  "en": [
+   "How does a kettle know the water is boiling?",
+   "Steam runs down the handle to a small disc made of two metals. When it gets hot it snaps over and pushes the switch off."
+  ],
+  "zh-Hans": [
+   "电水壶怎么知道水开了？",
+   "蒸汽顺着把手流到一片双金属圆片。圆片受热后突然翻过去，把开关顶掉。"
+  ],
+  "hi": [
+   "केतली को कैसे पता चलता है कि पानी उबल गया?",
+   "भाप हैंडल से होकर दो धातुओं की एक छोटी पत्ती तक पहुँचती है। गर्म होते ही वह झटके से उलटी मुड़ती है और स्विच बंद कर देती है।"
+  ],
+  "es": [
+   "¿Cómo sabe el hervidor que el agua hierve?",
+   "El vapor baja por el asa hasta un disco de dos metales. Al calentarse salta hacia el otro lado y apaga el interruptor."
+  ],
+  "ar": [
+   "كيف تعرف الغلاية أن الماء يغلي؟",
+   "ينزل البخار عبر المقبض إلى قرص صغير من معدنين. عندما يسخن ينقلب فجأة ويضغط على المفتاح فيطفئها."
+  ],
+  "fr": [
+   "Comment la bouilloire sait-elle que l'eau bout ?",
+   "La vapeur descend par la poignée jusqu'à un petit disque de deux métaux. En chauffant, il se retourne d'un coup et coupe l'interrupteur."
+  ],
+  "bn": [
+   "কেটলি কীভাবে বোঝে যে পানি ফুটছে?",
+   "বাষ্প হাতলের ভেতর দিয়ে দুই ধাতুর একটি ছোট চাকতিতে পৌঁছায়। গরম হলে সেটি হঠাৎ উল্টে গিয়ে সুইচ বন্ধ করে দেয়।"
+  ],
+  "pt": [
+   "Como a chaleira sabe que a água ferveu?",
+   "O vapor desce pela alça até um disquinho de dois metais. Quando esquenta, ele estala para o outro lado e desliga o botão."
+  ],
+  "ru": [
+   "Откуда чайник знает, что вода закипела?",
+   "Пар идёт по ручке к пластинке из двух металлов. Нагревшись, она резко выгибается в другую сторону и выключает чайник."
+  ],
+  "id": [
+   "Bagaimana ketel tahu airnya sudah mendidih?",
+   "Uap turun lewat gagang ke cakram kecil dari dua logam. Saat panas, cakram itu tiba-tiba membalik dan mematikan sakelar."
+  ],
+  "de": [
+   "Woher weiß der Wasserkocher, dass das Wasser kocht?",
+   "Dampf läuft durch den Griff zu einer kleinen Scheibe aus zwei Metallen. Wird sie heiß, springt sie um und drückt den Schalter aus."
+  ],
+  "ja": [
+   "電気ケトルはどうやってお湯が沸いたと分かる？",
+   "蒸気が取っ手を通って、2種類の金属を貼り合わせた円板に届きます。熱くなると円板がパチンと反り返り、スイッチを切ります。"
+  ]
  }
 }

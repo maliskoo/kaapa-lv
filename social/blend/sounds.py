@@ -145,13 +145,9 @@ def ink():
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
     return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.3, "tracks": T}
 def sequin():
-    # ball over sequins: a fine dry rustle of thin foil and a soft roll under it
-    g = lambda a, b, n, r, v, **k: ["grain", a, b, Q + n + ".ogg", {"r": r, "in": .06, "out": .10, "v": v, **k}]
-    T = [["room", 0, 12.6, {"g": .010, "in": .4, "out": .5}]]
-    T += [g(.0, 4.4, "sequins", .030, [[0, .1], [.12, .8], [.5, 1], [.85, .8], [1, .25]], size=.2, lp=9500), g(.0, 4.4, "cloth-slide", .012, [[0, .2], [.4, 1], [1, .3]], size=.3, lp=1600)]
-    T += [g(4.4, 8.6, "sequins", .022, [[0, .3], [.3, 1], [.8, .9], [1, .4]], size=.16, rate=.72, lp=6500), g(4.4, 8.6, "cloth-slide", .014, [[0, .4], [.5, 1], [1, .4]], size=.36, rate=.7, lp=1200)]
-    T += [g(8.6, 12.55, "sequins", .030, [[0, .3], [.15, .8], [.5, 1], [.88, .8], [1, .1]], size=.2, rate=1.06, lp=9500), g(8.6, 12.55, "cloth-slide", .012, [[0, .3], [.5, 1], [1, .1]], size=.3, lp=1600)]
-    return {"dur": 12.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
+    # hundreds of small hard discs brushed by hand: strings of beads being parted, three whole pieces of one recording
+    v = [[0, .25], [.12, .8], [.5, 1], [.85, .8], [1, .2]]; T = [["room", 0, 12.6, {"g": .008, "in": .4, "out": .5}], clip(.05, "beads-a", .017, 0, 4.38, 11000, 300, v=v, **{"in": .2, "out": .06}), clip(4.38, "beads-b", .012, 0, 4.24, 6500, 300, **{"in": .05, "out": .06}), clip(8.56, "beads-a", .017, .2, 4.0, 11000, 300, v=[[0, .5], [.4, 1], [.8, .8], [1, .1]], **{"in": .05, "out": .5})]
+    return {"dur": 12.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def tilt():
     # phone turned in the hand; inside: a lid, a thin metal plate sliding on its springs; the phone turned back
     sl = lambda a, b, r, v, **k: ["grain", a, b, Q + "jacket.ogg", {"r": r, "hp": 150, "lp": 3000, "in": .08, "out": .15, "v": v, **k}]
