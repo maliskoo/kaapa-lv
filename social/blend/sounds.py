@@ -355,6 +355,13 @@ def salt():
     T += [clip(b - .03, f"rag-wipe{i + 1}", .022, 0, .46, 7500, 100, **{"in": .03, "out": .12}) for i, b in enumerate((7.92, 8.52, 9.25, 9.74))]
     T += [clip(10.42, "dog-pant2", .012, 0, 1.6, 8500, 120, **{"in": .1, "out": .3}), clip(11.88, "boot-mat1", .012, 0, .3, 6500, 160), clip(12.10, "woman-giggle", .014, 0, .52, 8000, 160), clip(12.52, "dog-yip", .016, 0, .4, 7000, 200), clip(12.84, "boot-mat2", .012, 0, .3, 6500, 160)]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.85, "tracks": T}
+def balls():
+    # wet jacket dripping and shaken; a tennis ball knocks on a pillow of down; a dryer with washing in it, balls against the drum, a dog; hands on the soft jacket, the dog's tail on the floor
+    T = [["room", 0, 13.4, {"g": .006, "in": .4, "out": .5}], clip(0, "drips", .013, 0, 2.85, 8000, 200, **{"in": .2, "out": .2}), clip(1.32, "down-jacket-pats", .017, 0, .50, 8000, 120), clip(3.0, "dryer", .0060, 0, 3.26, 1400, 60, **{"in": .3, "out": .1})]
+    for i, b in enumerate((3.92, 4.56, 5.20)): T += [clip(b - .025, "pillow-hit", .030, 0, .40, 5000, 50), clip(b - .02, ("tball-1", "tball-2")[i % 2], .010, 0, .26, 6000, 90), clip(b + .06, "down-rise", .010, .1, .55, 6500, 80, **{"in": .1, "out": .25})]
+    T += [clip(6.22, "dryer-tumble", .017, 0, 3.24, 7000, 50, **{"in": .05, "out": .08}), clip(6.4, "dog-pant", .009, 0, 2.9, 8000, 150, **{"in": .2, "out": .2})] + [clip(b, ("tball-1", "tball-2")[i % 2], .013, 0, .26, 5000, 90) for i, b in enumerate((6.52, 6.95, 7.36, 7.80, 8.18, 8.62, 9.02))]
+    T += [clip(9.50, "jacket", .013, 0, .8, 8500, 120, **{"in": .05, "out": .25}), clip(10.33, "jacket-pat1", .020, 0, .17, 7000, 100), clip(10.36, "down-press", .012, .3, .45, 5500, 80), clip(10.83, "jacket-pat2", .020, 0, .18, 7000, 100), clip(10.40, "woman-giggle", .014, 0, .52, 8000, 160)] + [clip(b, "slippers", .010, 0, .16, 6000, 120) for b in (11.05, 11.31, 11.57)] + [clip(11.80, "dog-tail", .017, 0, 1.5, 6500, 60, **{"in": .03, "out": .3})]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
