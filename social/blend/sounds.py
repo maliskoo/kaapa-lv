@@ -341,6 +341,13 @@ def foot():
     T += [clip(6.72, "shoe-tug", .014, 0, 1.1, 9000, 150), clip(7.80, "shoe-off", .024, 0, .6, 10000, 120), clip(8.40, "woman-sigh", .017, 0, 1.0, 7000, 160, **{"in": .04, "out": .3}), clip(9.10, "shoe-drops", .020, 0, .6, 7000, 80)]
     T += [clip(9.98, "shoe-on", .016, 0, 1.1, 9000, 150), clip(11.50, "shoe-tug", .006, .2, .6, 7000, 200), clip(12.30, "cat-trill", .018, 0, .8, 8000, 200)]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
+def frost():
+    # winter wind outdoors, fingers tapping dead glass, a dog; ice growing in the liquid; the phone goes under the coat and comes back, a laugh; a cat lands on a woollen hat, the shutter, a pin
+    W = lambda t, a, d, r, i=.1, o=.15: clip(t, "wind-winter", r, a, d, 2800, 60, **{"in": i, "out": o}); T = [["room", 0, 13.4, {"g": .006, "in": .4, "out": .5}], W(0, 0, 3.4, .017, .5), W(7.08, .4, 2.35, .014), W(9.34, 1.6, 2.4, .014)]
+    T += [clip(b - .02, "glass-tap", .010, 0, .16, 6500, 200, **{"in": .004, "out": .06}) for b in (2.80, 3.00, 3.19)] + [clip(.55, "dog-pant", .007, 0, 1.6, 7500, 120, **{"in": .2, "out": .4}), clip(3.34, "under-water", .013, 0, 2.6, 1800, 60, **{"in": .08, "out": .9}), clip(4.40, "ice-ticks", .012, 0, 2.7, 9000, 200, v=[[0, .4], [.5, 1], [1, .7]], **{"in": .4, "out": .3}), clip(5.55, "ice-crack", .020, 0, .35, 8000, 200)]
+    T += [clip(7.10, "jacket", .016, 0, .75, 8000, 100, **{"in": .05, "out": .2}), clip(7.86, "jacket", .009, 1.2, .5, 6000, 100, **{"in": .1, "out": .2}), clip(8.42, "jacket", .015, 2.2, .55, 8000, 100, **{"in": .05, "out": .2}), clip(8.86, "man-laugh", .013, 0, .75, 7000, 140, **{"in": .03, "out": .25})]
+    T += [clip(9.42, "snow-step", .014, 0, .5, 6500, 80), clip(9.75, "dog-pant2", .010, 0, 1.5, 8000, 120, **{"in": .1, "out": .3}), clip(10.27, "down-press", .018, 0, .35, 4500, 80), clip(10.44, "cat-trill", .019, 0, .8, 8500, 200), clip(11.33, "cam-shutter", .022, 0, .4, 10000, 150), clip(11.66, "pin-cork", .015, 0, .28, 7000, 200, **{"in": .02, "out": .15}), clip(11.86, "paper-settle", .012, 0, 1.0, 7500, 150, **{"in": .05, "out": .4})]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
