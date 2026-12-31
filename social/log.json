@@ -266,6 +266,12 @@
 "lilac"
 ],
 [
+"2027-01-05 12:30",
+"film",
+"kettle (how a kettle knows the water boils)",
+"red on light blue; TikTok 6 Jan 18:30"
+],
+[
 "2027-01-05 14:30",
 "picture",
 "adapter",
@@ -466,7 +472,8 @@
 "ice (TikTok 18:30)"
 ],
 "2027-01-06": [
-"snap (TikTok 12:30)"
+"snap (TikTok 12:30)",
+"kettle (TikTok 18:30)"
 ],
 "not_on_tiktok": "flap, shades, escalator: they show the kaapa name, TikTok wants own-brand posts marked and Oskars has not decided",
 "youtube_waiting": {
@@ -482,7 +489,8 @@
 "lock 6 Jan 18:00",
 "parcel 7 Jan 12:00",
 "ice 7 Jan 18:00",
-"escalator 8 Jan 12:00"
+"escalator 8 Jan 12:00",
+"kettle 8 Jan 18:00"
 ]
 }
 }

@@ -2,7 +2,7 @@
 "_": "Films being rendered on GitHub (workflow 'kaapa film'). When frames are in: finish.sh, look at every frame strip at full size (scratches, seams, cut-off things), listen by numbers (about -30 LUFS), publish on TikTok and YouTube the same day, schedule on Instagram and Facebook with the caption of the same key in captions.json, move the line to log.json.",
 "posts": [
 [
-"2027-01-05 12:30",
+"2027-01-10 12:30",
 "film",
 "stripe",
 "not started"
@@ -24,12 +24,6 @@
 "film",
 "lash",
 "peach; not started"
-],
-[
-"2027-01-10 12:30",
-"film",
-"kettle",
-"red on light blue; not started"
 ],
 [
 "2027-01-11 12:30",
@@ -97,6 +91,7 @@
 "TikTok is filled up to 6 Jan 12:30, YouTube is waiting (log.json, youtube_waiting): do not upload the same films again.",
 "The chat of 31 Dec with Oskars has these films in hand and schedules them itself: the daily task leaves them alone unless they are still here after 2 January.",
 "No more than about 8 film machines while a price run still has reads waiting.",
-"Every film shows the kaapa logo on a real object in the scene (Oskars, 31 Dec): decal() in blend/kit.py; never on clothes. run.py NAME mark adds it to frames that are already rendered."
+"Every film shows the kaapa logo on a real object in the scene (Oskars, 31 Dec): decal() in blend/kit.py; never on clothes. run.py NAME mark adds it to frames that are already rendered.",
+"Hashtag of the how-it-works films: #kātasstrādā (the older #kākastrādā was misspelt)."
 ]
 }
