@@ -2249,5 +2249,55 @@
    "細いヒールはなぜ折れない？",
    "プラスチックだけなら折れます。ヒールの中には鋼の管があり、体重をすべて支えています。"
   ]
+ },
+ "belt": {
+  "en": [
+   "What is inside a tyre?",
+   "Under the rubber there are two layers of steel wire, then strong threads from edge to edge, and rings of wire at the rims."
+  ],
+  "zh-Hans": [
+   "轮胎里面有什么？",
+   "橡胶下面是两层钢丝，再下面是从一边拉到另一边的结实帘线，边缘还有钢丝圈。"
+  ],
+  "hi": [
+   "टायर के अंदर क्या होता है?",
+   "रबर के नीचे स्टील के तारों की दो परतें, उनके नीचे एक किनारे से दूसरे तक मज़बूत धागे, और किनारों पर तार के छल्ले।"
+  ],
+  "es": [
+   "¿Qué hay dentro de un neumático?",
+   "Bajo la goma hay dos capas de alambre de acero, luego hilos fuertes de lado a lado y aros de alambre en los bordes."
+  ],
+  "ar": [
+   "ماذا يوجد داخل الإطار؟",
+   "تحت المطاط طبقتان من أسلاك الفولاذ، ثم خيوط قوية من حافة إلى أخرى، وحلقات من السلك عند الحواف."
+  ],
+  "fr": [
+   "Qu'y a-t-il dans un pneu ?",
+   "Sous la gomme, deux couches de fils d'acier, puis des fils solides d'un bord à l'autre et des anneaux de fil aux bords."
+  ],
+  "bn": [
+   "টায়ারের ভেতরে কী থাকে?",
+   "রাবারের নিচে ইস্পাতের তারের দুটি স্তর, তার নিচে এক ধার থেকে আরেক ধার পর্যন্ত শক্ত সুতো, আর ধারে তারের আংটি।"
+  ],
+  "pt": [
+   "O que há dentro de um pneu?",
+   "Sob a borracha há duas camadas de fio de aço, depois fios fortes de ponta a ponta e anéis de arame nas bordas."
+  ],
+  "ru": [
+   "Что внутри шины?",
+   "Под резиной два слоя стальной проволоки, под ними прочные нити от края до края, а по краям кольца из проволоки."
+  ],
+  "id": [
+   "Apa isi ban?",
+   "Di bawah karet ada dua lapis kawat baja, lalu benang kuat dari tepi ke tepi, dan cincin kawat di pinggirnya."
+  ],
+  "de": [
+   "Was steckt in einem Reifen?",
+   "Unter dem Gummi liegen zwei Lagen Stahldraht, darunter feste Fäden von Rand zu Rand und Drahtringe an den Kanten."
+  ],
+  "ja": [
+   "タイヤの中には何がある？",
+   "ゴムの下に鋼線が2層、その下に端から端まで丈夫な糸、縁には鋼線の輪が入っています。"
+  ]
  }
 }
