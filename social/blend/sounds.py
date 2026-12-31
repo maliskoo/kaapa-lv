@@ -136,6 +136,10 @@ def lash():
     T += [clip(3.35, "paste-out2", .007, 0, 1.2, 3000, 250, **{"in": .2, "out": .35}), clip(4.75, "paste-out", .011, 0, 1.2, 3800, 250, **{"in": .12, "out": .35}), B(5.55, .006, 4200), clip(6.05, "paste-out2", .010, 0, 1.2, 4200, 250, **{"in": .12, "out": .35}), B(7.05, .011, 8500)]
     T += [clip(9.25, "bristles-back", .010, .05, 1.36, 8500, 300, **{"in": .12, "out": .22}), clip(10.98, "bristles-back", .010, 1.32, 1.30, 8500, 300, **{"in": .12, "out": .25})]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+def kettle():
+    # one uncut recording of a kettle: it boils, switches itself off (the click is at 8.34 s, like in the picture) and calms down; softer while we are inside the handle
+    v = [[0, .62], [.18, 1], [.32, .85], [.44, .55], [.60, .50], [.615, .62], [.70, .62], [.86, 1], [1, 1]]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.3, "tracks": [["room", 0, 13.4, {"g": .005, "in": .3, "out": .5}], clip(0., "kettle", .026, 0, 13.38, 11000, 60, **{"in": .25, "out": .7, "v": v})]}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]

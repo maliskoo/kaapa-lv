@@ -1,6 +1,7 @@
 """What a mascara tube does when the brush is pulled out: a soft ring inside wipes it, the bristles fold and spring back; then the brush goes through a row of lashes. Unit 1 mm, the tube stands along z, its rim at z = 12; the lashes are at x = 300."""
 from kit import *
 import numpy as np
+from mathutils.geometry import tessellate_polygon
 DUR = 13.4; SPP = 46; SHUTTER = .5; S = {}; CUTS = (0., 2.6, 8.8); BG = "#ffbfa6"; LX = 300.; RB, LB = .36, 26.; LIP, ZC, RLIP = -6., 2.2, 1.62; NT, NB, NS = 40, 30, 6
 def sm(x, a, b): x = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
 def rest(s): return 3.95 * np.clip(.42 + .58 * sm(s, 0, 5.5), 0, 1) * (1 - .30 * sm(s, 19, 26))      # how long the bristles are along the brush, tip = 0
@@ -17,7 +18,7 @@ def turned(name, prof, m, half=True, smooth=35):
     V, F, G = shell(prof, 0, math.pi if half else 2 * math.pi, 72 if half else 129); o = fast(V, F, name, m); b = bmesh.new(); b.from_mesh(o.data); b.verts.ensure_lookup_table()
     if half:
         for c in (0, -1):
-            f = [b.verts[int(i)] for i in G[:, c]]; e = b.faces.new(f); bmesh.ops.triangulate(b, faces=[e])
+            f = [b.verts[int(i)] for i in G[:, c]]; [b.faces.new([f[i] for i in q]) for q in tessellate_polygon([[v.co for v in f]])]
     bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(o.data); b.free(); shade(o, smooth); return o
 def tubes(n, k, s):
     """faces of n little tubes, k rings of s points"""
