@@ -10,7 +10,7 @@ FPS = 25
 def drive(fps):                                                   # the pose follows Blender's own clock, so motion blur sees the movement inside a frame
     global FPS; FPS = fps; bpy.context.scene.render.fps = math.ceil(fps)
     def h(sc, *_):
-        try: M.frame(sc.frame_current_final / FPS)
+        try: M.frame(max(0., sc.frame_current_final / FPS))
         except Exception: import traceback; traceback.print_exc(); os._exit(1)      # Blender itself would carry on with a wrong picture
     bpy.app.handlers.frame_change_pre.clear(); bpy.app.handlers.frame_change_pre.append(h); r = bpy.context.scene.render; r.use_motion_blur = os.environ.get("BLUR", "1") == "1" and not hasattr(M, "FPS"); r.motion_blur_shutter = getattr(M, "SHUTTER", .5)
 def go(t):
