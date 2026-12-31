@@ -2,12 +2,6 @@
 "_": "Films being rendered on GitHub (workflow 'kaapa film'). When frames are in: finish.sh, look at every frame strip at full size (scratches, seams, cut-off things), listen by numbers (about -30 LUFS), publish on TikTok and YouTube the same day, schedule on Instagram and Facebook with the caption of the same key in captions.json, move the line to log.json.",
 "posts": [
 [
-"2027-01-01 13:30",
-"film",
-"trio",
-"run 52950174097 has parts 0,1 of 6, the rest is started when price reads leave machines free"
-],
-[
 "2027-01-05 12:30",
 "film",
 "stripe",
@@ -66,12 +60,19 @@
 "film",
 "pen",
 "not started"
+],
+[
+"2027-01-14 12:30",
+"film",
+"foam",
+"running shoe, green; sound still to do"
 ]
 ],
 "notes_31_dec": [
 "Everything else is scheduled up to 13 Jan (log.json). Before finish.sh run tools/jumps.py on the frames: the farm machines now and then swap plain colours in single pictures; render those again with inputs[times].",
 "TikTok is filled up to 6 Jan 12:30, YouTube is waiting (log.json, youtube_waiting): do not upload the same films again.",
 "The chat of 31 Dec with Oskars has these films in hand and schedules them itself: the daily task leaves them alone unless they are still here after 2 January.",
-"No more than about 8 film machines while a price run still has reads waiting."
+"No more than about 8 film machines while a price run still has reads waiting.",
+"Every film shows the kaapa logo on a real object in the scene (Oskars, 31 Dec): decal() in blend/kit.py; never on clothes. run.py NAME mark adds it to frames that are already rendered."
 ]
 }
