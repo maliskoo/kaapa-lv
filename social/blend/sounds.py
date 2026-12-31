@@ -255,6 +255,15 @@ def ladder():
         n = TOP - j; b = .25 + (n * .17 if n < 5 else .85 + (n - 5) * .122) + .03 * math.sin(j * 2.7) if j > MID else 8.15 + (MID - j) * .15 + .02 * math.sin(j * 3.1); T.append(clip(b + .03, "thread-pops", (.011, .013, .008, .012)[(j * 7) % 4] * (1.15 if j <= MID else 1.), O[(j * 7) % 4] - .006, .055, 9000, 350, **{"in": .003, "out": .03}))
     T += [clip(9.06, "cloth-slide", .010, 0, .5, 3500, 150, **{"in": .05, "out": .3}), clip(5.15, "brush-coat1", .017, 0, 1.3, 7000, 150, **{"in": .15, "out": .4}), clip(11.97, "glass-tap", .015, 0, .5, 5000, 120, **{"in": .004, "out": .3})]
     return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 3.9, "tracks": T}
+def button():
+    # thread drawn through cloth for every stitch, the match slides out, the winding, heavy cloth pulled over the button
+    T = [["room", 0, 13.4, {"g": .006, "in": .3, "out": .5}]]; B = (.25, 1.35, 2.20, 2.95, 3.60)
+    for i in range(4):
+        d = B[i + 1] - B[i]; T += [clip(B[i] + .10 * d, "thread-part", .013, .02, .30, 8000, 250, **{"in": .06, "out": .12}), clip(B[i] + .62 * d, "thread-part", .024, 0, min(.55, .42 * d + .12), 9000, 220, **{"in": .05, "out": .15})]
+    T += [clip(3.78, "rod-slides", .012, 0, .45, 6000, 250, **{"in": .06, "out": .2}), clip(4.62, "cloth-slide", .010, 0, .5, 3500, 150, **{"in": .1, "out": .25})]
+    for i, t in enumerate((5.75, 6.2, 6.5, 6.78, 7.08, 7.45)): T.append(clip(t, "thread-part", .012 + .002 * (i % 3), .03 * (i % 3), .34, 8000, 220, **{"in": .08, "out": .14}))
+    T += [clip(8.98, "cloth-lift", .018, 0, .8, 5000, 130, **{"in": .1, "out": .3}), clip(9.65, "cloth-settle", .024, 0, .8, 5000, 120, **{"in": .08, "out": .3}), clip(10.5, "wool-strokes", .014, 0, .8, 5000, 150, **{"in": .15, "out": .4})]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.8, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]

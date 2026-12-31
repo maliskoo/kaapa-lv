@@ -2899,5 +2899,55 @@
    "タイツが伝線したら？",
    "伝線の端に透明マニキュアを少し塗ります。糸がくっついて、それ以上広がりません。乾いてからはきましょう。"
   ]
+ },
+ "button": {
+  "en": [
+   "How to sew on a coat button so it stays",
+   "Lay a match on the button while you sew. Then pull it out, lift the button and wind the thread round underneath. The little stem leaves room for thick cloth, and the thread no longer snaps."
+  ],
+  "zh-Hans": [
+   "大衣扣子怎么缝才牢？",
+   "缝的时候在扣子上放一根火柴，缝好后抽出来，把扣子提起，用线在下面绕几圈。这个小线脚给厚布留出空间，线就不会断。"
+  ],
+  "hi": [
+   "कोट का बटन कैसे टाँकें कि टिका रहे?",
+   "सिलते समय बटन पर माचिस की तीली रखो। फिर उसे निकालो, बटन उठाओ और नीचे धागा लपेटो। इससे मोटे कपड़े के लिए जगह बनती है और धागा नहीं टूटता।"
+  ],
+  "es": [
+   "Cómo coser un botón de abrigo para que aguante",
+   "Pon una cerilla sobre el botón al coser. Luego sácala, levanta el botón y enrolla el hilo por debajo. Ese piecito deja sitio a la tela gruesa y el hilo ya no se rompe."
+  ],
+  "ar": [
+   "كيف تخيط زر المعطف ليبقى ثابتًا؟",
+   "ضع عود ثقاب فوق الزر أثناء الخياطة. ثم اسحبه وارفع الزر ولف الخيط تحته. هذه الساق الصغيرة تترك مكانًا للقماش السميك فلا ينقطع الخيط."
+  ],
+  "fr": [
+   "Comment coudre un bouton de manteau pour qu'il tienne ?",
+   "Pose une allumette sur le bouton pendant la couture. Retire-la, soulève le bouton et enroule le fil dessous. Cette petite tige laisse la place au tissu épais et le fil ne casse plus."
+  ],
+  "bn": [
+   "কোটের বোতাম কীভাবে সেলাই করলে টেকে?",
+   "সেলাইয়ের সময় বোতামের ওপর একটি দেশলাই কাঠি রাখো। পরে সেটি টেনে বের করে বোতাম তুলে নিচে সুতা পেঁচাও। এতে মোটা কাপড়ের জায়গা থাকে, সুতাও ছেঁড়ে না।"
+  ],
+  "pt": [
+   "Como pregar um botão de casaco para ele não cair",
+   "Ponha um fósforo sobre o botão ao costurar. Depois tire-o, levante o botão e enrole a linha por baixo. Esse pezinho deixa espaço para o tecido grosso e a linha não arrebenta."
+  ],
+  "ru": [
+   "Как пришить пуговицу на пальто, чтобы держалась?",
+   "Когда шьёшь, положи на пуговицу спичку. Потом вытащи её, приподними пуговицу и обмотай нитку под ней. Ножка оставляет место для толстой ткани, и нитка больше не рвётся."
+  ],
+  "id": [
+   "Cara menjahit kancing mantel agar awet",
+   "Letakkan batang korek di atas kancing saat menjahit. Lalu tarik keluar, angkat kancing, dan lilitkan benang di bawahnya. Kaki kecil itu memberi ruang untuk kain tebal, benang pun tidak putus."
+  ],
+  "de": [
+   "Wie hält ein Mantelknopf wirklich?",
+   "Leg beim Annähen ein Streichholz auf den Knopf. Zieh es heraus, heb den Knopf an und wickle den Faden darunter herum. Der Stiel lässt Platz für dicken Stoff, und der Faden reißt nicht mehr."
+  ],
+  "ja": [
+   "取れにくいコートのボタンの付け方",
+   "縫うときにボタンの上にマッチ棒をのせます。抜いてボタンを持ち上げ、下に糸を巻きます。この糸足が厚い布のすき間になり、糸が切れにくくなります。"
+  ]
  }
 }
