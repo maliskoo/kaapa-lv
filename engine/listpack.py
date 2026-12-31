@@ -1,9 +1,9 @@
-"""Compact form of data/list.json and data/delta.json (format k=2).
+"""Compact form of the catalogue's parts, data/l/*.json (format k=2).
 
-The browser downloads the product list on every first visit, so it is packed:
+The browser downloads these, so they are packed:
 repeated words (brands, categories, shops, colours, sizes, photo addresses) are stored once in tables
 and each product is a short array that points into them. pack() and unpack() are exact inverses
-for the slim products that pipeline.write_lists produces; index.html has the same unpack in JavaScript.
+for the slim products that webdata.py produces; kat.js reads the same rows in the browser.
 
 Product row:  [id, fam, brand, name, cat, sub, style, gender, color, hex, code, imgBase, imgRest, t, v, offers]
   fam   a number when the id starts with it (the length), otherwise the text

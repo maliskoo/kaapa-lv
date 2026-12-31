@@ -30,13 +30,12 @@ import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date, timedelta
+from datetime import date
 from html import escape
 
 sys.path.insert(0, os.path.dirname(__file__))
 from matcher import normalize as N  # noqa: E402
 from catalog import article_code, canon_brand  # noqa: E402
-import listpack
 import store  # noqa: E402
 import frame as FR  # noqa: E402
 
@@ -488,15 +487,6 @@ def eur(v):
     return f"{v:.2f}".replace(".", ",") + "\u00a0€"
 
 
-def first_screen(prods, n=600, women=220):
-    """The most compared products (most shops first), with women's clothing given its own share."""
-    rank = sorted((q for q in prods if q.get("image")), key=lambda q: (-len({o.get("shop") for o in q.get("offers", [])}), -len(q.get("offers", [])), q["id"]))
-    wom = [q for q in rank if q.get("gender") == "women" and q.get("cat") in ("apparel", "jacket", "jeans")][:women]
-    seen = {q["id"] for q in wom}
-    rest = [q for q in rank if q["id"] not in seen][:n - len(wom)]
-    return rest + wom
-
-
 SITEMAP_MAX = 45000  # Google reads at most 50,000 addresses (and 50 MB) per sitemap file
 
 
@@ -755,79 +745,11 @@ def write_categories(live, updated):
 BUILT = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds")  # one stamp per run: open pages reload when it changes
 
 
-SHARDS = 64
-SLIM_OFFER = ("shop", "price", "ref", "refType", "sizes", "inStock")
-SLIM_PRODUCT = ("id", "fam", "brand", "name", "cat", "sub", "style", "gender", "color", "hex", "code", "image")
-
-
-def shard_of(pid):
-    return sum(ord(c) for c in pid) % SHARDS  # the browser computes the same number
-
-
 def write_lists(live, updated):
-    """What the browser downloads.
-    data/list.json   (packed, see listpack.py) cards, filters and search only (no shop links, dates or match notes), each product with "v",
-                     the run in which it last changed
-    data/d/NN.json   full products in 64 parts: opening a product loads only its own part
-    data/delta.json  products changed or removed in the last 3 days, so a browser that kept the list only downloads these"""
-    def toks(t):
-        t = "".join(c for c in __import__("unicodedata").normalize("NFKD", (t or "").lower()) if not __import__("unicodedata").combining(c))
-        return [w for w in re.split(r"[^a-z0-9\-]+", t) if len(w) > 1]
-
-    def slim(p):
-        q = {k: p[k] for k in SLIM_PRODUCT if p.get(k) not in (None, "", [])}
-        q["offers"] = [{k: o[k] for k in SLIM_OFFER if o.get(k) not in (None, "", {}, [])} for o in p["offers"]]
-        base, extra = set(toks(f'{p.get("brand", "")} {p.get("name", "")} {p.get("code", "")}')), []
-        for o in p["offers"]:  # words from the shops' own titles, for search ("sneakers", "kedas", article numbers)
-            for w in toks(o.get("title", "")):
-                if w not in base and w not in extra:
-                    extra.append(w)
-        if extra:
-            q["t"] = " ".join(extra)
-        return q
-    lp = os.path.join(DATA, "list.json")
-    old = {}
-    try:
-        old = {p["id"]: p for p in listpack.unpack(json.load(open(lp, encoding="utf-8")))}
-    except Exception:
-        pass
-    prods = []
-    for p in live:
-        q = slim(p)
-        o = old.get(p["id"])
-        same = o is not None and json.dumps({k: v for k, v in o.items() if k != "v"}, sort_keys=True, ensure_ascii=False) == json.dumps(q, sort_keys=True, ensure_ascii=False)
-        q["v"] = o["v"] if same and o.get("v") else BUILT
-        prods.append(q)
-    with open(lp, "w", encoding="utf-8") as f:
-        json.dump(listpack.pack(prods, updated=updated, built=BUILT), f, ensure_ascii=False, separators=(",", ":"))
-    # first screen for first-time visitors: the most compared products, small enough to arrive in a second (data/first.json)
-    first = first_screen(prods)
-    with open(os.path.join(DATA, "first.json"), "w", encoding="utf-8") as f:
-        json.dump(listpack.pack(first, updated=updated, built=BUILT, first=True), f, ensure_ascii=False, separators=(",", ":"))
-    # changes of the last 3 days
-    since = (__import__("datetime").datetime.fromisoformat(BUILT) - timedelta(days=3)).isoformat(timespec="seconds")
-    dp = os.path.join(DATA, "delta.json")
-    removed = {}
-    try:
-        removed = {i: w for i, w in json.load(open(dp, encoding="utf-8")).get("removed", {}).items() if w >= since}
-    except Exception:
-        pass
-    ids = {q["id"] for q in prods}
-    for i in old:
-        if i not in ids:
-            removed[i] = BUILT
-    for i in ids:
-        removed.pop(i, None)
-    with open(dp, "w", encoding="utf-8") as f:
-        json.dump(listpack.pack([q for q in prods if q["v"] >= since], since=since, built=BUILT, updated=updated, removed=removed),
-                  f, ensure_ascii=False, separators=(",", ":"))
-    parts = [{} for _ in range(SHARDS)]
-    for p in live:
-        parts[shard_of(p["id"])][p["id"]] = p
-    os.makedirs(os.path.join(DATA, "d"), exist_ok=True)
-    for i, part in enumerate(parts):
-        with open(os.path.join(DATA, "d", f"{i:02d}.json"), "w", encoding="utf-8") as f:
-            json.dump(part, f, ensure_ascii=False, separators=(",", ":"))
+    """What the browser downloads: data/start.json, data/l/, data/i/ (see webdata.py)."""
+    import webdata
+    with open(os.path.join(DATA, "history.json"), encoding="utf-8") as f:
+        webdata.write(list(live), updated, BUILT, json.load(f))
 
 
 ACTIONS = {}

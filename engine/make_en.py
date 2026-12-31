@@ -74,14 +74,12 @@ PAIRS=[
  "function fresh(o){if(o.inStock===false)return['old','Pēdējās pārbaudes laikā izpārdots'];if(o.how==='search')return['old','Redzēts meklēšanas rezultātos, pārbaudi šodienas cenu'];if(o.sale)return['old','Veikalā ir izpārdošana, cena var būt jau cita'];if(!o.checked)return['old','Datums nav zināms'];const d=pd(o.checked),age=Math.round((pd(today)-d)/864e5);return[age>7?'old':'',`Pārbaudīts ${age<=0?'šodien':age===1?'vakar':fmtD(d)}`]}"),
 ("alt=\"${esc(p.brand+' '+p.name+', '+p.color)}\" loading","alt=\"${esc(p.brand+' '+p.name+', '+col(p.color))}\" loading"),
 ("role=\"img\" aria-label=\"${esc(p.brand+' '+p.name+', '+p.color)}\"","role=\"img\" aria-label=\"${esc(p.brand+' '+p.name+', '+col(p.color))}\""),
-("const hay=norm(`${p.brand} ${p.name} ${p.color} ${p.code}","const hay=norm(`${p.brand} ${p.name} ${p.color} ${col(p.color)} ${p.code}"),
 ("<h3>Category</h3>","<h3>Kategorija</h3>"),
 ('<label for="fmax">Price up to <span id="fmaxv">${F.max>=400?\'any\':\'€\'+F.max}</span></label>','<label for="fmax">Maksimālā cena: <span id="fmaxv">${F.max>=400?\'jebkura\':F.max+\'\\u00a0€\'}</span></label>'),
 ("<h3>Brand</h3>","<h3>Zīmols</h3>"),("<h3>Colour</h3>","<h3>Krāsa</h3>"),
 ("><span style=\"background:${SW[c]||'#ccc'}\"></span>${esc(c)}</button>","><span style=\"background:${SW[c]||'#ccc'}\"></span>${esc(col(c))}</button>"),
 ("<h3>Shops with prices</h3>","<h3>Veikali ar cenām</h3>"),
 (">Real discounts only</label>",">Tikai īstas atlaides</label>"),
-("$('#rtitle').textContent=photo?'Closest to your photo':F.q?`${N} result${n===1?'':'s'} for \"${F.q}\"`:F.sub?`${SUBN[F.sub]}, ${N}`:F.grp?`${GRPN[F.grp]}, ${N}`:F.cat?`${CATN[F.cat]}, ${N}`:`All products, ${N}`;\n $('#fshow').textContent=`Show ${N} result${n===1?'':'s'}`;","$('#rtitle').textContent=photo?'Līdzīgākais tavam foto':F.q?`„${F.q}”: ${N} ${n%10===1&&n%100!==11?'rezultāts':'rezultāti'}`:F.sub?`${SUBN[F.sub]}, ${N}`:F.grp?`${GRPN[F.grp]}, ${N}`:F.cat?`${CATN[F.cat]}, ${N}`:`Visas preces, ${N}`;\n $('#fshow').textContent=`Rādīt ${N} ${n%10===1&&n%100!==11?'rezultātu':'rezultātus'}`;"),
 ("act.push(['max','',`Up to €${F.max}`]);","act.push(['max','',`Līdz ${F.max}\\u00a0€`]);"),
 ("F.colors.forEach(c=>act.push(['color',c,c]));","F.colors.forEach(c=>act.push(['color',c,col(c)]));"),
 ("if(F.sale)act.push(['sale','','Real discounts']);","if(F.sale)act.push(['sale','','Īstas atlaides']);"),
@@ -153,14 +151,14 @@ PAIRS=[
  "const ex={zalando:{code:'PIEMERS10',text:'−10% precēm bez atlaides',percent:10,minSpend:50,expires:'',terms:'Tikai piemērs.'},ballzy:{code:'PIEMERS15',text:'−15% pirmajam pasūtījumam',percent:15,minSpend:null,expires:'',terms:'Tikai piemērs.'}};"),
 ("toast('Showing example promo codes')","toast('Rāda atlaižu kodu piemērus')"),
 ("$('#stamp').textContent='Prices could not load. Please refresh the page.';$('#grid').innerHTML='<div class=\"empty\"><b>Prices could not load</b>Please refresh the page.</div>';","$('#stamp').textContent='Cenas neizdevās ielādēt. Lūdzu, pārlādē lapu.';$('#grid').innerHTML='<div class=\"empty\"><b>Cenas neizdevās ielādēt</b>Lūdzu, pārlādē lapu.</div>';"),
-("$('#stamp').textContent=`${P.length.toLocaleString('en-GB')} products, ${nOff.toLocaleString('en-GB')} prices from ${nShops} shops, checked ${upd}`;\n $('#fstamp').textContent=`Prices checked ${upd}. They can change at any time; the shop's price at checkout counts.`;\n $('#gnote').textContent=`Prices are read every morning from the shops' Latvian websites. Last read: ${upd}.`;","$('#stamp').textContent=`${P.length.toLocaleString('lv-LV')} preces, ${nOff.toLocaleString('lv-LV')} cenas no ${nShops} veikaliem, pārbaudīts ${upd}`;\n $('#fstamp').textContent=`Cenas pārbaudītas ${upd}. Tās var mainīties jebkurā brīdī, noteicošā ir cena veikalā norēķinu brīdī.`;\n $('#gnote').textContent=`Cenas katru rītu nolasām veikalu Latvijas mājaslapās. Pēdējo reizi: ${upd}.`;"),
+("$('#stamp').textContent=`${nP.toLocaleString('en-GB')} products, ${nOff.toLocaleString('en-GB')} prices from ${nShops} shops, checked ${upd}`;\n $('#fstamp').textContent=`Prices checked ${upd}. They can change at any time; the shop's price at checkout counts.`;\n $('#gnote').textContent=`Prices are read every morning from the shops' Latvian websites. Last read: ${upd}.`;","$('#stamp').textContent=`${nP.toLocaleString('lv-LV')} preces, ${nOff.toLocaleString('lv-LV')} cenas no ${nShops} veikaliem, pārbaudīts ${upd}`;\n $('#fstamp').textContent=`Cenas pārbaudītas ${upd}. Tās var mainīties jebkurā brīdī, noteicošā ir cena veikalā norēķinu brīdī.`;\n $('#gnote').textContent=`Cenas katru rītu nolasām veikalu Latvijas mājaslapās. Pēdējo reizi: ${upd}.`;"),
 ("<div class=\"tags\"><div class=\"nm\">${esc(hp.brand+' '+hp.name)}, ${esc(hp.color)}</div>","<div class=\"tags\"><div class=\"nm\">${esc(hp.brand+' '+hp.name)}, ${esc(col(hp.color))}</div>"),
 
 
 ]
 EXTRA = [
     (re.compile(r"const RPT=\{.*?\};\n"), "const RPT={h:'Report a problem',sub:'What is wrong?',item:'Item',pc:[['match','Not the same item'],['price','Wrong price'],['stock','Sold out or unavailable'],['link','Shop link does not work'],['size','Wrong sizes'],['photo','Wrong photo or colour'],['cat','Wrong category or gender'],['other','Other']],sc:[['broken','Page is broken or looks wrong'],['search','Search does not find an item'],['photosearch','Photo search does not work'],['shop','A shop or brand is missing'],['other','Other']],d:'Description (optional)',ph:'For example, which shop and what exactly does not match',send:'Send',cancel:'Cancel',pick:'Pick a category.',ok:'Thank you! Report sent, we will look at it.',fail:'Could not send. Please try again in a moment.',wait:'Report already sent. Wait a moment before the next one.'};\n"),
-    (re.compile(r"const col=c=>.*?;\n"), "const col=c=>String(c||'');\n"),
+    ("const SYN={", "const col=c=>String(c||'');\nconst SYN={"),
     (re.compile(r"const WHY=w=>.*?;\n"), "const WHY=w=>String(w||'');\n"),
     ('<span>40\u00a0€</span><span>400+\u00a0€</span>','<span>€40</span><span>€400+</span>'),
     ('<meta property="og:locale" content="lv_LV">','<meta property="og:locale" content="en_GB">'),

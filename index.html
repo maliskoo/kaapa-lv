@@ -310,7 +310,7 @@ dialog.pd{width:min(1120px,calc(100% - 32px));max-height:calc(100% - 32px);borde
 .dtop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
 @media(max-width:700px){.dtop{grid-template-columns:minmax(0,1fr)}}
 .fig{border-radius:24px;overflow:hidden;background:#f6f3f1;position:relative}
-.fig svg{display:block;width:100%;height:auto}
+.fig svg{display:block;width:100%;height:auto}.fig .ph{aspect-ratio:1/1}.fig .ph>svg{height:100%}
 .fig .tag{position:absolute;left:12px;top:12px;background:#fff;color:#16110f;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
 .fig .heart{top:10px;right:10px}
 .info .br{color:var(--mute);font-weight:600}
@@ -450,6 +450,7 @@ dialog.dr{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%)}
 <div id="consent" role="dialog" aria-labelledby="ckt" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="kat.js?v=1"></script>
 <script>
 // A reload opens at the top. The browser would otherwise put you back at your old place while the list is still loading,
 // and on the short half-loaded page that place is the footer. A shared product link (#p-...) still opens that product.
@@ -463,7 +464,7 @@ const CATN={shoes:'Apavi',jeans:'Džinsi',jacket:'Jakas',hoodie:'Džemperi',appa
 const CLV={white:'balta',black:'melna',grey:'pelēka',navy:'tumši zila',blue:'zila',green:'zaļa',beige:'bēša',red:'sarkana',brown:'brūna',pink:'rozā',yellow:'dzeltena',orange:'oranža',purple:'violeta',multi:'daudzkrāsaina',cream:'krēmkrāsa',indigo:'indigo',rinse:'tumši zila',stone:'gaiša'};
 const col=c=>String(c||'').split('/').map(x=>CLV[x.trim().toLowerCase()]||x).join(' / ');
 const SYN={weiss:'white',balts:'white',balta:'white',schwarz:'black',melns:'black',melna:'black',grau:'grey',gray:'grey',peleks:'grey',zils:'blue',zila:'blue',denim:'jeans',zals:'green',sneakers:'shoes',sneaker:'shoes',trainers:'shoes',kedas:'shoes',dzinsi:'jeans',jaka:'jacket',puffer:'jacket',hudijs:'hoodie',hoody:'hoodie',apavi:'shoes',dzemperis:'hoodie',dzemperi:'hoodie',jakas:'jacket',kurpes:'shoes',bals:'white',balti:'white',melni:'black',sarkans:'red',sarkana:'red',bezs:'beige',besa:'beige',bruns:'brown',zala:'green',zali:'green',peleki:'grey',peleka:'grey',roza:'pink'};
-const BASE=c=>{c=c.toLowerCase();for(const k of ['white','black','navy','grey','green','blue','cream','indigo'])if(c.startsWith(k)||c.includes(k))return k==='indigo'?'blue':k==='cream'?'white':k;return c.split(/[ /]/)[0]};
+const {BASE,szMap,norm}=KAT;
 const SW={white:'#f4f3ef',black:'#1c1c1e',navy:'#24305a',grey:'#8d8d92',green:'#4f6a45',blue:'#5e7fae',beige:'#c8b79a',red:'#a3242f',brown:'#6b4a33',pink:'#e7b7c0',yellow:'#e3c34f',orange:'#e07b39',purple:'#7a5b9a'};
 const WHY=w=>String(w||'').replace(/^Same EAN barcode (.*)$/,'Tas pats EAN svītrkods $1').replace(/^Article number (.*) in the shop's product data$/,'Artikula nr. $1 veikala preces datos').replace(/^Read from the shop's page$/,'Nolasīts no veikala lapas').replace(/^Listed by the shop's own feed$/,'No veikala datu plūsmas');
 const TIER={A:'Sakrīt svītrkods',B:'Sakrīt artikula nr.',N:'Šajā veikalā'};
@@ -485,8 +486,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-lang]');if
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
 // ---------- data
-let P=[],SHOPS={},SHOPLIST=[],HIST={},META={updated:''},DEMO=false,DRAFT=false,PARTIAL=false;
-let IDX={P:null,m:null};const byId=id=>{if(IDX.P!==P||IDX.n!==P.length)IDX={P,n:P.length,m:new Map(P.map(p=>[p.id,p]))};return IDX.m.get(id)};
+// KN: the products this page has met so far (the first screen, search results, opened things). The whole catalogue stays in a thread
+// of its own (kat.js), so that nothing here stops while it is read, searched and sorted.
+let KN=new Map(),FM=null,SHOPS={},SHOPLIST=[],META={updated:''},DEMO=false,DRAFT=false;
+const byId=id=>KN.get(id),meet=l=>l.map(p=>{if(!KN.has(p.id))KN.set(p.id,p);return p.id});
 const shopOf=o=>SHOPS[o.shop]||{name:o.shop,delivery:{},affiliate:{},promo:{}};
 function promoOf(shop){const pr=shop.promo||{};if(!pr.code)return null;if(pr.expires&&pr.expires<today)return null;return pr}
 function promoApplies(pr,price){return pr&&pr.percent>0&&(!pr.minSpend||price>=pr.minSpend)}
@@ -499,9 +502,10 @@ function fresh(o){if(o.inStock===false)return['old','Pēdējās pārbaudes laik�
 
 // ---------- drawings (brand-neutral packshots)
 function photoOf(p){return p.image||(p.offers.find(o=>o.image)||{}).image||''}
-function pic(p,cls){const src=photoOf(p);return src?`<span class="ph ${cls||''}">${draw(p,0,'pic')}<img src="${esc(src)}" alt="${esc(p.brand+' '+p.name+', '+col(p.color))}" loading="lazy" referrerpolicy="no-referrer"></span>`:draw(p,0,cls)}
+function pic(p,cls){const src=photoOf(p);return src?`<span class="ph ${cls||''}"><img src="${esc(src)}" alt="${esc(p.brand+' '+p.name+', '+col(p.color))}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`:draw(p,0,cls)}
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.parentNode.classList.contains('ph'))e.target.classList.add('on')},true);
-document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.parentNode&&e.target.parentNode.classList.contains('ph'))e.target.remove()},true);
+/* a photo that does not load gives way to a drawing of that kind of thing */
+document.addEventListener('error',e=>{const i=e.target,b=i.tagName==='IMG'&&i.parentNode;if(!b||!b.classList.contains('ph')||b.closest('#cgrid'))return;const h=b.closest('[data-id]'),p=byId(h?h.dataset.id:cur);if(p)i.outerHTML=draw(p,0,'pic');else i.remove()},true);
 function draw(p,w,cls){const [a,b,c]=p.hex,sh='rgba(0,0,0,.13)',hl='rgba(255,255,255,.35)';let g='';
  if(p.cat==='shoes'){g=`<ellipse cx="205" cy="256" rx="170" ry="12" fill="${sh}"/>
  <path d="M36 220 Q34 252 62 254 L352 254 Q374 252 372 226 L368 212 Z" fill="${b===a?'#fff':'#f1efe9'}"/><path d="M36 238 L372 238" stroke="${sh}" stroke-width="2"/>
@@ -538,15 +542,7 @@ let SHOWN=48,BALL=false;
 const F={q:'',cat:'',grp:'',sub:'',style:'',gender:'',max:400,brands:new Set(),colors:new Set(),shops:new Set(),sale:false,multi:false,sizes:new Set(),sort:'pop'};
 const SZ={h:'Izmērs',n:'Rādām preces, kurām izvēlētais izmērs ir pieejams. Preces bez izmēru datiem paliek sarakstā beigās.',u:'Izmērs jāpārbauda veikalā',a:'Izmērs '};
 const SZORD=['XXXS','XXS','XS','S','M','L','XL','XXL','3XL','4XL','5XL'],SZG=['Apģērbs','Apavi','Džinsi, jostasvieta','Citi'];
-const szMap=raw=>{let z=String(raw).trim().toUpperCase().replace(',', '.').replace(/^2XL$/,'XXL').replace(/^XXXL$/,'3XL').replace(/^4XS$/,'XXXS');
- let m=z.match(/^W\s?(\d{2})(?!\d)/);if(m&&+m[1]>=20&&+m[1]<=60)return{g:2,k:'W'+m[1],o:+m[1]};
- if(SZORD.includes(z))return{g:0,k:z,o:SZORD.indexOf(z)};
- m=z.match(/^(\d{2})([⅓½⅔])$/);if(m)return{g:1,k:z,o:+m[1]+({'⅓':.33,'½':.5,'⅔':.67})[m[2]]};
- m=z.match(/^(\d{2})(?:\.(\d+))?$/);if(m){const n=+m[1],f=m[2]?+('0.'+m[2]):0;const fr=f<.2?'':f<.45?'⅓':f<.6?'½':'⅔';return{g:1,k:m[1]+fr,o:n+(fr==='⅓'?.33:fr==='½'?.5:fr==='⅔'?.67:0)}}
- return{g:3,k:String(raw),o:0}};
 const szKey=z=>{const m=szMap(z);return m.g*1000+m.o};
-const offHas=(o,z)=>Object.entries(o.sizes||{}).some(([k,v])=>v===true&&szMap(k).k===z);
-const szState=offs=>{if(!F.sizes.size)return'';const withData=offs.filter(o=>o.sizes&&Object.keys(o.sizes).length);if(!withData.length)return'unk';return withData.some(o=>[...F.sizes].some(z=>offHas(o,z)))?'ok':'no'};
 const gcEvent=(path,title)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path,title,event:true})}catch(e){}};
 const LIVEMSG='Cenas atjauninātas: %n preces no %s veikaliem';
 // filter groups fold open and shut: short, most used groups start open, long lists start closed; a group with a choice in it opens
@@ -590,44 +586,44 @@ const SUBN={"kedas": "Kedas", "skriesana": "Skriešanas apavi", "futbols": "Futb
 const MULTIL='Vairākos veikalos',EMPTYQ='„%q” vēl nav mūsu katalogā',EMPTYF='Nekas neatbilst šiem filtriem',EMPTYT='Katalogs aug katru dienu. Pamēģini kādu no šiem:',EMPTYC='Notīrīt filtrus';
 const nShopsOf=offs=>new Set(offs.map(o=>o.shop)).size;
 let photo=null,cur=null;
-const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[’'`´®™]/g,'');
-function qscore(p){const t=norm(F.q).split(/[^a-z0-9\-]+/).filter(Boolean).map(w=>SYN[w]||w);if(!t.length)return 1;
- const hay=norm(`${p.brand} ${p.name} ${p.color} ${col(p.color)} ${p.code} ${p.cat} ${CATN[p.cat]} ${SUBN[p.sub]||''} ${p.t||''} ${p.offers.map(o=>o.title||'').join(' ')}`);return t.filter(w=>hay.includes(w)).length/t.length}
 const offersFor=(p,all)=>p.offers.filter(o=>all||!F.shops.size||F.shops.has(o.shop));
-function rowOf(p,all){const offs=offersFor(p,all);if(!offs.length)return null;const best=offs.reduce((a,b)=>door(a).total<=door(b).total?a:b);return{p,offs,best,bd:door(best).total,score:qscore(p),d:Math.max(0,...offs.map(realDisc)),m:photo?photo.match[p.id]:null}}
+function rowOf(p){const offs=offersFor(p);if(!offs.length)return null;const best=offs.reduce((a,b)=>door(a).total<=door(b).total?a:b);return{p,offs,best,bd:door(best).total,d:Math.max(0,...offs.map(realDisc))}}
 const GRPOF={},GRPN={};SUBG.forEach(([g,t,l])=>{GRPN[g]=t;l.forEach(k=>GRPOF[k]=g)});
-const grpOf=p=>GRPOF[p.sub]||(p.cat==='shoes'?'apavi':'apgerbs');
-// Kam: only items a shop marks for that group (unisex counts for women and men); items with no marking are left out, as in big shops
-const gOk=(p,g)=>!g||p.gender===g||(p.gender==='unisex'&&g!=='kids');
-// every filter except "skip": results use none skipped; each filter group counts with only its own choice skipped
-function pass(x,skip){const p=x.p;return x.score>=.5&&(skip==='grp'||!F.cat||p.cat===F.cat)&&(skip==='grp'||!F.grp||grpOf(p)===F.grp)&&(skip==='grp'||skip==='sub'||!F.sub||p.sub===F.sub)
- &&(skip==='style'||!F.style||p.style===F.style)&&(skip==='gender'||gOk(p,F.gender))&&(skip==='max'||x.best.price<=F.max)&&(skip==='brand'||!F.brands.size||F.brands.has(p.brand))
- &&(skip==='color'||!F.colors.size||F.colors.has(BASE(p.color)))&&(skip==='sale'||!F.sale||x.d>0)&&(skip==='multi'||!F.multi||nShopsOf(x.offs)>1)&&(skip==='size'||szState(x.offs)!=='no')}
-let RK=[],ROWS=null,ROWSALL=null;const fresh_=()=>{const k=[P,P.length,F.q,[...F.shops].join(),photo,DEMO];if(k.some((x,i)=>x!==RK[i])){RK=k;ROWS=ROWSALL=null}},rows=()=>{fresh_();return ROWS||(ROWS=P.map(p=>rowOf(p)).filter(Boolean))},rowsAll=()=>{fresh_();return F.shops.size?ROWSALL||(ROWSALL=P.map(p=>rowOf(p,true)).filter(Boolean)):rows()};
-function results(){
- const r=rows().filter(x=>pass(x));r.forEach(x=>x.sz=szState(x.offs));
- const s={pop:(a,b)=>b.score-a.score||nShopsOf(b.offs)-nShopsOf(a.offs)||b.d-a.d,door:(a,b)=>a.bd-b.bd,disc:(a,b)=>b.d-a.d||a.bd-b.bd,match:(a,b)=>(a.m?a.m.de:99)-(b.m?b.m.de:99)}[F.sort]||(()=>0);
- return r.sort((a,b)=>(a.sz==='unk')-(b.sz==='unk')||s(a,b))}
-
+// Questions to the catalogue thread. VIEW is its last answer: how many things fit, the ones on screen, the numbers for the filter panel.
+const WIDE=matchMedia('(min-width:901px)'),NET=navigator.connection||{},RICH=WIDE.matches&&!NET.saveData&&!/2g|3g/.test(NET.effectiveType||'');
+let WK=null,ASK=0,VIEW={n:0,ids:[],sz:{},c:null,all:true,have:[],done:true},LIVE_=false,phReady=null;const FYW={};
+const tables=()=>({shops:SHOPS,catn:CATN,subn:SUBN,clv:typeof CLV==='undefined'?{}:CLV,syn:SYN,grpof:GRPOF,today});
+function worker(){if(!WK){WK=new Worker('kat.js?v=1');WK.onmessage=e=>heard(e.data);WK.postMessage({t:'init',T:tables(),man:FM.parts})}return WK}
+const filtered=()=>!!(F.q||F.style||F.gender||F.max<400||F.sale||F.multi||F.brands.size||F.colors.size||F.shops.size||F.sizes.size);
+const panelOpen=()=>WIDE.matches||$('#filters').classList.contains('open');
+/* c: count for the filter panel too; live: new prices came while the page was open, so nothing should move */
+function look(c,live){const id=++ASK;LIVE_=!!live;c=c&&panelOpen();
+ if(!filtered()&&!F.cat&&!F.grp&&!F.sub&&F.sort==='pop'&&!photo&&SHOWN<=FM.base.ids.length){show({n:FM.base.n,ids:FM.base.ids,sz:{},c:FM.base.c,all:true,done:true},c);return}
+ const m={t:'q',id,q:{q:F.q,cat:F.cat,grp:F.grp,sub:F.sub,style:F.style,gender:F.gender,max:F.max,brands:[...F.brands],colors:[...F.colors],shops:[...F.shops],sizes:[...F.sizes],sale:F.sale,multi:F.multi,sort:F.sort},k:SHOWN+24,c,bg:c&&RICH};
+ $('#grid').classList.add('wait');gridTitle(null);worker().postMessage(m)}
+function heard(m){if(m.t==='fy'){if(FYW[m.id]){FYW[m.id](m.items);delete FYW[m.id]}return}if(m.t==='ph'){if(phReady)phReady();return}if(m.id!==ASK)return;
+ if(m.t==='e'){$('#grid').classList.remove('wait');$('#grid').innerHTML=`<div class="empty"><b>${GT.err}</b><span>${GT.net}</span><button class="chip clr2" data-act="again">${GT.again}</button></div>`;return}
+ const sz={};m.items.forEach(p=>{if(p.sz){sz[p.id]=p.sz;delete p.sz}});const v={n:m.n,ids:meet(m.items),sz,c:m.c||null,all:m.all,have:m.have,done:m.done};
+ if(m.re){VIEW.c=v.c;VIEW.all=v.all;VIEW.have=v.have;if(v.c)renderFilters()}else show(v,!!m.c)}
+function show(v,c){const b=$('#browse'),top=b.getBoundingClientRect().top,y=scrollY,more=MORE;MORE=false;VIEW=v;$('#grid').classList.remove('wait');renderGrid(more);if(c)renderFilters();if(!v.done||more)return;
+ if(LIVE_)scrollTo(0,y);else if(top<0)scrollTo(0,Math.max(0,b.getBoundingClientRect().top+scrollY-(($('header')||{}).offsetHeight||0)-8))}
+let MORE=false;
 // ---------- render: filters
-function count(list,fn){const m={};list.forEach(p=>{const k=fn(p);m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 function renderFilters(){
  const fe=document.activeElement,key=fe&&fe.dataset&&fe.dataset.act?`[data-act="${fe.dataset.act}"][data-v="${fe.dataset.v}"]`:null;
- const R=rows(),cnt=(skip,key)=>{const m={};R.forEach(x=>{if(pass(x,skip))[].concat(key(x.p,x)).forEach(k=>{if(k!=null&&k!=='')m[k]=(m[k]||0)+1})});return m};
- const cG=cnt('grp',grpOf),cS=cnt('sub',p=>p.sub),cSt=cnt('style',p=>p.style),cK=cnt('gender',p=>p.gender==='unisex'?['women','men']:p.gender),
-  cB=cnt('brand',p=>p.brand),cC=cnt('color',p=>BASE(p.color)),cM=R.filter(x=>pass(x,'multi')&&nShopsOf(x.offs)>1).length;
- const cZ={};R.forEach(x=>{if(!pass(x,'size'))return;const z=new Set();x.offs.forEach(o=>Object.entries(o.sizes||{}).forEach(([k,v])=>{if(v)z.add(szMap(k).k)}));z.forEach(k=>cZ[k]=(cZ[k]||0)+1)});
- const cSh={};rowsAll().forEach(x=>{if(!pass(x))return;new Set(x.p.offers.map(o=>o.shop)).forEach(s=>cSh[s]=(cSh[s]||0)+1)});
+ const c=VIEW.c;if(!c)return;/* kinds whose part of the catalogue is not here yet: with no other filter the day's own counts hold, otherwise no number */
+ const base=FM.base,only=filtered(),here=k=>VIEW.all||(VIEW.have||[]).includes(k),nS=k=>here(k)?c.sub[k]||0:only?null:base.c.sub[k]||0,nG=g=>SUBG.find(x=>x[0]===g)[2].every(k=>here(k)||!FM.parts[k])?c.grp[g]||0:only?null:base.c.grp[g]||0;
+ const cK=c.gender,cB=c.brand,cC=c.color,cZ=c.size,cSh=c.shop,cM=c.multi;
  const brandList=Object.entries(cB).concat([...F.brands].filter(b=>!cB[b]).map(b=>[b,0])).sort((a,b)=>b[1]-a[1]);
- const tot=Object.values(cG).reduce((a,b)=>a+b,0);
+ const tot=VIEW.all?Object.values(c.grp).reduce((a,b)=>a+b,0):only?null:base.n;
  const shopCounts=SHOPLIST.map(s=>[s,cSh[s.id]||0]).filter(x=>x[1]||F.shops.has(x[0].id));
  const chip=(act,k,n,on,c)=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${on}">${n}${c!=null?`<span class="cn">${c}</span>`:''}</button>`;
  $('#fin').innerHTML=`
  <div class="fg"><h3>Salīdzināšana</h3><label class="ck tg"><input type="checkbox" data-act="multi" ${F.multi?'checked':''}>Vairākos veikalos<span>${cM}</span></label></div>
  ${(()=>{const ks=Object.keys(cZ).filter(k=>cZ[k]>1||F.sizes.has(k)).sort((a,b)=>szKey(a)-szKey(b));if(!ks.length)return'';const gs=SZG.map((t,i)=>[t,ks.filter(k=>szMap(k).g===i)]).filter(x=>x[1].length);return`<div class="fg"><h3>${SZ.h}</h3>${gs.map(([t,l])=>`${gs.length>1?`<p class="szg">${t}</p>`:''}<div class="szs">${l.map(k=>`<button data-act="size" data-v="${esc(k)}" aria-pressed="${F.sizes.has(k)}">${esc(k)}</button>`).join('')}</div>`).join('')}<p class="szn">${SZ.n}</p></div>`})()}
  <div class="fg"><h3>Kategorija</h3><div class="seg" role="group" aria-label="${STILS}">${[['',STVISI],['casual',STYLEN.casual],['sport',STYLEN.sport]].map(([k,n])=>`<button data-act="style" data-v="${k}" aria-pressed="${F.style===k}">${n}</button>`).join('')}</div>
-  <div class="chips">${chip('grp','',CATALL,!F.grp&&!F.cat,tot)}${SUBG.map(([g,t])=>cG[g]||F.grp===g?chip('grp',g,t,F.grp===g,cG[g]||0):'').join('')}</div>
-  ${F.grp?`<p class="szg">${VEIDS}</p><div class="chips">${SUBG.find(x=>x[0]===F.grp)[2].filter(k=>cS[k]||F.sub===k).map(k=>chip('sub',k,SUBN[k],F.sub===k,cS[k]||0)).join('')}</div>`:''}</div>
+  <div class="chips">${chip('grp','',CATALL,!F.grp&&!F.cat,tot)}${SUBG.map(([g,t])=>nG(g)!==0||F.grp===g?chip('grp',g,t,F.grp===g,nG(g)):'').join('')}</div>
+  ${F.grp?`<p class="szg">${VEIDS}</p><div class="chips">${SUBG.find(x=>x[0]===F.grp)[2].filter(k=>nS(k)!==0||F.sub===k).map(k=>chip('sub',k,SUBN[k],F.sub===k,nS(k))).join('')}</div>`:''}</div>
  <div class="fg"><h3>${KAM}</h3><div class="chips">${['women','men','kids'].map(k=>chip('gender',k,GENDN[k],F.gender===k,cK[k]||0)).join('')}</div><p class="szn">${KAMN}</p></div>
  <div class="fg"><h3><label for="fmax">Maksimālā cena: <span id="fmaxv">${F.max>=400?'jebkura':F.max+'\u00a0€'}</span></label></h3><input type="range" id="fmax" min="40" max="400" step="10" value="${F.max}"><div class="rl"><span>40 €</span><span>400+ €</span></div></div>
  <div class="fg"><h3>Zīmols</h3><div class="fbl ${BALL?'all':''}">${brandList.map(([b,n],i)=>`<label class="ck ${i>=12&&!F.brands.has(b)?'more':''}"><input type="checkbox" data-act="brand" data-v="${esc(b)}" ${F.brands.has(b)?'checked':''}>${esc(b)}<span>${n}</span></label>`).join('')}</div>${brandList.length>12?`<button class="chip" data-act="brands" style="margin-top:6px">${BALL?'Mazāk zīmolu':'Visi zīmoli ('+brandList.length+')'}</button>`:''}</div>
@@ -637,50 +633,51 @@ function renderFilters(){
  if(key){const el=$('#fin').querySelector(key);if(el)el.focus({preventScroll:true})}
 }
 // ---------- render: results
-function renderGrid(){
- const r=results(),n=r.length,N=n.toLocaleString('lv-LV');GRID=r.map(x=>x.p.id);
- $('#rtitle').textContent=photo?'Līdzīgākais tavam foto':F.q?`„${F.q}”: ${N} ${n%10===1&&n%100!==11?'rezultāts':'rezultāti'}`:F.sub?`${SUBN[F.sub]}, ${N}`:F.grp?`${GRPN[F.grp]}, ${N}`:F.cat?`${CATN[F.cat]}, ${N}`:`Visas preces, ${N}`;
- $('#fshow').textContent=`Rādīt ${N} ${n%10===1&&n%100!==11?'rezultātu':'rezultātus'}`;
+const cardHTML=({p,offs,best,bd,d},sz)=>`<article class="card">${d?`<span class="badge">−${d}%</span>`:''}
+  <button class="open" data-act="open" data-id="${esc(p.id)}">${pic(p,'pic')}<span class="cb"><small>${esc(p.brand)}</small><b>${esc(p.name)}</b><span class="cl">${esc(col(p.color))}, ${nShopsOf(offs)} ${nShopsOf(offs)%10===1&&nShopsOf(offs)%100!==11?'veikals':'veikali'}</span>
+  <span class="pr"><strong>${eur(bd)}</strong>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<span class="hint">${esc(shopOf(best).name)}</span></span>${(()=>{const sp=Math.max(...offs.map(o=>door(o).total))-bd;return nShopsOf(offs)>1&&sp>=1?`<span class="sv">Citur līdz ${eur(sp)} dārgāk</span>`:''})()}${sz==='unk'?`<span class="szu">${SZ.u}</span>`:''}</span></button>
+  <button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${D.fav.includes(p.id)}" aria-label="Saglabāt ${esc(p.brand+' '+p.name)}">${heartSvg}</button></article>`;
+const GT=LANG==='lv'?{all:'Visas preces',photo:'Līdzīgākais tavam foto',res:(q,n,N)=>`„${q}”: ${N} ${n%10===1&&n%100!==11?'rezultāts':'rezultāti'}`,q:q=>`Meklējam „${q}”`,show:(n,N)=>`Rādīt ${N} ${n%10===1&&n%100!==11?'rezultātu':'rezultātus'}`,wait:'Rādīt rezultātus',err:'Cenas neizdevās ielādēt',net:'Pārbaudi interneta savienojumu un mēģini vēlreiz.',again:'Mēģināt vēlreiz'}
+ :{all:'All products',photo:'Closest to your photo',res:(q,n,N)=>`${N} result${n===1?'':'s'} for “${q}”`,q:q=>`Searching for “${q}”`,show:(n,N)=>`Show ${N} result${n===1?'':'s'}`,wait:'Show results',err:'Prices could not load',net:'Check your internet connection and try again.',again:'Try again'};
+/* n: null while the answer is on its way */
+function gridTitle(n){const N=n==null?'':n.toLocaleString(LANG==='lv'?'lv-LV':'en-GB'),t=x=>n==null?x:`${x}, ${N}`;
+ $('#rtitle').textContent=photo?GT.photo:F.q?(n==null?GT.q(F.q):GT.res(F.q,n,N)):t(F.sub?SUBN[F.sub]:F.grp?GRPN[F.grp]:F.cat?CATN[F.cat]:GT.all);
+ $('#fshow').textContent=n==null?GT.wait:GT.show(n,N)}
+function renderGrid(more){const n=VIEW.n,ids=VIEW.ids;GRID=ids;gridTitle(VIEW.done?n:null);
  const act=[];
  if(F.q)act.push(['q','',`"${F.q}"`]);if(F.cat)act.push(['cat','',CATN[F.cat]]);if(F.grp&&!F.sub)act.push(['grp','',GRPN[F.grp]]);if(F.sub)act.push(['sub','',SUBN[F.sub]]);if(F.style)act.push(['style','',STYLEN[F.style]]);if(F.gender)act.push(['gender','',GENDN[F.gender]]);if(F.max<400)act.push(['max','',`Līdz ${F.max}\u00a0€`]);
  F.brands.forEach(b=>act.push(['brand',b,b]));F.colors.forEach(c=>act.push(['color',c,col(c)]));F.shops.forEach(s=>act.push(['shop',s,SHOPS[s]?SHOPS[s].name:s]));if(F.sale)act.push(['sale','','Īstas atlaides']);if(F.multi)act.push(['multi','',MULTIL]);F.sizes.forEach(z=>act.push(['size',z,SZ.a+z]));
  $('#active').innerHTML=act.map(([k,v,l])=>`<button data-act="rm" data-k="${k}" data-v="${esc(v)}" aria-label="Noņemt filtru ${esc(l)}">${esc(l)}</button>`).join('')+(act.length>1?'<button class="clr" data-act="clear">Notīrīt visu</button>':'');
  $('#sort').value=F.sort;$('#sort').querySelector('[value=match]').hidden=!photo;
- if(!n){$('#grid').innerHTML=`<div class="empty"><b>${F.q?EMPTYQ.replace('%q',esc(F.q)):EMPTYF}</b><span>${EMPTYT}</span><div class="chips">${SUGG.slice(0,6).map(q=>`<button class="chip" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('')}${act.length?`<button class="chip clr2" data-act="clear">${EMPTYC}</button>`:''}</div></div>`;return}
- const more=n>SHOWN;
- $('#grid').innerHTML=r.slice(0,SHOWN).map(({p,offs,best,bd,d,m,sz})=>`<article class="card">${d?`<span class="badge">−${d}%</span>`:''}
-  <button class="open" data-act="open" data-id="${esc(p.id)}">${pic(p,'pic')}<span class="cb"><small>${esc(p.brand)}</small><b>${esc(p.name)}</b><span class="cl">${esc(col(p.color))}, ${nShopsOf(offs)} ${nShopsOf(offs)%10===1&&nShopsOf(offs)%100!==11?'veikals':'veikali'}</span>
-  ${m?``:''}<span class="pr"><strong>${eur(bd)}</strong>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<span class="hint">${esc(shopOf(best).name)}</span></span>${(()=>{const sp=Math.max(...offs.map(o=>door(o).total))-bd;return nShopsOf(offs)>1&&sp>=1?`<span class="sv">Citur līdz ${eur(sp)} dārgāk</span>`:''})()}${sz==='unk'?`<span class="szu">${SZ.u}</span>`:''}</span></button>
-  <button class="heart" data-act="fav" data-id="${esc(p.id)}" aria-pressed="${D.fav.includes(p.id)}" aria-label="Saglabāt ${esc(p.brand+' '+p.name)}">${heartSvg}</button></article>`).join('')+(more?`<div class="moreb"><button data-act="more">Rādīt vēl (${(n-SHOWN).toLocaleString('lv-LV')})</button></div>`:'');
-}
-const CATN2={kleitas:/kleit|dress/i,jakas:/jaka|jacket|puffer|parka|mētel|coat/i,dzemperi:/džemper|hood|hūdij|sweat|crew/i,dzinsi:/džins|jean|denim|50[0-9]|51[0-9]/i,zabaki:/zābak|boot/i,somas:/soma|bag|pack|mugur/i,tkrekli:/krekl|tee|shirt/i},CATS=['kleitas','jakas','dzemperi','dzinsi','kedas','zabaki','somas','tkrekli'];
-function renderCats(){const S=p=>new Set(p.offers.map(o=>o.shop)).size,used=new Set(),day=Math.floor(Date.now()/864e5);
- const alt={};$('#cgrid').innerHTML=CATS.map(k=>{const L=P.filter(p=>p.sub===k);if(!L.length)return'';const c=L.filter(p=>photoOf(p)&&!used.has(p.brand)&&(!CATN2[k]||CATN2[k].test(p.name))).sort((a,b)=>S(b)-S(a)).slice(0,8),p=c[day%(c.length||1)]||L.find(photoOf);if(!p)return'';used.add(p.brand);alt[k]=c.filter(x=>x!==p).map(photoOf);
-  return`<button data-act="catg" data-v="${k}"><span class="ph"><img src="${esc(photoOf(p))}" alt="" loading="lazy" referrerpolicy="no-referrer"></span><b>${esc(SUBN[k])}</b>${PARTIAL?'':`<span class="n">${L.length.toLocaleString(LANG==='lv'?'lv-LV':'en-GB')}</span>`}</button>`}).join('')
+ if(!n){if(VIEW.done)$('#grid').innerHTML=`<div class="empty"><b>${F.q?EMPTYQ.replace('%q',esc(F.q)):EMPTYF}</b><span>${EMPTYT}</span><div class="chips">${SUGG.slice(0,6).map(q=>`<button class="chip" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('')}${act.length?`<button class="chip clr2" data-act="clear">${EMPTYC}</button>`:''}</div></div>`;return}
+ const g=$('#grid'),card=id=>{const r=rowOf(byId(id));return r?cardHTML(r,VIEW.sz[id]):''},rest=n>SHOWN?`<div class="moreb"><button data-act="more">Rādīt vēl (${(n-SHOWN).toLocaleString('lv-LV')})</button></div>`:'',have=g.querySelectorAll('.card').length,mb=g.querySelector('.moreb');
+ if(more&&mb&&have<SHOWN&&GSHOWN.length===have&&GSHOWN.every((x,i)=>x===ids[i]))mb.outerHTML=ids.slice(have,SHOWN).map(card).join('')+rest;
+ else g.innerHTML=ids.slice(0,SHOWN).map(card).join('')+(VIEW.done?rest:'');
+ GSHOWN=ids.slice(0,SHOWN)}
+let GSHOWN=[];
+const CATS=['kleitas','jakas','dzemperi','dzinsi','kedas','zabaki','somas','tkrekli'];
+function renderCats(){const used=new Set(),day=Math.floor(Date.now()/864e5),alt={};
+ $('#cgrid').innerHTML=CATS.map(k=>{const l=(FM.cats[k]||[]).map(byId),c=l.filter(p=>!used.has(p.brand)),p=c[day%(c.length||1)]||l[0];if(!p)return'';used.add(p.brand);alt[k]=l.filter(x=>x!==p).map(photoOf);
+  return`<button data-act="catg" data-v="${k}"><span class="ph"><img src="${esc(photoOf(p))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><b>${esc(SUBN[k])}</b><span class="n">${(FM.base.c.sub[k]||0).toLocaleString(LANG==='lv'?'lv-LV':'en-GB')}</span></button>`}).join('');
  $('#cgrid').querySelectorAll('button').forEach(t=>{const box=t.querySelector('.ph'),h=im=>im&&im.addEventListener('error',()=>{const u=(alt[t.dataset.v]||[]).shift();if(!u)return;const n=new Image();n.alt='';n.referrerPolicy='no-referrer';h(n);n.src=u;box.replaceChildren(n)});h(box.querySelector('img'))})}
-function renderDeals(){const r=P.map(rowOf).filter(x=>x&&x.d>0).sort((a,b)=>b.d-a.d).filter((x,i,a)=>a.findIndex(y=>y.p.fam===x.p.fam)===i).slice(0,7);
+function renderDeals(){const r=FM.deals.map(id=>rowOf(byId(id))).filter(Boolean);
  $('#drow').innerHTML=r.map(({p,best,bd,d})=>`<button class="dcard" data-act="open" data-id="${esc(p.id)}">${pic(p)}<span><small>${esc(p.brand)}, ${esc(col(p.color))}</small><b>${esc(p.name)}</b><span class="dp"><em>${eur(bd)}</em>${best.ref&&best.ref>best.price?`<s>${eur(best.ref)}</s>`:''}<i>−${d}%</i></span><small>${best.refType==='avg30'?'pret 30 dienu vidējo cenu':'pret iepriekšējo cenu'}, ${esc(shopOf(best).name)}</small></span></button>`).join('')}
-function remember(k,v){const a=D.hist[k];const i=a.indexOf(v);if(i>=0)a.splice(i,1);a.push(v);if(a.length>(k==='q'?20:40))a.shift();persist();clearTimeout(remember.t);remember.t=setTimeout(renderForYou,400)}
-function renderForYou(){const sec=$('#foryou');if(!sec)return;const H=D.hist;if(!P.length||(!H.q.length&&!H.v.length)){sec.hidden=true;return}
- const nb=x=>norm(x||''),W={b:{},c:{},k:{},f:{}},add=(m,k,v)=>m[k]=(m[k]||0)+v;
- H.v.forEach((id,i)=>{const p=byId(id);if(!p)return;const w=1+i/H.v.length;add(W.b,nb(p.brand),3*w);add(W.c,p.cat,2*w);add(W.k,BASE(p.color),w);add(W.f,p.fam,2*w)});
- const toks=[...new Set(H.q.flatMap(q=>norm(q).split(/[^a-z0-9\-]+/).filter(t=>t.length>1).map(t=>SYN[t]||t)))];
- const seen=new Set(H.v.slice(-12));const per={};
- const rows=P.filter(p=>!seen.has(p.id)).map(p=>{const hay=norm(`${p.brand} ${p.name} ${p.color} ${col(p.color)} ${p.cat} ${CATN[p.cat]}`);
-   let sc=(W.b[nb(p.brand)]||0)+(W.c[p.cat]||0)+(W.k[BASE(p.color)]||0)+(W.f[p.fam]||0)+toks.filter(t=>hay.includes(t)).length*2.5;
-   if(sc<3)return null;const r=rowOf(p);if(!r)return null;sc+=Math.min(3,r.offs.length-1)*.6+r.d*.03+(photoOf(p)?.5:0);return{...r,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc)
-  .filter(r=>{const k=nb(r.p.brand),f='f:'+r.p.fam;if(per[f])return false;per[f]=1;per[k]=(per[k]||0)+1;return per[k]<=3}).slice(0,6);
+function remember(k,v){const p=k==='v'&&byId(v);if(p){D.hist.p=D.hist.p||{};D.hist.p[v]=[p.brand,p.sub,BASE(p.color)]}const a=D.hist[k];const i=a.indexOf(v);if(i>=0)a.splice(i,1);a.push(v);if(a.length>(k==='q'?20:40)){const o=a.shift();if(k==='v')delete D.hist.p[o]}persist();clearTimeout(remember.t);remember.t=setTimeout(renderForYou,400)}
+async function renderForYou(){const sec=$('#foryou'),H=D.hist;if(!sec||!FM)return;if(!H.q.length&&!H.v.length){sec.hidden=true;return}
+ const W={b:{},s:{},c:{}},add=(m,k,v)=>{if(k)m[k]=(m[k]||0)+v},info=H.p||{};
+ H.v.forEach((id,i)=>{const p=info[id];if(!p)return;const w=1+i/H.v.length;add(W.b,norm(p[0]||''),3*w);add(W.s,p[1],2*w);add(W.c,p[2],w)});if(!Object.keys(W.s).length)return;
+ const rows=(await new Promise(ok=>{const id=++ASK2;FYW[id]=ok;worker().postMessage({t:'fy',id,...W,words:H.q.slice(-6).join(' '),skip:H.v.slice(-12),k:6,lim:RICH?3:1})})).map(p=>{meet([p]);return rowOf(byId(p.id))}).filter(Boolean);
  if(rows.length<3){sec.hidden=true;return}
  const lv=LANG==='lv';$('#fyt').textContent=lv?'Tev varētu patikt':'You might like';
  $('#fyhint').textContent=(lv?'Pēc tavām meklēšanām un skatītajām precēm. Šie dati glabājas tikai tavā pārlūkā.':'Based on your searches and the items you opened. This stays in your browser only.')+(C&&C.pref?'':(lv?' Lai tos atcerētos arī nākamreiz, atļauj izvēļu sīkdatnes.':' Allow preference cookies to keep it for next time.'));
  $('#fyclr').textContent=lv?'Notīrīt vēsturi':'Clear history';
  $('#fyrow').innerHTML=rows.map(({p,offs,best,bd})=>`<button class="dcard" data-act="open" data-id="${esc(p.id)}">${pic(p)}<span><small>${esc(p.brand)}, ${esc(col(p.color))}</small><b>${esc(p.name)}</b><em>${eur(bd)}</em><small>${esc(shopOf(best).name)}${offs.length>1?(lv?`, ${offs.length} veikali`:`, ${offs.length} shops`):''}</small></span></button>`).join('');
  sec.hidden=false}
+let ASK2=0;
 function counts(){$('#nsaved').textContent=D.fav.length||'';const hit=D.alerts.filter(a=>alertNow(a)<=a.target).length;$('#nalerts').textContent=D.alerts.length?(hit?`${hit}!`:D.alerts.length):''}
 // After a filter change the list gets shorter: if you were scrolled into the results, land on the top of the new results
 // instead of wherever the shorter page ends. Price refreshes in the background (live) keep your place exactly.
-function all(live){const y=scrollY,b=$('#browse'),t0=b?b.getBoundingClientRect().top:1;SHOWN=48;renderFilters();renderGrid();renderPhoto();counts();
- if(live)scrollTo(0,y);else if(t0<0&&b)scrollTo(0,Math.max(0,b.getBoundingClientRect().top+scrollY-(($('header')||{}).offsetHeight||0)-8))}
+function all(live){SHOWN=48;look(true,live);renderPhoto();counts()}
 
 // ---------- product dialog
 let GRID=[],NAV=null;
@@ -688,17 +685,20 @@ let GRID=[],NAV=null;
 function navList(id,el){const row=el&&el.closest('#drow,#fyrow');NAV=row?[...row.querySelectorAll('[data-act=open]')].map(b=>b.dataset.id):GRID.includes(id)?GRID:NAV&&NAV.includes(id)?NAV:null}
 function navState(){const i=NAV?NAV.indexOf(cur):-1;document.querySelectorAll('#pd .pnav').forEach(b=>{b.disabled=i<0||!NAV[i+ +b.dataset.v]})}
 function step(d){const i=NAV?NAV.indexOf(cur):-1,id=i<0?null:NAV[i+d];if(!id)return;try{history.replaceState(null,'','#p-'+id)}catch(e){}openProduct(id)}
-function openProduct(id){const p=byId(id);if(!p)return;if(LISTMODE&&!p._full){fullOf(p).catch(()=>{p._full=true}).then(()=>openProduct(id));return}remember('v',id);cur=id;if(!NAV||!NAV.includes(id))navList(id);renderProduct();const d=$('#pd');if(!d.open)d.showModal();d.scrollTop=0;$('#pdin').scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0;$('#pdin').scrollTop=0});if(location.hash!=='#p-'+id)location.hash='p-'+id}
+/* everything about one product comes from its own small part (data/i, engine/webdata.py) */
+const PARTS={},partOf=id=>{let h=0;for(let i=0;i<id.length;i++)h=(Math.imul(h,31)+id.charCodeAt(i))>>>0;return String(h%1024).padStart(4,'0')};
+async function fullOf(id){const p=byId(id);if(p&&p._full)return p;const k=partOf(id),part=await(PARTS[k]||(PARTS[k]=getJSON('data/i/'+k+'.json').catch(e=>{delete PARTS[k];throw e}))),f=part[id];if(!f)return null;f._full=true;KN.set(id,f);return f}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-act=open]');if(b)fullOf(b.dataset.id).catch(()=>{})},{passive:true});
+function openProduct(id){const p=byId(id);if(!p||!p._full){OPENING=id;fullOf(id).then(f=>{if(OPENING!==id)return;if(f)openProduct(id);else toast(GONE)}).catch(()=>toast(NONET));return}OPENING=null;remember('v',id);cur=id;if(!NAV||!NAV.includes(id))navList(id);renderProduct();const d=$('#pd');if(!d.open)d.showModal();d.scrollTop=0;$('#pdin').scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0;$('#pdin').scrollTop=0});if(location.hash!=='#p-'+id)location.hash='p-'+id}
 function sizeLine(p){const m={};p.offers.forEach(o=>Object.entries(o.sizes||{}).forEach(([s,ok])=>{if(ok)(m[s]=m[s]||[]).push(shopOf(o).name)}));const ks=Object.keys(m).sort((a,b)=>parseFloat(a.replace(/[^0-9.]/g,''))-parseFloat(b.replace(/[^0-9.]/g,''))||a.localeCompare(b));
  return ks.length?`<p class="hint">Pēdējās pārbaudes laikā pieejamie izmēri: ${ks.map(k=>`<b style="color:var(--ink)">${esc(k)}</b>`).join(', ')}. Pirms pirkuma pārbaudi izmēru veikalā.</p>`:`<p class="hint">Izmēri un krājumi mainās katru stundu, tāpēc izmēru izvēlies veikalā.</p>`}
+let OPENING=null;const GONE=LANG==='lv'?'Šīs preces katalogā vairs nav':'This item is no longer in the catalogue',NONET=LANG==='lv'?'Neizdevās ielādēt. Pārbaudi interneta savienojumu.':'Could not load. Check your internet connection.';
 // price axis: 3 to 5 round steps around the lowest and highest price ("40 €, 45 €, 50 €"), cents only when the step needs them
 function priceAxis(mn,mx){const pad=mx-mn||Math.max(mx*.1,1),raw=pad/3,m=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(k=>k*m).find(s=>s>=raw-1e-9);let a=Math.floor((mx===mn?mn-pad/2:mn)/st+1e-9)*st,b=Math.ceil((mx===mn?mx+pad/2:mx)/st-1e-9)*st;if(a<0)a=0;
  const t=[];for(let v=a;v<=b+st/1e3;v+=st)t.push(Math.round(v*100)/100);const y=v=>(b-v)/(b-a)*100,dec=t.some(v=>Math.abs(v-Math.round(v))>.004)?2:0;
  return{y,lines:t.map(v=>`<line x1="0" x2="300" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="currentColor" stroke-opacity=".14" vector-effect="non-scaling-stroke"/>`).join(''),
   labels:`<div class="py" aria-hidden="true"><i>${t[t.length-1].toFixed(dec).replace('.',',')}\u00a0€</i>${t.map(v=>`<span style="top:${y(v).toFixed(1)}%">${v.toFixed(dec).replace('.',',')}\u00a0€</span>`).join('')}</div>`}}
-// the history file is large and only one small chart needs it: it loads when the first product is opened
-let HP=null;const needHist=()=>HP||(HP=getJSON('data/history.json').then(h=>{HIST=h||{};const b=$('#pd .hb'),p=cur&&byId(cur);if(b&&p&&$('#pd').open)b.innerHTML=histBlock(p)}).catch(()=>{HP=null}));
-function histBlock(p){needHist();const h=(HIST[p.id]||[]).filter(x=>x&&x[1]);if(h.length<2)return`<p>Cenu vēsture tiek veidota kopš ${h.length?fmtD(pd(h[0][0])):'šodienas'}: kaapa katru dienu pieraksta zemāko cenu.</p>`;
+function histBlock(p){const h=(p.h||[]).filter(x=>x&&x[1]);if(h.length<2)return`<p>Cenu vēsture tiek veidota kopš ${h.length?fmtD(pd(h[0][0])):'šodienas'}: kaapa katru dienu pieraksta zemāko cenu.</p>`;
  const vals=h.map(x=>x[1]),lo=Math.min(...vals),hi=Math.max(...vals),now=vals[vals.length-1],n=h.length-1;
  const ax=priceAxis(lo,hi),t0=+pd(h[0][0]),t1=Math.max(+pd(h[n][0]),t0+1);
  const pts=h.map(x=>`${((+pd(x[0])-t0)/(t1-t0)*300).toFixed(1)},${ax.y(x[1]).toFixed(1)}`).join(' '),ly=ax.y(lo).toFixed(1);
@@ -707,7 +707,7 @@ function histBlock(p){needHist();const h=(HIST[p.id]||[]).filter(x=>x&&x[1]);if(
  <div class="pc">${ax.labels}<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-label="Cenu vēstures līnija">${ax.lines}<line x1="0" x2="300" y1="${ly}" y2="${ly}" stroke="var(--ok)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="var(--car)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
  <div class="px"><span>${fmtD(pd(h[0][0]))}</span><span>${fmtD(pd(h[n][0]))}</span></div></div>`}
 function renderProduct(){const p=byId(cur);if(!p)return;
- const fam=P.filter(x=>x.fam===p.fam&&x.cat===p.cat);
+ const fam=(p.sib||[]).map(([id,color,h])=>({id,color,hex:[h]}));
  const offs=p.offers.map(o=>({...o,dd:door(o)})).sort((a,b)=>a.dd.total-b.dd.total);
  const best=offs[0];const max=Math.max(...offs.map(o=>o.price));
  const fav=D.fav.includes(p.id);const al=D.alerts.find(a=>a.id===p.id);const nowP=best.dd.total;
@@ -762,9 +762,9 @@ function openPromo(pid,shopId){const p=byId(pid),o=p.offers.find(x=>x.shop===sho
 async function copyCode(code){try{await navigator.clipboard.writeText(code);return true}catch(e){try{const r=document.createRange(),el=$('#pmcode');r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);return document.execCommand('copy')}catch(e2){return false}}}
 
 // ---------- drawer: saved + alerts
-let tab='saved';
+let tab='saved';const LOST=new Set();
 const alertNow=a=>{const p=byId(a.id);return p?Math.min(...p.offers.map(o=>door(o).total)):Infinity};
-function renderDrawer(){
+function renderDrawer(){{const need=(tab==='saved'?D.fav:D.alerts.map(a=>a.id)).filter(id=>!byId(id)&&!LOST.has(id));if(need.length)Promise.all(need.map(id=>fullOf(id).then(p=>{if(!p)LOST.add(id)}).catch(()=>LOST.add(id)))).then(()=>{if($('#dr').open)renderDrawer();counts()})}
  const note=!(C&&C.pref)?`<div class="warn">Izvēļu sīkdatnes ir izslēgtas, tāpēc šis saraksts netiks saglabāts pēc lapas aizvēršanas. <button data-act="ck-open">Sīkdatņu iestatījumi</button></div>`:'';
  let body;
  if(tab==='saved')body=D.fav.length?D.fav.map(id=>{const p=byId(id);if(!p)return'';const pr=alertNow({id});return`<div class="row"><button class="gorow" data-act="open" data-id="${esc(id)}">${draw(p)}</button><button class="gorow" data-act="open" data-id="${esc(id)}"><b>${esc(p.brand+' '+p.name)}</b><small>${esc(col(p.color))}, no ${eur(pr)}</small></button><button class="rm" data-act="fav" data-id="${esc(id)}">Noņemt</button></div>`}).join(''):'<p class="hint">Pieskaries sirsniņai pie preces, lai to saglabātu šeit.</p>';
@@ -801,29 +801,22 @@ function analyse(img){const N=96,cv=document.createElement('canvas');cv.width=cv
  return{share:n/(N*N),rgb,lab:toLab(rgb)}}
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 const svgUrl=p=>URL.createObjectURL(new Blob([draw(p,400)],{type:'image/svg+xml'}));
-let refs=null;
-async function refsReady(){if(refs)return refs;const R={};const hx=h=>h.match(/\w\w/g).map(x=>parseInt(x,16));for(const p of P){R[p.id]={lab:toLab(hx(p.hex[0]))}}return refs=R}
 // AI: MobileCLIP-S0 (open model, about 12 MB, loaded only when photo search is used, then kept by the browser).
-// The photo is read on this device; product photo fingerprints come from kaapa's daily run (data/vec.bin).
+// The photo is read on this device; product photo fingerprints come from kaapa's daily run (data/vec.bin, read in kat.js).
 const AI={lib:'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1',id:'Xenova/mobileclip_s0'};let aiP=null,vecP=null,aiPct=0;
 function aiModel(){return aiP||(aiP=(async()=>{const T=await import(AI.lib);
  const [proc,model]=await Promise.all([T.AutoProcessor.from_pretrained(AI.id),T.CLIPVisionModelWithProjection.from_pretrained(AI.id,{dtype:'q8',progress_callback:x=>{if(x.status==='progress'&&/onnx/.test(x.file||'')){const v=Math.round(x.progress||0);if(v!==aiPct){aiPct=v;if(photo&&photo.busy)renderPhoto()}}}})]);
  return{T,proc,model}})().catch(e=>{aiP=null;throw e}))}
-function vecs(){return vecP||(vecP=Promise.all([fetch('data/vec.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('no vec');return r.json()}),fetch('data/vec.bin',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('no vec');return r.arrayBuffer()})]).then(([m,b])=>{const v=new Int8Array(b);if(!m.ids||!m.ids.length||v.length!==m.ids.length*m.dim)throw new Error('vec mismatch');return{ids:m.ids,dim:m.dim,v}}).catch(e=>{vecP=null;throw e}))}
-async function aiSims(img){const V=await vecs();const{T,proc,model}=await aiModel();
+async function aiSims(img){const{T,proc,model}=await aiModel();
  const cv=document.createElement('canvas');const W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,k=Math.min(1,640/Math.max(W,H));cv.width=Math.round(W*k);cv.height=Math.round(H*k);
  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(img,0,0,cv.width,cv.height);
- const o=await model(await proc(T.RawImage.fromCanvas(cv)));const e=o.image_embeds.data;let n=0;for(const x of e)n+=x*x;n=Math.sqrt(n)||1;
- const out={};for(let i=0;i<V.ids.length;i++){let s=0;const off=i*V.dim;for(let j=0;j<V.dim;j++)s+=e[j]*V.v[off+j];out[V.ids[i]]=s/n/127}return out}
-async function photoSearch(src,label){aiPct=0;photo={src,label,busy:true,match:{}};renderPhoto();$('#browse').scrollIntoView({behavior:'smooth'});
- try{const im=await loadImg(src);const a=analyse(im);const R=await refsReady();const match={};
-  P.forEach(p=>{const de=Math.hypot(...a.lab.map((v,i)=>v-R[p.id].lab[i]));match[p.id]={de,score:Math.max(0,Math.round(100-de*2.2))}});
-  let sims=null;try{sims=await aiSims(im)}catch(e){sims=null}
-  if(sims&&Object.keys(sims).length){P.forEach(p=>{const s=sims[p.id],c=match[p.id];match[p.id]=s==null?{de:900+c.de,score:0,ai:1,none:1}:{de:(1-s)*100+c.de*.06,score:Math.max(1,Math.min(99,Math.round((s-.5)/.45*100))),ai:1}})}
-  const near=Object.entries(SW).map(([k,h])=>[k,Math.hypot(...toLab(h.match(/\w\w/g).map(x=>parseInt(x,16))).map((v,i)=>v-a.lab[i]))]).sort((x,y)=>x[1]-y[1])[0][0];
-  const top=Object.entries(match).sort((x,y)=>x[1].de-y[1].de)[0];
-  photo={src,label,a,near,match,ai:!!sims,same:sims?0:Object.values(match).filter(m=>m.de<12).length,top:byId(top[0]),tde:top[1].de};F.sort='match';F.q='';$('#q').value='';all()}
- catch(e){photo={src,label,err:true,match:{}};renderPhoto()}}
+ const o=await model(await proc(T.RawImage.fromCanvas(cv)));return Float32Array.from(o.image_embeds.data)}
+/* the thread compares this photo with every product: by its fingerprint, or by colour alone when that could not be made */
+async function photoSearch(src,label){aiPct=0;photo={src,label,busy:true};renderPhoto();$('#browse').scrollIntoView({behavior:'smooth'});
+ try{const im=await loadImg(src),a=analyse(im);let emb=null;try{emb=await aiSims(im)}catch(e){}
+  await new Promise(ok=>{phReady=ok;worker().postMessage({t:'photo',lab:a.lab,emb})});
+  photo={src,label};F.sort='match';F.q='';$('#q').value='';all()}
+ catch(e){photo={src,label,err:true};renderPhoto()}}
 function renderPhoto(){const el=$('#photo'),f=photo;
  if(!f){el.innerHTML=`<div class="photo idle"><div><b>Meklē ar foto</b><p>Augšupielādē apģērba vai apavu foto, un mēs atradīsim to pašu modeli. Vari arī izmēģināt ar veikala foto:</p><div class="chips" style="margin-top:8px"><button class="chip pk" data-act="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Augšupielādēt foto</button>${['af1w','l501cym','nupn','chaseb'].filter(byId).map(id=>`<button class="chip" data-act="sample" data-id="${id}">${esc(byId(id).name)}</button>`).join('')}</div></div></div>`;return}
  if(f.busy){el.innerHTML=`<div class="photo"><img src="${f.src}" alt="Tavs foto"><div><b>${aiPct&&aiPct<100?`Ielādē attēlu atpazīšanu: ${aiPct}%`:'Atpazīst preci foto…'}</b><p>${aiPct&&aiPct<100?'Tikai pirmo reizi, apmēram 12 MB. Tavs foto paliek tavā ierīcē.':'Tavs foto paliek tavā ierīcē.'}</p></div></div>`;return}
@@ -835,8 +828,6 @@ const POOL=LANG==='lv'?['Nike Air Force 1 balti','adidas Samba','Levi\'s 501','T
  :['Nike Air Force 1 white','adidas Samba','Levi\'s 501','The North Face Nuptse','New Balance 530','New Balance 9060','Carhartt hoodie','adidas Campus 00s','Vans Old Skool','ASICS Gel-Kayano','Salomon XT-6','Converse Chuck 70','Timberland boots','Nike Dunk Low','adidas Gazelle','Columbia jacket','Nike Air Max 90','HOKA Clifton','Puma Speedcat','Helly Hansen jacket','Nike Tech Fleece','adidas Spezial','ASICS Gel-1130','Calvin Klein jeans','Salomon Speedcross','Nike Pegasus','adidas Superstar','Dickies trousers','UGG','Jordan 1'];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let SUGG=shuffle(POOL);
-function hits(term){const keep=F.q;F.q=term;const n=P.filter(p=>qscore(p)>=.75).length;F.q=keep;return n}
-function has(term){const keep=F.q;F.q=term;try{return P.some(p=>qscore(p)>=.75)}finally{F.q=keep}}
 function renderQuick(){$('#quick').innerHTML=SUGG.slice(0,5).map(q=>`<button type="button" data-act="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('')}
 renderQuick();
 const go=()=>$('#browse').scrollIntoView({behavior:'smooth'});
@@ -848,12 +839,12 @@ $('#file').addEventListener('change',e=>{useFile(e.target.files[0]);e.target.val
 const sb=$('#sform');['dragenter','dragover'].forEach(t=>sb.addEventListener(t,e=>{e.preventDefault();sb.classList.add('drop')}));
 ['dragleave','drop'].forEach(t=>sb.addEventListener(t,e=>{e.preventDefault();sb.classList.remove('drop')}));
 sb.addEventListener('drop',e=>useFile(e.dataTransfer.files[0]));
-$('#sort').addEventListener('change',e=>{F.sort=e.target.value;renderGrid();document.querySelectorAll('#fin [data-act=sortby]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.sort));fgBadges()});
-$('#fin').addEventListener('input',e=>{if(e.target.id==='fmax'){F.max=+e.target.value;$('#fmaxv').textContent=F.max>=400?'jebkura':F.max+'\u00a0€';renderGrid()}});
+$('#sort').addEventListener('change',e=>{F.sort=e.target.value;SHOWN=48;look(false);document.querySelectorAll('#fin [data-act=sortby]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.sort));fgBadges()});
+$('#fin').addEventListener('input',e=>{if(e.target.id==='fmax'){F.max=+e.target.value;$('#fmaxv').textContent=F.max>=400?'jebkura':F.max+'\u00a0€';clearTimeout(look.t);look.t=setTimeout(()=>{SHOWN=48;look(false)},120)}});
 $('#fin').addEventListener('change',e=>{const t=e.target,a=t.dataset.act,v=t.dataset.v;if(!a)return;
  if(a==='brand'){t.checked?F.brands.add(v):F.brands.delete(v)}
  if(a==='shop'){t.checked?F.shops.add(v):F.shops.delete(v)}
- if(a==='sale')F.sale=t.checked;if(a==='multi')F.multi=t.checked;renderGrid()});
+ if(a==='sale')F.sale=t.checked;if(a==='multi')F.multi=t.checked;SHOWN=48;look(false)});
 document.addEventListener('submit',e=>{if(e.target.id!=='aform')return;e.preventDefault();const v=parseFloat($('#atgt').value);if(!(v>0)){toast('Ievadi cenu');return}
  const i=D.alerts.findIndex(a=>a.id===cur);const a={id:cur,target:Math.round(v*100)/100,ts:i>=0?D.alerts[i].ts:Date.now()};if(i>=0)D.alerts[i]=a;else D.alerts.push(a);
  persist();counts();renderProduct();toast(alertNow(a)<=a.target?'Brīdinājums ieslēgts, un šāda cena ir pieejama jau tagad':'Cenu brīdinājums ieslēgts')});
@@ -885,16 +876,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'clear':Object.assign(F,{q:'',cat:'',grp:'',sub:'',style:'',gender:'',max:400,sale:false,multi:false});F.sizes.clear();F.brands.clear();F.colors.clear();F.shops.clear();$('#q').value='';all();break;
   case 'catg':if($('#pd').open)$('#pd').close();photo=null;F.q='';$('#q').value='';F.cat='';F.sale=false;F.grp=GRPOF[v];F.sub=v;if(F.sort==='match')F.sort='pop';all();go();break;
   case 'nav':if($('#pd').open)$('#pd').close();photo=null;F.sub='';F.grp='';F.q='';$('#q').value='';F.brands.clear();F.colors.clear();if(v==='sale'){F.cat='';F.sale=true;F.sort='disc'}else{const m={shoes:['apavi',''],jeans:['apgerbs','dzinsi'],jacket:['apgerbs','jakas'],hoodie:['apgerbs','dzemperi']}[v];F.cat=m?'':v;if(m){F.grp=m[0];F.sub=m[1]}F.sale=false;if(F.sort==='match')F.sort='pop'}all();go();break;
-  case 'more':SHOWN+=48;renderGrid();break;
+  case 'more':SHOWN+=48;MORE=true;look(false);break;
+  case 'again':look(true);break;
   case 'brands':BALL=!BALL;renderFilters();break;
   case 'fyclear':D.hist={q:[],v:[]};persist();renderForYou();break;
   case 'quick':$('#q').value=v;setQuery(v);break;
-  case 'fopen':$('#filters').classList.add('open');break;
+  case 'fopen':$('#filters').classList.add('open');if(VIEW.c)renderFilters();else look(true);break;
   case 'fclose':$('#filters').classList.remove('open');break;
     case 'pick':$('#file').click();break;
   case 'size':F.sizes.has(v)?F.sizes.delete(v):F.sizes.add(v);all();break;
-  case 'sample':{const p=byId(id);photoSearch(svgUrl(p),`Veikala foto: ${p.brand} ${p.name}`);break}
-  case 'pclear':photo=null;if(F.sort==='match')F.sort='pop';all();break;
+  case 'sample':{const p=byId(id);if(p)photoSearch(svgUrl(p),`Veikala foto: ${p.brand} ${p.name}`);break}
+  case 'pclear':photo=null;if(WK)WK.postMessage({t:'photo'});if(F.sort==='match')F.sort='pop';all();break;
   case 'drawer':tab=v;renderDrawer();if(!$('#dr').open)$('#dr').showModal();break;
   case 'drclose':$('#dr').close();break;
   case 'tab':tab=v;renderDrawer();break;
@@ -907,14 +899,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   case 'ck-forget':D.fav=[];D.alerts=[];D.hist={q:[],v:[]};renderForYou();LS.del('kaapa-data');counts();all();toast('Tavas saglabātās preces un brīdinājumi izdzēsti');break;
  }});
 $('#pd').addEventListener('close',()=>{const c=cur&&document.querySelector(`#grid [data-act=open][data-id="${CSS.escape(cur)}"]`);if(c&&NAV===GRID){const b=c.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)c.scrollIntoView({block:'center'})}NAV=null;cur=null;if(location.hash.startsWith('#p-')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
-function route(){const h=location.hash;if(h.startsWith('#p-')&&byId(h.slice(3))){if(cur!==h.slice(3))openProduct(h.slice(3))}else if($('#pd').open)$('#pd').close()}
+function route(){const h=location.hash;if(h.startsWith('#p-')&&h.length>3){if(cur!==h.slice(3))openProduct(h.slice(3))}else if($('#pd').open)$('#pd').close()}
 addEventListener('hashchange',()=>{if(location.hash==='#promo-demo'){applyDemo();all();return}route()});
 $('#rpf').addEventListener('submit',sendReport);
 (()=>{let x=null,y=0;const d=$('#pd');d.addEventListener('touchstart',e=>{const f=e.target.closest('.fig');x=f&&e.touches.length===1?e.touches[0].clientX:null;y=e.touches[0].clientY},{passive:true});d.addEventListener('touchend',e=>{if(x===null)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))step(dx<0?1:-1)},{passive:true})})();
 addEventListener('keydown',e=>{if($('#pd').open&&!$('#pm').open&&!$('#rp').open&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);return}if(e.key==='Escape')$('#filters').classList.remove('open');if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
 
 function applyDemo(){if(DEMO)return;DEMO=true;const ex={zalando:{code:'PIEMERS10',text:'−10% precēm bez atlaides',percent:10,minSpend:50,expires:'',terms:'Tikai piemērs.'},ballzy:{code:'PIEMERS15',text:'−15% pirmajam pasūtījumam',percent:15,minSpend:null,expires:'',terms:'Tikai piemērs.'}};
- Object.entries(ex).forEach(([k,v])=>{if(SHOPS[k]&&!promoOf(SHOPS[k]))SHOPS[k].promo=v});toast('Rāda atlaižu kodu piemērus')}
+ Object.entries(ex).forEach(([k,v])=>{if(SHOPS[k]&&!promoOf(SHOPS[k]))SHOPS[k].promo=v});if(WK)WK.postMessage({t:'init',T:tables(),man:FM.parts,again:true});toast('Rāda atlaižu kodu piemērus')}
 
 // ---------- headline typing
 {const words=LANG==='lv'?['visos veikalos','par mazāko cenu','vienā meklējumā']:['at every shop','for the lowest price','in one search'];
@@ -934,62 +926,27 @@ function applyDemo(){if(DEMO)return;DEMO=true;const ex={zalando:{code:'PIEMERS10
    else{if(i>0){i--;q.placeholder=pre+SUGG[(w+5)%SUGG.length].slice(0,i);await sleep(26)}else{del=false;w=(w+1)%SUGG.length;await sleep(300)}}}})()}}
 // ---------- boot
 async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
-// Catalogue: a slim list (cards, filters, search) kept by the browser; later visits download only what changed
-// (data/delta.json); full details of one product load when it is opened (data/d/NN.json, 64 parts).
-let LISTMODE=false;const PARTS={};
-// the product list comes packed (engine/listpack.py): repeated words sit in tables D, each product is a short row
-function unpackRows(d){if(d.k!==2)return d.products||d.changed||[];const D=d.D,g=(t,i)=>i!=null&&i>=0?D[t][i]:undefined,out=new Array(d.P.length);
- d.P.forEach((r,n)=>{const p={id:r[0]};const fam=typeof r[1]==='number'?r[0].slice(0,r[1]):r[1];if(fam)p.fam=fam;
-  const set=(k,v)=>{if(v!==undefined&&v!==null&&v!=='')p[k]=v};set('brand',g('brand',r[2]));set('name',r[3]);set('cat',g('cat',r[4]));set('sub',g('sub',r[5]));
-  set('style',g('style',r[6]));set('gender',g('gender',r[7]));set('color',g('color',r[8]));const h=g('hex',r[9]);if(h)p.hex=h.split(',');set('code',r[10]);
-  const b=g('img',r[11]);if(b||r[12])p.image=(b||'')+r[12];
-  p.offers=r[15].map(o=>{const q={shop:g('shop',o[0])};if(o[1]!=null)q.price=o[1];if(o[2]!=null)q.ref=o[2];const rt=g('refType',o[3]);if(rt)q.refType=rt;
-   if(o[4]){q.sizes={};o[4].split(',').forEach(x=>{const neg=x[0]==='-';q.sizes[D.size[parseInt(neg?x.slice(1):x,36)]]=!neg})}if(o[5])q.inStock=o[5]===2;return q});
-  set('t',r[13]);set('v',g('v',r[14]));out[n]=p});return out}
-const listOf=d=>({updated:d.updated,built:d.built,products:unpackRows(d)});
-function withDelta(L,dl){if(!dl||!(dl.built>L.built)||L.built<dl.since)return L;const m=new Map(L.products.map(p=>[p.id,p]));unpackRows(dl).forEach(p=>m.set(p.id,p));
- Object.keys(dl.removed||{}).forEach(i=>m.delete(i));return{updated:dl.updated||L.updated,built:dl.built,products:[...m.values()]}}
-const rawJSON=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.text()};
-async function kept(cache){const a=await cache.match('list');if(!a)return null;const L=listOf(JSON.parse(await a.text()));const b=await cache.match('delta');
- return b?withDelta(L,JSON.parse(await b.text())):L}
-async function loadList(stale){let cache=null;try{cache=await caches.open('kaapa-list-v2');caches.delete('kaapa-list-v1').catch(()=>{})}catch(e){}
- if(stale&&cache){try{const C0=await kept(cache);if(C0&&C0.built&&Date.now()-new Date(C0.built)<2*864e5){LISTMODE=true;return C0}}catch(e){}}
- try{let L=null;const st=await getJSON('data/stats.json').catch(()=>null);
-  if(cache&&st&&st.built){const C0=await kept(cache).catch(()=>null);
-   if(C0&&C0.built===st.built)L=C0;
-   else if(C0&&C0.built){const t=await rawJSON('data/delta.json').catch(()=>null),dl=t&&JSON.parse(t);
-    if(dl&&dl.built===st.built&&C0.built>=dl.since){L=withDelta(C0,dl);cache.put('delta',new Response(t)).catch(()=>{})}}}
-  if(!L){const t=await rawJSON('data/list.json');L=listOf(JSON.parse(t));if(cache){cache.put('list',new Response(t)).catch(()=>{});cache.delete('delta').catch(()=>{})}}
-  LISTMODE=true;return L}
- catch(e){LISTMODE=false;return getJSON('data/products.json')}}
-async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].reduce((a,c)=>a+c.charCodeAt(0),0)%64).padStart(2,'0');
- const part=PARTS[k]||(PARTS[k]=getJSON('data/d/'+k+'.json').catch(e=>{delete PARTS[k];throw e}));const f=(await part)[p.id];if(f){p.offers=f.offers;p.eans=f.eans}p._full=true}
+// data/start.json: the first screen, made by engine/first.mjs. Everything else is fetched when somebody needs it.
+const start=async()=>{const d=await getJSON('data/start.json'),p=KAT.add('start',d);const l=p.R.map((r,j)=>KAT.item(p,j));delete d.P;delete d.D;KAT.PART.clear();return[d,l]};
 (async()=>{
- // a small first screen (data/first.json, the most compared items) shows at once while the full list loads or unpacks
- let FULL=null;
- try{const fullP=loadList(true),shopsP=getJSON('data/shops.json');
-  const firstP=(async()=>{try{const d=await getJSON('data/first.json');return d&&d.k===2?listOf(d):null}catch(e){return null}})();
-  const won=await Promise.race([fullP.then(x=>({x,full:1})),firstP.then(x=>x?{x}:fullP.then(y=>({x:y,full:1})))]);
-  const sj=await shopsP;if(!won.full){PARTIAL=true;FULL=fullP}const pj=won.x;
-  P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;SHOPLIST=sj.shops;SHOPLIST.forEach(s=>SHOPS[s.id]=s);
- }catch(e){$('#stamp').textContent='Cenas neizdevās ielādēt. Lūdzu, pārlādē lapu.';$('#grid').innerHTML='<div class="empty"><b>Cenas neizdevās ielādēt</b>Lūdzu, pārlādē lapu.</div>';return}
+ try{const[[fm,l],sj]=await Promise.all([start(),getJSON('data/shops.json')]);FM=fm;META=fm;meet(l);SHOPLIST=sj.shops;SHOPLIST.forEach(s=>SHOPS[s.id]=s)}
+ catch(e){$('#stamp').textContent='Cenas neizdevās ielādēt. Lūdzu, pārlādē lapu.';$('#grid').innerHTML='<div class="empty"><b>Cenas neizdevās ielādēt</b>Lūdzu, pārlādē lapu.</div>';return}
  const draft=LS.get('kaapa-promo-draft');if(draft&&draft.shops){DRAFT=true;draft.shops.forEach(d=>{if(SHOPS[d.id])SHOPS[d.id]=Object.assign({},SHOPS[d.id],{promo:d.promo,affiliate:d.affiliate,delivery:d.delivery})})}
  if(location.hash==='#promo-demo')applyDemo();
- const loadSaved=()=>{if(C&&C.pref){const s=LS.get('kaapa-data');if(s){D.fav=(s.fav||[]).filter(byId);D.alerts=(s.alerts||[]).filter(a=>byId(a.id));if(s.hist)D.hist={q:(s.hist.q||[]).slice(-20),v:(s.hist.v||[]).filter(byId).slice(-40)}}}};
- if(!PARTIAL)loadSaved();/* with the first screen only, saved items outside it would look gone: wait for the full list */
+ if(C&&C.pref){const s=LS.get('kaapa-data');if(s){D.fav=s.fav||[];D.alerts=s.alerts||[];if(s.hist)D.hist={q:(s.hist.q||[]).slice(-20),v:(s.hist.v||[]).slice(-40),p:s.hist.p||{}}}}
+ if(D.alerts.length)setTimeout(()=>Promise.all(D.alerts.slice(0,30).map(a=>fullOf(a.id).catch(()=>{}))).then(counts),2500);
  window.setStamp=()=>{
- if(PARTIAL){$('#stamp').textContent=LANG==='lv'?'Ielādējam visas preces un cenas…':'Loading all products and prices…';return[P.length,0]}
- const nShops=new Set(P.flatMap(p=>p.offers.map(o=>o.shop))).size,nOff=P.reduce((n,p)=>n+p.offers.length,0);
+ const [nP,nOff,nShops]=META.n;
  const bt=META.built?new Date(META.built):null,hm=bt&&!isNaN(bt)?' '+bt.toLocaleTimeString('lv-LV',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Riga'}):'';
  const upd=META.updated?fmtD(pd(META.updated))+hm:'';
- $('#stamp').textContent=`${P.length.toLocaleString('lv-LV')} preces, ${nOff.toLocaleString('lv-LV')} cenas no ${nShops} veikaliem, pārbaudīts ${upd}`;
+ $('#stamp').textContent=`${nP.toLocaleString('lv-LV')} preces, ${nOff.toLocaleString('lv-LV')} cenas no ${nShops} veikaliem, pārbaudīts ${upd}`;
  $('#fstamp').textContent=`Cenas pārbaudītas ${upd}. Tās var mainīties jebkurā brīdī, noteicošā ir cena veikalā norēķinu brīdī.`;
  $('#gnote').textContent=`Cenas katru rītu nolasām veikalu Latvijas mājaslapās. Pēdējo reizi: ${upd}.`;
- return[P.length,nShops]};setStamp();
+ return[nP,nShops]};setStamp();
  // live numbers: a small check every 5 minutes and when the tab is opened again; new prices load without a page reload
  let liveBusy=false;const liveCheck=async quiet=>{if(liveBusy||document.hidden||!META.built)return;liveBusy=true;try{const st=await getJSON('data/stats.json');
-  if(st.built&&st.built!==META.built){const pj=await loadList();
-   P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;HP=null;const[n,ns]=setStamp();all(true);if($('#pd').open&&byId(cur))openProduct(cur);
+  if(st.built&&st.built!==META.built){const[fm,l]=await start();if(fm.built===META.built)return;
+   FM=META=fm;KN=new Map();Object.keys(PARTS).forEach(k=>delete PARTS[k]);meet(l);if(WK)WK.postMessage({t:'init',T:tables(),man:FM.parts});const[n,ns]=setStamp();look(true,true);counts();if($('#pd').open&&cur)openProduct(cur);
    if(quiet!==true)toast(LIVEMSG.replace('%n',n.toLocaleString('lv-LV')).replace('%s',ns))}}catch(e){}finally{liveBusy=false}};
  setInterval(liveCheck,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveCheck()});
  const heroHTML=hp=>{const o=hp.offers.map(x=>({x,t:door(x).total})).sort((a,b)=>a.t-b.t);return`<div class="swap">${pic(hp)}<div class="tags"><div class="nm">${esc(hp.brand+' '+hp.name)}, ${esc(col(hp.color))}</div>${o.slice(0,4).map((y,i)=>`<div class="${!i&&!ROLL?'w':''}" data-best="${i?0:1}"><span>${esc(shopOf(y.x).name)}</span><b data-v="${y.t}">${eur(y.t)}</b></div>`).join('')}</div></div>`};
@@ -998,27 +955,21 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
   rows.forEach((r,k)=>{const b=r.querySelector('b'),v=+b.dataset.v,from=v*(1.22+k*.06);const dur=900+k*140;
    const step=t=>{const q=Math.min(1,(t-t0-k*90)/dur);if(q<0){b.textContent=eur(from);requestAnimationFrame(step);return}const e=1-Math.pow(1-q,4);b.textContent=eur(from+(v-from)*e);if(q<1)requestAnimationFrame(step);else if(r.dataset.best==='1')r.classList.add('w')};requestAnimationFrame(step)})};
  // one well-compared product of every kind, so that the thing on the rail changes with the card
- const HK=[[/^kedas$/,/./],[/^kleitas$/,/kleit|dress/i],[/^dzinsi$/,/^(?!.*(svārk|šort|jaka|skirt|short)).*$/i],[/^cepures$/,/beanie/i],[/^sorti$/,/^(?!.*(boks|box|peld|swim|veļa)).*$/i],[/^dzemperi$/,/./],[/^tkrekli$/,/^(?!.*(veļa|topiņ|krūštur|bra\b)).*$/i],[/^skriesana$/,/./]];
- const heroes=[];{const S=p=>new Set(p.offers.map(o=>o.shop)).size,G=P.filter(p=>S(p)>=2&&photoOf(p)).sort((a,b)=>S(b)-S(a)||b.offers.length-a.offers.length),day=Math.floor(Date.now()/864e5);HK.forEach(([s,n],k)=>{const c=G.filter(p=>s.test(p.sub||'')&&n.test(p.name)&&!heroes.includes(p)).filter((p,i,a)=>S(p)===S(a[0])).slice(0,12);if(c.length)heroes.push(c[(day+k*5)%c.length])})}
- if(!heroes.length&&P[0])heroes.push(P[0]);
+ const day=Math.floor(Date.now()/864e5),heroes=FM.hero.map((l,k)=>byId(l[(day+k*5)%(l.length||1)])).filter((p,i,a)=>p&&a.indexOf(p)===i);
  if(heroes.length){let hi=0;const show=()=>{const hp=heroes[hi];window.__hp=hp;window.kaapaDress&&window.kaapaDress(hp);$('#hart').dataset.id=hp.id;$('#hart').setAttribute('aria-label',hp.brand+' '+hp.name);$('#hart').innerHTML=heroHTML(hp);roll()};show();
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!calm&&heroes.length>1)setInterval(()=>{if(document.hidden||$('#hart').matches(':hover'))return;const sw=$('#hart .swap');if(sw)sw.classList.add('out');setTimeout(()=>{hi=(hi+1)%heroes.length;show()},450)},5600)}
- {const el=$('#stamp'),txt=el.textContent,m=txt.match(/^[\d\s\u00a0.,]*\d/);if(m&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const N=P.length,t0=performance.now(),rest=txt.slice(m[0].length);const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString(LANG==='lv'?'lv-LV':'en-GB')+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
+ {const el=$('#stamp'),txt=el.textContent,m=txt.match(/^[\d\s\u00a0.,]*\d/);if(m&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const N=META.n[0],t0=performance.now(),rest=txt.slice(m[0].length);const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(N*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString(LANG==='lv'?'lv-LV':'en-GB')+rest;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
  const renderShops=()=>{
- const N_={};P.forEach(p=>new Set(p.offers.map(o=>o.shop)).forEach(k=>N_[k]=(N_[k]||0)+1));const nOf=id=>N_[id]||0,LIVE=SHOPLIST.filter(s=>nOf(s.id));
+ const nOf=id=>FM.base.c.shop[id]||0,LIVE=SHOPLIST.filter(s=>nOf(s.id));
  {const n=LIVE.length;$('#shopsh').textContent=LANG==='lv'?`${n} ${n%10===1&&n%100!==11?'veikals':'veikali'} ar aktuālām cenām`:`${n} shop${n===1?'':'s'} with live prices`}
  $('#sgrid').innerHTML=LIVE.sort((a,b)=>nOf(b.id)-nOf(a.id)).map(s=>{const k=nOf(s.id);return`<button type="button" data-act="toshop" data-v="${esc(s.id)}"><b>${esc(s.name)}</b><span>${LANG==='lv'?`${k.toLocaleString('lv-LV')} ${k%10===1&&k%100!==11?'prece':'preces'}`:`${k.toLocaleString('en-GB')} product${k===1?'':'s'}`}</span></button>`}).join('');
- };if(!PARTIAL)renderShops();
- SUGG=shuffle(POOL);renderQuick();
- renderCats();renderDeals();all();route();setTimeout(renderForYou,50);
+ };
+ const quiet=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:900}):f=>setTimeout(f,60);
+ SUGG=shuffle((FM.ok||{})[LANG]||POOL);if(SUGG.length<5)SUGG=shuffle(POOL);renderQuick();route();
+ renderCats();quiet(()=>{renderDeals();quiet(()=>{all();quiet(renderShops)})});setTimeout(renderForYou,4000);
  if(!C)renderConsent(false);
- {const ok=[],todo=SUGG.slice(),later=f=>('requestIdleCallback' in window)?requestIdleCallback(f,{timeout:1500}):setTimeout(f,60);
-  const step=dl=>{do{const t=todo.shift();if(t&&has(t))ok.push(t)}while(todo.length&&dl&&dl.timeRemaining&&dl.timeRemaining()>20);
-   if(todo.length)later(step);else if(ok.length>=5){SUGG=ok;renderQuick()}};later(step)}
- setTimeout(()=>liveCheck(true),1200);
- if(FULL)FULL.then(pj=>{P=pj.products.filter(p=>p.offers&&p.offers.length);META=pj;PARTIAL=false;FULL=null;loadSaved();counts();setStamp();renderShops();renderCats();renderDeals();all(true);if(!cur&&location.hash.startsWith("#p-"))route();/* a shared link to an item outside the first screen */
-   if($('#pd').open&&byId(cur))openProduct(cur)}).catch(()=>{$('#stamp').textContent=LANG==='lv'?'Visas cenas neizdevās ielādēt. Lūdzu, pārlādē lapu.':'Could not load all prices. Please reload the page.'});
+ setTimeout(()=>liveCheck(true),6000);
  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/kaapa\.lv$|github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}
 })();
 }
@@ -1045,6 +996,7 @@ async function fullOf(p){if(!LISTMODE||p._full)return;const k=String([...p.id].r
 .soc{display:flex;gap:10px;margin-top:16px}.soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff}.soc a:hover{background:rgba(255,255,255,.24)}.soc svg{width:20px;height:20px}.soc a{flex:none}@media(max-width:520px){.soc{gap:6px}.soc a{width:36px;height:36px}.soc svg{width:18px;height:18px}}
 /* product photos: the whole product is always visible (Oskars, 29 Dec) */
 #grid .ph,.drow .ph{aspect-ratio:4/5;overflow:hidden}
+#grid{transition:opacity .2s}#grid.wait{opacity:.35;transition-delay:.12s}
 /* the photo's own white background melts into the card, so every photo sits on the same tone */
 .ph{background:#f6f3f1;isolation:isolate}
 @supports selector(:has(*)){.ph img{background:none;mix-blend-mode:multiply}.ph:has(img.on)>svg{visibility:hidden}}
