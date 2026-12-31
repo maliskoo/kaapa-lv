@@ -41,31 +41,6 @@ def clip(t, n, r, a, d, lp, hp=140, **k):
     """a piece of a recording at a written level: from second a, d seconds long"""
     return ["file", round(t, 3), Q + n + ".ogg", {"g": 1, "r": r, "from": a, "len": d, "hp": hp, "lp": lp, "in": .012, "out": min(.14, d * .4), **k}]
 def rustle(a, b, r, v=((0, 0), (.4, 1), (1, 0)), lp=3000): return ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 220, "lp": lp, "in": .05, "out": .08, "v": [list(x) for x in v]}]
-def wash():
-    # wool, the dial's detents, the drum with its slosh, a small dog breathing; recordings only
-    c = rustle; T = [["room", 0, 13.2, {"g": .007, "in": .4, "out": .5}]]
-    T += [c(.0, .45, .016), c(.75, 1.15, .010), c(1.4, 2.2, .010, [(i / 12, abs(math.sin(i / 12 * .8 * 3.4 * 2))) for i in range(13)])]
-    for i, a in enumerate((2.93, 3.05, 3.15, 3.27)): T.append(clip(a, "dial-click", .030 - .002 * i, 0 if i % 2 else .24, .16, 6500))
-    T += [c(2.45, 2.75, .010), c(3.5, 3.85, .010), ["grain", 3.86, 5.74, Q + "washer.ogg", {"r": .034, "hp": 45, "lp": 3600, "size": .5, "in": .06, "out": .10, "v": [[0, .35], [.3, .8], [.8, 1], [1, .9]]}]]
-    T += [c(5.7, 6.1, .013), c(6.56, 6.92, .022, ((0, 0), (.5, 1), (.8, .5), (1, 0)), 3600), c(6.96, 7.38, .024, ((0, 0), (.5, 1), (.8, .5), (1, 0)), 3600), c(7.8, 8.2, .008), c(8.36, 9.0, .015)]
-    T += [["grain", 8.40, 10.22, Q + "dog-pant.ogg", {"r": .010, "hp": 160, "lp": 4200, "size": .7, "in": .25, "out": .05, "v": [[0, .4], [.35, .15], [.7, .2], [.75, 1], [1, 1]]}], ["grain", 10.26, 13.0, Q + "dog-pant.ogg", {"r": .016, "hp": 160, "lp": 4600, "size": 1.2, "in": .05, "out": .3, "v": [[0, 1], [1, .8]]}]]
-    n = 40; T.append(c(10.4, 13.0, .013, [(i / n, abs(math.cos(i / n * 2.6 * 2 * math.pi * 1.5)) * min(1, (n - i) / 6)) for i in range(n + 1)]))
-    for i in range(7): T.append(hit(9.70 + i * .242 if i < 3 else 10.30 + (i - 3) * .42, "sfx/cloth3", .010, lp=1400))          # the tail on the floor
-    # what a man and a small dog would really let out, no words: a start at the tiny jumper, a sigh, one bark, a chuckle
-    T += [clip(5.98, "man-gasp", .026, 0, .44, 6500), clip(7.50, "man-sigh", .013, 0, 1.15, 5000), clip(9.72, "dog-bark", .030, 0, .55, 6000), clip(10.95, "man-laugh", .024, 0, 1.45, 5500)]
-    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.8, "tracks": T}
-def parcel():
-    # a big empty box, packing paper, a cat; recordings only
-    c = rustle; T = [["room", 0, 13.2, {"g": .007, "in": .4, "out": .5}]]
-    T += [clip(.20, "box-thump", .036, 0, .60, 1800, 35), clip(.21, "box-rustle", .016, 0, .5, 5000), c(.55, 1.2, .012, [(i / 16, abs(math.sin(i / 16 * .65 * 2 * math.pi * 2.6))) for i in range(17)])]
-    T += [hit(.62 + i * .192, "sfx/cloth1", .018, lp=2600) for i in range(4)] + [clip(1.32, "box-rustle", .020, .02, .46, 5200), clip(1.66, "box-rustle", .020, .16, .46, 4800), clip(1.74, "box-knock", .020, 0, .35, 1500, 45), clip(2.08, "box-knock", .017, 0, .35, 1300, 45)]
-    T += [["grain", 2.42, 4.94, Q + "paper-crumple.ogg", {"r": .020, "hp": 200, "lp": 5200, "size": .5, "in": .05, "out": .06, "v": [[0, .3], [.15, 1], [.4, .6], [.6, 1], [.8, .55], [1, .8]]}]] + [clip(2.62 + i * .42, "box-knock", .020 + .004 * (i % 2), 0, .4, 1100, 45) for i in range(6)]
-    T += [["grain", 4.98, 5.75, Q + "paper-crumple.ogg", {"r": .020, "hp": 200, "lp": 5200, "size": .4, "in": .03, "out": .2, "v": [[0, 1], [.4, .5], [1, .1]]}], c(6.7, 7.0, .008), ["grain", 5.8, 7.4, Q + "cloth-slide.ogg", {"r": .008, "hp": 300, "lp": 2400, "in": .2, "out": .3}]]
-    T += [["grain", 8.0, 8.76, Q + "cloth-slide.ogg", {"r": .009, "hp": 700, "lp": 5200, "in": .06, "out": .08}], clip(8.74, "pen-down", .012, 0, .16, 3200)]
-    T += [c(9.75, 10.1, .010), clip(9.95, "box-rustle", .014, .1, .5, 4200), clip(10.62, "box-knock", .013, 0, .3, 1500, 45), clip(10.80, "box-knock", .013, 0, .3, 1400, 45), ["grain", 10.7, 13.05, Q + "purr.ogg", {"r": .026, "hp": 45, "lp": 2600, "size": 1.3, "in": .5, "out": .35, "v": [[0, .5], [.3, 1], [1, .9]]}]]
-    # a small gasp as she tips in, a sigh over the one tiny lipstick, the cat says hello, she giggles
-    T += [clip(1.98, "woman-gasp", .030, 0, .36, 7000), clip(6.18, "woman-sigh", .015, 0, 1.0, 6000), clip(10.42, "cat-trill", .026, 0, .82, 6000), clip(11.55, "woman-giggle", .028, 0, .52, 7000)]
-    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def pen():
     # one real spring click taken apart: down, then up; slowed down by keeping the clicks and letting the slide run long
     import s_pen as P
@@ -109,10 +84,6 @@ def valve():
     T += [hit(1.76, "sfx/click_003", .05, lp=4000), hit(6.0, "sfx/handleSmallLeather", .07, lp=3500), hit(6.68, "sfx/metalLatch", .10, lp=4500)]
     T += [["grain", 6.66, 9.74, Q + "air.ogg", {"r": .040, "hp": 300, "lp": 6500, "in": .03, "out": .06, "size": .16, "v": [[0, .3], [.04, 1], [.3, .8], [1, .7]]}], ["grain", 9.70, 10.34, Q + "air.ogg", {"r": .034, "hp": 500, "lp": 7500, "in": .02, "out": .05, "v": [[0, .8], [.6, 1], [.85, .6], [1, 0]]}], hit(10.31, "sfx/metalClick", .07, lp=6000), hit(10.45, "sfx/handleSmallLeather", .05, lp=3500), hit(13.80, "sfx/click_003", .05, lp=3500)]
     return {"dur": 14.4, "tail": .25, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
-def velcro():
-    T = [["room", 0, 13.6, {"g": .010, "in": .4, "out": .5}], hit(.1, "sfx/cloth1", .05, lp=4000), ["grain", 1.2, 2.75, Q + "velcro-soft.ogg", {"r": .016, "lp": 3600, "rate": .8, "v": [[0, 0], [.55, .5], [.85, 1], [1, 0]]}], hit(2.4, "sfx/cloth4", .07, lp=2500)]
-    T += [["grain", 6.75, 11.05, Q + "velcro-long.ogg", {"r": .050, "hp": 120, "lp": 6500, "rate": .86, "size": .12, "in": .05, "out": .06, "v": [[0, .05], [.08, .5], [.2, .95], [.5, .85], [.8, 1.], [.96, .8], [1, 0]]}], hit(11.0, "sfx/cloth2", .07, lp=4000)]
-    return {"dur": 13.6, "tail": .25, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
 def usbc():
     T = [["room", 0, 15.2, {"g": .010, "in": .4, "out": .5}]]
     def into(a, b, g=.15): m = a + (b - a) * .46; T.append(["grain", round(m, 3), b, Q + "cloth-slide.ogg", {"r": .012, "hp": 900, "lp": 7000, "in": .04, "out": .03}]); T.append(hit(b - .10, "usb-in", g))
@@ -125,46 +96,18 @@ def stitch():
     T = [["room", 0, 14.8, {"g": .010, "in": .4, "out": .5}], ["file", 0, Q + "sew-stop.ogg", {"g": 1, "r": .050, "lp": 6500, "len": 2.85, "in": .05, "out": .5}], ["file", 10.75, Q + "sew-start.ogg", {"g": 1, "r": .050, "lp": 6500, "len": 4.05, "in": .35, "out": .3, "v": [[0, .25], [.25, .5], [.55, 1], [1, 1]]}]]
     T += [["grain", 4.05, 5.6, Q + "cloth-slide.ogg", {"r": .020, "hp": 200, "lp": 2800, "v": [[0, 0], [.12, 1], [.4, .5], [1, .1]]}], hit(4.12, "sfx/cloth4", .07, lp=2600), ["grain", 6.62, 8.5, Q + "cloth-slide.ogg", {"r": .016, "hp": 500, "lp": 4200, "v": [[0, 0], [.2, .7], [.6, 1], [1, .2]]}], hit(6.64, "sfx/metalClick", .022, lp=4500), ["grain", 8.45, 9.1, Q + "cloth-slide.ogg", {"r": .022, "hp": 400, "lp": 3600, "v": [[0, .3], [.8, 1], [1, 0]]}], hit(9.0, "sfx/cloth3", .06, lp=3000), ["grain", 9.6, 10.8, Q + "jacket.ogg", {"r": .010, "lp": 2400}]]
     return {"dur": 14.8, "tail": .22, "drive": 1., "abs": True, "gain": 0.75, "tracks": T}
-def lock():
-    # a key in a front door lock, recorded
-    T = [["room", 0, 15., {"g": .010, "in": .4, "out": .5}]]
-    for a, b, r in ((1.5, 3.75, .030), (5.40, 6.25, .024), (6.9, 9.15, .030)): T.append(["grain", a, b, Q + "key-teeth.ogg", {"r": r, "lp": 7500, "size": .14, "in": .08, "out": .06, "v": [[0, .4], [.3, .8], [.9, 1], [1, .5]]}])
-    T += [hit(1.42, "key-in", .10, lp=6500), hit(3.72, "key-turn2", .10, len=.22, lp=6000), hit(4.08, "lock-rattle", .16, lp=5000), hit(4.72, "lock-rattle", .12, rate=.94, lp=5000), hit(6.82, "key-in", .09, lp=6500), hit(9.12, "key-turn2", .11, len=.22, lp=6000), hit(9.95, "key-turn", .16, lp=6500), hit(12.28, "bolt", .24, lp=7000), hit(12.72, "sfx/doorOpen_1", .10, lp=5000)]
-    return {"dur": 15., "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def flap():
     # single cards flicked by hand, one for every leaf that lands
     sys.path.insert(0, HERE); import s_flap as K; P, fl = K.plan(); T = [["room", 0, 12., {"g": .010, "in": .3, "out": .4}]]
     for (r, c), L in P.items():
         for t, a, b in L: T.append(hit(t + fl * .92 - .028, f"card{R.randint(1, 7)}", round(.018 * R.uniform(.5, 1.25), 4), rate=round(R.uniform(1.0, 1.35), 2), lp=6500, pan=round((c - 5) * .07, 2), room=.18))
     return {"dur": 12., "tail": .35, "drive": 1., "abs": True, "gain": 3.4, "tracks": T}
-def escalator():
-    T = [["room", 0, 14., {"g": .010, "in": .2, "out": .3}], ["file", 0, Q + "escalator.ogg", {"g": 1, "r": .022, "lp": 3800, "len": 13.4, "in": .3, "out": .8, "v": [[0, .5], [.2, .5], [.38, 1], [.9, 1], [1, .5]]}], ["grain", 0, 14., Q + "escalator.ogg", {"r": .012, "lp": 1800, "size": .30, "in": .2, "out": .2, "v": [[0, .5], [.25, .6], [.4, 1], [.9, 1], [1, .5]]}]]
-    T += [hit(.24, "bag", .13, lp=6500, len=.35), hit(5.05, "bag", .10, lp=5500, out=.2)]
-    return {"dur": 14., "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
-def coin():
-    # coin lock of a shopping trolley: tray, coin, latch, chain
-    sl = lambda a, b, r, v: ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 700, "lp": 5200, "in": .04, "out": .05, "v": v}]
-    kx = lambda t: keys(t, (5.4, -50.), (6.3, -118.), (7.0, -118.), (8.6, -42.), (9.25, -26.5))
-    T = [["room", 0, 13.2, {"g": .010, "in": .4, "out": .5}], sl(.5, 1.65, .014, [[0, 0], [.45, 1], [1, .2]]), sl(2.6, 4.5, .018, [[0, 0], [.4, 1], [1, .1]]), sl(9.3, 10.6, .016, [[0, .1], [.5, 1], [1, .1]]), sl(11.05, 11.75, .016, [[0, .3], [.5, 1], [1, 0]])]
-    T += [hit(1.60, "coin-in", .11, lp=6500), hit(3.08, "sfx/metalClick", .06, lp=5000), hit(3.42, "sfx/metalLatch", .10, lp=5000), hit(4.60, "sfx/metalLatch", .15, lp=6000), hit(4.92, "chain-drop", .07, lp=6000)]
-    T += [ride(kx, 5.45, 6.45, "chain-soft", .020, lp=7000), ride(kx, 7.05, 9.2, "chain-soft", .018, lp=7000), hit(6.28, "chain-drop", .05, rate=.92, lp=5000)]
-    T += [hit(9.20, "key-in", .09, lp=6000), hit(10.10, "sfx/metalClick", .05, lp=5000), hit(10.92, "sfx/metalLatch", .17, rate=.95, lp=6000), hit(11.70, "coin-out", .09, lp=7000)]
-    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 3.0, "tracks": T}
 def snap():
     # snap button: closed, opened slowly, closed, twice quickly, opened; the clicks are one small metal switch recorded close
     sl = lambda a, b, r, v: ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 500, "lp": 4600, "in": .04, "out": .06, "v": v}]
     T = [["room", 0, 12.4, {"g": .010, "in": .4, "out": .5}], sl(.2, 1.02, .027, [[0, 0], [.4, 1], [1, .3]]), sl(1.5, 2.6, .022, [[0, 0], [.4, 1], [1, 0]]), sl(3.5, 5.0, .014, [[0, 0], [.8, 1], [1, .6]]), sl(5.08, 5.6, .027, [[0, 1], [1, 0]]), sl(6.05, 7.7, .017, [[0, 0], [.3, 1], [1, .5]]), sl(8.74, 9.12, .024, [[0, 1], [1, .3]]), sl(9.8, 10.75, .022, [[0, 0], [.5, 1], [1, 0]]), sl(11.64, 12.3, .027, [[0, 1], [.7, .7], [1, 0]])]
     for t, n, g in ((1.045, "snap-in", .11), (5.055, "snap-out", .10), (7.765, "snap-in", .12), (8.70, "snap-out", .10), (9.17, "snap-in2", .07), (11.60, "snap-out", .10)): T.append(hit(t, n, g, lp=9000)); T.append(hit(t + .012, "sfx/handleSmallLeather", .035, lp=1800))
     return {"dur": 12.4, "tail": .3, "drive": 1., "abs": True, "gain": 3.0, "tracks": T}
-def ice():
-    # studded tyre on ice: near and bright on top, dull and close from under the ice, one stud breaking in, rolling off
-    g = lambda a, b, n, r, v, **k: ["grain", a, b, Q + n + ".ogg", {"r": r, "in": .05, "out": .08, "v": v, **k}]
-    T = [["room", 0, 13.6, {"g": .010, "in": .4, "out": .5}], ["wind", 0, 13.6, {"g": .010, "in": .6, "out": .6}]]
-    T += [g(.0, 2.9, "ice-crunch", .020, [[0, .25], [.7, .8], [1, 1]], size=.30, lp=5200), g(.0, 2.9, "ice-ticks", .022, [[0, .2], [.7, .8], [1, 1]], size=.42, lp=9000)]
-    T += [g(2.9, 7.7, "ice-crunch", .024, [[0, .5], [.3, 1], [.7, 1], [1, .4]], size=.34, lp=1500), g(2.9, 7.7, "ice-ticks", .024, [[0, .4], [.3, 1], [.7, 1], [1, .3]], size=.46, lp=4200)]
-    T += [g(7.75, 8.75, "ice-crunch", .012, [[0, .2], [.6, 1], [1, .2]], size=.3, lp=3500), hit(8.27, "ice-crack", .105, lp=9000), hit(8.36, "ice-split", .042, lp=6500), g(8.6, 10.7, "ice-crunch", .007, [[0, .6], [.5, .4], [1, .7]], size=.36, lp=1600), hit(10.98, "ice-split", .030, rate=1.1, lp=5000), g(10.8, 11.7, "ice-ticks", .008, [[0, .3], [.4, 1], [1, .6]], size=.4, lp=7000)]
-    T += [g(11.7, 13.55, "ice-crunch", .019, [[0, 1], [1, .25]], size=.30, lp=5000), g(11.7, 13.55, "ice-ticks", .022, [[0, 1], [1, .3]], size=.42, lp=9000)]
-    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 2.9, "tracks": T}
 def sequin():
     # ball over sequins: a fine dry rustle of thin foil and a soft roll under it
     g = lambda a, b, n, r, v, **k: ["grain", a, b, Q + n + ".ogg", {"r": r, "in": .06, "out": .10, "v": v, **k}]
@@ -198,5 +141,47 @@ def perfume():
     T += [["grain", 4.4, 6.35, Q + "spray.ogg", {"r": .012, "size": .22, "rate": .55, "lp": 2600, "hp": 150, "in": .3, "out": .15, "v": [[0, .2], [.6, 1], [1, .5]]}], ride(lambda t: keys(t, (4.3, 0.), (6.3, 1.)), 4.3, 6.3, "zip-slow", .008, rate=.5, lp=1800)]
     T += [hit(6.95, "sip", .030, rate=.62, lp=2200), hit(7.62, "sip", .024, rate=.55, lp=1900), ride(lambda t: keys(t, (6.7, 1.), (8.9, 0.)), 6.7, 8.9, "zip-slow", .007, rate=.46, lp=1500), hit(10.62, "sfx/glass_002", .024, rate=.82, lp=4000)]
     return {"dur": 13.8, "tail": .3, "drive": 1., "abs": True, "gain": 1.55, "tracks": T}
+def escalator():
+    # one recording of a real escalator, uncut: outside it is quiet, under the steps it is close; the paper bag slides on the plate
+    T = [["room", 0, 14., {"g": .008, "in": .2, "out": .3}], ["file", 0, Q + "escalator-ride.ogg", {"g": 1, "r": .026, "len": 14.0, "in": .5, "out": .9, "v": [[0, .45], [.2, .5], [.36, 1], [.9, 1], [1, .45]]}]]
+    T += [clip(5.0, "bag-slide", .024, 0, .46, 8000)]
+    return {"dur": 14., "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+def velcro():
+    # the strips are pressed together, then peeled in one slow pull; both from real strips
+    T = [["room", 0, 13.6, {"g": .008, "in": .4, "out": .5}], clip(1.35, "velcro-press", .016, 0, 1.13, 9000, v=[[0, .3], [.6, 1], [1, .8]]), clip(6.80, "velcro-peel", .046, 0, 4.12, 10000, rate=.965, **{"in": .04, "out": .05})]
+    return {"dur": 13.6, "tail": .25, "drive": 1., "abs": True, "gain": 0.8, "tracks": T}
+def ice():
+    # a car rolling slowly over ice, one recording without a cut: beside the tyre, then heard through the ice; a stud breaking the ice; the tyre leaves
+    R_ = lambda t, a, d, r, lp, v, **k: clip(t, "ice-roll", r, a, d, lp, 50, v=v, **k)
+    T = [["room", 0, 13.6, {"g": .008, "in": .4, "out": .5}], R_(0., 0., 2.92, .030, 12000, [[0, .35], [.7, .9], [1, 1]], **{"in": .3, "out": .03}), R_(2.9, 2.9, 3.78, .034, 1700, [[0, .7], [.3, 1], [.75, .9], [1, .15]], **{"in": .03, "out": .5})]
+    T += [clip(7.75, "ice-bite", .030, 0, 2.3, 11000, 90), R_(11.7, 3.2, 1.85, .030, 11000, [[0, 1], [1, .3]], **{"in": .05, "out": .5})]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.4, "tracks": T}
+def lock():
+    # one front door lock and its key: in, does not turn, out; the right key goes in, turns, the bolt goes back, the door opens
+    T = [["room", 0, 15., {"g": .008, "in": .4, "out": .5}], clip(1.50, "key-in-turn", .026, 0, 2.4, 12000, 120), clip(3.98, "key-stuck", .026, 0, 1.4, 11000, 150), clip(5.40, "key-draw", .020, 0, 1.08, 10000, 150)]
+    T += [clip(6.76, "key-in-turn", .034, 0, 3.12, 12000, 120, rate=.9), clip(11.56, "bolt-back", .050, 0, .4, 11000, 70), clip(12.22, "door-opens", .032, 0, 1.55, 11000, 60)]
+    return {"dur": 15., "tail": .3, "drive": 1., "abs": True, "gain": 1.15, "tracks": T}
+def coin():
+    # coin tray, the lock letting its chain go, a light chain in the hand, the key back in: a laundry's coin tray, a trolley at a shop, a chain
+    T = [["room", 0, 13.2, {"g": .008, "in": .4, "out": .5}], clip(.62, "tray-push", .016, 0, .33, 9000), clip(1.52, "tray-a", .030, 0, .34, 11000, 80), clip(2.75, "tray-push2", .016, 0, .56, 9000), clip(4.57, "cart-lock", .046, 0, .82, 12000, 80)]
+    T += [clip(5.12, "chain-hand", .020, 0, 1.78, 12000, 300), clip(7.1, "chain-hand2", .020, 0, 1.63, 12000, 300), clip(9.14, "key-box", .028, 0, .57, 11000, 120), clip(10.48, "tray-b", .040, 0, .47, 11000, 80), clip(10.98, "tray-c", .030, 0, .44, 11000, 80), clip(11.66, "tray-d", .024, 0, .34, 11000, 80)]
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.2, "tracks": T}
+def wash():
+    # a jumper in the hands, the knob of a washing machine, its drum turning, a dog sniffing and panting; every one recorded from the thing itself
+    T = [["room", 0, 13.2, {"g": .007, "in": .4, "out": .5}], clip(.05, "sweater-a", .018, 0, 1.15, 9000), clip(1.35, "sweater-b", .012, 0, .9, 9000)]
+    T.append(clip(2.80, "dial-turn", .028, 0, 1.05, 10000, 100, rate=1.1))
+    T += [clip(3.88, "washer-turn", .034, 0, 1.86, 9000, 45, **{"in": .05, "out": .08}), clip(5.72, "sweater-a", .014, 0, .6, 9000), clip(6.5, "sweater-a", .020, 0, 1.0, 9000), clip(8.34, "sweater-d", .012, 0, .7, 9000)]
+    T += [clip(8.48, "dog-sniff", .018, 0, 1.15, 9000), clip(9.72, "dog-bark", .030, 0, .55, 6000), clip(10.3, "dog-pant2", .018, 0, 2.75, 9000, 120, **{"in": .1, "out": .3}), clip(10.5, "sweater-c", .010, .1, 1.1, 8000)]
+    T += [clip(5.98, "man-gasp", .026, 0, .44, 6500), clip(7.5, "man-sigh", .013, 0, 1.15, 5000), clip(10.95, "man-laugh", .024, 0, 1.45, 5500)]
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.35, "tracks": T}
+def parcel():
+    # hands on a cardboard box, its flaps, packing paper, a lipstick turned up, a cat; every one recorded from the thing itself
+    T = [["room", 0, 13.2, {"g": .007, "in": .4, "out": .5}], clip(.20, "box-thump", .032, 0, .60, 1800, 35), clip(.52, "box-hands", .014, 0, .75, 9000, 60), clip(1.28, "box-flaps", .026, .2, 1.1, 10000, 60)]
+    T += [clip(2.42, "paper-rummage", .024, 0, 2.55, 10000, 120, **{"in": .06, "out": .1})] + [clip(a, "box-knock", .020, 0, .4, 1100, 45) for a in (2.62, 3.46, 4.3)] + [clip(4.96, "paper-settle", .018, 0, 1.0, 9000, 120, v=[[0, 1], [1, .3]])]
+    T += [clip(6.55, "sweater-a", .010, 0, .6, 8000), clip(8.02, "lipstick-twist", .016, 0, .74, 9000), clip(9.72, "sweater-c", .010, 0, .6, 8000)]
+    T += [clip(10.62, "box-knock", .014, 0, .3, 1500, 45), clip(10.80, "box-hands", .012, .2, .5, 7000, 60), clip(10.75, "purr2", .024, 0, 2.4, 6000, 40, **{"in": .4, "out": .3})]
+    T += [clip(1.98, "woman-gasp", .030, 0, .36, 7000), clip(6.18, "woman-sigh", .015, 0, 1.0, 6000), clip(10.42, "cat-trill", .026, 0, .82, 6000), clip(11.5, "girl-giggle", .024, 0, .9, 9000)]
+    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+
 if __name__ == "__main__":
     n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")

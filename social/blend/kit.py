@@ -23,7 +23,7 @@ def reset(w=1080, h=1920, samples=48, look="AgX - Medium High Contrast", exposur
     bpy.ops.preferences.addon_enable(module="cycles"); s.render.engine = "CYCLES"; c = s.cycles
     c.device = "CPU"; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = .03; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     c.max_bounces = 8; c.diffuse_bounces = 3; c.glossy_bounces = 4; c.transmission_bounces = 8; c.transparent_max_bounces = 8; c.caustics_reflective = False; c.caustics_refractive = False; c.sample_clamp_indirect = 6; c.blur_glossy = .5
-    r = s.render; r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, 100; r.use_persistent_data = True; r.film_transparent = False; r.image_settings.file_format = "PNG"; r.threads_mode = "AUTO"
+    r = s.render; r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, 100; r.use_persistent_data = False; r.film_transparent = False; r.image_settings.file_format = "PNG"; r.threads_mode = "AUTO"
     s.view_settings.view_transform = "AgX"; s.view_settings.look = look; s.view_settings.exposure = exposure
     s.world = D.worlds.new("w"); return s
 def world(exr="studio", strength=1., rot=0., tint=(1, 1, 1), bg=None):
