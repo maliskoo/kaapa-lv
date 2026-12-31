@@ -314,6 +314,12 @@
 "yellow"
 ],
 [
+"2027-01-07 12:30",
+"film",
+"pleat (how a pleated skirt is made)",
+"pink, blue skirt; TikTok 7 Jan 18:30"
+],
+[
 "2027-01-07 14:30",
 "picture",
 "scale",
@@ -497,11 +503,13 @@
 "ice 7 Jan 18:00",
 "escalator 8 Jan 12:00",
 "kettle 8 Jan 18:00",
-"lash 9 Jan 12:00"
+"lash 9 Jan 12:00",
+"pleat 9 Jan 18:00"
 ]
 },
 "2027-01-07": [
-"lash (TikTok 12:30)"
+"lash (TikTok 12:30)",
+"pleat (TikTok 18:30)"
 ]
 }
 }
