@@ -327,6 +327,13 @@ def hang():
     T += [clip(3.5, "sweater-c", .006, 0, 1.1, 6000, 120, **{"in": .2, "out": .4}), clip(5.16, "sweater-a", .014, 0, 1.0, 8000), clip(5.42, "cat-trill", .016, 0, .8, 8000, 200), clip(6.35, "sweater-c", .008, 0, 1.1, 6000, 120, **{"in": .2, "out": .4}), clip(7.55, "sweater-b", .012, 0, 1.2, 8000), clip(8.96, "woman-sigh", .014, 0, .62, 7000, 160, **{"in": .04, "out": .2})]
     T += [clip(9.72, "sweater-d", .012, 0, .6, 9000), clip(10.02, "sweater-a", .012, .1, .6, 9000), clip(10.56, "sweater-b", .015, 0, .95, 9000), clip(11.98, "duvet", .016, 0, .5, 6000, 60), clip(12.25, "purr", .020, .2, 1.1, 5000, 50, **{"in": .12, "out": .4})]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.8, "tracks": T}
+def black():
+    # a small old car, recorded inside it, and an eraser on paper; rollers, powder out of a bag, soft dough; a tyre that rolls in, the cat, the car again and its horn
+    T = [["room", 0, 13.4, {"g": .006, "in": .4, "out": .5}], clip(0., "small-car1", .0125, 0, 3.94, 3800, 50, **{"in": .3, "out": .03}), clip(.62, "eraser", .0150, 0, 3.28, 9000, 250, **{"in": .25, "out": .05})]
+    T += [clip(3.90, "motor-smooth", .0085, 0, 3.56, 2600, 60, **{"in": .04, "out": .04}), clip(4.40, "powder-pours", .0140, 0, 1.45, 9000, 250, **{"in": .08, "out": .4}), clip(5.55, "squish", .0110, 0, 1.0, 5000, 120), clip(6.35, "squish", .0100, 0, 1.0, 4200, 120)]
+    T += [clip(7.42, "tyre-rolls", .0160, 0, .95, 5000, 60, **{"in": .05, "out": .3}), clip(8.30, "tyre-hit2", .0140, 0, .6, 3500, 60), clip(8.84, "cat-trill", .0190, 0, .8, 8000, 200)]
+    T += [clip(9.80, "small-car2", .0120, 0, 3.6, 3800, 50, **{"in": .04, "out": .5}), clip(12.24, "car-horn", .026, 0, .34, 5000, 150, **{"out": .10}), clip(12.56, "car-horn", .028, 0, .60, 5000, 150, **{"out": .30})]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.4, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
