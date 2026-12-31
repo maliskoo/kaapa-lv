@@ -35,9 +35,9 @@ const reopen=()=>{bar();place()};
 box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.matches(".fo")){box.classList.add("sheet");document.documentElement.style.overflow="hidden";box.querySelector(".fx").focus();return}
  if(b.matches(".fx,.fd")){shut();return}
- if(b.matches(".fr")){S={};find="";go();return}
+ if(b.matches(".fr")){S={};find="";if(b.closest(".fc"))open="";go();return}
  if(b.matches(".fh")){const g=b.parentNode.dataset.g;open=open===g?"":g;find="";reopen();const h=box.querySelector(`[data-g="${g}"] .fh`);h&&h.focus({preventScroll:true});return}
- if(b.closest(".fc")){const g=G.find(x=>x.id===b.dataset.g),s=S[g.id];if(s instanceof Set){const v=[...s].find(x=>String(x)===b.dataset.v);s.delete(v)}else{delete S[g.id];delete S[g.id+"_"]}go()}});
+ if(b.closest(".fc")){open="";const g=G.find(x=>x.id===b.dataset.g),s=S[g.id];if(s instanceof Set){const v=[...s].find(x=>String(x)===b.dataset.v);s.delete(v)}else{delete S[g.id];delete S[g.id+"_"]}go()}});
 const shut=()=>{box.classList.remove("sheet");document.documentElement.style.overflow="";if(open){open="";bar()}};
 box.addEventListener("change",e=>{const f=e.target.closest(".fg");if(!f)return;const g=G.find(x=>x.id===f.dataset.g),t=e.target;
  if(t.dataset.n!=null){const v=+String(t.value).replace(",","."),[a,b]=R[g.id],c=(S[g.id]||[a,b]).slice();if(isFinite(v)&&t.value!=="")c[+t.dataset.n]=Math.min(b,Math.max(a,v));else c[+t.dataset.n]=R[g.id][+t.dataset.n];if(c[0]>c[1])c.reverse();S[g.id]=c;keep(g)}
@@ -49,7 +49,7 @@ box.addEventListener("input",e=>{const t=e.target,f=t.closest(".fg");if(!f)retur
  if(t.matches(".fs")){find=t.value;const q=find.toLowerCase();f.querySelectorAll("li").forEach(l=>l.hidden=!!q&&!l.querySelector("span").textContent.toLowerCase().includes(q));return}
  if(t.dataset.r!=null){const I=f.querySelectorAll(".sl input");let a=+I[0].value,b=+I[1].value;if(a>b)t.dataset.r==="0"?I[0].value=a=b:I[1].value=b=a;const c=[at(g,a/1000),at(g,b/1000)];S[g.id]=c;const r=f.querySelector(".rg");r.style.setProperty("--p",a/1000);r.style.setProperty("--q",b/1000);f.querySelectorAll(".hs i").forEach((h,i)=>h.classList.toggle("on",(i+.5)/26>=a/1000&&(i+.5)/26<=b/1000));f.querySelectorAll(".nb input").forEach((n,i)=>n.value=c[i])}});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&(open||box.classList.contains("sheet"))){const g=open;shut();const h=box.querySelector(g?`[data-g="${g}"] .fh`:".fo");h&&h.focus()}});
-document.addEventListener("pointerdown",e=>{if(open&&!box.contains(e.target)&&!box.classList.contains("sheet")){open="";bar()}else if(open&&!e.target.closest(".fg")&&!box.classList.contains("sheet")){open="";bar()}});
+document.addEventListener("pointerdown",e=>{if(open&&!box.contains(e.target)&&!box.classList.contains("sheet")){open="";bar()}else if(open&&!e.target.closest(".fg,button")&&!box.classList.contains("sheet")){open="";bar()}});
 return{
  set(list){items=list;R={};vis=G.filter(g=>{if(g.when&&!g.when()){delete S[g.id];delete S[g.id+"_"];return false}const C=new Map();let k=0,a=1/0,b=-1/0;for(const x of items){const v=vals(g,x);if(v.length)k++;for(const q of v){if(g.type==="range"){if(q<a)a=q;if(q>b)b=q}else C.set(q,(C.get(q)||0)+1)}}
    if(g.type==="range"){const r=R[g.id]=[Math.floor(a*2)/2,Math.ceil(b)],w=S[g.id+"_"];if(!(b>a*1.05&&items.length>3)){delete S[g.id];return false}if(w){const c=[Math.max(r[0],w[0]),Math.min(r[1],w[1])];if(c[0]>=c[1]||c[0]<=r[0]&&c[1]>=r[1])delete S[g.id];else S[g.id]=c}return true}
