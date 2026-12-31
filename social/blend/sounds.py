@@ -247,6 +247,14 @@ def speaker():
         T += [clip(b - .004, "djembe-low" if l else "djembe-mid", .040 if l else .026, 0, d, 3800, 45, **{"in": .002, "out": min(.25, d * .4)}), clip(b + .20, "beads-a", .0075, (.05 + .29 * i) % 3.9, .32, 9000, 500, v=[[0, .3], [.35, 1], [1, .1]], **{"in": .05, "out": .15})]
     for b in (4.55, 5.85, 7.15, 8.45): T.append(clip(b - .004, "djembe-low", .034, 0, .84 if b > 8 else 1.02, 480, 35, **{"in": .004, "out": .3}))
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.05, "tracks": T}
+def ladder():
+    # every loop that slips out is one thread snapping; a small brush; the bottle set down on its stand
+    import math
+    O = (.952, 1.008, 1.094, 1.190); T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}]]; TOP, MID, END = 29, 9, 3
+    for j in range(TOP, END, -1):
+        n = TOP - j; b = .25 + (n * .17 if n < 5 else .85 + (n - 5) * .122) + .03 * math.sin(j * 2.7) if j > MID else 8.15 + (MID - j) * .15 + .02 * math.sin(j * 3.1); T.append(clip(b + .03, "thread-pops", (.011, .013, .008, .012)[(j * 7) % 4] * (1.15 if j <= MID else 1.), O[(j * 7) % 4] - .006, .055, 9000, 350, **{"in": .003, "out": .03}))
+    T += [clip(9.06, "cloth-slide", .010, 0, .5, 3500, 150, **{"in": .05, "out": .3}), clip(5.15, "brush-coat1", .017, 0, 1.3, 7000, 150, **{"in": .15, "out": .4}), clip(11.97, "glass-tap", .015, 0, .5, 5000, 120, **{"in": .004, "out": .3})]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 3.9, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]

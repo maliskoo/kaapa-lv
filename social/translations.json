@@ -2849,5 +2849,55 @@
    "スピーカーはどうやって音を出す？",
    "銅のコイルに電流が流れると磁石になります。大きな磁石がコイルを押したり引いたりし、コイルが振動板を動かして空気が鳴ります。"
   ]
+ },
+ "ladder": {
+  "en": [
+   "A run in your tights?",
+   "Dab a little clear nail polish at the end of it. The polish glues the threads together and the run goes no further. Let it dry before you put them on."
+  ],
+  "zh-Hans": [
+   "丝袜勾丝了怎么办？",
+   "在脱线的末端点一点透明指甲油。指甲油把丝线粘住，就不会继续脱线。晾干后再穿。"
+  ],
+  "hi": [
+   "स्टॉकिंग उधड़ने लगी?",
+   "उधड़न के सिरे पर थोड़ी पारदर्शी नेल पॉलिश लगाओ। पॉलिश धागों को चिपका देती है और उधड़न आगे नहीं बढ़ती। पहनने से पहले सूखने दो।"
+  ],
+  "es": [
+   "¿Carrera en las medias?",
+   "Pon un poco de esmalte transparente al final de la carrera. El esmalte pega los hilos y no sigue avanzando. Déjalo secar antes de ponértelas."
+  ],
+  "ar": [
+   "هل انسلّ جوربك الشفاف؟",
+   "ضعي القليل من طلاء الأظافر الشفاف عند نهاية النسل. يلصق الطلاء الخيوط فلا يمتد أكثر. اتركيه يجف قبل ارتدائه."
+  ],
+  "fr": [
+   "Un collant filé ?",
+   "Dépose un peu de vernis transparent au bout de l'échelle. Le vernis colle les fils et elle ne file plus. Laisse sécher avant d'enfiler le collant."
+  ],
+  "bn": [
+   "টাইটস ছিঁড়ে সুতা খুলছে?",
+   "খোলা অংশের শেষে একটু স্বচ্ছ নেইল পলিশ লাগাও। পলিশ সুতাগুলো জুড়ে দেয়, আর খোলা বাড়ে না। পরার আগে শুকাতে দাও।"
+  ],
+  "pt": [
+   "A meia-calça desfiou?",
+   "Passe um pouco de esmalte transparente no fim do fio puxado. O esmalte cola os fios e ele não corre mais. Deixe secar antes de vestir."
+  ],
+  "ru": [
+   "Пошла стрелка на колготках?",
+   "Капни на её конец немного прозрачного лака для ногтей. Лак склеит нити, и стрелка дальше не побежит. Дай ему высохнуть, прежде чем надевать."
+  ],
+  "id": [
+   "Stokingmu robek memanjang?",
+   "Oleskan sedikit kuteks bening di ujung robekan. Kuteks merekatkan benang sehingga robekan tidak menjalar. Biarkan kering sebelum dipakai."
+  ],
+  "de": [
+   "Laufmasche in der Strumpfhose?",
+   "Tupfe etwas klaren Nagellack an ihr Ende. Der Lack klebt die Fäden zusammen, und sie läuft nicht weiter. Vor dem Anziehen trocknen lassen."
+  ],
+  "ja": [
+   "タイツが伝線したら？",
+   "伝線の端に透明マニキュアを少し塗ります。糸がくっついて、それ以上広がりません。乾いてからはきましょう。"
+  ]
  }
 }
