@@ -2449,5 +2449,55 @@
    "新しいタイヤのゴムのひげは何？",
    "型の中で空気が小さな穴から抜け、ゴムも少し入り込みます。ひげに役目はなく、走るうちにすり減ります。"
   ]
+ },
+ "mouse": {
+  "en": [
+   "How does a computer mouse know where you drag it?",
+   "A red light and a tiny camera underneath take thousands of pictures of the desk every second. The mouse compares which way the pattern has moved."
+  ],
+  "zh-Hans": [
+   "鼠标怎么知道你往哪儿移？",
+   "底部有红光和一个微型相机，每秒给桌面拍几千张照片。鼠标比较图案往哪边移动了。"
+  ],
+  "hi": [
+   "माउस को कैसे पता कि आप उसे कहाँ ले जा रहे हैं?",
+   "नीचे लाल रोशनी और छोटा कैमरा होता है, जो हर सेकंड मेज़ की हज़ारों तस्वीरें लेता है। माउस देखता है कि पैटर्न किधर खिसका।"
+  ],
+  "es": [
+   "¿Cómo sabe el ratón hacia dónde lo mueves?",
+   "Debajo hay una luz roja y una cámara diminuta que toma miles de fotos de la mesa por segundo. El ratón compara hacia dónde se movió el dibujo."
+  ],
+  "ar": [
+   "كيف تعرف الفأرة إلى أين تحركها؟",
+   "في أسفلها ضوء أحمر وكاميرا صغيرة تلتقط آلاف الصور للمكتب كل ثانية. تقارن الفأرة إلى أي جهة تحرك النقش."
+  ],
+  "fr": [
+   "Comment la souris sait-elle où on la déplace ?",
+   "Dessous, une lumière rouge et une minuscule caméra prennent des milliers d'images du bureau par seconde. La souris compare dans quel sens le motif a bougé."
+  ],
+  "bn": [
+   "মাউস কীভাবে জানে আপনি কোথায় নিচ্ছেন?",
+   "নিচে লাল আলো আর ছোট একটি ক্যামেরা প্রতি সেকেন্ডে টেবিলের হাজার হাজার ছবি তোলে। নকশা কোন দিকে সরল, মাউস সেটাই মেলায়।"
+  ],
+  "pt": [
+   "Como o mouse sabe para onde você o arrasta?",
+   "Embaixo há uma luz vermelha e uma câmera minúscula que tira milhares de fotos da mesa por segundo. O mouse compara para que lado o desenho andou."
+  ],
+  "ru": [
+   "Как мышка понимает, куда её ведут?",
+   "Снизу красный свет и крошечная камера, которая делает тысячи снимков стола в секунду. Мышка сравнивает, куда сместился узор."
+  ],
+  "id": [
+   "Bagaimana mouse tahu ke mana digeser?",
+   "Di bawahnya ada cahaya merah dan kamera mungil yang memotret meja ribuan kali per detik. Mouse membandingkan ke arah mana polanya bergeser."
+  ],
+  "de": [
+   "Woher weiß die Maus, wohin man sie zieht?",
+   "Unten sitzen ein rotes Licht und eine winzige Kamera, die pro Sekunde tausende Bilder vom Tisch macht. Die Maus vergleicht, wohin das Muster gerutscht ist."
+  ],
+  "ja": [
+   "マウスは動いた方向をどう知る？",
+   "底の赤い光と小さなカメラが、机を毎秒数千枚撮影しています。模様がどちらへずれたかを比べているのです。"
+  ]
  }
 }
