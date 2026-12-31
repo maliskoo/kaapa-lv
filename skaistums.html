@@ -170,7 +170,6 @@ const FB=kaapaFilters($("#fb"),[
  {id:"w",label:"Kam domāts",share:.05,get:f=>{const h=/^(sampuni|kondic|matu-)/.test(f.k||K);return has(WHO,txt(f)).filter(w=>/mat[iu]|Apjomam|blaugzn/.test(w)?h:!h||!/pinn|grumb|Pigment|ādai$/.test(w)||w==="Jutīgai ādai")},note:SAY},
  {id:"i",label:"Sastāvā",share:.05,get:f=>has(WITH,txt(f)),note:SAY},
  {id:"a",label:"Īpašības",share:.04,get:f=>has(WHAT,txt(f)),note:SAY},
- {id:"n",label:"Toņu skaits",type:"min",steps:[2,5,10,20,30],share:.1,get:f=>new Set(f.x.map(v=>v[1]).filter(Boolean)).size||null,fmt:v=>v},
  {id:"k",label:"Kods",share:.01,get:f=>[f.x.some(v=>v[5].some(o=>o[4]))?"Vēl lētāk ar kodu vai karti":"Bez koda"],share:0},
  {id:"v",label:"Veikals",get:f=>[...new Set(f.x.flatMap(v=>v[5].map(o=>o[0])))],fmt:v=>M.S[v]?.name||M.shops?.[v]?.name||v}],()=>draw(1));
 const USE={l:["Lūpām",["lupu-krasas","lupu-spidumi","lupu-zimuli"]],v:["Vaigiem",["vaigiem"]],n:["Nagiem",["nagu-lakas"]],a:["Acīm",["acu-enas"]]};
