@@ -4,7 +4,7 @@ from spylls.hunspell import Dictionary            # pip install spylls
 HERE = os.path.dirname(os.path.abspath(__file__)); DIR = "/tmp/lv"; os.makedirs(DIR, exist_ok=True)
 for f in ("lv_LV.aff", "lv_LV.dic"):
     if not os.path.exists(f"{DIR}/{f}"): urllib.request.urlretrieve(f"https://raw.githubusercontent.com/LibreOffice/dictionaries/master/lv_LV/{f}", f"{DIR}/{f}")
-d = Dictionary.from_files(f"{DIR}/lv_LV"); C = json.load(open(f"{HERE}/captions.json")); OK = set("Līplentei kaapa kaapā Kaapa Modivo Weekend Zalando Euronics Multicore Vero Moda Tessa Elliana Samsung About You Liu Jo Jane OUTPUT SSD USB DOT AA MU PG bingo špikeri špikeri cm TB".split()) | {"eskalatora", "eskalators"}
+d = Dictionary.from_files(f"{DIR}/lv_LV"); C = json.load(open(f"{HERE}/captions.json")); OK = set("viedpulksteņa viedpulkstenis Līplentei kaapa kaapā Kaapa Modivo Weekend Zalando Euronics Multicore Vero Moda Tessa Elliana Samsung About You Liu Jo Jane OUTPUT SSD USB DOT AA MU PG bingo špikeri špikeri cm TB".split()) | {"eskalatora", "eskalators"}
 BAD = [(r"\bne\b[^.]*, bet\b", "ne X, bet Y"), (r"[\u2013\u2014]", "dash"), (r"[\u0400-\u04ff]", "Cyrillic letter"), (r"  ", "double space"), (r"\bdžinsas\b", "write džinsi"), (r"kaapa\.lv", "web address")]
 bad = 0
 for k in sys.argv[1:] or C:

@@ -143,6 +143,10 @@ def touch():
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], K(.41, .016, 8000), F(.44, 0, .78), F(1.20, 4.68, .80), F(1.96, 1.62, .82), K(3.49, .012, 1600), W(3.50, 7.55, 1.32), K(5.22, .014, 1600), K(5.67, .010, 1600)]
     T += [K(6.72, .016, 7000), K(8.93, .013, 1300), W(8.90, 7.55, .8, .008), K(10.91, .012, 1600), W(10.92, .10, 2.55)]
     return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
+def pulse():
+    # a small thing turned in the hand and laid on skin; inside the arm a recorded heart, its first sound just before every wave in the picture
+    T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(.1, "phone-handling", .013, 0, 2.6, 9000, 120, **{"in": .12, "out": .3}), clip(2.62, "skin-rub", .010, .2, .7, 5000, 150, **{"in": .1, "out": .25}), clip(3.4, "heart", .040, 0, 6.5, 900, 28, **{"in": .06, "out": .05}), clip(9.88, "heart", .026, 6.48, 3.7, 900, 28, **{"in": .05, "out": .5})]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
