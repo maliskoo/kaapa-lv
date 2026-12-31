@@ -215,6 +215,12 @@ def yarn():
     T += [clip(4.40, "head-spin", .019, 0, 3.75, 3600, 120, v=[[0, 0], [.22, .8], [.5, 1], [.8, .5], [1, 0]], **{"in": .3, "out": .6}), clip(4.7, "wool-strokes", .009, .1, 1.0, 5000, 200, **{"in": .3, "out": .3}), clip(6.3, "thread-part", .008, 0, .5, 6000, 200, **{"in": .1, "out": .2})]
     T += [clip(9.44, "rope-load", .017, 0, .78, 4500, 90, **{"in": .02, "out": .3}), clip(11.1, "rope-creak", .010, 0, .54, 4000, 90, **{"in": .03, "out": .2}), clip(12.1, "rope-creak", .006, .05, .45, 3500, 90, **{"in": .05, "out": .2})]
     return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.35, "tracks": T}
+def balance():
+    # a drum out of balance and a trembling mug; a clasp snaps shut; the same kind of motor running smoothly, the mug silent
+    T = [["room", 0, 13.0, {"g": .006, "in": .3, "out": .5}], clip(0, "washer-shakes", .032, 0, 4.62, 2200, 35, v=[[0, .55], [.3, .6], [.62, 1], [.97, 1], [1, .4]], **{"in": .15, "out": .08}), clip(.1, "mug-trembles", .016, 0, 3.5, 8000, 200, v=[[0, 1], [.35, 1], [.8, .35], [1, .3]], **{"in": .02, "out": .3})]
+    T += [clip(4.62, "motor-smooth", .006, 0, 1.1, 1200, 50, v=[[0, 1], [1, 0]], **{"in": .05, "out": .5}), clip(5.66, "clasp", .034, 0, .38, 8000, 150, **{"in": .004, "out": .12})]
+    T += [clip(7.1, "motor-smooth", .017, 0, 5.8, 2000, 45, v=[[0, .1], [.35, 1], [.6, .8], [.8, .35], [1, .25]], **{"in": .5, "out": .9})]
+    return {"dur": 13.0, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]

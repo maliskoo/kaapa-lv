@@ -2599,5 +2599,55 @@
    "糸はなぜバラバラにならない？",
    "綿の繊維は約3センチしかありません。撚らないと簡単に抜けてしまいますが、撚ると互いに押し合い、おもりを支えます。"
   ]
+ },
+ "balance": {
+  "en": [
+   "Why do wheels have little weights?",
+   "No wheel is perfectly even. If one side is heavier, it shakes when you drive. A small weight on the opposite side lets the wheel turn smoothly."
+  ],
+  "zh-Hans": [
+   "车轮上为什么有小铅块？",
+   "没有哪个车轮是完全均匀的。一侧偏重，行驶时就会抖动。在对面装上小配重，车轮就能平稳转动。"
+  ],
+  "hi": [
+   "पहियों पर छोटे वज़न क्यों लगे होते हैं?",
+   "कोई भी पहिया पूरी तरह समान नहीं होता। एक तरफ़ भारी हो तो गाड़ी चलाते समय वह काँपता है। सामने की तरफ़ छोटा वज़न लगाने से पहिया आराम से घूमता है।"
+  ],
+  "es": [
+   "¿Para qué sirven los pesos pequeños de las ruedas?",
+   "Ninguna rueda es perfectamente uniforme. Si un lado pesa más, vibra al conducir. Un pequeño peso en el lado contrario hace que gire con suavidad."
+  ],
+  "ar": [
+   "لماذا توجد أثقال صغيرة على العجلات؟",
+   "لا توجد عجلة متساوية تمامًا. إذا كان أحد جانبيها أثقل فإنها تهتز أثناء القيادة. ثقل صغير في الجهة المقابلة يجعلها تدور بسلاسة."
+  ],
+  "fr": [
+   "À quoi servent les petits poids sur les roues ?",
+   "Aucune roue n'est parfaitement régulière. Si un côté est plus lourd, elle vibre en roulant. Un petit poids du côté opposé la fait tourner sans secousses."
+  ],
+  "bn": [
+   "চাকায় ছোট ছোট ওজন কেন থাকে?",
+   "কোনো চাকাই পুরোপুরি সমান নয়। এক পাশ ভারী হলে চালানোর সময় কাঁপে। উল্টো পাশে ছোট ওজন লাগালে চাকা মসৃণভাবে ঘোরে।"
+  ],
+  "pt": [
+   "Para que servem os pesinhos nas rodas?",
+   "Nenhuma roda é perfeitamente uniforme. Se um lado é mais pesado, ela treme ao rodar. Um pequeno peso no lado oposto faz a roda girar suavemente."
+  ],
+  "ru": [
+   "Зачем на колёсах маленькие грузики?",
+   "Ни одно колесо не бывает идеально ровным. Если одна сторона тяжелее, на ходу оно трясётся. С грузиком на противоположной стороне оно вращается спокойно."
+  ],
+  "id": [
+   "Untuk apa pemberat kecil di roda?",
+   "Tidak ada roda yang benar-benar rata. Jika satu sisi lebih berat, roda bergetar saat melaju. Pemberat kecil di sisi berlawanan membuat roda berputar halus."
+  ],
+  "de": [
+   "Wozu sind die kleinen Gewichte am Rad?",
+   "Kein Rad ist völlig gleichmäßig. Ist eine Seite schwerer, rüttelt es beim Fahren. Ein kleines Gewicht gegenüber lässt das Rad ruhig laufen."
+  ],
+  "ja": [
+   "ホイールの小さな重りは何のため？",
+   "完全に均一なホイールはありません。片側が重いと走行中に振動します。反対側に小さな重りを付けると、なめらかに回ります。"
+  ]
  }
 }
