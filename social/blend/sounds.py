@@ -297,6 +297,12 @@ def robot():
     T = [["room", 0, 13.4, {"g": .006, "in": .4, "out": .5}], H(0., 0., 3.14, .0125, 6500, .5), H(3.10, 3.10, 2.92, .0150, 8000), H(5.98, 5.98, 3.88, .0080, 3600), H(9.82, 0., 3.55, .0100, 5500, .04, .5, "robot-hum2")]
     T += [clip(4.60, "cat-trill", .020, 0, .8, 8000, 200), clip(11.34, "dog-pant2", .014, 0, 1.55, 9000, 120, **{"in": .1, "out": .3})]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+def sock():
+    # a sock in the hand, a hand in hair; the drum of a real washing machine; wet cloth, the rubber of the door; a sigh; a purring cat that is asked to share
+    T = [["room", 0, 13.4, {"g": .007, "in": .4, "out": .5}], clip(.10, "sweater-d", .010, 0, .8, 8000), clip(2.02, "finger-strokes", .012, .1, .78, 8000, 200, **{"in": .05, "out": .1})]
+    T += [clip(2.78, "washer", .024, .2, 3.56, 8000, 45, **{"in": .04, "out": .05}), clip(5.02, "squish", .016, 0, .9, 6000, 150), clip(6.72, "sweater-c", .010, 0, .6, 8000), clip(7.22, "squish", .020, 0, 1.0, 9000, 150)]
+    T += [clip(8.52, "sweater-b", .009, 0, .8, 8000), clip(9.72, "man-sigh", .016, 0, 1.0, 5500), clip(10.70, "purr", .020, .2, 1.45, 5000, 50, **{"in": .06, "out": .35}), clip(11.92, "sweater-a", .010, 0, .6, 8000), clip(12.20, "cat-annoyed", .022, 0, 1.15, 7000, 200, **{"in": .03, "out": .3})]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
