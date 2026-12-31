@@ -122,8 +122,8 @@ def trio():
     return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.3, "tracks": T}
 def stripe():
     # toothpaste being put on a brush, recorded close; the plastic of a tube when the rollers press it; inside only the paste, low
-    P = lambda t, n, r, lp=12000: clip(t, n, r, 0, 1.2, lp, 500, **{"in": .08, "out": .12}); T = [["room", 0, 13.4, {"g": .007, "in": .4, "out": .5}], P(.12, "paste-out", .017), P(1.36, "paste-out2", .017)]
-    T += [clip(3.50, "tube-press", .016, 0, .98, 6000, 150, **{"in": .05, "out": .25}), P(4.7, "paste-out2", .012, 5000), P(6.3, "paste-out", .012, 5000), P(8.0, "paste-out2", .012, 6000), P(9.80, "paste-out", .017), P(11.04, "paste-out2", .017)]
+    P = lambda t, n, r, lp=12000: clip(t, n, r, 0, 1.2, lp, 500, **{"in": .08, "out": .12}); T = [["room", 0, 13.4, {"g": .007, "in": .4, "out": .5}], P(.12, "paste-out", .012), P(1.36, "paste-out2", .012)]
+    T += [clip(3.50, "tube-press", .016, 0, .98, 6000, 150, **{"in": .05, "out": .25}), P(4.7, "paste-out2", .008, 5000), P(6.3, "paste-out", .008, 5000), P(8.0, "paste-out2", .008, 6000), P(9.80, "paste-out", .012), P(11.04, "paste-out2", .012)]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def sequin():
     # ball over sequins: a fine dry rustle of thin foil and a soft roll under it
