@@ -1007,6 +1007,31 @@
     "expires": "",
     "terms": ""
    }
+  },
+  {
+   "id": "stockmann",
+   "name": "Stockmann",
+   "type": "web",
+   "url": "https://www.stockmann.lv",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "stockmann",
+   "note": "Stockmann universālveikala interneta veikals. Apģērbu un apavu cenas nolasām no stockmann.lv.",
+   "note_en": "The Stockmann department store's online shop. Clothing and footwear prices read from stockmann.lv.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
   }
  ]
 }

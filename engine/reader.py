@@ -117,6 +117,12 @@ SHOPS = {
     # the page's Nuxt data (one variant per size, "2170500.4061.36"); About You lists the same barcodes (4099...).
     "soliver":  dict(base="https://www.soliver.eu", sitemaps=["https://www.soliver.eu/sitemap-products.xml"], render="static", all_pages=True,
                      product=r"^https://www\.soliver\.eu/p/[a-z0-9-]+-\d+/$"),
+    # Stockmann Rīga's online shop (stockmann.lv, Salesforce site; robots allows product pages, crawl-delay 2 s). Fashion pages
+    # end in "-<colour no>.html"; JSON-LD gives brand, price (public sale prices) and the own colour's photos, which are named
+    # after one of that colour's barcodes; the spec table's "Ražotāja daļas numurs" (manufacturerSKU) is the maker's code.
+    # Home goods and cosmetics (no colour suffix, or crumbs outside fashion) are not read here.
+    "stockmann": dict(base="https://www.stockmann.lv", sitemaps=["https://www.stockmann.lv/sitemapLV.xml"], sub=r"/lv-lv/", render="static",
+                      all_pages=True, product=r"^https://www\.stockmann\.lv/lv-lv/[a-z0-9.%-]+/\d{9,12}-\d{1,2}\.html$"),
     # Armani's own shop for Latvia: EA7, Emporio Armani and Armani Exchange only (the lines other shops here sell)
     "armani":   dict(base="https://www.armani.com", sitemaps=["https://www.armani.com/en-lv/sitemap_index.xml"], render="static", all_pages=True,
                      product=r"^https://www\.armani\.com/en-lv/(?:ea7|emporio-armani|armani-exchange)/[^?#]+-cod-[A-Z0-9]+-[A-Z0-9]+-[A-Z0-9]+/$"),
@@ -655,6 +661,40 @@ def _soliver(r, html):
     return r
 
 
+STOCKMANN_FASHION = re.compile(r"^(?:Sievietēm|Vīriešiem|Bērniem|Mode|Apavi|Sports)", re.I)
+
+
+def _stockmann(r, html):
+    """Stockmann: maker's code from the spec table, the own colour's barcode from its photo names, sizes from the first size list.
+    Shop-internal barcodes (2..., 123456...) are not barcodes of the maker and are dropped."""
+    if r.get("crumbs") and not STOCKMANN_FASHION.search(r["crumbs"]):
+        return None
+    m = re.search(r'data-property="manufacturerSKU"[^>]*>.{0,200}?<td[^>]*>\s*([^<]{3,40}?)\s*</td>', html, re.S)
+    code = unescape(m.group(1)).strip() if m else ""
+    r["mpn"] = code if re.search(r"\d", code) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._/-]+", code) else ""
+    gt = []
+    ld = next((b for b in LD_RE.findall(html) if '"Product"' in b), "")
+    for f in re.findall(r"/(\d{12,14})(?:_\d+)?\.(?:jpg|png|webp)", ld):
+        g = Q.gtin(f)
+        if g and not g.startswith(("2", "123456")) and g not in gt:
+            gt.append(g)
+    r["gtins"] = gt
+    r["gtin"] = gt[0] if gt else ""
+    sizes = {}
+    first = re.search(r"(<option[^>]*_size=[^&\"]+[^>]*>.*?)(?:</select>)", html, re.S)
+    for o in re.finditer(r'<option[^>]*data-attr-value="([^"]+)"[^>]*class="([^"]*)"', first.group(1) if first else ""):
+        z = o.group(1).strip()
+        z = z if re.fullmatch(r"\d{2}(?:/\d{2})?", z) else (N.norm_size(z, "clothing") or z)
+        sizes[z] = sizes.get(z, False) or "not-available-online" not in o.group(2)
+    if sizes:
+        r["sizes"] = sizes
+        if not any(sizes.values()):
+            r["in_stock"] = False
+    if not r["mpn"] and not gt:
+        return None
+    return r
+
+
 def _brand_shop(r, html, url):
     """Details the brands' own shops keep outside the JSON-LD: Liu Jo's style + colour code, Armani's code and colour name."""
     if "www.liujo.com/" in url:
@@ -768,6 +808,9 @@ def parse_page(html, url, cat="shoes"):
     if isinstance(html, str) and "//www.soliver.eu/" in (url or ""):
         r = _parse_page(_soliver_ld(html, url), url, cat)
         return _soliver(r, html) if r else None
+    if isinstance(html, str) and "//www.stockmann.lv/" in (url or ""):
+        r = _parse_page(html, url, cat)
+        return _stockmann(r, html) if r else None
     r = _parse_page(html, url, cat)
     if r:
         m = re.search(r"//www\.(?:only|veromoda|jackjones|onlyandsons|jjxx|selected)\.com/.*/product/\d+_(\d+)", url or "")
