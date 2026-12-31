@@ -70,3 +70,5 @@ Ids: asset_id=1425989053939196, business_id=1186694733898536. Copy finished file
 - **Change a caption**: open the post in /latest/content_calendar, read its ID, then /latest/composer/?asset_id=..&business_id=..&business_content_id=ID&ref=biz_tools_scheduled_fb_posts_tab_edit_composer&context_ref=CONTENT_CALENDAR (works for Instagram ids too).
 - Facebook gives this page only a few links a month: no web address in captions, it can be in the picture. Instagram can be planned at most about four weeks ahead.
 - After scheduling add the item to log.json (date, format, topic, background colour, first words of the caption) and push with `[skip ci]`.
+
+**Meta captions (31 Dec):** the composer keeps the caption only when the field has been left. Type the text with a space at the end, click an empty place, and look at the preview: the caption must stand over the film. Only then go on. Afterwards the list of scheduled reels must show the text, not "Tavs rullītis".

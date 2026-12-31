@@ -176,6 +176,12 @@
    "midnight"
   ],
   [
+   "2027-01-03 12:40",
+   "film (Blender)",
+   "lipstick, second version with a real lipstick, cap and wall sound",
+   "pink"
+  ],
+  [
    "2027-01-03 14:30",
    "picture",
    "receipt",
@@ -186,6 +192,12 @@
    "picture",
    "balls (5 % cashmere)",
    "pink"
+  ],
+  [
+   "2027-01-03 19:00",
+   "film (WebGL)",
+   "vibro (how a phone vibrates)",
+   "wood"
   ],
   [
    "2027-01-03 20:00",
@@ -200,6 +212,12 @@
    "sky blue"
   ],
   [
+   "2027-01-04 12:30",
+   "clay film",
+   "tube (cut the cream tube open), real bathrobe and tube sounds",
+   "teal"
+  ],
+  [
    "2027-01-04 14:30",
    "picture",
    "fibres",
@@ -210,6 +228,12 @@
    "picture",
    "dot",
    "yellow"
+  ],
+  [
+   "2027-01-04 19:00",
+   "film (WebGL)",
+   "perfume (how the spray works)",
+   "lilac"
   ],
   [
    "2027-01-05 11:00",
@@ -303,7 +327,8 @@
   "23 browser tabs, cartoon",
   "dress price tags, old film",
   "old SSD film (30 Dec)",
-  "old rain film (30 Dec)"
+  "old rain film (30 Dec)",
+  "lipstick, first version (paper sound on the wall)"
  ],
  "ready_unused": [
   "discount",
