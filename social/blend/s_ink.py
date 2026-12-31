@@ -3,11 +3,11 @@ Paper: 1 unit = 1 dot, x right, y up, row 0 on top. Head: its own scale, moved t
 from kit import *
 import numpy as np
 from PIL import Image
-DUR = 13.6; SPP = 40; SHUTTER = .5; S = {}; CUTS = (0., 2.64, 7.36); NX, NY = 384, 683; EX, ER = 176., 250.; HX = 5000.; CMYK = ("c", "m", "y", "k")
+DUR = 13.6; SPP = 40; SHUTTER = .3; S = {}; CUTS = (0., 2.64, 7.36); NX, NY = 384, 683; EX, ER = 176., 250.; HX = 5000.; CMYK = ("c", "m", "y", "k")
 INK = dict(c=(.0, .40, .82), m=(.80, .010, .26), y=(1., .72, .0), k=(.012, .012, .016)); OFF = dict(c=(0., 0.), m=(.5, .5), y=(.5, 0.), k=(0., .5))
 # every pass of the head: from second, to second, first row, last row, direction, x from, x to
-PS = [(.10, 1.24, 236, 245, 1, EX - 34, EX + 34), (1.38, 2.60, 245, 254, -1, EX + 34, EX - 34), (7.36, 8.30, 254, 263, 1, EX - 34, EX + 34)]; _t, _r, _d = 8.42, 263, -1
-while _r < NY: _n = min(NY, _r + round(lerp(16, 48, cl((_r - 263) / 130)))); _w = 200 + 60 * cl((_r - 263) / 60); PS.append((_t, _t + .33, _r, _n, _d, EX - _d * _w * 1.0, EX + _d * _w * 1.0)); _t += .375; _r = _n; _d = -_d
+PS = [(.10 + (0, .64, 1.28, 1.95)[i], .10 + (.60, 1.24, 1.88, 2.54)[i], 234 + 5 * i, 239 + 5 * i, 1 - 2 * (i % 2), EX - (1 - 2 * (i % 2)) * 32, EX + (1 - 2 * (i % 2)) * 32) for i in range(4)] + [(7.40, 7.72, 254, 262, 1, EX - 32, EX + 32), (7.75, 8.07, 262, 270, -1, EX + 32, EX - 32)]; NM = len(PS); _t, _r, _d = 8.10, 270, 1
+while _r < NY: _n = min(NY, _r + round(lerp(16, 46, cl((_r - 270) / 130)))); _w = 200 + 60 * cl((_r - 270) / 60); PS.append((_t, _t + .315, _r, _n, _d, EX - _d * _w * 1.0, EX + _d * _w * 1.0)); _t += .35; _r = _n; _d = -_d
 TEND = PS[-1][1]
 def smooth(t, X, Y):
     """one flowing camera path through all points (no stop at each one)"""
@@ -58,9 +58,9 @@ def scene():
     # flying drops, a pool for every ink
     sp = bm_mesh("dr", lambda b: bmesh.ops.create_uvsphere(b, u_segments=20, v_segments=12, radius=1.)); S["pool"] = {}
     for c in CMYK:
-        me = sp.copy(); me.materials.append(inkmat(c)); S["pool"][c] = [obj("d" + c, me, None, 180) for _ in range(90)]; A += S["pool"][c]
+        me = sp.copy(); me.materials.append(inkmat(c)); S["pool"][c] = [obj("d" + c, me, None, 180) for _ in range(260)]; A += S["pool"][c]
     ev = {c: [] for c in CMYK}; D_ = S["dots"]
-    for t0, t1, r0, r1, d, x0, x1 in PS[:3]:
+    for t0, t1, r0, r1, d, x0, x1 in PS[:NM]:
         for r in range(r0, r1):
             for x in range(int(EX - 30), int(EX + 30)):
                 for i, c in enumerate(CMYK):
@@ -108,19 +108,18 @@ def frame(t):
             if dr: f.location = (HX + x, 0, dr[0]); q = dr[2]; f.scale = (dr[1] / math.sqrt(q), dr[1] / math.sqrt(q), dr[1] * q)
         K = ((2.64, (HX + 2.4, -50., 5.2), (HX + .1, 0, 1.9), 27., 4.), (4.2, (HX + .4, -42., 3.4), (HX - .3, 0, 1.4), 26., 3.6), (5.4, (HX - 1.9, -14.0, 1.8), (HX - 1.6, 0, 1.15), 25., 2.4), (6.4, (HX - 1.4, -14.4, .6), (HX - 1.6, 0, .1), 26., 2.4), (7.36, (HX - 1.0, -17., -1.6), (HX - 1.6, 0, -2.6), 27., 2.6))
     else:
-        p = max([q for q in PS if q[0] <= t] or [PS[0]], key=lambda q: q[0]); u = cl((t - p[0]) / (p[1] - p[0])); xh = lerp(p[5], p[6], u); S["xh"].default_value = xh if t >= p[0] else p[5]; S["r0"].default_value = p[2]; S["r1"].default_value = p[3]; S["dr"].default_value = p[4]; macro = t < PS[2][1] + .01; S["soft"].default_value = 2.4 if macro else 6.
+        p = max([q for q in PS if q[0] <= t] or [PS[0]], key=lambda q: q[0]); u = cl((t - p[0]) / (p[1] - p[0])); xh = lerp(p[5], p[6], u); S["xh"].default_value = xh if t >= p[0] else p[5]; S["r0"].default_value = p[2]; S["r1"].default_value = p[3]; S["dr"].default_value = p[4]; macro = t < PS[NM - 1][1] + .01; S["soft"].default_value = 2.4 if macro else 6.
         for q in CMYK:
-            pool = S["pool"][q]; j = 0
+            pool = S["pool"][q]; j = 0; [setattr(o, "hide_render", True) for o in pool]
             if macro:
-                for te, x, y, a in S["ev"][q]:
+                for ei, (te, x, y, a) in enumerate(S["ev"][q]):      # every drop keeps its own object, so that its blur is its own way
                     w = te - t
-                    if w < -.02 or w > .115 or j >= len(pool): continue
-                    o = pool[j]; j += 1; o.hide_render = False; z = .25 + max(0, w) * 150.; r = .30 * (.6 + .4 * a); o.location = (x + (0 if w > 0 else 0), y, z); f = 1.7 if w > .012 else .5; o.scale = (r / math.sqrt(f), r / math.sqrt(f), r * f)
-            for o in pool[j:]: o.hide_render = True
+                    if w < -.02 or w > .115: continue
+                    o = pool[ei % len(pool)]; o.hide_render = False; z = .25 + max(0, w) * 150.; r = .30 * (.6 + .4 * a); o.location = (x + (0 if w > 0 else 0), y, z); f = 1.7 if w > .012 else .5; o.scale = (r / math.sqrt(f), r / math.sqrt(f), r * f)
         yh = -(p[2] + p[3]) / 2; nx = next((q for q in PS if q[0] > t), None)
         if u >= 1 and nx is not None: v = io(cl((t - p[1]) / max(.01, nx[0] - p[1]))); xh = lerp(p[6], nx[5], v); yh = lerp(yh, -(nx[2] + nx[3]) / 2, v)
         if nx is None and u >= 1: xh = p[6] + (1 if p[4] > 0 else -1) * 900 * (t - p[1]) ** 1.5
         S["head"].location = (xh, yh, 0.); hs = [o for o in S["head"].children]; [setattr(o, "hide_render", macro) for o in hs]
         cy = -ER - 1
-        K = ((0., (EX - 6., cy - 52., 33.), (EX - .5, cy + 3., 0.), 27., .16), (2.64, (EX + 5., cy - 47., 36.), (EX + 1., cy + 2., 0.), 27., .16)) if k == 0 else ((7.36, (EX - 3., cy - 46., 38.), (EX, cy + 1., 0.), 27., .16), (8.30, (EX - 1., cy - 50., 50.), (EX, cy + 1., 0.), 27., .2), (10.0, (EX + 6., -ER - 150., 430.), (NX / 2, -ER - 46., 0.), 27., .5), (11.6, (NX / 2 + 30., -NY / 2 - 330., 1230.), (NX / 2, -NY / 2 - 4., 0.), 32., 1.5), (13.6, (NX / 2 + 8., -NY / 2 - 190., 1300.), (NX / 2, -NY / 2, 0.), 31., 1.5))
+        K = ((0., (EX - 6., cy - 52., 33.), (EX - .5, cy + 3., 0.), 27., .16), (2.64, (EX + 5., cy - 47., 36.), (EX + 1., cy + 2., 0.), 27., .16)) if k == 0 else ((7.36, (EX - 3., cy - 46., 38.), (EX, cy + 1., 0.), 27., .16), (8.10, (EX - 1., cy - 50., 50.), (EX, cy + 1., 0.), 27., .2), (9.7, (EX + 6., -ER - 150., 430.), (NX / 2, -ER - 46., 0.), 27., .5), (11.3, (NX / 2 + 30., -NY / 2 - 330., 1230.), (NX / 2, -NY / 2 - 4., 0.), 32., 1.5), (13.6, (NX / 2 + 8., -NY / 2 - 190., 1300.), (NX / 2, -NY / 2, 0.), 31., 1.5))
     g = lambda i: smooth(t, [q[0] for q in K], [q[i] for q in K]); T_ = g(2); c.at(tuple(g(1)), tuple(T_), float(g(3)[0]), focus=tuple(T_), fstop=float(g(4)[0]), upv=(0, 1, 0) if k != 1 else None)
