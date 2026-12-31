@@ -72,3 +72,11 @@ Ids: asset_id=1425989053939196, business_id=1186694733898536. Copy finished file
 - After scheduling add the item to log.json (date, format, topic, background colour, first words of the caption) and push with `[skip ci]`.
 
 **Meta captions (31 Dec):** the composer keeps the caption only when the field has been left. Type the text with a space at the end, click an empty place, and look at the preview: the caption must stand over the film. Only then go on. Afterwards the list of scheduled reels must show the text, not "Tavs rullītis".
+
+**Farm pictures (31 Dec):** about one Blender process in fifteen swaps plain colours or drops a part in its pictures (snap: green metal; ice: yellow rubber; usbc: no black core). `python3 tools/jumps.py FRAMESDIR` finds pictures that do not fit between their neighbours; run it before finish.sh, look at what it names (cuts, fades and fast movement are named too), and render single pictures again: workflow `kaapa film` with `inputs[times]="8.802 10.202"` (picture number / 25 + .002). `use_persistent_data` is off in kit.py since then.
+
+**Sound level:** about -28 to -31 LUFS, single clicks not above -5 dB. `tools/lib.py find 'words'` looks through 253 thousand public domain recordings, `tools/clap.py FILE -- "what it should be | other things"` says what a listener model hears.
+
+**Meta:** move a planned reel: scheduled list, "...", first line of the menu, Reschedule post (or Move to Drafts, which asks once more in a window). The calendar hides some Instagram reels: look in the scheduled list, its search field takes words of the caption. After moving to Drafts the scheduled list still shows the row as "Failed to publish"; the draft is in Drafts.
+
+**TikTok by script:** date and time are buttons: `button.DatePicker__nav[aria-label*=Next]`, `button.DatePicker__day`, `.TimePicker__column` button; look at the values before pressing Schedule.

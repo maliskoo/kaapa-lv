@@ -85,12 +85,11 @@ def valve():
     T += [["grain", 6.66, 9.74, Q + "air.ogg", {"r": .040, "hp": 300, "lp": 6500, "in": .03, "out": .06, "size": .16, "v": [[0, .3], [.04, 1], [.3, .8], [1, .7]]}], ["grain", 9.70, 10.34, Q + "air.ogg", {"r": .034, "hp": 500, "lp": 7500, "in": .02, "out": .05, "v": [[0, .8], [.6, 1], [.85, .6], [1, 0]]}], hit(10.31, "sfx/metalClick", .07, lp=6000), hit(10.45, "sfx/handleSmallLeather", .05, lp=3500), hit(13.80, "sfx/click_003", .05, lp=3500)]
     return {"dur": 14.4, "tail": .25, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
 def usbc():
-    T = [["room", 0, 15.2, {"g": .010, "in": .4, "out": .5}]]
-    def into(a, b, g=.15): m = a + (b - a) * .46; T.append(["grain", round(m, 3), b, Q + "cloth-slide.ogg", {"r": .012, "hp": 900, "lp": 7000, "in": .04, "out": .03}]); T.append(hit(b - .10, "usb-in", g))
-    def outof(a, b, g=.10): T.append(hit(a + .04, "usb-in", g, rate=1.18, lp=6000)); T.append(["grain", a + .12, a + (b - a) * .62, Q + "cloth-slide.ogg", {"r": .010, "hp": 900, "lp": 7000}])
-    into(.45, 1.0); T.append(["buzz", 1.12, 1.36, {"g": .040}]); outof(2.15, 2.55); into(3.05, 3.55); T.append(["buzz", 3.66, 3.90, {"g": .040}]); into(7.75, 8.75, .16); outof(9.75, 10.35); into(10.95, 11.75, .16); outof(14.35, 14.8)
-    for a, b in ((2.5, 3.1), (5.95, 6.95), (10.3, 11.0)): T.append(["grain", a, b, Q + "cloth-slide.ogg", {"r": .007, "hp": 300, "lp": 2600, "v": [[0, 0], [.5, 1], [1, 0]]}])
-    return {"dur": 15.2, "tail": .22, "drive": 1., "abs": True, "gain": 2.0, "tracks": T}
+    # a charging cable put into a phone and taken out of it, recorded once and close; between them nothing sounds
+    T = [["room", 0, 15.2, {"g": .008, "in": .4, "out": .5}]]
+    into = lambda b, r=.034, q=1.: T.append(clip(b - .105, "phone-plug", r, 0, .46, 12000, 90, rate=q)); outof = lambda a, r=.026, q=1.: T.append(clip(a - .06, "phone-unplug", r, 0, .38, 12000, 90, rate=q))
+    into(.99); outof(2.19); into(3.54, .034, .98); into(8.73, .036, .95); outof(9.80, .026, .97); into(11.73, .036, .96); outof(14.40)
+    return {"dur": 15.2, "tail": .22, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def stitch():
     # a sewing machine recorded while it stops and starts; in between only thread and cloth
     T = [["room", 0, 14.8, {"g": .010, "in": .4, "out": .5}], ["file", 0, Q + "sew-stop.ogg", {"g": 1, "r": .050, "lp": 6500, "len": 2.85, "in": .05, "out": .5}], ["file", 10.75, Q + "sew-start.ogg", {"g": 1, "r": .050, "lp": 6500, "len": 4.05, "in": .35, "out": .3, "v": [[0, .25], [.25, .5], [.55, 1], [1, 1]]}]]
@@ -103,11 +102,11 @@ def flap():
         for t, a, b in L: T.append(hit(t + fl * .92 - .028, f"card{R.randint(1, 7)}", round(.018 * R.uniform(.5, 1.25), 4), rate=round(R.uniform(1.0, 1.35), 2), lp=6500, pan=round((c - 5) * .07, 2), room=.18))
     return {"dur": 12., "tail": .35, "drive": 1., "abs": True, "gain": 3.4, "tracks": T}
 def snap():
-    # snap button: closed, opened slowly, closed, twice quickly, opened; the clicks are one small metal switch recorded close
-    sl = lambda a, b, r, v: ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 500, "lp": 4600, "in": .04, "out": .06, "v": v}]
-    T = [["room", 0, 12.4, {"g": .010, "in": .4, "out": .5}], sl(.2, 1.02, .027, [[0, 0], [.4, 1], [1, .3]]), sl(1.5, 2.6, .022, [[0, 0], [.4, 1], [1, 0]]), sl(3.5, 5.0, .014, [[0, 0], [.8, 1], [1, .6]]), sl(5.08, 5.6, .027, [[0, 1], [1, 0]]), sl(6.05, 7.7, .017, [[0, 0], [.3, 1], [1, .5]]), sl(8.74, 9.12, .024, [[0, 1], [1, .3]]), sl(9.8, 10.75, .022, [[0, 0], [.5, 1], [1, 0]]), sl(11.64, 12.3, .027, [[0, 1], [.7, .7], [1, 0]])]
-    for t, n, g in ((1.045, "snap-in", .11), (5.055, "snap-out", .10), (7.765, "snap-in", .12), (8.70, "snap-out", .10), (9.17, "snap-in2", .07), (11.60, "snap-out", .10)): T.append(hit(t, n, g, lp=9000)); T.append(hit(t + .012, "sfx/handleSmallLeather", .035, lp=1800))
-    return {"dur": 12.4, "tail": .3, "drive": 1., "abs": True, "gain": 3.0, "tracks": T}
+    # one metal snap button, recorded while it is pulled open and pressed shut, and a spring jacket moved in the hands; nothing else
+    J = lambda t, a, d, r, **k: clip(t, "jacket", r, a, d, 9000, 160, **{"in": .10, "out": .18, **k})
+    T = [["room", 0, 12.4, {"g": .008, "in": .4, "out": .5}], J(.15, 1.2, .85, .0075), J(5.12, 3.1, .55, .0060), J(6.0, 4.4, 1.6, .0050), J(11.62, 6.2, .75, .0075)]
+    T += [clip(1.00, "popper-close", .050, 0, .38, 12000, 90), clip(5.01, "popper-open", .050, 0, .34, 12000, 90), clip(7.71, "popper-close2", .054, 0, .35, 12000, 90), clip(8.67, "popper-open2", .042, 0, .30, 12000, 90), clip(9.12, "popper-close", .042, 0, .38, 12000, 90, rate=1.03), clip(11.57, "popper-open", .048, 0, .34, 12000, 90, rate=.98)]
+    return {"dur": 12.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def sequin():
     # ball over sequins: a fine dry rustle of thin foil and a soft roll under it
     g = lambda a, b, n, r, v, **k: ["grain", a, b, Q + n + ".ogg", {"r": r, "in": .06, "out": .10, "v": v, **k}]

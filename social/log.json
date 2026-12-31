@@ -99,9 +99,9 @@
   ],
   [
    "2026-12-31 16:30",
-   "film",
-   "usbc",
-   "teal"
+   "clay film",
+   "wash (the jumper that shrinks and fits the dog); Oskars wanted it today",
+   "amber room"
   ],
   [
    "2026-12-31 18:00",
@@ -267,9 +267,9 @@
   ],
   [
    "2027-01-06 18:00",
-   "old film, to be replaced",
-   "hdd",
-   "grey"
+   "film",
+   "snap",
+   "green on pink"
   ],
   [
    "2027-01-07 11:00",
@@ -290,6 +290,12 @@
    "mint"
   ],
   [
+   "2027-01-07 19:00",
+   "film",
+   "ice",
+   "ice blue"
+  ],
+  [
    "2027-01-08 11:00",
    "picture",
    "thermos",
@@ -300,6 +306,12 @@
    "picture",
    "pocket",
    "indigo"
+  ],
+  [
+   "2027-01-08 18:00",
+   "clay film",
+   "parcel",
+   "purple room"
   ],
   [
    "2027-01-09 11:00",
@@ -314,10 +326,46 @@
    "blue"
   ],
   [
+   "2027-01-09 18:00",
+   "film",
+   "usbc (black core of the plug repaired, sound of a real phone and cable)",
+   "teal"
+  ],
+  [
    "2027-01-10 11:00",
    "picture",
    "hairs",
    "yellow"
+  ],
+  [
+   "2027-01-10 14:30",
+   "picture",
+   "denier",
+   "coral"
+  ],
+  [
+   "2027-01-10 18:00",
+   "film",
+   "coin",
+   "periwinkle"
+  ],
+  [
+   "2027-01-11 18:00",
+   "film",
+   "escalator",
+   "orange"
+  ],
+  [
+   "2027-01-12 18:00",
+   "film",
+   "lock",
+   "dark green"
+  ],
+  [
+   "2027-01-13 18:00",
+   "film",
+   "velcro",
+   "lilac"
   ]
  ],
  "moved_to_drafts": [
@@ -328,7 +376,9 @@
   "dress price tags, old film",
   "old SSD film (30 Dec)",
   "old rain film (30 Dec)",
-  "lipstick, first version (paper sound on the wall)"
+  "lipstick, first version (paper sound on the wall)",
+  "hdd (31 Dec, replaced by snap)",
+  "usbc, first version with a missing part (31 Dec)"
  ],
  "ready_unused": [
   "discount",
@@ -356,6 +406,7 @@
   ],
   "2026-12-31": [
    "laka (TikTok 12:30)",
+   "wash (TikTok 15:30)",
    "sparkler (TikTok 18:30)"
   ],
   "2027-01-01": [
@@ -367,7 +418,43 @@
    "vibro (TikTok 18:30)"
   ],
   "2027-01-03": [
-   "perfume (TikTok 12:30)"
-  ]
+   "perfume (TikTok 12:30)",
+   "coin (TikTok 18:30)"
+  ],
+  "2027-01-04": [
+   "lock (TikTok 12:30)",
+   "parcel (TikTok 18:30)"
+  ],
+  "2027-01-05": [
+   "velcro (TikTok 12:30)",
+   "ice (TikTok 18:30)"
+  ],
+  "2027-01-06": [
+   "snap (TikTok 12:30)"
+  ],
+  "not_on_tiktok": "flap, shades, escalator: they show the kaapa name, TikTok wants own-brand posts marked and Oskars has not decided",
+  "youtube_waiting": {
+   "_": "YouTube stopped uploads on 31 Dec (daily limit of a new channel). These are uploaded by the chat that has the files, in this order; the daily task does not upload them.",
+   "order": [
+    "wash",
+    "sparkler",
+    "dress",
+    "eink",
+    "usbc",
+    "laka",
+    "aqua",
+    "tube",
+    "lipstick",
+    "vibro",
+    "perfume",
+    "coin",
+    "lock",
+    "parcel",
+    "velcro",
+    "ice",
+    "snap",
+    "escalator"
+   ]
+  }
  }
 }
