@@ -1949,5 +1949,105 @@
    "電気ケトルはどうやってお湯が沸いたと分かる？",
    "蒸気が取っ手を通って、2種類の金属を貼り合わせた円板に届きます。熱くなると円板がパチンと反り返り、スイッチを切ります。"
   ]
+ },
+ "touch": {
+  "en": [
+   "Why can't a phone feel a glove?",
+   "Under the glass is a grid of thin wires that senses the electricity in a finger. Wool keeps the finger too far away. Copper thread in the fingertip fixes it."
+  ],
+  "zh-Hans": [
+   "为什么手机感觉不到手套？",
+   "玻璃下面有一张细线网，能感应手指上的电。羊毛让手指离得太远。指尖织入铜线的手套就能用。"
+  ],
+  "hi": [
+   "फ़ोन दस्ताने को महसूस क्यों नहीं करता?",
+   "शीशे के नीचे पतले तारों का जाल उँगली की बिजली को भाँपता है। ऊन उँगली को बहुत दूर रखता है। उँगली के सिरे पर ताँबे का धागा हो तो फ़ोन चलता है।"
+  ],
+  "es": [
+   "¿Por qué el móvil no nota un guante?",
+   "Bajo el cristal hay una red de hilos finos que siente la electricidad del dedo. La lana lo deja demasiado lejos. Con hilo de cobre en la punta, funciona."
+  ],
+  "ar": [
+   "لماذا لا يشعر الهاتف بالقفاز؟",
+   "تحت الزجاج شبكة أسلاك دقيقة تستشعر كهرباء الإصبع. الصوف يُبقي الإصبع بعيدًا جدًا. ومع خيط نحاسي في طرف الإصبع يعمل الهاتف."
+  ],
+  "fr": [
+   "Pourquoi un téléphone ne sent-il pas un gant ?",
+   "Sous le verre, une grille de fils fins sent l'électricité du doigt. La laine le tient trop loin. Avec du fil de cuivre au bout du doigt, ça marche."
+  ],
+  "bn": [
+   "ফোন দস্তানা টের পায় না কেন?",
+   "কাচের নিচে সরু তারের জাল আঙুলের বিদ্যুৎ টের পায়। উল আঙুলকে অনেক দূরে রাখে। আঙুলের ডগায় তামার সুতা থাকলে ফোন কাজ করে।"
+  ],
+  "pt": [
+   "Por que o celular não sente a luva?",
+   "Sob o vidro há uma grade de fios finos que sente a eletricidade do dedo. A lã deixa o dedo longe demais. Com fio de cobre na ponta, funciona."
+  ],
+  "ru": [
+   "Почему телефон не чувствует перчатку?",
+   "Под стеклом сетка тонких проводков, она чувствует электричество пальца. Шерсть держит палец слишком далеко. С медной нитью на кончике всё работает."
+  ],
+  "id": [
+   "Kenapa ponsel tidak merasakan sarung tangan?",
+   "Di bawah kaca ada jaring kawat halus yang merasakan listrik di jari. Wol membuat jari terlalu jauh. Dengan benang tembaga di ujung jari, ponsel bekerja."
+  ],
+  "de": [
+   "Warum spürt ein Handy keinen Handschuh?",
+   "Unter dem Glas liegt ein Gitter aus feinen Drähten, das die Elektrizität im Finger spürt. Wolle hält ihn zu weit weg. Mit Kupferfaden an der Spitze klappt es."
+  ],
+  "ja": [
+   "スマホが手袋に反応しないのはなぜ？",
+   "ガラスの下の細い線の網が、指の電気を感じ取っています。毛糸だと指が遠すぎます。指先に銅の糸が入った手袋なら反応します。"
+  ]
+ },
+ "pulse": {
+  "en": [
+   "Why does a smartwatch blink green on its back?",
+   "Blood soaks up green light. With every heartbeat there is more blood, so less light bounces back. That is how the watch counts your pulse."
+  ],
+  "zh-Hans": [
+   "智能手表背面为什么闪绿光？",
+   "血液会吸收绿光。每次心跳，血液变多，反射回来的光就变少。手表就这样数出脉搏。"
+  ],
+  "hi": [
+   "स्मार्टवॉच के पीछे हरी रोशनी क्यों चमकती है?",
+   "खून हरी रोशनी सोख लेता है। हर धड़कन पर खून बढ़ता है और कम रोशनी लौटती है। घड़ी इसी से नब्ज़ गिनती है।"
+  ],
+  "es": [
+   "¿Por qué parpadea en verde un reloj inteligente?",
+   "La sangre absorbe la luz verde. Con cada latido hay más sangre y vuelve menos luz. Así cuenta el reloj el pulso."
+  ],
+  "ar": [
+   "لماذا يومض ظهر الساعة الذكية بالأخضر؟",
+   "الدم يمتص الضوء الأخضر. مع كل نبضة يزداد الدم فيعود ضوء أقل. هكذا تعدّ الساعة نبضك."
+  ],
+  "fr": [
+   "Pourquoi une montre connectée clignote-t-elle en vert ?",
+   "Le sang absorbe la lumière verte. À chaque battement il y a plus de sang et moins de lumière revient. C'est ainsi que la montre compte le pouls."
+  ],
+  "bn": [
+   "স্মার্টওয়াচের পেছনে সবুজ আলো জ্বলে কেন?",
+   "রক্ত সবুজ আলো শুষে নেয়। প্রতিটি হৃৎস্পন্দনে রক্ত বাড়ে, তাই কম আলো ফেরে। এভাবেই ঘড়ি নাড়ি গোনে।"
+  ],
+  "pt": [
+   "Por que o relógio inteligente pisca em verde atrás?",
+   "O sangue absorve a luz verde. A cada batida há mais sangue e volta menos luz. É assim que o relógio conta o pulso."
+  ],
+  "ru": [
+   "Почему умные часы мигают зелёным сзади?",
+   "Кровь поглощает зелёный свет. С каждым ударом сердца крови больше, и света возвращается меньше. Так часы считают пульс."
+  ],
+  "id": [
+   "Kenapa bagian belakang jam pintar berkedip hijau?",
+   "Darah menyerap cahaya hijau. Setiap detak jantung darah bertambah, jadi cahaya yang kembali berkurang. Begitulah jam menghitung denyut nadi."
+  ],
+  "de": [
+   "Warum blinkt eine Smartwatch hinten grün?",
+   "Blut schluckt grünes Licht. Bei jedem Herzschlag ist mehr Blut da, und es kommt weniger Licht zurück. So zählt die Uhr den Puls."
+  ],
+  "ja": [
+   "スマートウォッチの裏が緑に光るのはなぜ？",
+   "血液は緑の光を吸収します。鼓動のたびに血液が増え、戻ってくる光が減ります。その変化で脈を数えています。"
+  ]
  }
 }
