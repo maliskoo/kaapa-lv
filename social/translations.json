@@ -2299,5 +2299,55 @@
    "タイヤの中には何がある？",
    "ゴムの下に鋼線が2層、その下に端から端まで丈夫な糸、縁には鋼線の輪が入っています。"
   ]
+ },
+ "velvet": {
+  "en": [
+   "Why does velvet change shade when you stroke it?",
+   "Velvet is thousands of short threads standing up. From above they look dark; laid over, they show their sides and shine."
+  ],
+  "zh-Hans": [
+   "丝绒为什么一摸就变色？",
+   "丝绒由成千上万根竖立的短纤维组成。从上面看很暗，被压倒后露出侧面，就会发亮。"
+  ],
+  "hi": [
+   "सहलाने पर मखमल का रंग क्यों बदलता है?",
+   "मखमल में हज़ारों छोटे खड़े धागे होते हैं। ऊपर से वे गहरे दिखते हैं, झुकने पर उनकी बगल दिखती है और चमकती है।"
+  ],
+  "es": [
+   "¿Por qué el terciopelo cambia de tono al acariciarlo?",
+   "Son miles de hilos cortos de pie. Desde arriba se ven oscuros; tumbados muestran el costado y brillan."
+  ],
+  "ar": [
+   "لماذا يتغير لون المخمل عند لمسه؟",
+   "المخمل آلاف من الخيوط القصيرة الواقفة. من الأعلى تبدو داكنة، وعندما تميل تظهر جوانبها وتلمع."
+  ],
+  "fr": [
+   "Pourquoi le velours change-t-il de ton quand on le caresse ?",
+   "Ce sont des milliers de fils courts dressés. Vus d'en haut ils sont sombres ; couchés, ils montrent leur côté et brillent."
+  ],
+  "bn": [
+   "হাত বোলালে মখমলের রং বদলায় কেন?",
+   "মখমলে হাজার হাজার ছোট সুতো দাঁড়িয়ে থাকে। ওপর থেকে গাঢ় দেখায়, হেলে পড়লে পাশটা দেখা যায় আর চকচক করে।"
+  ],
+  "pt": [
+   "Por que o veludo muda de tom quando você passa a mão?",
+   "São milhares de fios curtos em pé. De cima parecem escuros; deitados, mostram o lado e brilham."
+  ],
+  "ru": [
+   "Почему бархат меняет оттенок, если его погладить?",
+   "Бархат состоит из тысяч коротких стоячих нитей. Сверху они тёмные, а лёжа показывают бока и блестят."
+  ],
+  "id": [
+   "Kenapa beludru berubah warna saat diusap?",
+   "Beludru terdiri dari ribuan benang pendek yang berdiri. Dari atas tampak gelap; saat rebah, sisinya terlihat dan berkilau."
+  ],
+  "de": [
+   "Warum ändert Samt beim Streicheln den Farbton?",
+   "Samt besteht aus tausenden kurzen, stehenden Fäden. Von oben wirken sie dunkel, umgelegt zeigen sie die Seite und glänzen."
+  ],
+  "ja": [
+   "ベルベットはなぜなでると色が変わる？",
+   "短い糸が何千本も立っています。上から見ると暗く、倒れると側面が見えて光ります。"
+  ]
  }
 }
