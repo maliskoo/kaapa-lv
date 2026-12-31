@@ -125,6 +125,10 @@ def stripe():
     P = lambda t, n, r, lp=12000: clip(t, n, r, 0, 1.2, lp, 500, **{"in": .08, "out": .12}); T = [["room", 0, 13.4, {"g": .007, "in": .4, "out": .5}], P(.12, "paste-out", .012), P(1.36, "paste-out2", .012)]
     T += [clip(3.50, "tube-press", .016, 0, .98, 6000, 150, **{"in": .05, "out": .25}), P(4.7, "paste-out2", .008, 5000), P(6.3, "paste-out", .008, 5000), P(8.0, "paste-out2", .008, 6000), P(9.80, "paste-out", .012), P(11.04, "paste-out2", .012)]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+def rain():
+    # light rain on stretched cloth, one recording without a cut; inside the web the same rain, heard through it
+    T = [["room", 0, 13.6, {"g": .006, "in": .4, "out": .5}], clip(0., "rain-umbrella", .026, 0, 5.98, 9500, 110, **{"in": .15, "out": .04}), clip(5.94, "rain-umbrella", .017, 5.94, 4.50, 3200, 90, **{"in": .04, "out": .04}), clip(10.40, "rain-umbrella", .026, 10.40, 3.2, 9500, 110, **{"in": .04, "out": .5})]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.2, "tracks": T}
 def sequin():
     # ball over sequins: a fine dry rustle of thin foil and a soft roll under it
     g = lambda a, b, n, r, v, **k: ["grain", a, b, Q + n + ".ogg", {"r": r, "in": .06, "out": .10, "v": v, **k}]
