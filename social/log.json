@@ -344,6 +344,12 @@
 "yellow"
 ],
 [
+"2027-01-08 12:30",
+"film",
+"tilt (how a phone knows it was turned)",
+"blue, orange chip; TikTok 8 Jan 12:30"
+],
+[
 "2027-01-08 14:30",
 "picture",
 "pocket",
@@ -504,12 +510,16 @@
 "escalator 8 Jan 12:00",
 "kettle 8 Jan 18:00",
 "lash 9 Jan 12:00",
-"pleat 9 Jan 18:00"
+"pleat 9 Jan 18:00",
+"tilt 10 Jan 12:00"
 ]
 },
 "2027-01-07": [
 "lash (TikTok 12:30)",
 "pleat (TikTok 18:30)"
+],
+"2027-01-08": [
+"tilt (TikTok 12:30)"
 ]
 }
 }

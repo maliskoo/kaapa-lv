@@ -250,7 +250,7 @@ def sequin():
 def tilt():
     # a phone being turned in the hand, one recording: in the open when we see the phone, dull and far while we are inside it
     T = [["room", 0, 14., {"g": .007, "in": .4, "out": .5}], clip(.12, "phone-handling", .013, 0, 2.42, 11000, 120, **{"in": .12, "out": .08}), clip(2.5, "phone-handling", .007, 2.4, 6.9, 1700, 90, **{"in": .15, "out": .3}), clip(10.1, "phone-handling", .011, .3, 1.3, 11000, 120, **{"in": .1, "out": .2}), clip(11.75, "phone-handling", .014, 6.8, 2.2, 11000, 120, **{"in": .12, "out": .4})]
-    return {"dur": 14., "tail": .3, "drive": 1., "abs": True, "gain": 2.2, "tracks": T}
+    return {"dur": 14., "tail": .3, "drive": 1., "abs": True, "gain": 4.29, "tracks": T}
 def lipstick():
     # cap pulled off, a plastic screw turning softly, metal sleeves sliding, one stroke of something waxy on paper
     rise = lambda t: keys(t, (1.55, 0.), (3.15, 1.), (4.75, 1.), (6.0, .0), (6.25, 0.), (8.7, 1.))
