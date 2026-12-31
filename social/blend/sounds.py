@@ -276,6 +276,15 @@ def cold():
     T = [["room", 0, 13.4, {"g": .006, "in": .3, "out": .5}], clip(0, "wind-winter", .020, 0, 4.7, 3000, 60, v=[[0, .6], [.5, 1], [1, .7]], **{"in": .5, "out": .25}), clip(2.0, "snow-press", .012, 0, 1.2, 5000, 100, **{"in": .2, "out": .5}), clip(5.5, "rubber-pulls", .012, 0, 1.2, 3500, 100, **{"in": .25, "out": .4}), clip(4.62, "wind-winter", .008, 0, 4.4, 1200, 60, **{"in": .3, "out": .4}), clip(9.0, "wind-winter", .012, .3, 4.2, 2800, 60, **{"in": .3, "out": .8})]
     for i, b in enumerate((9.55, 10.25, 10.95, 11.65)): T.append(clip(b - .06, f"pump-air{i + 1}", .017, 0, (.6, .6, .62, .5)[i], 6500, 150, **{"in": .03, "out": .1}))
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
+def port():
+    # the plug of a real phone cable; a wooden toothpick drawn over a metal edge, recorded once per stroke; the plug again
+    T = [["room", 0, 13.0, {"g": .008, "in": .4, "out": .5}]]
+    into = lambda b, r=.034, q=1.: T.append(clip(b - .105, "phone-plug", r, 0, .46, 12000, 90, rate=q))
+    # stopped by the fluff: only the dull beginning of the sound, without the click
+    for b in (.95, 2.10): T.append(clip(b - .105, "phone-plug", .017, 0, .13, 2600, 90, rate=.86))
+    T += [clip(4.93, "pick-scrape1", .0105, 0, .82, 7500, 260), clip(7.62, "pick-scrape2", .0095, 0, .82, 6500, 260)]
+    into(10.62)
+    return {"dur": 13.0, "tail": .22, "drive": 1., "abs": True, "gain": 2.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
