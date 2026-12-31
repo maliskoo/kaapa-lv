@@ -132,7 +132,7 @@ def lash():
     T += [B(1.86, .010, 9000), clip(1.05, "paste-out", .008, 0, .9, 6500, 300, **{"in": .1, "out": .25})]
     T += [clip(3.35, "paste-out2", .007, 0, 1.2, 3000, 250, **{"in": .2, "out": .35}), clip(4.75, "paste-out", .011, 0, 1.2, 3800, 250, **{"in": .12, "out": .35}), B(5.55, .006, 4200), clip(6.05, "paste-out2", .010, 0, 1.2, 4200, 250, **{"in": .12, "out": .35}), B(7.05, .011, 8500)]
     T += [clip(9.25, "bristles-back", .010, .05, 1.36, 8500, 300, **{"in": .12, "out": .22}), clip(10.98, "bristles-back", .010, 1.32, 1.30, 8500, 300, **{"in": .12, "out": .25})]
-    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 2.0, "tracks": T}
 def kettle():
     # one uncut recording of a kettle: it boils, switches itself off (the click is at 8.34 s, like in the picture) and calms down; softer while we are inside the handle
     v = [[0, .62], [.18, 1], [.32, .85], [.44, .55], [.60, .50], [.615, .62], [.70, .62], [.86, 1], [1, 1]]
@@ -203,6 +203,12 @@ def mouse():
     T += [M(4.75, 2, 1.1, .024, 1500), M(6.35, 2, 1.3, .024, 1500)] + [M(7.6 + s - .02, 1 if i % 2 else 3, .20, .020, 2600) for i, s in enumerate((.75, 1.10, 1.45, 1.80, 2.15, 2.50))]
     T += [clip(10.75, "phone-handling", .008, 1.6, .6, 8000, 150, **{"in": .08, "out": .15}), clip(11.37, "mouse-down", .020, 0, .05, 7000, 200, **{"in": .002, "out": .02}), M(11.5, 1, .62), M(12.2, 3, .75), M(13.0, 1, .3, .010), clip(13.27, "mouse-click", .030, 0, .25, 9000, 200, **{"in": .002, "out": .06})]
     return {"dur": 13.8, "tail": .3, "drive": 1., "abs": True, "gain": 1.3, "tracks": T}
+def loft():
+    # a feather pillow squeezed and let go, softly; a metal disc set down; a duvet shaken once for the jacket that fills
+    T = [["room", 0, 13.8, {"g": .006, "in": .3, "out": .5}], clip(.98, "frame-knock", .008, 0, .28, 3500, 80, **{"in": .004, "out": .12}), clip(1.05, "down-press", .016, 0, 1.45, 7000, 60, v=[[0, .3], [.5, 1], [1, .2]], **{"in": .1, "out": .3}), clip(2.55, "down-rise", .014, 0, 1.85, 6500, 60, v=[[0, .2], [.4, 1], [1, .15]], **{"in": .15, "out": .5})]
+    T += [clip(4.95, "down-soft", .014, 0, 1.24, 6000, 60, **{"in": .2, "out": .4}), clip(6.0, "down-rise", .010, .5, 1.3, 5000, 60, **{"in": .2, "out": .5}), clip(8.25, "down-press", .017, .3, 2.0, 7000, 60, v=[[0, .2], [.45, 1], [1, .1]], **{"in": .15, "out": .5})]
+    T += [clip(11.0, "duvet", .020, 0, 1.14, 6500, 60, **{"in": .1, "out": .4}), clip(11.95, "down-rise", .012, 0, 1.4, 6000, 60, **{"in": .2, "out": .6})]
+    return {"dur": 13.8, "tail": .3, "drive": 1., "abs": True, "gain": 2.15, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
