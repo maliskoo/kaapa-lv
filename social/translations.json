@@ -2649,5 +2649,55 @@
    "ホイールの小さな重りは何のため？",
    "完全に均一なホイールはありません。片側が重いと走行中に振動します。反対側に小さな重りを付けると、なめらかに回ります。"
   ]
+ },
+ "iron": {
+  "en": [
+   "Why does steam remove creases?",
+   "Moisture and heat relax the threads of the fabric, and the iron straightens them. When the fabric cools, they stay that way."
+  ],
+  "zh-Hans": [
+   "为什么蒸汽能熨平褶皱？",
+   "水汽和热量让布料里的纱线放松，熨斗把它们压直。布料冷却后，纱线就保持平整。"
+  ],
+  "hi": [
+   "भाप से सिलवटें क्यों मिट जाती हैं?",
+   "नमी और गर्मी कपड़े के धागों को ढीला करती हैं और इस्त्री उन्हें सीधा कर देती है। कपड़ा ठंडा होने पर वे वैसे ही रहते हैं।"
+  ],
+  "es": [
+   "¿Por qué el vapor quita las arrugas?",
+   "La humedad y el calor relajan los hilos de la tela y la plancha los endereza. Cuando la tela se enfría, se quedan así."
+  ],
+  "ar": [
+   "لماذا يزيل البخار التجاعيد؟",
+   "الرطوبة والحرارة تُرخيان خيوط القماش، والمكواة تفردها. وعندما يبرد القماش تبقى كما هي."
+  ],
+  "fr": [
+   "Pourquoi la vapeur efface-t-elle les plis ?",
+   "L'humidité et la chaleur détendent les fils du tissu, et le fer les redresse. Quand le tissu refroidit, ils restent ainsi."
+  ],
+  "bn": [
+   "বাষ্পে কাপড়ের ভাঁজ কেন মিলিয়ে যায়?",
+   "আর্দ্রতা আর তাপ কাপড়ের সুতাকে শিথিল করে, আর ইস্ত্রি সেগুলো সোজা করে। কাপড় ঠান্ডা হলে সেগুলো তেমনই থাকে।"
+  ],
+  "pt": [
+   "Por que o vapor tira os amassados?",
+   "A umidade e o calor relaxam os fios do tecido, e o ferro os endireita. Quando o tecido esfria, eles ficam assim."
+  ],
+  "ru": [
+   "Почему пар убирает складки?",
+   "Влага и тепло расслабляют нити ткани, а утюг их выпрямляет. Когда ткань остывает, они такими и остаются."
+  ],
+  "id": [
+   "Mengapa uap menghilangkan kusut?",
+   "Kelembapan dan panas melemaskan benang kain, lalu setrika meluruskannya. Saat kain dingin, benang tetap lurus."
+  ],
+  "de": [
+   "Warum glättet Dampf Falten?",
+   "Feuchtigkeit und Wärme lockern die Fäden im Stoff, und das Bügeleisen streckt sie. Kühlt der Stoff ab, bleiben sie so."
+  ],
+  "ja": [
+   "なぜスチームでシワが取れる？",
+   "水分と熱が布の糸をゆるめ、アイロンがまっすぐに整えます。布が冷めると、そのまま形が保たれます。"
+  ]
  }
 }

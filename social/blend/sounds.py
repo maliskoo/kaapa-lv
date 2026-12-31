@@ -221,6 +221,12 @@ def balance():
     T += [clip(4.62, "motor-smooth", .006, 0, 1.1, 1200, 50, v=[[0, 1], [1, 0]], **{"in": .05, "out": .5}), clip(5.66, "clasp", .034, 0, .38, 8000, 150, **{"in": .004, "out": .12})]
     T += [clip(7.1, "motor-smooth", .017, 0, 5.8, 2000, 45, v=[[0, .1], [.35, 1], [.6, .8], [.8, .35], [1, .25]], **{"in": .5, "out": .9})]
     return {"dur": 13.0, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
+def iron():
+    # somebody ironing with a steam iron, one piece for each stroke; steam close by; the iron set down and one last puff
+    T = [["room", 0, 13.4, {"g": .006, "in": .3, "out": .5}], clip(.18, "iron-glide", .020, 0, 1.95, 8000, 130, v=[[0, .4], [.5, 1], [1, .3]], **{"in": .15, "out": .4}), clip(2.55, "iron-steam", .024, 0, 1.95, 8500, 130, v=[[0, .4], [.5, 1], [1, .5]], **{"in": .15, "out": .25})]
+    T += [clip(4.52, "steam-iron", .017, .15, 4.1, 7000, 150, v=[[0, .5], [.3, 1], [.8, .8], [1, .4]], **{"in": .25, "out": .5}), clip(5.6, "cloth-glide", .010, 0, 1.6, 5000, 150, **{"in": .3, "out": .5})]
+    T += [clip(8.72, "iron-steam", .022, .1, 1.75, 8000, 130, v=[[0, .6], [.4, 1], [1, .3]], **{"in": .1, "out": .4}), clip(11.60, "iron-down", .026, 0, .75, 6000, 60, **{"in": .01, "out": .3}), clip(11.8, "steam-iron", .013, .3, 1.5, 7000, 200, v=[[0, .3], [.3, 1], [1, .1]], **{"in": .1, "out": .6})]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
