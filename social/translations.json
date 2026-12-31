@@ -2049,5 +2049,105 @@
    "スマートウォッチの裏が緑に光るのはなぜ？",
    "血液は緑の光を吸収します。鼓動のたびに血液が増え、戻ってくる光が減ります。その変化で脈を数えています。"
   ]
+ },
+ "sipe": {
+  "en": [
+   "Why does a winter tyre have so many tiny cuts?",
+   "When you brake they open like gills, and every edge bites into the snow. Without them the tyre would simply slide."
+  ],
+  "zh-Hans": [
+   "冬季轮胎为什么有那么多细小切口？",
+   "刹车时，切口像鱼鳃一样张开，每条边都咬住雪。没有它们，轮胎只会打滑。"
+  ],
+  "hi": [
+   "सर्दियों के टायर में इतने बारीक कट क्यों होते हैं?",
+   "ब्रेक लगाने पर ये गलफड़ों की तरह खुलते हैं और हर किनारा बर्फ़ को पकड़ता है। इनके बिना टायर बस फिसलता।"
+  ],
+  "es": [
+   "¿Por qué un neumático de invierno tiene tantos cortes finos?",
+   "Al frenar se abren como branquias y cada borde muerde la nieve. Sin ellos, el neumático simplemente patinaría."
+  ],
+  "ar": [
+   "لماذا في إطار الشتاء كل هذه الشقوق الدقيقة؟",
+   "عند الفرملة تنفتح كالخياشيم وتعضّ كل حافة في الثلج. من دونها ينزلق الإطار ببساطة."
+  ],
+  "fr": [
+   "Pourquoi un pneu hiver a-t-il autant de fines entailles ?",
+   "Au freinage, elles s'ouvrent comme des branchies et chaque bord mord la neige. Sans elles, le pneu glisserait."
+  ],
+  "bn": [
+   "শীতের টায়ারে এত সূক্ষ্ম কাটা দাগ কেন?",
+   "ব্রেক করলে এগুলো ফুলকার মতো খুলে যায় আর প্রতিটি কিনারা বরফ কামড়ে ধরে। এগুলো ছাড়া টায়ার শুধু পিছলে যেত।"
+  ],
+  "pt": [
+   "Por que o pneu de inverno tem tantos cortes finos?",
+   "Na freada eles se abrem como guelras e cada borda morde a neve. Sem eles, o pneu simplesmente deslizaria."
+  ],
+  "ru": [
+   "Зачем зимней шине столько тонких прорезей?",
+   "При торможении они раскрываются, как жабры, и каждая кромка вгрызается в снег. Без них шина просто скользит."
+  ],
+  "id": [
+   "Kenapa ban musim dingin punya banyak sayatan kecil?",
+   "Saat mengerem, sayatan terbuka seperti insang dan tiap tepinya menggigit salju. Tanpa itu, ban hanya meluncur."
+  ],
+  "de": [
+   "Warum hat ein Winterreifen so viele feine Einschnitte?",
+   "Beim Bremsen öffnen sie sich wie Kiemen, und jede Kante beißt in den Schnee. Ohne sie würde der Reifen einfach rutschen."
+  ],
+  "ja": [
+   "冬タイヤに細かい切れ込みが多いのはなぜ？",
+   "ブレーキをかけるとエラのように開き、一つ一つの角が雪をつかみます。なければタイヤは滑るだけです。"
+  ]
+ },
+ "foam": {
+  "en": [
+   "Why do running shoes spring back?",
+   "The sole holds thousands of tiny air bubbles. Under your heel they flatten, then straighten up again at once."
+  ],
+  "zh-Hans": [
+   "跑鞋为什么有弹性？",
+   "鞋底里有成千上万个微小气泡。脚跟落地时它们被压扁，随即恢复原状。"
+  ],
+  "hi": [
+   "दौड़ने वाले जूते उछाल क्यों देते हैं?",
+   "सोल में हज़ारों नन्हे हवा के बुलबुले होते हैं। एड़ी के नीचे वे दबते हैं और तुरंत फिर फैल जाते हैं।"
+  ],
+  "es": [
+   "¿Por qué rebotan las zapatillas de correr?",
+   "La suela tiene miles de burbujas de aire diminutas. Bajo el talón se aplastan y enseguida recuperan su forma."
+  ],
+  "ar": [
+   "لماذا ترتد أحذية الجري؟",
+   "في النعل آلاف من فقاعات الهواء الصغيرة. تنضغط تحت الكعب ثم تعود فورًا إلى شكلها."
+  ],
+  "fr": [
+   "Pourquoi les chaussures de course rebondissent-elles ?",
+   "La semelle contient des milliers de minuscules bulles d'air. Sous le talon elles s'écrasent, puis reprennent aussitôt leur forme."
+  ],
+  "bn": [
+   "দৌড়ের জুতা লাফায় কেন?",
+   "সোলে হাজার হাজার ছোট বাতাসের বুদবুদ থাকে। গোড়ালির নিচে সেগুলো চ্যাপ্টা হয়, তারপর সঙ্গে সঙ্গে আগের মতো হয়।"
+  ],
+  "pt": [
+   "Por que o tênis de corrida tem impulso?",
+   "A sola tem milhares de bolhinhas de ar. Sob o calcanhar elas achatam e logo voltam à forma."
+  ],
+  "ru": [
+   "Почему беговые кроссовки пружинят?",
+   "В подошве тысячи крошечных пузырьков воздуха. Под пяткой они сплющиваются и тут же расправляются."
+  ],
+  "id": [
+   "Kenapa sepatu lari terasa memantul?",
+   "Di dalam sol ada ribuan gelembung udara kecil. Di bawah tumit semuanya pipih, lalu langsung kembali seperti semula."
+  ],
+  "de": [
+   "Warum federn Laufschuhe?",
+   "In der Sohle stecken Tausende winzige Luftbläschen. Unter der Ferse werden sie flach und richten sich sofort wieder auf."
+  ],
+  "ja": [
+   "ランニングシューズはなぜ弾むの？",
+   "靴底には何千もの小さな空気の泡があります。かかとの下でつぶれ、すぐ元の形に戻ります。"
+  ]
  }
 }
