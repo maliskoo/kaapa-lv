@@ -787,7 +787,7 @@ def write_pages(rows, updated):
 <main><div class="crumb"><a href="../elektronika.html">Elektronika</a> / {escape(sub)} / {escape(r["brand"])}</div>
 <div class="top"><div class="fig">{img}</div><div><h1>{escape(full)}</h1>
 <div class="price"><b>{_eur(lo)}</b><span>lētākā cena, {ns} Latvijā, pārbaudīta {lvd}</span></div>{FR.axis([o["price"] for o in offs])}{save}
-<div class="offs">{rows_html}</div>{proof}<a class="cta" href="../elektronika.html#e-{r["id"]}">Atvērt kaapa elektronikā, pievienot komplektam</a></div></div>
+<div class="offs">{rows_html}</div>{proof}<a class="cta" href="../elektronika.html?k={r["sub"]}#e-{r["id"]}">Atvērt kaapa elektronikā, pievienot komplektam</a></div></div>
 {hl}{f'<h2>Vēl: {escape(sub.lower())}</h2><div class="rel">{rels}</div>' if rels else ""}</main>{FR.mini_foot("el")}</body></html>"""
         fn = os.path.join(edir, r["id"] + ".html")
         keep.add(r["id"] + ".html")
@@ -889,6 +889,63 @@ def best_name(p):
     return best[1] if best else p["name"]
 
 
+FIRST_KINDS = ["telefoni", "klepjdatori", "austinas", "televizori", "gpu", "ssd", "monitori", "konsoles", "viedpulksteni", "tastaturas", "skalruni", "peles",
+               "plansetes", "cpu", "tikls", "printeri", "ram", "kameras", "ladetaji", "datori"]
+LASER_KINDS = ["klepjdatori", "datori", "telefoni", "plansetes", "televizori", "viedpulksteni", "printeri", "skalruni", "ssd", "hdd", "cpu", "monitori",
+               "dzesetaji", "korpusi", "ladetaji", "kabeli", "tikls"]
+
+
+def web(rows, updated, hist):
+    """What the page downloads: data/elektronika/start.json (counts, the first 72 things, things for the laser at the top) and
+    data/elektronika/k/KIND.json, one kind each, only when somebody looks at that kind or searches."""
+    import hashlib
+    import random
+    makers = {}
+    code = lambda r: re.sub(r"[^A-Z0-9]", "", (r["mpn"] or "").upper())
+    for r in rows:
+        if code(r):
+            makers.setdefault(code(r), set()).add(r["brand"])
+    slim, ids = [], set()
+    for r in rows:  # a code that three makers use says nothing about the thing
+        if not r["offers"] or r["id"] in ids or len(makers.get(code(r), ())) > 2:
+            continue
+        ids.add(r["id"])
+        q = {k: v for k, v in r.items() if v not in (None, "", [])}
+        q["offers"] = [{k: v for k, v in o.items() if k in ("shop", "price", "url") or (k == "stock" and v is False) or (k == "m" and v == "A")}
+                       for o in sorted(r["offers"], key=lambda o: o["price"])]
+        if hist.get(r["id"]):
+            q["h"] = hist[r["id"]]
+        slim.append(q)
+    shops = lambda r: len({o["shop"] for o in r["offers"]})
+    gap = lambda r: r["offers"][-1]["price"] - r["offers"][0]["price"]
+    slim.sort(key=lambda r: (-shops(r), -round(gap(r), 2), r["name"].lower()))
+    kdir = os.path.join(EDATA, "k")
+    os.makedirs(kdir, exist_ok=True)
+    kinds, parts = {}, {}
+    for r in slim:
+        kinds.setdefault(r["sub"], []).append({k: v for k, v in r.items() if k != "sub"})
+    for k, l in kinds.items():
+        t = json.dumps(l, ensure_ascii=False, separators=(",", ":"))
+        with open(os.path.join(kdir, k + ".json"), "w", encoding="utf-8") as f:
+            f.write(t)
+        parts[k] = [hashlib.sha1(t.encode()).hexdigest()[:10], len(l)]
+    for f in os.listdir(kdir):
+        if f[:-5] not in kinds:
+            os.remove(os.path.join(kdir, f))
+    seen = {k: [r for r in slim if r["sub"] == k and r.get("image") and shops(r) > 1][:9] for k in FIRST_KINDS}
+    first = [seen[k][i] for i in range(9) for k in FIRST_KINDS if i < len(seen[k])][:72]
+    rnd = random.Random(updated[:10])
+    laser = []
+    for k in LASER_KINDS:
+        l = [r for r in slim if r["sub"] == k and r.get("image") and shops(r) > 1 and re.fullmatch(r"(?=.*\d)(?=.*[A-Za-z])[A-Za-z0-9-]{6,12}", r.get("mpn") or "")
+             and r["offers"][-1]["price"] <= 1.8 * r["offers"][0]["price"]]
+        laser += rnd.sample(l, min(3, len(l)))
+    start = dict(updated=updated, n=[len(slim), sum(shops(r) > 1 for r in slim), len({o["shop"] for r in slim for o in r["offers"]})], parts=parts, first=first, laser=laser)
+    with open(os.path.join(EDATA, "start.json"), "w", encoding="utf-8") as f:
+        json.dump(start, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"electronics first screen: {len(first)} + {len(laser)} things, {len(parts)} kinds")
+
+
 def build(pj=None):
     """data/elektronika/list.json: what the page shows (one row per part, cheapest first within it)."""
     pj = pj or load()
@@ -915,13 +972,14 @@ def build(pj=None):
         c = per_sub.setdefault(r["sub"], [0, 0])
         c[0] += owners(r) > 1
         c[1] += 1
-    history(rows, (pj.get("updated") or TODAY)[:10])
+    hist = history(rows, (pj.get("updated") or TODAY)[:10])
     out = dict(updated=pj.get("updated", ""), subs=SUB_NAMES, products=rows)
     with open(os.path.join(EDATA, "list.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(EDATA, "stats.json"), "w", encoding="utf-8") as f:
         json.dump(dict(updated=out["updated"], products=len(rows), compared=compared, perSub=per_sub, reader=pj.get("reader", {})), f,
                   ensure_ascii=False, separators=(",", ":"))
+    web(rows, out["updated"], hist)
     pages = write_pages(rows, out["updated"])
     print(f"electronics pages: {pages}")
     print(f"electronics list: {len(rows)} parts, {compared} compared across shops; " +
@@ -934,6 +992,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="reads/electronics.ejson")
     ap.add_argument("--apply")
     ap.add_argument("--build", action="store_true")
+    ap.add_argument("--web", action="store_true", help="only the files the page downloads, from list.json")
     a = ap.parse_args()
     if a.read:
         read(a.out)
@@ -942,3 +1001,6 @@ if __name__ == "__main__":
         apply(a.apply)
     elif a.build:
         build()
+    elif a.web:
+        d_ = json.load(open(os.path.join(EDATA, "list.json"), encoding="utf-8"))
+        web(d_["products"], d_["updated"], json.load(open(os.path.join(EDATA, "history.json"), encoding="utf-8")))
