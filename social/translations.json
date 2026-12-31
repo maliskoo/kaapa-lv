@@ -2199,5 +2199,55 @@
    "プリーツスカートはどう作る？",
    "折った厚紙2枚の間に布をはさみ、ぎゅっと寄せて蒸気をあてます。冷めるとひだが残ります。"
   ]
+ },
+ "heel": {
+  "en": [
+   "Why doesn't a thin heel snap?",
+   "Plastic alone would break. Inside the heel there is a steel tube, and it carries the whole weight."
+  ],
+  "zh-Hans": [
+   "细高跟为什么不会断？",
+   "只有塑料会折断。鞋跟里面有一根钢管，承受着全部重量。"
+  ],
+  "hi": [
+   "पतली हील टूटती क्यों नहीं?",
+   "सिर्फ़ प्लास्टिक टूट जाता। हील के अंदर स्टील की नली होती है, जो सारा वज़न संभालती है।"
+  ],
+  "es": [
+   "¿Por qué no se rompe un tacón fino?",
+   "El plástico solo se partiría. Dentro del tacón hay un tubo de acero que soporta todo el peso."
+  ],
+  "ar": [
+   "لماذا لا ينكسر الكعب الرفيع؟",
+   "البلاستيك وحده ينكسر. داخل الكعب أنبوب فولاذي يحمل الوزن كله."
+  ],
+  "fr": [
+   "Pourquoi un talon aiguille ne casse-t-il pas ?",
+   "Le plastique seul céderait. Dans le talon, un tube d'acier porte tout le poids."
+  ],
+  "bn": [
+   "সরু হিল ভাঙে না কেন?",
+   "শুধু প্লাস্টিক হলে ভেঙে যেত। হিলের ভেতরে ইস্পাতের নল থাকে, সেটাই পুরো ওজন ধরে রাখে।"
+  ],
+  "pt": [
+   "Por que o salto fino não quebra?",
+   "Só o plástico quebraria. Dentro do salto há um tubo de aço que aguenta todo o peso."
+  ],
+  "ru": [
+   "Почему тонкий каблук не ломается?",
+   "Один пластик сломался бы. Внутри каблука стальная трубка, она держит весь вес."
+  ],
+  "id": [
+   "Kenapa hak tipis tidak patah?",
+   "Plastik saja akan patah. Di dalam hak ada tabung baja yang menahan seluruh berat badan."
+  ],
+  "de": [
+   "Warum bricht ein dünner Absatz nicht?",
+   "Kunststoff allein würde brechen. Im Absatz steckt ein Stahlrohr, und das trägt das ganze Gewicht."
+  ],
+  "ja": [
+   "細いヒールはなぜ折れない？",
+   "プラスチックだけなら折れます。ヒールの中には鋼の管があり、体重をすべて支えています。"
+  ]
  }
 }

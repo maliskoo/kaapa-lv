@@ -116,11 +116,11 @@ def frame(t):
     elif not end: tilt(S["R"], 0.); S["tap"].parent = S["R"]
     # new heel: the tube slides in, then the tip with its nail
     if not A:
-        lift = keys(t, (3.7, 10.2), (6.55, 10.2), (7.15, 0.)) if t < 9 else 0.; S["R"].location.z += lift; z = keys(t, (3.95, -9.4), (5.35, .62)); z = .62 + (z - .62); S["tube"].location = (TC(z + 4) - .18, 0, z); S["tube"].rotation_euler = (0, .045, 0); zt = keys(t, (5.35, -8.), (6.05, 0.)); S["tap"].location = (0, 0, zt); S["pin"].location = (1.98, .0, zt + .25)
+        lift = keys(t, (3.7, 10.2), (6.55, 10.2), (7.15, 0.)) if t < 9 else 0.; S["R"].location.z += lift; z = keys(t, (3.95, -9.4), (5.35, .62)); z = .62 + (z - .62); S["tube"].location = (TC(z + 4) - .18, 0, z); S["tube"].rotation_euler = (0, .045, 0); zt = keys(t, (5.05, -17.), (6.05, 0.)); S["tap"].location = (0, 0, zt); S["pin"].location = (1.98, .0, zt + .25)
     else: S["tap"].location = (0, 0, 0)
     # press: comes down, pushes, goes on after the snap; second time it is stopped
     px, sl = 2.35, .16; seat = float(SEAT(px)) + .585 + .34 / math.cos(sl)
-    if A: zf = seat + keys(t, (0., 6.5), (1.10, 0.)) - (.10 * io(cl((t - 1.15) / .85)) if not brk else 3.3 * min(1., ((t - SNAP) / .16) ** 1.5)); hz = zf + 9.5 + keys(t, (0, 1.5), (1.1, 0.))
+    if A: zf = seat + keys(t, (0., 6.5), (1.10, 0.)) - (.10 * io(cl((t - 1.15) / .85)) if not brk else 4.15 * min(1., ((t - SNAP) / .16) ** 1.5)); hz = zf + 9.5 + keys(t, (0, 1.5), (1.1, 0.))
     else: zf = seat + keys(t, (7.0, 15.), (7.75, 0.)) - .05 * io(cl((t - 7.75) / .3)) * (1 - io(cl((t - 8.75) / .2))) + 24 * io(cl((t - 8.85) / .9)); hz = zf + 9.5; zf += .02 * math.sin(t * 60) * cl((t - 7.8) / .2) * cl((8.7 - t) / .3)
     S["foot"].location = (px, 0, zf); S["foot"].rotation_euler = (0, sl + (d if A else 0.), 0); S["rod"].location = (px, 0, zf + 1.0); S["house"].location = (px, 0, hz); show([S["foot"], S["rod"], S["house"], *S["house"].children, *S["foot"].children], A or 6.9 < t < 9.8)
     # second half comes and closes the shoe
@@ -130,7 +130,7 @@ def frame(t):
             u = t - 10.05; go = 0.
             hit = (11.05, 12.22) if i == 0 else (11.63, 12.82); a = 0.
             for h in hit: a = max(a, .34 * math.sin(math.pi * cl((t - h + .46) / .46) ** 1.35) if h - .46 < t < h else 0.)
-            come = 0. if i == 0 else 1 - io(cl((t - 10.1) / .85)); tilt(e, a, y - 30 * come)
+            come = 0. if i == 0 else 1 - io(cl((t - 10.05) / 1.0)); tilt(e, a, y - 64 * come)
             e.scale = (1, 1, 1)
     if A: K = ((0., (-52., -104., 30.), (10.2, 0, 11.6), 9.), (1.2, (-42., -92., 24.), (9.2, 0, 9.8), 9.), (2.05, (-30., -80., 17.), (7.0, 0, 7.6), 8.), (3.7, (-34., -80., 15.), (6.6, 0, 6.6), 8.))
     else: K = ((3.7, (-14., -46., 13.), (2.6, 0, 11.2), 6.), (5.2, (-10., -40., 12.), (2.5, 0, 10.2), 5.), (6.5, (-10., -44., 11.), (2.9, 0, 8.6), 5.), (7.8, (-16., -58., 14.), (5.0, 0, 7.4), 6.), (9.0, (-26., -98., 28.), (10., 0, 6.6), 9.), (10.6, (22., -122., 42.), (12., -3., 5.6), 11.), (13.6, (62., -112., 44.), (12.5, -4.3, 5.2), 11.))
