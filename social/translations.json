@@ -2399,5 +2399,55 @@
    "プレストパウダーはなぜこぼれない？",
    "粉を金属の皿に入れ、鋼の型で強く押すと粒どうしがくっつきます。ブラシが取るのは表面だけです。"
   ]
+ },
+ "vent": {
+  "en": [
+   "Why do new tyres have rubber hairs?",
+   "In the mould, air escapes through tiny holes, and some rubber flows in after it. The hairs do nothing and wear off as you drive."
+  ],
+  "zh-Hans": [
+   "新轮胎上为什么有橡胶毛？",
+   "在模具里，空气从小孔排出，橡胶也跟着流进去。这些胶毛没有作用，开着开着就磨掉了。"
+  ],
+  "hi": [
+   "नए टायर पर रबर के बाल क्यों होते हैं?",
+   "साँचे में हवा बारीक छेदों से निकलती है और थोड़ा रबर भी उनमें भर जाता है। ये बाल कुछ नहीं करते, चलते-चलते घिस जाते हैं।"
+  ],
+  "es": [
+   "¿Por qué un neumático nuevo tiene pelitos de goma?",
+   "En el molde el aire sale por agujeros diminutos y la goma entra detrás. Los pelitos no hacen nada y se gastan al rodar."
+  ],
+  "ar": [
+   "لماذا في الإطار الجديد شعيرات مطاطية؟",
+   "في القالب يخرج الهواء من ثقوب دقيقة ويدخلها بعض المطاط. هذه الشعيرات بلا وظيفة وتزول مع القيادة."
+  ],
+  "fr": [
+   "Pourquoi un pneu neuf a-t-il des poils en caoutchouc ?",
+   "Dans le moule, l'air sort par de minuscules trous et la gomme y entre aussi. Ces poils ne servent à rien et s'usent en roulant."
+  ],
+  "bn": [
+   "নতুন টায়ারে রাবারের লোম থাকে কেন?",
+   "ছাঁচে বাতাস সূক্ষ্ম ছিদ্র দিয়ে বেরোয়, আর কিছু রাবারও তাতে ঢুকে যায়। লোমগুলোর কোনো কাজ নেই, চালাতে চালাতে ক্ষয়ে যায়।"
+  ],
+  "pt": [
+   "Por que o pneu novo tem pelinhos de borracha?",
+   "No molde, o ar sai por furinhos e um pouco de borracha entra neles. Os pelinhos não fazem nada e somem ao rodar."
+  ],
+  "ru": [
+   "Зачем новой шине резиновые волоски?",
+   "В форме воздух выходит через крошечные отверстия, и туда же затекает резина. Волоски ни на что не влияют и стираются в дороге."
+  ],
+  "id": [
+   "Kenapa ban baru punya bulu karet?",
+   "Di cetakan, udara keluar lewat lubang kecil dan karet ikut masuk. Bulu itu tidak berfungsi dan habis sendiri saat dipakai."
+  ],
+  "de": [
+   "Warum hat ein neuer Reifen Gummihärchen?",
+   "In der Form entweicht die Luft durch winzige Löcher, und etwas Gummi fließt hinterher. Die Härchen haben keine Aufgabe und fahren sich ab."
+  ],
+  "ja": [
+   "新しいタイヤのゴムのひげは何？",
+   "型の中で空気が小さな穴から抜け、ゴムも少し入り込みます。ひげに役目はなく、走るうちにすり減ります。"
+  ]
  }
 }

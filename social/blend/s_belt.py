@@ -20,9 +20,9 @@ def belt(name, off, sgn, d):
     L_ = 2 * BW / math.sin(TB); l = np.linspace(0, L_, LQ)[None] + d[:, None]; on = np.minimum(l, L_); y = (-BW + on * math.sin(TB)) * (-1); R = CR(y) + off; th = np.arange(NB)[:, None] * TAU / NB + sgn * (on - L_ / 2) * math.cos(TB) / 30.6; P = np.stack([R * np.cos(th), y, R * np.sin(th)], -1); ex = (l - on)[..., None]
     y1 = np.full(NB, -BW); t1 = np.arange(NB) * TAU / NB + sgn * L_ / 2 * math.cos(TB) / 30.6; lift = .16; T = np.stack([-np.sin(t1) * sgn * math.cos(TB) + lift * np.cos(t1), -math.sin(TB) * np.ones(NB), np.cos(t1) * sgn * math.cos(TB) + lift * np.sin(t1)], -1); P = P + ex * T[:, None]; wires(name, P)
 NU, NV, TW = 1800, 132, 9.35                                        # tread: along, across, half width
-def treadmap():
+def treadmap(s=None, y=None):
     """height of the rubber blocks over the strip (0 = bottom of a groove, 1 = top)"""
-    s = np.linspace(0, TAU * 31.4, NU); y = np.linspace(-TW, TW, NV); SS, Y = np.meshgrid(s, y, indexing="ij"); h = np.ones_like(SS); w = lambda d, a: np.clip((np.abs(d) - a) / .13, 0, 1); pitch = s[-1] / 64
+    s = np.linspace(0, TAU * 31.4, NU) if s is None else s; y = np.linspace(-TW, TW, NV) if y is None else y; SS, Y = np.meshgrid(s, y, indexing="ij"); h = np.ones_like(SS); w = lambda d, a: np.clip((np.abs(d) - a) / .13, 0, 1); pitch = TAU * 31.4 / 64
     for c in (-5.35, -1.85, 1.85, 5.35): h *= w(Y - c, .42)
     def lat(y0, y1, ph, sl, wd): f = ((SS / pitch + ph + sl * (Y - (y0 + y1) / 2)) + .5) % 1 - .5; m = np.where((Y > y0) & (Y < y1), w(f * pitch, wd), 1); return m
     for y0, y1, ph, sl, wd in ((5.35, 9.9, 0, .035, .22), (-9.9, -5.35, .5, .035, .22), (3.0, 5.35, .25, .16, .10), (-5.35, -3.0, .75, .16, .10), (-1.85, .1, .0, -.12, .07), (-.1, 1.85, .5, -.12, .07)): h *= lat(y0, y1, ph, sl, wd)
