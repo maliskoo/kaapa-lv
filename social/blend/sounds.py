@@ -334,6 +334,13 @@ def black():
     T += [clip(7.42, "tyre-rolls", .0160, 0, .95, 5000, 60, **{"in": .05, "out": .3}), clip(8.30, "tyre-hit2", .0140, 0, .6, 3500, 60), clip(8.84, "cat-trill", .0190, 0, .8, 8000, 200)]
     T += [clip(9.80, "small-car2", .0120, 0, 3.6, 3800, 50, **{"in": .04, "out": .5}), clip(12.24, "car-horn", .026, 0, .34, 5000, 150, **{"out": .10}), clip(12.56, "car-horn", .028, 0, .60, 5000, 150, **{"out": .30})]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.4, "tracks": T}
+def foot():
+    # a woman's shoe put on and pulled off, recorded for this; heels on stone, one for every step; a sigh of relief, the shoe on the floor, a cat
+    T = [["room", 0, 13.4, {"g": .007, "in": .4, "out": .5}], clip(.62, "shoe-on", .016, 0, 1.1, 9000, 150)]
+    for i in range(8): T.append(clip(2.96 + .46 * i - .012, ("step-heel", "step-heel2")[i % 2], .030 if i % 2 else .034, 0, .14, 9000, 100))
+    T += [clip(6.72, "shoe-tug", .014, 0, 1.1, 9000, 150), clip(7.80, "shoe-off", .024, 0, .6, 10000, 120), clip(8.40, "woman-sigh", .017, 0, 1.0, 7000, 160, **{"in": .04, "out": .3}), clip(9.10, "shoe-drops", .020, 0, .6, 7000, 80)]
+    T += [clip(9.98, "shoe-on", .016, 0, 1.1, 9000, 150), clip(11.50, "shoe-tug", .006, .2, .6, 7000, 200), clip(12.30, "cat-trill", .018, 0, .8, 8000, 200)]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
