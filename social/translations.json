@@ -2903,7 +2903,7 @@
  "button": {
   "en": [
    "How to sew on a coat button so it stays",
-   "Lay a match on the button while you sew. Then pull it out, lift the button and wind the thread round underneath. The little stem leaves room for thick cloth, and the thread no longer snaps."
+   "Lay a match on the button while you sew. Then pull it out, lift the button and wind the thread round underneath. The little stem leaves room for thick cloth, and the thread wears out much more slowly."
   ],
   "zh-Hans": [
    "大衣扣子怎么缝才牢？",
@@ -2948,6 +2948,56 @@
   "ja": [
    "取れにくいコートのボタンの付け方",
    "縫うときにボタンの上にマッチ棒をのせます。抜いてボタンを持ち上げ、下に糸を巻きます。この糸足が厚い布のすき間になり、糸が切れにくくなります。"
+  ]
+ },
+ "pencil": {
+  "en": [
+   "Is your zip sticking?",
+   "Rub the teeth with an ordinary pencil. Graphite is slippery, and the slider runs easily again. Works on metal zips. Be careful on light fabric, as the pencil can leave marks."
+  ],
+  "zh-Hans": [
+   "拉链卡住了？",
+   "用普通铅笔在链齿上来回涂抹。石墨很滑，拉头又能顺畅滑动。适用于金属拉链。浅色布料要小心，铅笔可能留下痕迹。"
+  ],
+  "hi": [
+   "ज़िप अटक रही है?",
+   "दाँतों पर साधारण पेंसिल रगड़ो। ग्रेफ़ाइट फिसलन भरा होता है और स्लाइडर फिर आसानी से चलता है। धातु की ज़िप के लिए ठीक है। हल्के कपड़े पर सावधानी से, निशान पड़ सकता है।"
+  ],
+  "es": [
+   "¿Se atasca la cremallera?",
+   "Frota los dientes con un lápiz normal. El grafito resbala y el cursor vuelve a correr bien. Sirve para cremalleras de metal. Cuidado con la tela clara: el lápiz puede manchar."
+  ],
+  "ar": [
+   "هل السحّاب عالق؟",
+   "افرك أسنانه بقلم رصاص عادي. الغرافيت زلق فيتحرك المنزلق بسهولة من جديد. يناسب السحّابات المعدنية. انتبه مع القماش الفاتح فقد يترك القلم أثرًا."
+  ],
+  "fr": [
+   "La fermeture éclair coince ?",
+   "Frotte les dents avec un crayon ordinaire. Le graphite glisse, et le curseur repart sans effort. Marche sur les fermetures en métal. Attention aux tissus clairs, le crayon peut laisser des traces."
+  ],
+  "bn": [
+   "চেইন আটকে যাচ্ছে?",
+   "দাঁতগুলোতে সাধারণ পেনসিল ঘষো। গ্রাফাইট পিচ্ছিল, তাই স্লাইডার আবার সহজে চলে। ধাতব চেইনে কাজ করে। হালকা কাপড়ে সাবধানে, দাগ লাগতে পারে।"
+  ],
+  "pt": [
+   "O zíper está emperrado?",
+   "Esfregue os dentes com um lápis comum. O grafite é escorregadio e o cursor volta a correr fácil. Serve para zíper de metal. Cuidado com tecido claro: o lápis pode manchar."
+  ],
+  "ru": [
+   "Заедает молния?",
+   "Потри зубчики обычным карандашом. Графит скользкий, и бегунок снова ходит легко. Подходит для металлических молний. На светлой ткани осторожно: карандаш может оставить следы."
+  ],
+  "id": [
+   "Ritsleting macet?",
+   "Gosok giginya dengan pensil biasa. Grafit itu licin, jadi kepala ritsleting meluncur lagi. Cocok untuk ritsleting logam. Hati-hati pada kain terang, pensil bisa meninggalkan noda."
+  ],
+  "de": [
+   "Klemmt der Reißverschluss?",
+   "Reib die Zähne mit einem normalen Bleistift ein. Graphit ist glatt, und der Schieber läuft wieder leicht. Geht bei Metallreißverschlüssen. Vorsicht bei hellem Stoff, der Stift kann abfärben."
+  ],
+  "ja": [
+   "ファスナーが引っかかる？",
+   "歯に普通の鉛筆をこすりつけます。黒鉛はすべりやすいので、スライダーがまた軽く動きます。金属ファスナー向け。明るい色の布は跡が付くことがあるので注意。"
   ]
  }
 }
