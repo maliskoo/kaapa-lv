@@ -419,7 +419,6 @@ const FB=kaapaFilters($("#fb"),[
  {id:"p",label:"Cena",type:"range",get:lo,fmt:v=>v.toLocaleString("lv-LV")+" €"},
  {id:"b",label:"Zīmols",get:p=>p.brand,find:"Meklēt zīmolu"},
  ...kaapaTech(()=>KIND,{}),
- {id:"g",label:"Starpība",type:"min",steps:[1,5,10,20,50,100,200],share:.02,get:p=>{const g=gap(p);return g>=1?[200,100,50,20,10,5,1].find(x=>g>=x):null},fmt:v=>v+" €",note:"Cik dārgāka tā pati prece ir citā veikalā."},
  {id:"a",label:"Pieejamība",share:0,get:p=>p.offers.some(o=>o.stock!==false)?"Ir noliktavā":"Nav noliktavā"},
  {id:"s",label:"Veikals",get:p=>[...new Set(p.offers.map(o=>o.shop))],fmt:v=>SH[v]||v}],()=>render());
 const dots=p=>{const b={};p.offers.forEach(o=>{if(!(o.shop in b)||o.price<b[o.shop])b[o.shop]=o.price});return Object.entries(b).filter(([,v])=>v<=hi(p)).sort((a,b)=>a[1]-b[1])};
