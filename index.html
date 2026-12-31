@@ -996,6 +996,8 @@ const start=async()=>{const d=await getJSON('data/start.json'),p=KAT.add('start'
 .soc{display:flex;gap:10px;margin-top:16px}.soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff}.soc a:hover{background:rgba(255,255,255,.24)}.soc svg{width:20px;height:20px}.soc a{flex:none}@media(max-width:520px){.soc{gap:6px}.soc a{width:36px;height:36px}.soc svg{width:18px;height:18px}}
 /* product photos: the whole product is always visible (Oskars, 29 Dec) */
 #grid .ph,.drow .ph{aspect-ratio:4/5;overflow:hidden}
+/* what is far below is laid out when it comes near */
+.how,.shops{content-visibility:auto;contain-intrinsic-size:auto 700px}.card{content-visibility:auto;contain-intrinsic-size:auto 340px}
 #grid{transition:opacity .2s}#grid.wait{opacity:.35;transition-delay:.12s}
 /* the photo's own white background melts into the card, so every photo sits on the same tone */
 .ph{background:#f6f3f1;isolation:isolate}
@@ -1121,7 +1123,8 @@ const key=c.getAttribute('aria-label')||c.classList[0],r={x:a.offsetLeft,y:a.off
 if(!p){p=document.createElement('i');p.className='pill';p.setAttribute('aria-hidden','true');c.prepend(p);c.classList.add('slid');const o=mem[key];
 if(o&&anim&&(o.x!==r.x||o.y!==r.y||o.w!==r.w)){place(p,o,false);p.offsetWidth;place(p,r,true)}else place(p,r,false)}else place(p,r,anim);mem[key]=r});
 if(tg&&Date.now()-tg.t<800){const i=document.querySelector('.ck.tg input[data-act="'+tg.a+'"]');if(i&&!i.classList.contains('flip')){i.classList.add('flip',i.checked?'on':'off');tg=null}}};
-new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>sync(true))}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','aria-selected','aria-current']});
+/* only when a switch appears or changes: the counting prices and the typed headline touch the page many times a second */
+new MutationObserver(l=>{if(!q&&l.some(m=>m.type==='attributes'||[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches(SEL)||n.querySelector(SEL)))))q=requestAnimationFrame(()=>sync(true))}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','aria-selected','aria-current']});
 addEventListener('resize',()=>sync(false));sync(false);document.fonts&&document.fonts.ready.then(()=>sync(false));
 document.addEventListener('click',e=>{const t=e.target.closest('.ck.tg input');if(t)tg={a:t.dataset.act,t:Date.now()};
 const a=e.target.closest('.lang a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const b=a.parentNode.querySelector('[aria-current]');if(!b)return;e.preventDefault();
@@ -1139,5 +1142,5 @@ addEventListener("touchend",()=>{if(y0==null)return;y0=null;el.classList.remove(
  if(ready){el.classList.add("go");el.style.transform="translateY(24px)";setTimeout(()=>location.reload(),380)}else hide()},{passive:true});
 })();
 </script>
-<script src="rail.js?v=2" defer></script></body>
+<script src="rail.js?v=3" defer></script></body>
 </html>
