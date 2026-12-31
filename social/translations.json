@@ -2749,5 +2749,55 @@
    "セーターに毛玉ができるのはなぜ？",
    "バッグのひもや袖がこすれると、ゆるんだ繊維が絡まり、丸まって玉になります。セーターが傷んだわけではなく、毛玉取り器で取れます。"
   ]
+ },
+ "shampoo": {
+  "en": [
+   "How does shampoo wash out grease?",
+   "One end of a shampoo molecule holds on to water, the other to grease. They surround a drop of oil, it lets go of the hair, and the water carries it away."
+  ],
+  "zh-Hans": [
+   "洗发水是怎么洗掉油脂的？",
+   "洗发水分子一端亲水，另一端亲油。它们从四面包住油滴，油滴脱离头发，被水冲走。"
+  ],
+  "hi": [
+   "शैम्पू तेल कैसे धोता है?",
+   "शैम्पू के अणु का एक सिरा पानी को पकड़ता है, दूसरा तेल को। वे तेल की बूंद को चारों ओर से घेर लेते हैं, बूंद बाल से छूटती है और पानी उसे बहा ले जाता है।"
+  ],
+  "es": [
+   "¿Cómo quita la grasa el champú?",
+   "Un extremo de la molécula de champú se agarra al agua y el otro a la grasa. Rodean la gota de grasa, esta se suelta del pelo y el agua se la lleva."
+  ],
+  "ar": [
+   "كيف يزيل الشامبو الدهون؟",
+   "أحد طرفي جزيء الشامبو يمسك بالماء والآخر بالدهون. تحيط الجزيئات بقطرة الدهن من كل الجهات فتنفصل عن الشعرة ويحملها الماء."
+  ],
+  "fr": [
+   "Comment le shampooing enlève-t-il le gras ?",
+   "Une extrémité de la molécule de shampooing s'accroche à l'eau, l'autre au gras. Elles entourent la goutte, qui se détache du cheveu, et l'eau l'emporte."
+  ],
+  "bn": [
+   "শ্যাম্পু কীভাবে তেল ধুয়ে ফেলে?",
+   "শ্যাম্পুর অণুর এক প্রান্ত পানি ধরে, অন্যটি তেল। এগুলো তেলের ফোঁটাকে চারদিক থেকে ঘিরে ফেলে, ফোঁটা চুল ছেড়ে দেয় আর পানি তা ভাসিয়ে নেয়।"
+  ],
+  "pt": [
+   "Como o xampu tira a oleosidade?",
+   "Uma ponta da molécula do xampu se prende à água, a outra à gordura. Elas cercam a gota de óleo, ela se solta do fio e a água a leva embora."
+  ],
+  "ru": [
+   "Как шампунь смывает жир?",
+   "Один конец молекулы шампуня держится за воду, другой за жир. Они облепляют каплю со всех сторон, она отрывается от волоса, и вода её уносит."
+  ],
+  "id": [
+   "Bagaimana sampo membersihkan minyak?",
+   "Satu ujung molekul sampo menempel pada air, ujung lainnya pada minyak. Mereka mengelilingi tetes minyak, tetes itu lepas dari rambut dan terbawa air."
+  ],
+  "de": [
+   "Wie wäscht Shampoo Fett aus?",
+   "Ein Ende des Shampoo-Moleküls hält sich am Wasser fest, das andere am Fett. Sie umhüllen den Fetttropfen, er löst sich vom Haar und das Wasser trägt ihn fort."
+  ],
+  "ja": [
+   "シャンプーはどうやって油を落とす？",
+   "シャンプーの分子は一方の端が水に、もう一方が油になじみます。油の粒を四方から包み、髪から離れた油を水が流します。"
+  ]
  }
 }

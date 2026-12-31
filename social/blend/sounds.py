@@ -233,6 +233,12 @@ def pills():
     for i, n in enumerate(("leather-rub1", "leather-rub2", "leather-rub3", "leather-rub1")): T.append(clip(4.7 + .876 + .7353 * i - .17, n, (.018, .022, .022, .015)[i], 0, .35, 4200, 130, **{"in": .08, "out": .14}))
     T += [clip(5.3, "cloth-glide", .007, 0, 1.6, 4000, 150, **{"in": .4, "out": .5}), clip(9.1, "shaver-runs2", .0125, 0, 4.1, 3800, 160, v=[[0, .8], [.1, 1], [.45, 1], [.56, .7], [.72, .42], [1, .25]], **{"in": .06, "out": .6})]
     return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
+def shampoo():
+    # a soap pump pressed and let go; under water, bubbles as the drops float off; hair swinging
+    T = [["room", 0, 13.4, {"g": .006, "in": .3, "out": .5}], clip(.40, "pump-press", .024, 0, .29, 6000, 90, **{"in": .01, "out": .1}), clip(.9, "paste-out", .012, 0, 1.3, 3500, 120, **{"in": .2, "out": .4}), clip(2.38, "pump-up", .020, 0, .29, 6000, 90, **{"in": .01, "out": .1})]
+    T += [clip(3.9, "under-water", .013, 0, 6.2, 1500, 60, v=[[0, .5], [.2, 1], [.8, 1], [1, .5]], **{"in": .15, "out": .12}), clip(6.6, "bubbles-rise", .010, 0, 1.5, 3500, 90, **{"in": .15, "out": .4}), clip(7.25, "bubbles-rise", .015, 0, 1.55, 3500, 90, **{"in": .1, "out": .4}), clip(8.2, "bubbles-rise", .010, .2, 1.3, 3000, 90, **{"in": .15, "out": .4})]
+    T += [clip(10.12, "cloth-twirl", .013, 0, 1.4, 4500, 150, **{"in": .1, "out": .5}), clip(10.95, "cloth-glide", .007, 0, 1.3, 4000, 150, **{"in": .3, "out": .6})]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.8, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
