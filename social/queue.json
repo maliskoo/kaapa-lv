@@ -1,21 +1,65 @@
 {
- "_": "Films being rendered on GitHub (workflow 'kaapa film'). When frames are in: finish.sh, look at every frame strip at full size (scratches, seams, cut-off things), listen by numbers (about -30 LUFS), publish on TikTok and YouTube the same day, schedule on Instagram and Facebook with the caption of the same key in captions.json, move the line to log.json.",
- "posts": [
-  [
-   "2027-01-15 18:00 or later",
-   "film",
-   "sequin",
-   "crimson and gold; close shot 4.4-8.6 s is rendered again without the groove on the ball"
-  ],
-  [
-   "2027-01-14 18:00 or later",
-   "film",
-   "tilt",
-   "blue"
-  ]
- ],
- "notes_31_dec": [
-  "Everything else is scheduled up to 13 Jan (log.json). Before finish.sh run tools/jumps.py on the frames: the farm machines now and then swap plain colours in single pictures; render those again with inputs[times].",
-  "TikTok is filled up to 6 Jan 12:30, YouTube is waiting (log.json, youtube_waiting): do not upload the same films again."
- ]
+"_": "Films being rendered on GitHub (workflow 'kaapa film'). When frames are in: finish.sh, look at every frame strip at full size (scratches, seams, cut-off things), listen by numbers (about -30 LUFS), publish on TikTok and YouTube the same day, schedule on Instagram and Facebook with the caption of the same key in captions.json, move the line to log.json.",
+"posts": [
+[
+"2026-12-31 21:00 Instagram and Facebook, 21:30 TikTok",
+"film",
+"tick",
+"night blue; run 52946508901; the chat of 31 Dec finishes and schedules it"
+],
+[
+"2027-01-01 13:30",
+"film",
+"trio",
+"run 52950174097 has parts 0,1 of 6, the rest is started when price reads leave machines free"
+],
+[
+"2027-01-05 12:30",
+"film",
+"stripe",
+"not started"
+],
+[
+"2027-01-06 12:30",
+"film",
+"ink",
+"not started"
+],
+[
+"2027-01-08 12:30",
+"film",
+"rain",
+"not started"
+],
+[
+"2027-01-09 12:30",
+"film",
+"lash",
+"peach; not started"
+],
+[
+"2027-01-15 18:00 or later",
+"film",
+"sequin",
+"crimson and gold; close shot 4.4-8.6 s is rendered again without the groove on the ball"
+],
+[
+"2027-01-14 18:00 or later",
+"film",
+"tilt",
+"blue"
+],
+[
+"later",
+"film",
+"pen",
+"not started"
+]
+],
+"notes_31_dec": [
+"Everything else is scheduled up to 13 Jan (log.json). Before finish.sh run tools/jumps.py on the frames: the farm machines now and then swap plain colours in single pictures; render those again with inputs[times].",
+"TikTok is filled up to 6 Jan 12:30, YouTube is waiting (log.json, youtube_waiting): do not upload the same films again.",
+"The chat of 31 Dec with Oskars has these films in hand and schedules them itself: the daily task leaves them alone unless they are still here after 2 January.",
+"No more than about 8 film machines while a price run still has reads waiting."
+]
 }

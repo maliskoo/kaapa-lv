@@ -1,460 +1,472 @@
 {
- "_": "What is in Meta (Facebook and Instagram at the same minute): time, kind, key of captions.json, background colour",
- "scheduled": [
-  [
-   "2026-12-30 12:30",
-   "film",
-   "key",
-   "navy"
-  ],
-  [
-   "2026-12-30 18:00",
-   "picture",
-   "battery",
-   "orange"
-  ],
-  [
-   "2026-12-30 19:30",
-   "film",
-   "knit",
-   "cream wool"
-  ],
-  [
-   "2026-12-30 20:20",
-   "film",
-   "stitch",
-   "light blue"
-  ],
-  [
-   "2026-12-30 21:00",
-   "film",
-   "valve",
-   "yellow"
-  ],
-  [
-   "2026-12-30 21:30",
-   "picture",
-   "palette (63 real shades, the beauty section opens)",
-   "pink"
-  ],
-  [
-   "2026-12-30 22:00",
-   "film (WebGL)",
-   "denim",
-   "blue and orange"
-  ],
-  [
-   "2026-12-30 22:40",
-   "film",
-   "zipper",
-   "carmine and brass"
-  ],
-  [
-   "2026-12-30 23:10",
-   "picture",
-   "spf (SPF 30 or 50, cream over yellow bars)",
-   "sky blue"
-  ],
-  [
-   "2026-12-30 23:40",
-   "film (WebGL)",
-   "shades (the compact, three shades with prices 30 Dec)",
-   "pink"
-  ],
-  [
-   "2026-12-31 09:30",
-   "picture",
-   "jack (rings on a headphone plug)",
-   "amber"
-  ],
-  [
-   "2026-12-31 10:15",
-   "film (WebGL)",
-   "laka (two steel balls in nail polish)",
-   "pink"
-  ],
-  [
-   "2026-12-31 11:00",
-   "picture",
-   "shelf (ONLY Elsa, prices 30 Dec)",
-   "coral"
-  ],
-  [
-   "2026-12-31 12:00",
-   "film (WebGL)",
-   "dress (one dress, six fabrics)",
-   "pale wall"
-  ],
-  [
-   "2026-12-31 13:00",
-   "film (clay)",
-   "bench",
-   "navy night"
-  ],
-  [
-   "2026-12-31 14:30",
-   "picture",
-   "pile",
-   "pink"
-  ],
-  [
-   "2026-12-31 16:30",
-   "clay film",
-   "wash (the jumper that shrinks and fits the dog); Oskars wanted it today",
-   "amber room"
-  ],
-  [
-   "2026-12-31 18:00",
-   "picture",
-   "resolutions",
-   "carmine"
-  ],
-  [
-   "2026-12-31 19:00",
-   "film (WebGL)",
-   "sparkler (burning grains of steel)",
-   "night blue and gold"
-  ],
-  [
-   "2027-01-01 12:00",
-   "film",
-   "flap",
-   "red"
-  ],
-  [
-   "2027-01-01 15:00",
-   "picture",
-   "tags",
-   "pink"
-  ],
-  [
-   "2027-01-01 16:30",
-   "film (WebGL)",
-   "aqua (a tyre on wet glass, seen from below)",
-   "green and black"
-  ],
-  [
-   "2027-01-01 18:00",
-   "carousel",
-   "size",
-   "yellow and white"
-  ],
-  [
-   "2027-01-01 20:00",
-   "picture",
-   "jar (marks on a cream jar)",
-   "turquoise and coral"
-  ],
-  [
-   "2027-01-02 11:00",
-   "picture",
-   "bingo",
-   "dark green"
-  ],
-  [
-   "2027-01-02 14:30",
-   "picture",
-   "steps",
-   "pale blue"
-  ],
-  [
-   "2027-01-02 18:00",
-   "film (WebGL)",
-   "pixel (red, green, blue dots of a phone screen)",
-   "purple"
-  ],
-  [
-   "2027-01-02 20:00",
-   "film (WebGL)",
-   "eink (capsules in an e-reader)",
-   "green"
-  ],
-  [
-   "2027-01-03 11:00",
-   "carousel",
-   "usbc-carousel",
-   "midnight"
-  ],
-  [
-   "2027-01-03 12:40",
-   "film (Blender)",
-   "lipstick, second version with a real lipstick, cap and wall sound",
-   "pink"
-  ],
-  [
-   "2027-01-03 14:30",
-   "picture",
-   "receipt",
-   "pale blue"
-  ],
-  [
-   "2027-01-03 18:00",
-   "picture",
-   "balls (5 % cashmere)",
-   "pink"
-  ],
-  [
-   "2027-01-03 19:00",
-   "film (WebGL)",
-   "vibro (how a phone vibrates)",
-   "wood"
-  ],
-  [
-   "2027-01-03 20:00",
-   "picture",
-   "scent",
-   "lilac"
-  ],
-  [
-   "2027-01-04 11:00",
-   "picture",
-   "difference",
-   "sky blue"
-  ],
-  [
-   "2027-01-04 12:30",
-   "clay film",
-   "tube (cut the cream tube open), real bathrobe and tube sounds",
-   "teal"
-  ],
-  [
-   "2027-01-04 14:30",
-   "picture",
-   "fibres",
-   "carmine"
-  ],
-  [
-   "2027-01-04 18:00",
-   "picture",
-   "dot",
-   "yellow"
-  ],
-  [
-   "2027-01-04 19:00",
-   "film (WebGL)",
-   "perfume (how the spray works)",
-   "lilac"
-  ],
-  [
-   "2027-01-05 11:00",
-   "carousel",
-   "measure",
-   "lilac"
-  ],
-  [
-   "2027-01-05 14:30",
-   "picture",
-   "adapter",
-   "blue"
-  ],
-  [
-   "2027-01-05 18:00",
-   "picture",
-   "puffer",
-   "light blue"
-  ],
-  [
-   "2027-01-06 11:00",
-   "picture",
-   "flow",
-   "lime"
-  ],
-  [
-   "2027-01-06 14:30",
-   "picture",
-   "jeans",
-   "light blue"
-  ],
-  [
-   "2027-01-06 18:00",
-   "film",
-   "snap",
-   "green on pink"
-  ],
-  [
-   "2027-01-07 11:00",
-   "picture",
-   "tyre",
-   "yellow"
-  ],
-  [
-   "2027-01-07 14:30",
-   "picture",
-   "scale",
-   "lilac"
-  ],
-  [
-   "2027-01-07 18:00",
-   "picture",
-   "phone",
-   "mint"
-  ],
-  [
-   "2027-01-07 19:00",
-   "film",
-   "ice",
-   "ice blue"
-  ],
-  [
-   "2027-01-08 11:00",
-   "picture",
-   "thermos",
-   "yellow"
-  ],
-  [
-   "2027-01-08 14:30",
-   "picture",
-   "pocket",
-   "indigo"
-  ],
-  [
-   "2027-01-08 18:00",
-   "clay film",
-   "parcel",
-   "purple room"
-  ],
-  [
-   "2027-01-09 11:00",
-   "picture",
-   "sole",
-   "peach"
-  ],
-  [
-   "2027-01-09 14:30",
-   "picture",
-   "ruler (1 TB = 931 GB)",
-   "blue"
-  ],
-  [
-   "2027-01-09 18:00",
-   "film",
-   "usbc (black core of the plug repaired, sound of a real phone and cable)",
-   "teal"
-  ],
-  [
-   "2027-01-10 11:00",
-   "picture",
-   "hairs",
-   "yellow"
-  ],
-  [
-   "2027-01-10 14:30",
-   "picture",
-   "denier",
-   "coral"
-  ],
-  [
-   "2027-01-10 18:00",
-   "film",
-   "coin",
-   "periwinkle"
-  ],
-  [
-   "2027-01-11 18:00",
-   "film",
-   "escalator",
-   "orange"
-  ],
-  [
-   "2027-01-12 18:00",
-   "film",
-   "lock",
-   "dark green"
-  ],
-  [
-   "2027-01-13 18:00",
-   "film",
-   "velcro",
-   "lilac"
-  ]
- ],
- "moved_to_drafts": [
-  "tyre, six prices (30 Dec)",
-  "same dress, two prices, cartoon",
-  "Mārtiņš and winter tyres, comic",
-  "23 browser tabs, cartoon",
-  "dress price tags, old film",
-  "old SSD film (30 Dec)",
-  "old rain film (30 Dec)",
-  "lipstick, first version (paper sound on the wall)",
-  "hdd (31 Dec, replaced by snap)",
-  "usbc, first version with a missing part (31 Dec)"
- ],
- "ready_unused": [
-  "discount",
-  "barcode",
-  "thisthat",
-  "ram",
-  "coin (posts/*.html)"
- ],
- "tiktok_youtube": {
-  "_": "published at once, same captions; TikTok @kaapa_latvia, YouTube @kaapa_latvia",
-  "2026-12-30": [
-   "key",
-   "zipper",
-   "valve",
-   "knit",
-   "stitch",
-   "bench",
-   "flap (YouTube only: TikTok wants own-brand posts marked)",
-   "shades (YouTube only, own brand)",
-   "denim",
-   "pixel",
-   "usbc (TikTok, YouTube to follow)",
-   "eink (TikTok, YouTube to follow)",
-   "dress (TikTok, YouTube to follow)"
-  ],
-  "2026-12-31": [
-   "laka (TikTok 12:30)",
-   "wash (TikTok 15:30)",
-   "sparkler (TikTok 18:30)"
-  ],
-  "2027-01-01": [
-   "tube (TikTok 12:30)",
-   "aqua (TikTok 17:30)"
-  ],
-  "2027-01-02": [
-   "lipstick (TikTok 12:30)",
-   "vibro (TikTok 18:30)"
-  ],
-  "2027-01-03": [
-   "perfume (TikTok 12:30)",
-   "coin (TikTok 18:30)"
-  ],
-  "2027-01-04": [
-   "lock (TikTok 12:30)",
-   "parcel (TikTok 18:30)"
-  ],
-  "2027-01-05": [
-   "velcro (TikTok 12:30)",
-   "ice (TikTok 18:30)"
-  ],
-  "2027-01-06": [
-   "snap (TikTok 12:30)"
-  ],
-  "not_on_tiktok": "flap, shades, escalator: they show the kaapa name, TikTok wants own-brand posts marked and Oskars has not decided",
-  "youtube_waiting": {
-   "_": "YouTube stopped uploads on 31 Dec (daily limit of a new channel). These are uploaded by the chat that has the files, in this order; the daily task does not upload them.",
-   "order": [
-    "wash",
-    "sparkler",
-    "dress",
-    "eink",
-    "usbc",
-    "laka",
-    "aqua",
-    "tube",
-    "lipstick",
-    "vibro",
-    "perfume",
-    "coin",
-    "lock",
-    "parcel",
-    "velcro",
-    "ice",
-    "snap",
-    "escalator"
-   ]
-  }
- }
+"_": "What is in Meta (Facebook and Instagram at the same minute): time, kind, key of captions.json, background colour",
+"scheduled": [
+[
+"2026-12-30 12:30",
+"film",
+"key",
+"navy"
+],
+[
+"2026-12-30 18:00",
+"picture",
+"battery",
+"orange"
+],
+[
+"2026-12-30 19:30",
+"film",
+"knit",
+"cream wool"
+],
+[
+"2026-12-30 20:20",
+"film",
+"stitch",
+"light blue"
+],
+[
+"2026-12-30 21:00",
+"film",
+"valve",
+"yellow"
+],
+[
+"2026-12-30 21:30",
+"picture",
+"palette (63 real shades, the beauty section opens)",
+"pink"
+],
+[
+"2026-12-30 22:00",
+"film (WebGL)",
+"denim",
+"blue and orange"
+],
+[
+"2026-12-30 22:40",
+"film",
+"zipper",
+"carmine and brass"
+],
+[
+"2026-12-30 23:10",
+"picture",
+"spf (SPF 30 or 50, cream over yellow bars)",
+"sky blue"
+],
+[
+"2026-12-30 23:40",
+"film (WebGL)",
+"shades (the compact, three shades with prices 30 Dec)",
+"pink"
+],
+[
+"2026-12-31 09:30",
+"picture",
+"jack (rings on a headphone plug)",
+"amber"
+],
+[
+"2026-12-31 10:15",
+"film (WebGL)",
+"laka (two steel balls in nail polish)",
+"pink"
+],
+[
+"2026-12-31 11:00",
+"picture",
+"shelf (ONLY Elsa, prices 30 Dec)",
+"coral"
+],
+[
+"2026-12-31 12:00",
+"film (WebGL)",
+"dress (one dress, six fabrics)",
+"pale wall"
+],
+[
+"2026-12-31 13:00",
+"film (clay)",
+"bench",
+"navy night"
+],
+[
+"2026-12-31 14:30",
+"picture",
+"pile",
+"pink"
+],
+[
+"2026-12-31 16:30",
+"clay film",
+"wash (the jumper that shrinks and fits the dog); Oskars wanted it today",
+"amber room"
+],
+[
+"2026-12-31 18:00",
+"picture",
+"resolutions",
+"carmine"
+],
+[
+"2026-12-31 19:00",
+"film (WebGL)",
+"sparkler (burning grains of steel)",
+"night blue and gold"
+],
+[
+"2027-01-01 12:00",
+"film",
+"flap",
+"red"
+],
+[
+"2027-01-01 15:00",
+"picture",
+"tags",
+"pink"
+],
+[
+"2027-01-01 16:30",
+"film (WebGL)",
+"aqua (a tyre on wet glass, seen from below)",
+"green and black"
+],
+[
+"2027-01-01 18:00",
+"carousel",
+"size",
+"yellow and white"
+],
+[
+"2027-01-01 20:00",
+"picture",
+"jar (marks on a cream jar)",
+"turquoise and coral"
+],
+[
+"2027-01-02 11:00",
+"picture",
+"bingo",
+"dark green"
+],
+[
+"2027-01-02 12:30",
+"pictures (3), Instagram only",
+"inkq",
+"four colours"
+],
+[
+"2027-01-02 14:30",
+"picture",
+"steps",
+"pale blue"
+],
+[
+"2027-01-02 18:00",
+"film (WebGL)",
+"pixel (red, green, blue dots of a phone screen)",
+"purple"
+],
+[
+"2027-01-02 20:00",
+"film (WebGL)",
+"eink (capsules in an e-reader)",
+"green"
+],
+[
+"2027-01-03 11:00",
+"carousel",
+"usbc-carousel",
+"midnight"
+],
+[
+"2027-01-03 12:40",
+"film (Blender)",
+"lipstick, second version with a real lipstick, cap and wall sound",
+"pink"
+],
+[
+"2027-01-03 14:30",
+"picture",
+"receipt",
+"pale blue"
+],
+[
+"2027-01-03 18:00",
+"picture",
+"balls (5 % cashmere)",
+"pink"
+],
+[
+"2027-01-03 19:00",
+"film (WebGL)",
+"vibro (how a phone vibrates)",
+"wood"
+],
+[
+"2027-01-03 20:00",
+"picture",
+"scent",
+"lilac"
+],
+[
+"2027-01-04 11:00",
+"picture",
+"difference",
+"sky blue"
+],
+[
+"2027-01-04 12:30",
+"clay film",
+"tube (cut the cream tube open), real bathrobe and tube sounds",
+"teal"
+],
+[
+"2027-01-04 14:30",
+"picture",
+"fibres",
+"carmine"
+],
+[
+"2027-01-04 18:00",
+"picture",
+"dot",
+"yellow"
+],
+[
+"2027-01-04 19:00",
+"film (WebGL)",
+"perfume (how the spray works)",
+"lilac"
+],
+[
+"2027-01-05 11:00",
+"carousel",
+"measure",
+"lilac"
+],
+[
+"2027-01-05 14:30",
+"picture",
+"adapter",
+"blue"
+],
+[
+"2027-01-05 18:00",
+"picture",
+"puffer",
+"light blue"
+],
+[
+"2027-01-06 11:00",
+"picture",
+"flow",
+"lime"
+],
+[
+"2027-01-06 14:30",
+"picture",
+"jeans",
+"light blue"
+],
+[
+"2027-01-06 18:00",
+"film",
+"snap",
+"green on pink"
+],
+[
+"2027-01-07 11:00",
+"picture",
+"tyre",
+"yellow"
+],
+[
+"2027-01-07 14:30",
+"picture",
+"scale",
+"lilac"
+],
+[
+"2027-01-07 18:00",
+"picture",
+"phone",
+"mint"
+],
+[
+"2027-01-07 19:00",
+"film",
+"ice",
+"ice blue"
+],
+[
+"2027-01-08 11:00",
+"picture",
+"thermos",
+"yellow"
+],
+[
+"2027-01-08 14:30",
+"picture",
+"pocket",
+"indigo"
+],
+[
+"2027-01-08 18:00",
+"clay film",
+"parcel",
+"purple room"
+],
+[
+"2027-01-09 11:00",
+"picture",
+"sole",
+"peach"
+],
+[
+"2027-01-09 14:30",
+"picture",
+"ruler (1 TB = 931 GB)",
+"blue"
+],
+[
+"2027-01-09 18:00",
+"film",
+"usbc (black core of the plug repaired, sound of a real phone and cable)",
+"teal"
+],
+[
+"2027-01-10 11:00",
+"picture",
+"hairs",
+"yellow"
+],
+[
+"2027-01-10 14:30",
+"picture",
+"denier",
+"coral"
+],
+[
+"2027-01-10 18:00",
+"film",
+"coin",
+"periwinkle"
+],
+[
+"2027-01-11 11:00",
+"picture",
+"raincut",
+"yellow"
+],
+[
+"2027-01-11 18:00",
+"film",
+"escalator",
+"orange"
+],
+[
+"2027-01-12 18:00",
+"film",
+"lock",
+"dark green"
+],
+[
+"2027-01-13 18:00",
+"film",
+"velcro",
+"lilac"
+]
+],
+"moved_to_drafts": [
+"tyre, six prices (30 Dec)",
+"same dress, two prices, cartoon",
+"Mārtiņš and winter tyres, comic",
+"23 browser tabs, cartoon",
+"dress price tags, old film",
+"old SSD film (30 Dec)",
+"old rain film (30 Dec)",
+"lipstick, first version (paper sound on the wall)",
+"hdd (31 Dec, replaced by snap)",
+"usbc, first version with a missing part (31 Dec)"
+],
+"ready_unused": [
+"discount",
+"barcode",
+"thisthat",
+"ram",
+"coin (posts/*.html)"
+],
+"tiktok_youtube": {
+"_": "published at once, same captions; TikTok @kaapa_latvia, YouTube @kaapa_latvia",
+"2026-12-30": [
+"key",
+"zipper",
+"valve",
+"knit",
+"stitch",
+"bench",
+"flap (YouTube only: TikTok wants own-brand posts marked)",
+"shades (YouTube only, own brand)",
+"denim",
+"pixel",
+"usbc (TikTok, YouTube to follow)",
+"eink (TikTok, YouTube to follow)",
+"dress (TikTok, YouTube to follow)"
+],
+"2026-12-31": [
+"laka (TikTok 12:30)",
+"wash (TikTok 15:30)",
+"sparkler (TikTok 18:30)"
+],
+"2027-01-01": [
+"tube (TikTok 12:30)",
+"aqua (TikTok 17:30)"
+],
+"2027-01-02": [
+"lipstick (TikTok 12:30)",
+"vibro (TikTok 18:30)"
+],
+"2027-01-03": [
+"perfume (TikTok 12:30)",
+"coin (TikTok 18:30)"
+],
+"2027-01-04": [
+"lock (TikTok 12:30)",
+"parcel (TikTok 18:30)"
+],
+"2027-01-05": [
+"velcro (TikTok 12:30)",
+"ice (TikTok 18:30)"
+],
+"2027-01-06": [
+"snap (TikTok 12:30)"
+],
+"not_on_tiktok": "flap, shades, escalator: they show the kaapa name, TikTok wants own-brand posts marked and Oskars has not decided",
+"youtube_waiting": {
+"_": "YouTube stopped uploads on 31 Dec (daily limit of a new channel). These are uploaded by the chat that has the files, in this order; the daily task does not upload them.",
+"order": [
+"wash",
+"sparkler",
+"dress",
+"eink",
+"usbc",
+"laka",
+"aqua",
+"tube",
+"lipstick",
+"vibro",
+"perfume",
+"coin",
+"lock",
+"parcel",
+"velcro",
+"ice",
+"snap",
+"escalator"
+]
+}
+}
 }

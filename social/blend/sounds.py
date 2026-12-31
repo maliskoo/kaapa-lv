@@ -129,6 +129,13 @@ def rain():
     # light rain on stretched cloth, one recording without a cut; inside the web the same rain, heard through it
     T = [["room", 0, 13.6, {"g": .006, "in": .4, "out": .5}], clip(0., "rain-umbrella", .026, 0, 5.98, 9500, 110, **{"in": .15, "out": .04}), clip(5.94, "rain-umbrella", .017, 5.94, 4.50, 3200, 90, **{"in": .04, "out": .04}), clip(10.40, "rain-umbrella", .026, 10.40, 3.2, 9500, 110, **{"in": .04, "out": .5})]
     return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.2, "tracks": T}
+def lash():
+    # a cap being turned; bristles drawn once over a hand for every pass through the ring; the wet part is a cream leaving its tube; strokes of a small brush at the lashes
+    B = lambda t, g, lp, d=.72, hp=300: clip(t, "bristles-once", g, 0, d, lp, hp, **{"in": .06, "out": .16}); T = [["room", 0, 13.4, {"g": .006, "in": .3, "out": .5}], clip(.06, "lipstick-twist", .020, 0, .74, 9000, 120, **{"in": .03, "out": .12})]
+    T += [B(1.86, .010, 9000), clip(1.05, "paste-out", .008, 0, .9, 6500, 300, **{"in": .1, "out": .25})]
+    T += [clip(3.35, "paste-out2", .007, 0, 1.2, 3000, 250, **{"in": .2, "out": .35}), clip(4.75, "paste-out", .011, 0, 1.2, 3800, 250, **{"in": .12, "out": .35}), B(5.55, .006, 4200), clip(6.05, "paste-out2", .010, 0, 1.2, 4200, 250, **{"in": .12, "out": .35}), B(7.05, .011, 8500)]
+    T += [clip(9.25, "bristles-back", .010, .05, 1.36, 8500, 300, **{"in": .12, "out": .22}), clip(10.98, "bristles-back", .010, 1.32, 1.30, 8500, 300, **{"in": .12, "out": .25})]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
