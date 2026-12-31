@@ -67,6 +67,8 @@ def scene():
     big = water("big", (.72, .92, 1.), .05); o = S["big"] = obj("bigdrop", bm_mesh("bigdrop", lambda b: bmesh.ops.create_uvsphere(b, u_segments=256, v_segments=160, radius=1.)), big, 180); vp = mat("vap", (.03, .36, .85), .08, 0, Transmission_Weight=.35, IOR=1.33, Coat_Weight=1.); vp.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (.05, .42, .95, 1); vp.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = .22; sp = bm_mesh("vap", lambda b: bmesh.ops.create_uvsphere(b, u_segments=20, v_segments=12, radius=1.)); sp.materials.append(vp); S["vap"] = []
     for i in range(330): o = obj("v", sp, None, 180); S["vap"].append((o, rng.uniform(-12.5, 12.5), rng.uniform(-3.4, 7.5), rng.uniform(0, 1), rng.uniform(.8, 1.25), rng.uniform(0, 6.28, 3), rng.uniform(.15, .20)))
     S["C"] = [o for o in D.objects if o not in k0]
+    # the name in the sky: it only shows as a reflection on the drops
+    R_ = lambda u, v: (-40 + 92 * u, 34 + 18 * v, 62 - 14.6 * v); q = decal("logo", R_, (1., 1., 1.), .5, emit=26.); q.visible_camera = q.visible_diffuse = q.visible_transmission = False; S["A"].append(q)
     S["LA"] = [area((-20, 30, 34), (0, 8, 0), 22, 26000, (1., .98, .95)), area((26, -8, 18), (0, 8, 0), 14, 8000, (.88, .95, 1.)), area((0, -24, 5), (0, 0, -1), 10, 4200, (1., .97, .94))]; S["LC"] = [area((OX - 16, -12, 22), (OX, 0, 0), 14, 9000, (.95, .98, 1.)), area((OX + 18, 6, 16), (OX, 0, 0), 12, 5200, (.90, .96, 1.)), area((OX, -4, -20), (OX, 0, 0), 16, 7600, (1., .72, .55))]; S["cam"] = Cam(30)
 def place(o, r, x, y, sq=1., up=0., yaw=0.):
     """drop of radius r resting on the cloth; sq < 1 pressed flat"""

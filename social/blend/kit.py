@@ -174,3 +174,10 @@ def lattice(nu, nv, wrap=True):
     """quads of a nu * nv grid (v closed around a tube when wrap)"""
     import numpy as np
     i, j = np.meshgrid(np.arange(nu - 1), np.arange(nv if wrap else nv - 1), indexing="ij"); k = (j + 1) % nv; return np.stack([i * nv + j, (i + 1) * nv + j, (i + 1) * nv + k, i * nv + k], -1).reshape(-1, 4)
+def decal(name, fn, color, rough=.35, metal=0., nu=120, nv=30, parent=None, emit=0., img="logo.png", bump=0.):
+    """the kaapa logo (1922 x 488, white on black) as a thin print on any surface: fn(u, v) -> point, u along the word, v upwards; both numpy grids 0..1"""
+    import numpy as np
+    U, V = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv)); me = grid(nu, nv, name); setv(me, np.stack(np.broadcast_arrays(*fn(U, V)), -1).reshape(-1, 3)); m = mat(name, color, rough, metal, Coat_Weight=.2 if not metal else 0.); n, l, b = nodes(m); o = [x for x in n if x.type == "OUTPUT_MATERIAL"][0]; uv = N(n, "UVMap"); uv.uv_map = "UVMap"; t = N(n, "TexImage"); t.image = image(img); t.extension = "CLIP"; t.interpolation = "Cubic"; l.new(uv.outputs[0], t.inputs[0]); tr = N(n, "BsdfTransparent"); x = N(n, "MixShader"); l.new(t.outputs[0], x.inputs[0]); l.new(tr.outputs[0], x.inputs[1]); l.new(b.outputs[0], x.inputs[2]); l.new(x.outputs[0], o.inputs[0])
+    if emit: b.inputs["Emission Color"].default_value = b.inputs["Base Color"].default_value; b.inputs["Emission Strength"].default_value = emit
+    if bump: B = N(n, "Bump"); B.inputs["Strength"].default_value = bump; B.inputs["Distance"].default_value = .1; l.new(t.outputs[0], B.inputs["Height"]); l.new(B.outputs[0], b.inputs["Normal"])
+    q = obj(name, me, m, None, parent); q.visible_shadow = False; return q

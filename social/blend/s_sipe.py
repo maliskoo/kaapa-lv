@@ -40,7 +40,7 @@ def scene():
     for h, off in ((15.8, 0.), (18.6, 1.4)):
         for i in range(-157, 158): o = obj("wire", me, st); shade(o, 40) if not S["wire"] else None; o.rotation_euler = (-math.pi / 2, 0, 0); S["wire"].append((o, i * 2.8 + off, h))
     # snow: a height field, loose grains
-    sn = snowtex(mat("snow", (.93, .955, .99), .55, 0, Subsurface_Weight=.55, Subsurface_Scale=2.2, Subsurface_Radius=(.7, .9, 1.), Sheen_Weight=.05)); nx, ny = 1400, 122; S["gx"], S["gy"] = np.linspace(-210, 330, nx), np.r_[0, np.linspace(.2, 66, 84), np.linspace(68, 110, 22), np.linspace(118, 620, 15)]; S["sg"] = (nx, ny); S["snow"] = fast(np.random.rand(nx * ny, 3), lattice(nx, ny, False)[:, ::-1], "snow", sn); shade(S["snow"], 180); fc = grid(nx, 14, "front"); S["fr"] = fc; o = obj("front", fc, sn)
+    sn = snowtex(mat("snow", (.93, .955, .99), .55, 0, Subsurface_Weight=.55, Subsurface_Scale=2.2, Subsurface_Radius=(.7, .9, 1.), Sheen_Weight=.05)); nx, ny = 2000, 218; S["gx"], S["gy"] = np.linspace(-210, 330, nx), np.r_[0, np.linspace(.2, 66, 180), np.linspace(68, 110, 22), np.linspace(118, 620, 15)]; S["sg"] = (nx, ny); S["snow"] = fast(np.random.rand(nx * ny, 3), lattice(nx, ny, False)[:, ::-1], "snow", sn); shade(S["snow"], 180); fc = grid(nx, 14, "front"); S["fr"] = fc; o = obj("front", fc, sn)
     k = [rng.normal(0, 1, (240, 60)) for _ in range(2)]; from scipy.ndimage import zoom, gaussian_filter; f = sum(a_ * gaussian_filter(rng.normal(0, 1, (nx, ny)), s_) * s_ * 3.2 for a_, s_ in ((.34, 9), (.20, 3.2), (.10, 1.2))); f *= np.exp(-np.clip(S["gy"] - 75, 0, None) / 30)[None]; S["rough"] = f; S["fn"] = zoom(rng.normal(0, 1, (120, 5)), (nx / 120, 14 / 5), order=3)[:nx, :14]
     b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=1, radius=1.); IV = np.array([v.co[:] for v in b.verts]); b.verts.ensure_lookup_table(); IF = [[v.index for v in f_.verts] for f_ in b.faces]; b.free(); IF = np.array(IF); ng = S["ng"] = 2600; S["gi"] = IV[None] * (1 + rng.normal(0, .22, (ng, len(IV), 1))) * rng.uniform(.6, 1.3, (ng, 1, 3)); me = D.meshes.new("grains"); F = (IF[None] + (np.arange(ng) * len(IV))[:, None, None]).reshape(-1, 3); me.vertices.add(ng * len(IV)); me.loops.add(F.size); me.loops.foreach_set("vertex_index", F.astype("i4").ravel()); me.polygons.add(len(F)); me.polygons.foreach_set("loop_start", np.arange(0, F.size, 3, dtype="i4")); me.update(calc_edges=True); S["gr"] = obj("grains", me, mat("grain", (.95, .97, 1.), .25, 0, Subsurface_Weight=.5, Subsurface_Scale=.6, Subsurface_Radius=(.7, .9, 1.))); S["gp"] = dict(u=rng.random(ng), y=rng.uniform(-.5, 58, ng), s=rng.uniform(.18, .62, ng) * rng.choice([1, 1, 1, 1.5], ng), a=rng.random((ng, 4)), k=rng.integers(0, 6, ng))
     area((-170, -260, 170), (0, 10, 10), 130, 1250000, (1., .97, .94)); area((60, 660, 215), (20, 20, 0), 190, 6200000, (1., .93, .86)); area((330, -160, 120), (0, 0, 10), 110, 420000, (.90, .94, 1.)); S["cam"] = Cam(24)
@@ -53,12 +53,21 @@ def tread(cx, roll, br, cut):
             for i in range(L):
                 u0, u1 = uc - BLK / 2 + i * w + (.16 if cut and i else 0), uc - BLK / 2 + (i + 1) * w - (.16 if cut and i < L - 1 else 0); wl, wr = (z if i else 0 * z), (z if i < L - 1 else 0 * z); u = (u0 + wl) * (1 - ku) + (u1 + wr) * ku; mid = (u0 + u1) / 2; con = float(sm(A0 + 4 - abs(mid), 0, 16)); h = kh * HT; g = (1 - kh) ** 1.35; sh = br * con * ((2.3 + 1.05 * (L - 1 - i)) if cut else 1.6); tip = br * con * (1.0 if cut else .25) * (ku - .35) * g * 1.5; u = u - sh * g; h = h - tip - con * (.55 + .35 * br) * g + .35 * con * g * 0; bul = con * .35 * np.sin(np.pi * np.clip(kh, 0, 1)); X, Z = bend(u + (ku - .5) * bul * 2, h, cx); out.append(np.stack([X, y, Z], -1)); info.append((mid - sh, con, r, i))
     return np.concatenate(out), info
+LGX = 34.; _LG = []
+def logo_at(u, v):
+    """soft picture of the logo, 0..1, at u along the word and v upwards"""
+    from scipy.ndimage import map_coordinates, gaussian_filter
+    if not _LG: from PIL import Image as I_; g = np.asarray(I_.open(os.path.join(HERE, "logo.png")).convert("L").resize((961, 244)), float) / 255; _LG.append(gaussian_filter(np.pad(g, 40), 5))
+    g = _LG[0]; return map_coordinates(g, [40 + (1 - v) * 243, 40 + u * 960], order=1, mode="constant")
 def printed(X, Y, cut):
     """the mark on the ground of a tyre that rolled over it, for ground points"""
     P = np.zeros_like(X)
     for r, (y0, y1) in enumerate(ROWS):
         u = np.mod(X - r * PITCH * .38 + PITCH / 2, PITCH) - PITCH / 2; inn = sm(BLK / 2 + .5 - np.abs(u), 0, 1.4) * sm(Y - y0, -.6, .8) * sm(y1 - Y, -.6, .8); lam = np.mod((u - zig(Y) * (np.abs(u) < BLK / 2 - 3) + BLK / 2) / (BLK / NL), 1.); ridge = np.exp(-((np.minimum(lam, 1 - lam)) / .13) ** 2) * (np.abs(u) < BLK / 2 - 2.) if cut else 0.; P = P + inn * (-2.1 + 1.75 * ridge); P = P + (1 - inn) * .0
-    return P + 1.0 * sm(np.abs(np.mod(X + PITCH / 2, PITCH) - PITCH / 2), BLK / 2, PITCH / 2) * (Y < WID)
+    lift = 1.0 * sm(np.abs(np.mod(X + PITCH / 2, PITCH) - PITCH / 2), BLK / 2, PITCH / 2) * (Y < WID)
+    if cut:                                                      # one wide pad of the tread carries the name: it comes out raised in the snow
+        ed = np.minimum(np.minimum(X - LGX + 12.6, LGX + 12.6 - X), np.minimum(Y - 1.2, 56.8 - Y)); w = sm(ed, -.5, 1.0); P = P * (1 - w) + w * (-2.5 + 2.3 * logo_at((54.4 - Y) / 50.8, (X - LGX + 6.4) / 12.9)); lift = lift * (1 - w)
+    return P + lift
 def frame(t):
     k = max(i for i in range(4) if t >= CUTS[i] - 1e-6); cut = k > 0; cx, roll, br = motion(t); S["lam"].hide_render, S["slick"].hide_render = not cut, cut; V, info = tread(cx, roll, br, cut); setv((S["lam"] if cut else S["slick"]).data, V.reshape(-1, 3))
     for o, h0, h1 in S["bands"]: X, Z = bend(UB, np.full_like(UB, h0), cx); X1, Z1 = bend(UB, np.full_like(UB, h1), cx); setv(o.data, np.stack([np.stack([X, 0 * X + .05, Z], -1), np.stack([X, 0 * X + WID, Z], -1), np.stack([X1, 0 * X + WID, Z1], -1), np.stack([X1, 0 * X + .05, Z1], -1)], 1).reshape(-1, 3))
@@ -66,7 +75,7 @@ def frame(t):
     for o, u, h in S["wire"]: X, Z = bend(np.array(u + sh), np.array(h), cx); o.location = (float(X), -.03, float(Z))
     # snow
     gx, gy = S["gx"], S["gy"]; X, Y = np.meshgrid(gx, gy, indexing="ij"); fl = sm(WID + 5 - Y, 0, 6); passed = sm(cx + A0 - 2 - X, 0, 9.); base = S["rough"] + 1.1
-    if cut: H = base * (1 - passed * fl) + (printed(X - 0., Y, True) + S["rough"] * .16) * passed * fl
+    if cut: H = base * (1 - passed * fl) + (printed(X - 0., Y, True) + S["rough"] * (.16 - .11 * ((np.abs(X - LGX) < 12.6) & (Y > 1.2) & (Y < 56.8)))) * passed * fl
     else: sl = sm(X, -150, -120); H = base * (1 - passed * fl) + (-1.35 + S["rough"] * (.13 - .10 * sl)) * passed * fl; H = H + 3.4 * np.exp(-((X - cx - A0 - 5) / 4.5) ** 2) * fl * br
     if cut: H = H + (1.5 * br + .4) * np.exp(-((X - cx - A0 - 3) / 4.) ** 2) * fl * (k == 1)
     setv(S["snow"].data, np.stack([X, Y, H], -1).reshape(-1, 3)); v = np.linspace(0, 1, 14); top = H[:, 0]; Zf = top[:, None] * (1 - v) + (-60) * v; Zf[:, 1] = top - .8; setv(S["fr"], np.stack([np.broadcast_to(gx[:, None], Zf.shape), .0 - .55 * np.abs(S["fn"]) * np.sin(np.pi * np.clip(v * 1.4, 0, 1)) * (v > 0), Zf], -1).transpose(1, 0, 2).reshape(-1, 3))
@@ -75,7 +84,7 @@ def frame(t):
     if cut and cn:
         m = np.where(kd < 4)[0]; c = np.array([q[0] for q in cn]); j = (a[m, 0] * len(c)).astype(int); r = np.array([q[2] for q in cn])[j]; i_ = np.array([q[3] for q in cn])[j]; px[m] = cx + c[j] + BLK / NL / 2 * np.where(i_ < NL - 1, 1, 1.4) + (a[m, 1] - .5) * (.5 + 1.2 * br) - .0; py[m] = np.array([q0 for q0, _ in ROWS])[r] + a[m, 2] * 25 + .5; px[m] += zig(py[m]) * (i_ < NL - 1); pz[m] = -.6 + a[m, 3] ** 1.6 * (.8 + 4.2 * br); s[m] *= .35 + .65 * br
     elif not cut: m = np.where(kd < 3)[0]; px[m] = cx + A0 + 4 + 7 * a[m, 0] ** 2 + 2 * a[m, 1]; pz[m] = .2 + (3.6 * br + .3) * a[m, 2] * (1 - a[m, 0]); s[m] *= .3 + .7 * br
-    under = (np.abs(px - cx) < A0 + 3) & (kd >= 4); s[under] = 1e-4; setv(S["gr"].data, (S["gi"] * s[:, None, None] + np.stack([px, py, pz], -1)[:, None]).reshape(-1, 3)); c = S["cam"]
+    s[(np.abs(px - LGX) < 12) & (py < 57) & (k == 3)] *= .25; under = (np.abs(px - cx) < A0 + 3) & (kd >= 4); s[under] = 1e-4; setv(S["gr"].data, (S["gi"] * s[:, None, None] + np.stack([px, py, pz], -1)[:, None]).reshape(-1, 3)); c = S["cam"]
     if k == 0: z = seg(t, 0, 3.7); c.at((-190 + 34 * z, -165, 96 + 6 * z), (-14 + 66 * z, 20, 22), 26, focus=(min(cx, 60.), 0, 8), fstop=2.)
     elif k == 1: z = io(seg(t, 3.7, 7.3)); c.at((-190 + 60 * z, -165 - 0 * z, 96 - 38 * z), (-14 + 12 * z, 18 - 10 * z, 22 - 8 * z), 26 - 3 * z, focus=(min(cx, 0.) - 10, 0, 6), fstop=1.6)
     elif k == 2: z = seg(t, 7.5, 10.6); c.at((-34 - 8 * z, -98, 15), (-3 - 6 * z, 0, 5.4), 24, focus=(-3 - 6 * z, 0, 3), fstop=.9)

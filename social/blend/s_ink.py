@@ -54,7 +54,7 @@ NOZ = (-4.8, -1.6, 1.6, 4.8); PRF = 90
 def scene():
     sc = bpy.context.scene; sc.cycles.transparent_max_bounces = 16; vs = sc.view_settings; vs.view_transform = "Khronos PBR Neutral"; vs.look = "None"; world("studio", .70, rot=2.1, tint=(1., .985, .97), bg=hexc("#f1ece2")); S["A"], S["B"] = [], []; A, B = S["A"], S["B"]
     # paper
-    o = obj("sheet", box(NX + 26, NY + 26, 1.2, .3, 2), papermat(), 30); o.location = (NX / 2, -NY / 2, -.6); A.append(o); tb = obj("table", box(4000, 4000, 2), mat("table", "#e9562f", .55)); tb.location = (NX / 2, -NY / 2, -3.2); A.append(tb)
+    o = obj("sheet", box(NX + 26, NY + 26, 1.2, .3, 2), papermat(), 30); o.location = (NX / 2, -NY / 2, -.6); A.append(o); q = decal("logo", lambda u, v: (NX - 31 + 28 * u, -NY - 10.2 + 7.1 * v, 0 * u + .03), (.10, .10, .11), .6); A.append(q); tb = obj("table", box(4000, 4000, 2), mat("table", "#e9562f", .55)); tb.location = (NX / 2, -NY / 2, -3.2); A.append(tb)
     # flying drops, a pool for every ink
     sp = bm_mesh("dr", lambda b: bmesh.ops.create_uvsphere(b, u_segments=20, v_segments=12, radius=1.)); S["pool"] = {}
     for c in CMYK:
@@ -67,7 +67,7 @@ def scene():
                     if D_[r, x, i] > 0: ox, oy = OFF[c]; ev[c].append((t0 + (x + .5 - x0) / (x1 - x0) * (t1 - t0), x + .5 + ox, -(r + .5 + oy), D_[r, x, i]))
     S["ev"] = {c: sorted(v) for c, v in ev.items()}
     # the head from outside: black carriage with four cartridges
-    E = S["head"] = link(D.objects.new("head", None)); blk = grime(mat("blk", (.030, .031, .034), .42, 0, Coat_Weight=.25, Coat_Roughness=.2), .08, .08, .02); gold = mat("gold", (.93, .66, .28), .22, 1.); q = obj("body", prism(rrect(96, 66, 9, 10), 9, 70, "body", 3., 4), blk, 40); q.parent = E; A.append(q); q = obj("plate", prism(rrect(74, 52, 4, 8), 6.4, 9.2, "plate", .7, 3), mat("steelp", (.62, .63, .66), .24, 1.), 40); q.parent = E; A.append(q)
+    E = S["head"] = link(D.objects.new("head", None)); blk = grime(mat("blk", (.030, .031, .034), .42, 0, Coat_Weight=.25, Coat_Roughness=.2), .08, .08, .02); gold = mat("gold", (.93, .66, .28), .22, 1.); q = obj("body", prism(rrect(96, 66, 9, 10), 9, 70, "body", 3., 4), blk, 40); q.parent = E; A.append(q); q = decal("logo", lambda u, v: (30 - 5.6 + 11.2 * (1 - v), -22 + 44 * u, 0 * u + 86.05), (.93, .93, .91), .4, parent=E); A.append(q); q = obj("plate", prism(rrect(74, 52, 4, 8), 6.4, 9.2, "plate", .7, 3), mat("steelp", (.62, .63, .66), .24, 1.), 40); q.parent = E; A.append(q)
     for i, c in enumerate(CMYK): q = obj("cart", prism(rrect(17, 56, 3, 8), 60, 86, "cart", 1.6, 3), mat("lab" + c, tuple(v * .8 + .02 for v in INK[c]), .35, 0, Coat_Weight=.4), 40); q.parent = E; q.location = (-30 + i * 20, 0, 0); A.append(q); s_ = obj("slot", box(3.2, 44, .5, .15, 2), gold, 40); s_.parent = E; s_.location = (-24 + i * 16, 0, 6.35); A.append(s_)
     # the head cut open
     sil = grime(mat("silicon", (.30, .33, .40), .30, .55), 1.4, .06, .02); pol = mat("polymer", (.045, .05, .06), .35, 0, Coat_Weight=.5); hot = S["hot"] = []; bk = box(30, 6, 20.0, .0, 1); o = obj("block", bk, sil, None); o.location = (HX, 3.0, 10.9); pl = obj("nplate", box(30, 6, .9, 0, 1), pol, None); pl.location = (HX, 3.0, .45)

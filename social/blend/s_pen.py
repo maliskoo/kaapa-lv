@@ -52,6 +52,7 @@ def scene():
     # barrel with a ledge for the spring, nose, top ring
     part([(4.45, 32), (5.35, 32), (5.42, 32.2), (5.42, 131.4)] + q(5.02, 131.5, .4, 0, 90) + [(3.0, 131.9), (3.0, 131.1), (4.45, 131.1), (4.45, 88.6), (1.9, 88.0), (1.9, 86.6), (4.45, 86.0), (4.45, 32)], navy, ncut)
     part([(1.42, NOSE), (1.75, NOSE), (2.05, NOSE + .5), (3.5, 14.5), (4.7, 23.5), (5.30, 30.2), (5.35, 31.9), (4.0, 31.9), (3.9, 25), (2.6, 15), (1.42, 9.5), (1.42, NOSE)], steel, scut)
+    S["logo"] = decal("logo", lambda u, v: (5.45 * np.cos(-math.pi / 2 + (.5 - v) * 1.42), 5.45 * np.sin(-math.pi / 2 + (.5 - v) * 1.42), 73. + 30.5 * u), (.95, .95, .93), .28, parent=PEN)
     clip = obj("clip", prism(rrect(3.0, 44, 1.4, 10), -.45, .45, "clip", .22, 4), steel, 40); clip.data.transform(Matrix.Rotation(math.pi / 2, 4, "X")); clip.location = (0, 0, 0); clip.data.transform(Matrix.Translation((0, 7.5, 105))); warp(clip.data, lambda c: np.stack([c[:, 0], c[:, 1] - 1.6 * np.clip((92 - c[:, 2]) / 9, 0, 1) ** 2 + .0 * c[:, 2], c[:, 2]], 1)); clip.parent = PEN; br = obj("cb", prism(rrect(3.0, 4.6, .6, 6), 0, 3.4, "cb", .2, 3), steel, 40); br.data.transform(Matrix.Translation((0, 6.1, 124.2))); br.parent = PEN; S["clip"] = (clip, br)
     # fixed crown
     g = crown(lambda a: guide(a), 2.92, 4.38, 13., wht, "guide", [k * 90 + j for k in range(4) for j in (-SLOTW, SLOTW, WALL)]); g.location.z = Z0; g.parent = PEN; S["guide"] = g
@@ -83,7 +84,7 @@ OPEN = [(2.35, 0.), (3.45, 1.)]
 def frame(t):
     wr = t >= 11.6; PEN = S["PEN"]; c, z, p = state(t if not wr else 11.55); op = 0. if wr else keys(t, *OPEN); cut = op > .001; far = op > .985; cam = S["cam"]
     for o, bk, fr in S["parts"]: o.hide_render = cut; bk.hide_render = not cut; fr.hide_render = not cut or far; fr.location = (0, -46 * op ** 1.6, 0)
-    S["guide"].hide_render = wr; S["cam_"].location.z = Z0 + z; S["cam_"].rotation_euler.z = math.radians(c - 90 + 0.); S["guide"].rotation_euler.z = math.radians(-90 - 0.); S["but"].rotation_euler.z = math.radians(-90); S["but"].location.z = Z0 + p; S["ref"].location.z = z - UP; K.setspring(88.3, Z0 + z - 9.7)
+    S["logo"].hide_render = far or wr; S["logo"].location = (0, -46 * op ** 1.6, 0); S["guide"].hide_render = wr; S["cam_"].location.z = Z0 + z; S["cam_"].rotation_euler.z = math.radians(c - 90 + 0.); S["guide"].rotation_euler.z = math.radians(-90 - 0.); S["but"].rotation_euler.z = math.radians(-90); S["but"].location.z = Z0 + p; S["ref"].location.z = z - UP; K.setspring(88.3, Z0 + z - 9.7)
     for q in (S["paper"], S["line"], *S["lb"]): q.hide_render = not wr
     for q in S["la"]: q.hide_render = wr
     if not wr:

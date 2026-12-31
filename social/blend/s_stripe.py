@@ -56,7 +56,7 @@ def scene():
     zo = np.concatenate([np.linspace(1.18, 2.1, 30), np.linspace(2.15, 12., 60)]); o = fast(*tubular(R0(zo), R0(zo) + .10, zo, 0, 2 * math.pi, 128), "whole", wall); S["B"] = [o]; shade(o, 40); o = fast(*tubular(np.full(160, .46), .80 + thr, zn, 0, 2 * math.pi, 128), "neck2", hard); S["B"].append(o); shade(o, 40)
     band = mat("band", (.012, .17, .60), .28, 0, Coat_Weight=.6); zq = np.linspace(2.75, 4.6, 12); o = fast(*tubular(R0(zq) + .10, R0(zq) + .108, zq, 0, 2 * math.pi, 128), "band", band); S["B"].append(o); shade(o, 40)
     # the brush
-    e = S["brush"] = link(D.objects.new("brush", None)); hd = obj("head", prism(rrect(3.5, 1.30, .55, 12), -.30, .22, "head", .12, 4), red, 40); hd.parent = e; hd.location = (0, 0, ZB - 1.22); hn = tube(spline([(1.55, 0, 0), (2.4, 0, -.02), (3.4, 0, .06), (5.6, 0, .22), (9., 0, .18), (13, 0, .0)], 16), .42, "handle", m=red, taper=[float(np.interp(i / 80, (0, .10, .22, .5, 1), (1.10, .72, .80, 1.35, 1.4))) for i in range(81)]); hn.parent = e; hn.location = (0, 0, ZB - 1.26); hn.scale = (1, 1.15, .80)
+    e = S["brush"] = link(D.objects.new("brush", None)); hd = obj("head", prism(rrect(3.5, 1.30, .55, 12), -.30, .22, "head", .12, 4), red, 40); hd.parent = e; hd.location = (0, 0, ZB - 1.22); S["logo"] = decal("logo", lambda u, v: (-.80 + 1.32 * u, 0 * u - .656, ZB - 1.22 - .205 + .335 * v), (.97, .96, .94), .3, parent=e); hn = tube(spline([(1.55, 0, 0), (2.4, 0, -.02), (3.4, 0, .06), (5.6, 0, .22), (9., 0, .18), (13, 0, .0)], 16), .42, "handle", m=red, taper=[float(np.interp(i / 80, (0, .10, .22, .5, 1), (1.10, .72, .80, 1.35, 1.4))) for i in range(81)]); hn.parent = e; hn.location = (0, 0, ZB - 1.26); hn.scale = (1, 1.15, .80)
     V, F, M = [], [], []; k = 0
     for i in range(13):
         for j in range(5):
@@ -102,7 +102,7 @@ def frame(t):
             if q > .8: tip = lay + np.array((.42, 0, .55)); g = cl((t - 12.5) / .6); u2 = np.clip(w / .52, 0, 1)[:, None]; Q = (1 - u2) ** 2 * lay + 2 * u2 * (1 - u2) * (lay + np.array((.34, 0, .02))) + u2 ** 2 * (tip + np.array((.20, 0, -.30)) * io(g)); P = np.where((m > L)[:, None], Q, P); r = np.where(m > L, RC * 1.03 * np.clip(1 - u2[:, 0], .02, 1) ** .62, r)
         on = np.ones(NR); ribbon(P, r, .35 * np.sin(m * .8), on); S["cap"].hide_render = not (end and (t - 12.05) / .55 > .8)
         if end: S["cap"].location = (0, 0, .10); S["cap"].scale = (RC, RC, .16); 
-        K = ((0., (-2.4, -7.6, .9), (-.35, 0, -1.02), 27., 4.), (2.72, (-1.0, -7.2, .55), (-.25, 0, -.95), 27., 4.)) if k == 0 else ((9.72, (1.7, -9.6, .15), (.05, 0, -.72), 27., 4.5), (12.0, (-1.5, -8.6, .9), (-.35, 0, -1.10), 27., 4.5), (13.4, (-2.2, -8.0, 1.0), (-.65, 0, -1.62), 27., 4.5))
+        K = ((0., (-2.4, -7.6, .9), (-.35, 0, -1.24), 27., 4.), (2.72, (-1.0, -7.2, .55), (-.25, 0, -1.20), 27., 4.)) if k == 0 else ((9.72, (1.7, -9.6, .15), (.05, 0, -.98), 27., 4.5), (12.0, (-1.5, -8.6, .9), (-.35, 0, -1.40), 27., 4.5), (13.4, (-2.2, -8.0, 1.0), (-.65, 0, -2.02), 27., 4.5))
     g = lambda i: smooth(t, [q[0] for q in K], [q[i] for q in K]); c.at(tuple(g(1)), tuple(g(2)), float(g(3)[0]), focus=(g(2)[0], -.35, g(2)[2]), fstop=float(g(4)[0]))
 def smooth(t, X, Y):
     """one flowing camera path through all points (no stop at each one)"""

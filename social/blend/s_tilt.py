@@ -63,7 +63,7 @@ def scene():
         for sg in (1, -1): q = E(obj("tm", box(w * .24, h, z * 1.04, .45, 3), tin, 40), (x + (0 if rot else sg * w * .38), y + (sg * w * .38 if rot else 0), z / 2 + .2)); q.rotation_euler.z = math.pi / 2 if rot else 0
     cera = mat("cera", (.045, .047, .055), .45); outl, inn = rrect(25, 30, 1.2, 6), rrect(21, 26, .8, 6); E(obj("case", box(25, 30, 2.4, .2, 2), cera, 40), (0, 0, 1.4))
     for w, h, x, y in ((2, 30, -11.5, 0), (2, 30, 11.5, 0), (21, 2, 0, -14), (21, 2, 0, 14)): E(obj("wall", box(w, h, 5.4, .15, 2), cera, 40), (x, y, 5.))
-    lid = E(obj("lid", prism(rrect(24.4, 29.4, 1.1, 8), 0, .7, "lid", .22, 3), edged("lid", (.80, .81, .84), .30, 1.), 40), (0, 0, 7.75)); S["lid"] = lid
+    lid = E(obj("lid", prism(rrect(24.4, 29.4, 1.1, 8), 0, .7, "lid", .22, 3), edged("lid", (.80, .81, .84), .30, 1.), 40), (0, 0, 7.75)); S["lid"] = lid; decal("logo", lambda u, v: (-8.4 + 16.8 * u, -2.13 + 4.26 * v, 0 * u + .715), (.16, .165, .18), .55, .6, parent=lid)
     si = mat("si", (.30, .31, .34), .16, .85); sub = mat("sub", (.10, .09, .14), .12, .4, Coat_Weight=.4); [setattr(sub.node_tree.nodes["Principled BSDF"].inputs[k_], "default_value", v) for k_, v in (("Thin Film Thickness", 330.), ("Thin Film IOR", 1.5))]
     E(obj("die", box(17, 19.6, 1.6, .06, 2), si, 40), (0, 0, 3.4)); Z = 4.2; E(obj("sub", box(15.6, 13.2, .04, .01, 1), sub), (0, 0, Z + .02))
     gold = mat("gold", (1., .74, .34), .2, 1.); pads = []
