@@ -1,6 +1,6 @@
 """Scene sounds, no voice and no music: python foley.py film.mp4 out.mp4 spec.json
 spec: {"dur":21,"tracks":[["rain",0,21,{"g":.3}],["thunk",15.4,{"g":.5}],["file",1.2,"sfx/footstep.ogg",{"g":.6}]]}. Every sound belongs to a thing in the picture."""
-import json, subprocess, sys, wave, numpy as np
+import os, json, subprocess, sys, wave, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 SR = 48000; rng = np.random.default_rng(11); N = lambda d: int(d * SR); T = lambda d: np.arange(N(d)) / SR
 def bp(x, lo=None, hi=None, o=2):
@@ -70,7 +70,7 @@ def thock(d, o):   # soft low body of a keyboard under the click
     t = T(.12); f = o.get("f", 210) * rng.uniform(.95, 1.06); return norm(np.sin(2 * np.pi * f * t) * np.exp(-t * 46) + .5 * np.sin(2 * np.pi * f * 2.35 * t) * np.exp(-t * 74) + bp(nz(.12), 300, 1400) * np.exp(-t * 110) * .7)
 def pluck(d, o):   # a wool stitch letting go: dull, short, a trace of pitch
     t = T(.11); f = o.get("f", 300) * rng.uniform(.9, 1.12); return norm(bp(nz(.11), 350, 2600) * np.exp(-t * 95) + .55 * np.sin(2 * np.pi * (f * t + 5 * np.exp(-t * 45))) * np.exp(-t * 58))
-def room(d, o): x = np.cumsum(rng.standard_normal(N(d))); x = bp(x, 45, 500, 1); return norm(x) + .25 * norm(bp(nz(d), 300, 2500, 1))      # the air of a quiet room, so that nothing is digitally silent
+def room(d, o): x = load("sfx/real/room.ogg"); a = int(rng.uniform(0, max(1, len(x) - N(d)))); x = x[a:a + N(d)]; return norm(np.pad(x, (0, N(d) - len(x)), "wrap"))      # a real, very quiet studio, so that nothing is digitally silent
 def slurp(d, o):   # a careful sip of hot tea
     t = T(d); f = 750 + 1500 * (t / d) ** 1.4; ph = 2 * np.pi * np.cumsum(f) / SR; n = bp(nz(d), 500, 6500, 1); x = n * (.45 + .55 * np.abs(np.sin(2 * np.pi * np.cumsum(17 + 9 * slow(d, 5, .5)) / SR))) * (.5 + .5 * np.sin(ph)) * np.sin(np.pi * (t / d) ** .7) ** .6
     for _ in range(int(d * 34)): b = bubble(rng.uniform(500, 1500), .03); i = rng.integers(0, max(1, len(x) - len(b))); x[i:i + len(b)] += b * .16 * rng.random()
@@ -104,6 +104,7 @@ if __name__ == "__main__":
     film, out, S = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])); D = S["dur"]; L = np.zeros(N(D) + SR * 6); R = L.copy(); wet = L.copy()
     long = {"rain", "tyres", "engine", "flow", "grass", "jet", "spin", "scrape", "whoosh", "hum", "wind", "crickets", "splash", "rub", "room", "slurp", "breath", "hiss", "rip", "buzz", "motor"}
     for tr in S["tracks"]:
+        assert tr[0] in ("file", "room") or os.environ.get("SYNTH"), f"{tr[0]}: only whole recordings of the real thing (kind file); see README, Sound"
         k = tr[0]; o = tr[-1] if isinstance(tr[-1], dict) else {}; at = tr[1]
         if k == "file":
             x = load(tr[2]); x = x[N(o.get("from", 0)):]; x = x[:N(o["len"])] if "len" in o else x; r_ = o.get("rate", 1.); x = np.interp(np.arange(0, len(x) - 1, r_), np.arange(len(x)), x) if r_ != 1 else x; x = bp(x, o["hp"]) if "hp" in o else x; x = bp(x, None, o["lp"]) if "lp" in o else x; x = norm(x) if "r" not in o else (lambda y: np.tanh(y / 3.2) * 3.2 * o["r"])(x / (np.sqrt((x ** 2).mean()) + 1e-9)); x = x * (np.interp(np.linspace(0, 1, len(x)), *zip(*o["v"])) if "v" in o else 1); x = fade(x, o.get("in", .005), o.get("out", .05))
@@ -116,4 +117,4 @@ if __name__ == "__main__":
     ir = lambda: bp(nz(S.get("tail", .5)), 200, 6000, 1) * np.exp(-T(S.get("tail", .5)) * 9 / S.get("tail", .5)); a, b = ir(), ir(); a /= np.sqrt((a ** 2).sum()); b /= np.sqrt((b ** 2).sum())
     L += fftconvolve(wet, a)[:len(L)]; R += fftconvolve(wet, b)[:len(R)]; m = np.stack([L, R], 1)[:N(D)]; m[-N(.35):] *= np.linspace(1, 0, N(.35))[:, None]; m = np.tanh(m * S.get("drive", 1.1)); m = np.tanh(m * S.get("gain", 1.)) if S.get("abs") else m / np.abs(m).max() * S.get("peak", .89)      # abs: levels as written, for quiet scenes
     with wave.open("/tmp/_f.wav", "w") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype("<i2").tobytes())
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", film, "-i", "/tmp/_f.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", film, "-i", "/tmp/_f.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
