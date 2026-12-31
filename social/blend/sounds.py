@@ -42,14 +42,11 @@ def clip(t, n, r, a, d, lp, hp=140, **k):
     return ["file", round(t, 3), Q + n + ".ogg", {"g": 1, "r": r, "from": a, "len": d, "hp": hp, "lp": lp, "in": .012, "out": min(.14, d * .4), **k}]
 def rustle(a, b, r, v=((0, 0), (.4, 1), (1, 0)), lp=3000): return ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 220, "lp": lp, "in": .05, "out": .08, "v": [list(x) for x in v]}]
 def pen():
-    # one real spring click taken apart: down, then up; slowed down by keeping the clicks and letting the slide run long
+    # one real spring click, down and up, at every press; at the end a ballpoint scribbling on paper
     import s_pen as P
     T = [["room", 0, 14.4, {"g": .008, "in": .3, "out": .5}]]
     for t in P.FAST: T += [clip(t + .075, "pen-down", .024, 0, .20, 7000), clip(t + .205, "pen-up", .026, 0, .22, 7000)]
-    for a, b, c_, d in P.SLOWP: T += [["grain", a + .1, b, Q + "usb-in.ogg", {"r": .006, "hp": 900, "lp": 4200, "size": .06, "in": .1, "out": .08}]]
-    T += [clip(4.86, "pen-down", .024, 0, .20, 5200), clip(6.16, "pen-up", .024, 0, .22, 5000), clip(7.93, "pen-down", .024, 0, .20, 5200), clip(9.36, "pen-up", .030, 0, .24, 6000), rustle(2.4, 3.4, .012, lp=2600)]
-    th = lambda t: keys(t, (11.6, .035), (11.9, .06), (14.1, .97), (14.4, .985)); n = 60; pos = lambda s: (-9.5 + 17. * s - 1.55 * math.sin(s * 28.9), -1.75 * math.cos(s * 28.9)); v = [math.dist(pos(th(11.62 + 2.7 * i / n + .02)), pos(th(11.62 + 2.7 * i / n - .02))) / .04 for i in range(n + 1)]; m = max(v)
-    T.append(["grain", 11.62, 14.32, Q + "paper-stroke.ogg", {"r": .018, "hp": 350, "lp": 6500, "size": .12, "in": .05, "out": .08, "v": [[i / n, round((x / m) ** .8, 3)] for i, x in enumerate(v)]}])
+    T += [clip(4.86, "pen-down", .024, 0, .20, 5200), clip(6.16, "pen-up", .024, 0, .22, 5000), clip(7.93, "pen-down", .024, 0, .20, 5200), clip(9.36, "pen-up", .030, 0, .24, 6000), clip(11.66, "pen-writes", .020, 0, 2.6, 10000, 150, **{"in": .06, "out": .2})]
     return {"dur": 14.4, "tail": .3, "drive": 1., "abs": True, "gain": 2.0, "tracks": T}
 def tube():
     # a bathroom: thin plastic, scissors, wet cream, a dressing gown; recordings only
@@ -149,13 +146,9 @@ def sequin():
     v = [[0, .25], [.12, .8], [.5, 1], [.85, .8], [1, .2]]; T = [["room", 0, 12.6, {"g": .008, "in": .4, "out": .5}], clip(.05, "beads-a", .017, 0, 4.38, 11000, 300, v=v, **{"in": .2, "out": .06}), clip(4.38, "beads-b", .012, 0, 4.24, 6500, 300, **{"in": .05, "out": .06}), clip(8.56, "beads-a", .017, .2, 4.0, 11000, 300, v=[[0, .5], [.4, 1], [.8, .8], [1, .1]], **{"in": .05, "out": .5})]
     return {"dur": 12.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def tilt():
-    # phone turned in the hand; inside: a lid, a thin metal plate sliding on its springs; the phone turned back
-    sl = lambda a, b, r, v, **k: ["grain", a, b, Q + "jacket.ogg", {"r": r, "hp": 150, "lp": 3000, "in": .08, "out": .15, "v": v, **k}]
-    T = [["room", 0, 14., {"g": .010, "in": .4, "out": .5}], sl(.45, 1.6, .030, [[0, 0], [.5, 1], [1, 0]]), hit(.60, "sfx/handleSmallLeather", .05, lp=2200), hit(1.42, "sfx/handleSmallLeather", .035, rate=.85, lp=2000)]
-    T += [["grain", 1.7, 5.0, Q + "cloth-slide.ogg", {"r": .010, "lp": 900, "in": .5, "out": .7, "v": [[0, .3], [.35, 1], [1, .2]]}], hit(2.78, "sfx/metalClick", .030, lp=4200), ["grain", 2.8, 3.7, Q + "key-teeth.ogg", {"r": .010, "lp": 5000, "in": .05, "out": .3, "v": [[0, 1], [1, .2]]}]]
-    T += [ride(lambda t: keys(t, (6.35, 0.), (7.35, 1.)), 6.30, 7.40, "zip-slow", .016, rate=.7, lp=3600), hit(7.33, "snap-in2", .045, rate=.9, lp=5200), hit(7.52, "snap-in2", .014, rate=1.05, lp=4200)]
-    T += [sl(11.95, 13.1, .030, [[0, 0], [.5, 1], [1, 0]]), hit(12.10, "sfx/handleSmallLeather", .05, lp=2200), hit(12.92, "sfx/handleSmallLeather", .035, rate=.85, lp=2000)]
-    return {"dur": 14., "tail": .3, "drive": 1., "abs": True, "gain": 5.2, "tracks": T}
+    # a phone being turned in the hand, one recording: in the open when we see the phone, dull and far while we are inside it
+    T = [["room", 0, 14., {"g": .007, "in": .4, "out": .5}], clip(.12, "phone-handling", .013, 0, 2.42, 11000, 120, **{"in": .12, "out": .08}), clip(2.5, "phone-handling", .007, 2.4, 6.9, 1700, 90, **{"in": .15, "out": .3}), clip(10.1, "phone-handling", .011, .3, 1.3, 11000, 120, **{"in": .1, "out": .2}), clip(11.75, "phone-handling", .014, 6.8, 2.2, 11000, 120, **{"in": .12, "out": .4})]
+    return {"dur": 14., "tail": .3, "drive": 1., "abs": True, "gain": 2.2, "tracks": T}
 def lipstick():
     # cap pulled off, a plastic screw turning softly, metal sleeves sliding, one stroke of something waxy on paper
     rise = lambda t: keys(t, (1.55, 0.), (3.15, 1.), (4.75, 1.), (6.0, .0), (6.25, 0.), (8.7, 1.))
