@@ -2549,5 +2549,55 @@
    "ダウンの「700」とは？",
    "羽毛を円盤で押して放し、円盤を高く持ち上げるほど数字が大きくなります。暖かいのは羽毛の間の空気。だから軽くても暖かいのです。"
   ]
+ },
+ "yarn": {
+  "en": [
+   "Why doesn't thread fall apart?",
+   "Cotton fibres are only about three centimetres long. Untwisted, they slip out of each other easily. Twisted, they press together and hold a weight."
+  ],
+  "zh-Hans": [
+   "棉线为什么不会散开？",
+   "棉纤维只有大约三厘米长。没有加捻时，它们很容易互相滑脱；加捻后，纤维互相压紧，就能吊住重物。"
+  ],
+  "hi": [
+   "धागा टूटकर बिखरता क्यों नहीं?",
+   "कपास के रेशे केवल लगभग तीन सेंटीमीटर लंबे होते हैं। बिना बटे वे आसानी से एक-दूसरे से फिसल जाते हैं। बटने पर वे आपस में दबकर वज़न थाम लेते हैं।"
+  ],
+  "es": [
+   "¿Por qué no se deshace el hilo?",
+   "Las fibras de algodón miden solo unos tres centímetros. Sin torcer, resbalan y se separan. Torcidas, se aprietan entre sí y aguantan el peso."
+  ],
+  "ar": [
+   "لماذا لا يتفكك الخيط؟",
+   "ألياف القطن لا يتجاوز طولها نحو ثلاثة سنتيمترات. من دون فتل تنزلق بسهولة عن بعضها، وعند فتلها تنضغط معًا وتحمل الثقل."
+  ],
+  "fr": [
+   "Pourquoi le fil ne se défait-il pas ?",
+   "Les fibres de coton ne font qu'environ trois centimètres. Sans torsion, elles glissent et se séparent. Tordues, elles se serrent les unes contre les autres et portent le poids."
+  ],
+  "bn": [
+   "সুতা ছিঁড়ে আলগা হয়ে যায় না কেন?",
+   "তুলার আঁশ মাত্র প্রায় তিন সেন্টিমিটার লম্বা। না পাকালে সেগুলো সহজেই পিছলে আলাদা হয়ে যায়। পাকালে একে অপরের গায়ে চেপে বসে ওজন ধরে রাখে।"
+  ],
+  "pt": [
+   "Por que a linha não se desfaz?",
+   "As fibras de algodão têm só uns três centímetros. Sem torção, escorregam e se separam. Torcidas, elas se apertam umas nas outras e seguram o peso."
+  ],
+  "ru": [
+   "Почему нитка не рассыпается?",
+   "Волокна хлопка длиной всего около трёх сантиметров. Пока они не скручены, они легко выскальзывают друг из друга. Скрученные прижимаются друг к другу и держат груз."
+  ],
+  "id": [
+   "Mengapa benang tidak terurai?",
+   "Serat kapas hanya sekitar tiga sentimeter. Tanpa dipilin, serat mudah tergelincir lepas. Setelah dipilin, serat saling menekan dan mampu menahan beban."
+  ],
+  "de": [
+   "Warum fällt ein Faden nicht auseinander?",
+   "Baumwollfasern sind nur etwa drei Zentimeter lang. Ungedreht rutschen sie leicht auseinander. Verdreht drücken sie sich aneinander und halten das Gewicht."
+  ],
+  "ja": [
+   "糸はなぜバラバラにならない？",
+   "綿の繊維は約3センチしかありません。撚らないと簡単に抜けてしまいますが、撚ると互いに押し合い、おもりを支えます。"
+  ]
  }
 }
