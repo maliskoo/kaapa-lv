@@ -2349,5 +2349,55 @@
    "ベルベットはなぜなでると色が変わる？",
    "短い糸が何千本も立っています。上から見ると暗く、倒れると側面が見えて光ります。"
   ]
+ },
+ "powder": {
+  "en": [
+   "Why doesn't pressed powder fall out?",
+   "Loose powder goes into a metal tin and a steel stamp presses it so tight that the grains hold together. A brush lifts only the very top."
+  ],
+  "zh-Hans": [
+   "粉饼为什么不会散开？",
+   "散粉倒进金属盘，钢印把它压得很紧，粉粒就黏在一起。刷子只带走最上面一层。"
+  ],
+  "hi": [
+   "दबा हुआ पाउडर गिरता क्यों नहीं?",
+   "खुला पाउडर धातु की डिब्बी में डालकर स्टील की मुहर से इतना दबाते हैं कि कण जुड़ जाते हैं। ब्रश सिर्फ़ ऊपरी परत उठाता है।"
+  ],
+  "es": [
+   "¿Por qué no se cae el polvo compacto?",
+   "El polvo suelto se vierte en una cazoleta y un sello de acero lo aprieta hasta que los granos se sujetan. La brocha solo toma la superficie."
+  ],
+  "ar": [
+   "لماذا لا يتساقط البودرة المضغوطة؟",
+   "تُسكب البودرة السائبة في علبة معدنية ويضغطها ختم فولاذي حتى تتماسك الحبيبات. الفرشاة تأخذ السطح فقط."
+  ],
+  "fr": [
+   "Pourquoi la poudre compacte ne s'effrite-t-elle pas ?",
+   "La poudre libre est versée dans un godet, puis un tampon d'acier la serre jusqu'à ce que les grains tiennent. Le pinceau ne prend que la surface."
+  ],
+  "bn": [
+   "চাপা পাউডার ঝরে পড়ে না কেন?",
+   "আলগা পাউডার ধাতুর পাত্রে ঢেলে ইস্পাতের ছাপ দিয়ে এত জোরে চাপা হয় যে কণাগুলো জোড়া লেগে থাকে। ব্রাশ শুধু ওপরটা তোলে।"
+  ],
+  "pt": [
+   "Por que o pó compacto não cai?",
+   "O pó solto vai para uma forminha de metal e um carimbo de aço o aperta até os grãos se segurarem. O pincel leva só a superfície."
+  ],
+  "ru": [
+   "Почему прессованная пудра не высыпается?",
+   "Рассыпчатую пудру насыпают в металлическую формочку, и стальной штамп сжимает её так, что крупинки держатся вместе. Кисть берёт лишь самый верх."
+  ],
+  "id": [
+   "Kenapa bedak padat tidak rontok?",
+   "Bedak tabur dituang ke wadah logam, lalu cap baja menekannya sampai butirannya saling menempel. Kuas hanya mengambil permukaannya."
+  ],
+  "de": [
+   "Warum fällt gepresster Puder nicht heraus?",
+   "Loser Puder kommt in ein Metallpfännchen, ein Stahlstempel presst ihn, bis die Körnchen zusammenhalten. Der Pinsel nimmt nur die Oberfläche mit."
+  ],
+  "ja": [
+   "プレストパウダーはなぜこぼれない？",
+   "粉を金属の皿に入れ、鋼の型で強く押すと粒どうしがくっつきます。ブラシが取るのは表面だけです。"
+  ]
  }
 }
