@@ -27,7 +27,7 @@ elif mode == "draft":                                             # small moving
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "12.5", "-i", f"{d}/%04d.png", "-pix_fmt", "yuv420p", "-crf", "18", f"/tmp/d-{name}.mp4"]); print("draft", k + 1, "frames", round(time.time() - t0), "s")
 elif mode == "farm":                                              # part i of n, every n-th frame, as very light JPEG
     i0, n0 = int(a[0]), int(a[1]); fps = getattr(M, 'FPS', 25); s = reset(*getattr(M, "SIZE", (1080, 1920)), getattr(M, "SPP", 40)); M.scene(); drive(fps); s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 98; d = f"{OUT}/fr-{name}"; os.makedirs(d, exist_ok=True); fr = [round(float(x) * fps) for x in a[2:]] or ([i for p in only.split(',') for i in range(round(float(p.split('-')[0]) * fps), round(float(p.split('-')[1]) * fps) + 1)] if only else list(range(round(M.DUR * fps))))
-    for i in fr[i0::n0]: t0 = time.time(); s.frame_set(i); quiet(f"{d}/{i:04d}.jpg"); print(i, round(time.time() - t0, 1), "s", flush=True)
+    for i in fr[i0::n0]: t0 = time.time(); s.render.use_motion_blur = os.environ.get("BLUR", "1") == "1" and not hasattr(M, "FPS") and not any(abs(i - c * fps) < .75 for c in getattr(M, "CUTS", ()) if c > 0); s.frame_set(i); quiet(f"{d}/{i:04d}.jpg"); print(i, round(time.time() - t0, 1), "s", flush=True)
 else:
     fps = int(a[0]) if a else 25; n = round(M.DUR * fps); lo, hi = map(int, a[1].split(",")) if len(a) > 1 else (0, n); s = reset(1080, 1920, getattr(M, "SPP", 40)); M.scene(); drive(fps); d = f"{OUT}/fr-{name}"; os.makedirs(d, exist_ok=True); t0 = time.time(); k = 0
     for i in range(lo, min(hi, n)):

@@ -80,7 +80,7 @@ def scene():
             w = .06; yy = lambda a, b_: sorted([up * a, up * b_]); sx = lambda a, b_: sorted([sg * a, sg * b_])
             for a, b_, c_, d_ in ((3.95, 4.42, .5 - w, .5 + w), (4.36, 4.48, .5 - w, 2.9 + w), (4.36, 4.92, 2.9 - w, 2.9 + w), (4.80, 4.92, .5 - w, 2.9 + w), (4.80, 5.36, .5 - w, .5 + w), (5.24, 5.36, .5 - w, 2.9 + w), (5.24, 5.95, 2.9 - w, 2.9 + w)): spg.append(tuple(sx(a, b_) + yy(c_, d_)))
     hx = np.arange(-3.4, 3.5, .85); hy = np.arange(-2.3, 2.4, .92); hr = .17; mv.append((-4., 4., -3., 3.)); hol = [(x - hr, x + hr, y - hr, y + hr) for x in hx for y in hy]
-    o, _ = sheet(fx, Z, z1, "fixed", fix); B.append(o); o, _ = sheet(mv, z0, z1, "mass", mov, hol); B.append(o); S["mass"] = o; o, p = sheet(spg, z0, z1, "springs", mov); B.append(o); S["spr"] = (o, p)
+    o, _ = sheet(fx, Z, z1, "fixed", fix); B.append(o); o, _ = sheet(mv, z0, z1, "mass", mov, hol); B.append(o); S["mass"] = o; o, p = sheet(spg, z0 + .02, z1 - .02, "springs", mov); B.append(o); S["spr"] = (o, p)
     B += [area(tuple(OFF + (-60, 50, 70)), tuple(OFF), 40, 62000, (1, .97, .93)), area(tuple(OFF + (70, 30, 50)), tuple(OFF), 34, 36000, (.90, .95, 1)), area(tuple(OFF + (0, -30, 85)), tuple(OFF), 26, 15000, (1, 1, 1))]; S["A"], S["B"] = A, B; S["cam"] = Cam(30)
 def frame(t):
     ti = bpy.context.scene.frame_current / 25. + 1e-6; sh = sum(ti >= c for c in CUTS[1:3]); t = min(max(t, CUTS[sh]), CUTS[sh + 1] - 1e-4); c = S["cam"]
