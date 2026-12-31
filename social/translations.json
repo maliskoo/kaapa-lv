@@ -2149,5 +2149,55 @@
    "ランニングシューズはなぜ弾むの？",
    "靴底には何千もの小さな空気の泡があります。かかとの下でつぶれ、すぐ元の形に戻ります。"
   ]
+ },
+ "pleat": {
+  "en": [
+   "How do pleats get into a skirt?",
+   "The fabric goes between two folded sheets of card, gets pushed together and steamed. Once it cools, the pleats stay."
+  ],
+  "zh-Hans": [
+   "百褶裙的褶子是怎么来的？",
+   "布料夹在两张折好的硬纸之间，挤紧后用蒸汽加热。冷却后，褶子就定型了。"
+  ],
+  "hi": [
+   "स्कर्ट में प्लीट्स कैसे बनती हैं?",
+   "कपड़े को मुड़े हुए गत्ते की दो परतों के बीच रखकर दबाते हैं और भाप देते हैं। ठंडा होने पर तहें बनी रहती हैं।"
+  ],
+  "es": [
+   "¿Cómo se plisa una falda?",
+   "La tela va entre dos cartones doblados, se comprime y se calienta con vapor. Al enfriarse, los pliegues se quedan."
+  ],
+  "ar": [
+   "كيف تُصنع طيات التنورة؟",
+   "يوضع القماش بين ورقتي كرتون مطويتين، ثم يُضغط ويُسخَّن بالبخار. وعندما يبرد تبقى الطيات."
+  ],
+  "fr": [
+   "Comment plisse-t-on une jupe ?",
+   "Le tissu est glissé entre deux cartons pliés, serré puis chauffé à la vapeur. En refroidissant, les plis restent."
+  ],
+  "bn": [
+   "স্কার্টে ভাঁজ কীভাবে হয়?",
+   "কাপড় ভাঁজ করা দুটি কার্ডবোর্ডের মাঝে রেখে চেপে বাষ্প দেওয়া হয়। ঠান্ডা হলে ভাঁজ থেকে যায়।"
+  ],
+  "pt": [
+   "Como se faz uma saia plissada?",
+   "O tecido vai entre dois papelões dobrados, é comprimido e aquecido com vapor. Quando esfria, as pregas ficam."
+  ],
+  "ru": [
+   "Как делают плиссированную юбку?",
+   "Ткань кладут между двумя сложенными листами картона, сжимают и греют паром. Когда она остывает, складки остаются."
+  ],
+  "id": [
+   "Bagaimana rok plisket dibuat?",
+   "Kain dijepit di antara dua karton berlipat, ditekan lalu diuapi. Setelah dingin, lipatannya tetap."
+  ],
+  "de": [
+   "Wie kommen die Falten in den Plisseerock?",
+   "Der Stoff liegt zwischen zwei gefalteten Kartonbögen, wird zusammengeschoben und bedampft. Beim Abkühlen bleiben die Falten."
+  ],
+  "ja": [
+   "プリーツスカートはどう作る？",
+   "折った厚紙2枚の間に布をはさみ、ぎゅっと寄せて蒸気をあてます。冷めるとひだが残ります。"
+  ]
  }
 }

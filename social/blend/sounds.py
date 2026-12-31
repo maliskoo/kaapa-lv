@@ -161,6 +161,12 @@ def foam():
     T += [F(4.28, "foam-press", .1, 2.60, .015, 1800), F(7.05, "foam-press2", .1, 2.36, .015, 1800)]
     T += [clip(10.31, "step-heel2", .040, 0, .125, 7000, 50, **{"in": .005, "out": .05}), clip(10.82, "step-ball2", .024, 0, .6, 7000, 50, **{"in": .005, "out": .2}), F(10.38, "foam-press", .6, 1.05, .003, 3000)]
     return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 2.2, "tracks": T}
+def pleat():
+    # cloth moved through the air and laid down, card put on it and folded by hand, an iron's steam, cloth again; the turn of the skirt is one whole swing of the recording
+    T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(.0, "cloth-glide", .014, 0, 1.55, 7000, 120, **{"in": .25, "out": .08}), clip(2.10, "card-lands", .020, 0, .5, 7000, 60, **{"in": .02, "out": .15})]
+    T += [clip(2.60, "card-folds", .017, 0, 2.75, 7500, 150, v=[[0, .15], [.35, 1], [.75, .9], [1, .1]], **{"in": .1, "out": .3}), clip(5.05, "steam-iron", .013, 0, 3.35, 8500, 200, **{"in": .3, "out": .9}), clip(8.15, "card-off", .013, 0, .84, 7000, 100, **{"in": .05, "out": .25}), clip(9.05, "cloth-lift", .013, 0, 1.17, 7500, 140, **{"in": .1, "out": .12})]
+    T += [clip(10.32, "cloth-twirl", .022, 0, 2.12, 4500, 140, **{"in": .10, "out": .3}), clip(11.95, "cloth-settle", .010, 0, 1.6, 4500, 140, **{"in": .3, "out": .5})]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
