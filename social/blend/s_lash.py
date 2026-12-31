@@ -2,7 +2,7 @@
 from kit import *
 import numpy as np
 from mathutils.geometry import tessellate_polygon
-DUR = 13.4; SPP = 46; SHUTTER = .5; S = {}; CUTS = (0., 2.6, 8.8); BG = "#ffbfa6"; LX = 300.; RB, LB = .36, 26.; LIP, ZC, RLIP = -6., 2.2, 1.62; NT, NB, NS = 40, 30, 6
+DUR = 13.4; SPP = 30; SHUTTER = .5; S = {}; CUTS = (0., 2.6, 8.8); BG = "#ffbfa6"; LX = 300.; RB, LB = .36, 26.; LIP, ZC, RLIP = -6., 2.2, 1.62; NT, NB, NS = 40, 30, 6
 def sm(x, a, b): x = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return x * x * (3 - 2 * x)
 def rest(s): return 3.95 * np.clip(.42 + .58 * sm(s, 0, 5.5), 0, 1) * (1 - .30 * sm(s, 19, 26))      # how long the bristles are along the brush, tip = 0
 def rw(z):
@@ -50,7 +50,7 @@ def brush(zb, moving=1., M=None, wiped=None):
     """bristles and paste for a brush whose tip is at height zb in the tube; M moves the finished points elsewhere"""
     s, ph, L = S["bs"], S["bp"], S["bl"]; z0 = zb + s; k = np.linspace(0, 1, NS)[None]; lag = np.zeros_like(s); rho = L.copy()
     if M is None:
-        inside = (z0 > LIP - 2.2) & (z0 < 13.2); lim = np.minimum(rw(np.clip(z0, LIP + .001, 12.2)), 9.); near = np.clip((z0 - (LIP - 2.2)) / 2.2, 0, 1); lim = np.where(z0 < LIP, L * (1 - near) + RLIP * near, lim); rho = np.where(inside, np.minimum(L, lim - .06), np.minimum(L, np.where(z0 < 0, 5.25, 99.))); d = np.sqrt(np.clip(L ** 2 - rho ** 2, 0, None)); up = z0 - 12.4; spring = np.where(up > 0, np.exp(-up / 1.6) * np.cos(up * 2.4) * .55 * L * moving, 0); lag = -d * .93 + spring * .5; rho = np.where(up > 0, np.sqrt(np.clip(L ** 2 - (spring * .5) ** 2, .1, None)), rho)
+        inside = (z0 > LIP - 2.2) & (z0 < 13.2); lim = np.minimum(rw(np.clip(z0, LIP + .001, 12.2)), 9.); near = np.clip((z0 - (LIP - 2.2)) / 2.2, 0, 1); lim = np.where(z0 < LIP, L * (1 - near) + RLIP * near, lim); rho = np.where(inside, np.minimum(L, lim - .06), np.minimum(L, np.where(z0 < 0, 5.25, 99.))); rho = rho * (1 - .26 * np.clip((LIP - 1.2 - z0) / 1.2, 0, 1)); d = np.sqrt(np.clip(L ** 2 - rho ** 2, 0, None)) * np.clip((z0 - LIP + 2.4) / 1.2, 0, 1); up = z0 - 12.4; spring = np.where(up > 0, np.exp(-up / 1.6) * np.cos(up * 2.4) * .55 * L * moving, 0); lag = -d * .93 + spring * .5; rho = np.where(up > 0, np.sqrt(np.clip(L ** 2 - (spring * .5) ** 2, .1, None)), rho)
     rad = RB + (rho[:, None] - RB) * (k ** .92); z = z0[:, None] + lag[:, None] * k ** 1.7; C = np.stack([rad * np.cos(ph)[:, None], rad * np.sin(ph)[:, None], z], -1); th = .075 * (1 - .45 * k) * np.ones((len(s), 1))
     # paste: thick and lumpy before the ring, a thin even coat after it
     n1, n2 = S["L1"], S["L2"]; u = np.linspace(-.5, LB + .6, n1); a = np.linspace(0, 2 * np.pi, n2, endpoint=False); A_, U = np.meshgrid(a, u); f = S["ns"]; lump = .5 * np.sin(U * 1.1 + 2 * A_ + f[0][0]) * np.sin(U * .53 + A_ + f[0][1]) + .35 * np.sin(U * 2.3 - 3 * A_ + f[0][2]) + .22 * np.sin(U * 4.1 + 4 * A_ + f[0][3]); R = rest(np.clip(U, 0, LB)); thick = R * (1.02 + .20 * lump); spir = .5 + .5 * np.cos(A_ - U * 2.05); spir2 = np.maximum(spir, .5 + .5 * np.cos(A_ - U * 2.05 - np.pi)); thin = R * (.22 + .17 * spir2 ** 3 + .04 * np.sin(U * 6 + A_ * 3)); zz = zb + U

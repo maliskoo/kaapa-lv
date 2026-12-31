@@ -55,6 +55,7 @@ Why: readers name these as AI signs (Wikipedia "Signs of AI writing": negative p
 - Level to reach: blend/s_battery.py, s_tyre.py, s_dot.py, s_jeans.py (pictures), s_key.py, s_zipper.py, s_velcro.py (films). The posts/*.html films and comics are retired.
 
 ## What people watch (Instagram, 30 Dec)
+31 Dec, 13:50: the nail polish film (what rattles in the bottle) 1,560 views in 3.5 hours on Instagram; zipper and denim 124 each on Instagram, zipper 100 on Facebook; still pictures 0 to 3. **So: a film that opens an everyday thing and answers one small question.** Pictures only now and then, for a quiet hour.
 Tyre valve cut open 1350 views in two hours, keyboard switch 156, sewing machine 148, knitting repair 23; pictures 1 to 7. So: films that look inside an everyday thing, one mechanism, no words, something satisfying to see in the first second. Pictures only to keep the profile varied.
 
 ## Films drawn by the browser (WebGL)
