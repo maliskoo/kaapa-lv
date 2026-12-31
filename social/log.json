@@ -392,6 +392,12 @@
 "yellow"
 ],
 [
+"2027-01-10 12:30",
+"film",
+"heel",
+"yellow, plum shoe (why a thin heel does not break); TikTok 2027-01-09 12:30"
+],
+[
 "2027-01-10 14:30",
 "picture",
 "denier",
@@ -518,7 +524,8 @@
 "lash 9 Jan 12:00",
 "pleat 9 Jan 18:00",
 "tilt 10 Jan 12:00",
-"sipe 10 Jan 18:00"
+"sipe 10 Jan 18:00",
+"heel 11 Jan 12:00"
 ]
 },
 "2027-01-07": [
@@ -528,6 +535,9 @@
 "2027-01-08": [
 "tilt (TikTok 12:30)",
 "sipe (TikTok 18:30)"
+],
+"2027-01-09": [
+"heel (TikTok 12:30)"
 ]
 }
 }
