@@ -2799,5 +2799,55 @@
    "シャンプーはどうやって油を落とす？",
    "シャンプーの分子は一方の端が水に、もう一方が油になじみます。油の粒を四方から包み、髪から離れた油を水が流します。"
   ]
+ },
+ "speaker": {
+  "en": [
+   "How does a speaker make sound?",
+   "Current runs through a copper coil and turns it into a magnet. The big magnet pushes it up and pulls it down, the coil moves the cone, and the air starts to sound."
+  ],
+  "zh-Hans": [
+   "扬声器是怎么发声的？",
+   "电流通过铜线圈，线圈变成磁铁。大磁铁把它推上拉下，线圈带动纸盆，空气就发出声音。"
+  ],
+  "hi": [
+   "स्पीकर आवाज़ कैसे बनाता है?",
+   "तांबे की कुंडली में करंट दौड़ता है और वह चुंबक बन जाती है। बड़ा चुंबक उसे ऊपर धकेलता और नीचे खींचता है, कुंडली कोन को हिलाती है और हवा गूँज उठती है।"
+  ],
+  "es": [
+   "¿Cómo produce sonido un altavoz?",
+   "La corriente recorre una bobina de cobre y la convierte en imán. El imán grande la empuja y la atrae, la bobina mueve el cono y el aire empieza a sonar."
+  ],
+  "ar": [
+   "كيف يصدر مكبر الصوت الصوت؟",
+   "يمر التيار في ملف نحاسي فيصبح مغناطيسًا. المغناطيس الكبير يدفعه للأعلى ويسحبه للأسفل، فيحرك الملف الغشاء ويصدر الهواء صوتًا."
+  ],
+  "fr": [
+   "Comment un haut-parleur produit-il du son ?",
+   "Le courant traverse une bobine de cuivre et en fait un aimant. Le gros aimant la pousse et la tire, la bobine fait bouger la membrane, et l'air se met à sonner."
+  ],
+  "bn": [
+   "স্পিকার কীভাবে শব্দ করে?",
+   "তামার কয়েলে বিদ্যুৎ চললে সেটি চুম্বক হয়ে যায়। বড় চুম্বক সেটিকে ওপরে ঠেলে আর নিচে টানে, কয়েল কোন নাড়ায়, আর বাতাসে শব্দ হয়।"
+  ],
+  "pt": [
+   "Como o alto-falante produz som?",
+   "A corrente passa por uma bobina de cobre e a transforma em ímã. O ímã grande a empurra e puxa, a bobina move o cone e o ar começa a soar."
+  ],
+  "ru": [
+   "Как динамик создаёт звук?",
+   "Ток бежит по медной катушке и превращает её в магнит. Большой магнит толкает её вверх и тянет вниз, катушка двигает диффузор, и воздух начинает звучать."
+  ],
+  "id": [
+   "Bagaimana speaker menghasilkan suara?",
+   "Arus mengalir di kumparan tembaga dan menjadikannya magnet. Magnet besar mendorong dan menariknya, kumparan menggerakkan membran, dan udara pun berbunyi."
+  ],
+  "de": [
+   "Wie erzeugt ein Lautsprecher Schall?",
+   "Strom fließt durch eine Kupferspule und macht sie zum Magneten. Der große Magnet drückt sie hoch und zieht sie herunter, die Spule bewegt die Membran, und die Luft klingt."
+  ],
+  "ja": [
+   "スピーカーはどうやって音を出す？",
+   "銅のコイルに電流が流れると磁石になります。大きな磁石がコイルを押したり引いたりし、コイルが振動板を動かして空気が鳴ります。"
+  ]
  }
 }

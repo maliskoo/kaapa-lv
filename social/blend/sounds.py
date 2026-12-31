@@ -239,6 +239,14 @@ def shampoo():
     T += [clip(3.9, "under-water", .013, 0, 6.2, 1500, 60, v=[[0, .5], [.2, 1], [.8, 1], [1, .5]], **{"in": .15, "out": .12}), clip(6.6, "bubbles-rise", .010, 0, 1.5, 3500, 90, **{"in": .15, "out": .4}), clip(7.25, "bubbles-rise", .015, 0, 1.55, 3500, 90, **{"in": .1, "out": .4}), clip(8.2, "bubbles-rise", .010, .2, 1.3, 3000, 90, **{"in": .15, "out": .4})]
     T += [clip(10.12, "cloth-twirl", .013, 0, 1.4, 4500, 150, **{"in": .1, "out": .5}), clip(10.95, "cloth-glide", .007, 0, 1.3, 4000, 150, **{"in": .3, "out": .6})]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.8, "tracks": T}
+def speaker():
+    # a real hand drum plays through the loudspeaker; the pearls come down after every beat; from inside only the low part is left
+    B = (.45, 1.05, 1.35, 1.95, 2.55, 2.85, 3.45, 3.75, 9.55, 10.15, 10.45, 11.05, 11.65, 11.95, 12.25); L = (1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1); T = [["room", 0, 13.4, {"g": .006, "in": .3, "out": .5}]]
+    for i, (b, l) in enumerate(zip(B, L)):
+        d = min(.95, (B[i + 1] if i + 1 < len(B) else 13.4) - b + .1) if l else min(.56, (B[i + 1] if i + 1 < len(B) else 13.4) - b + .1); d = min(d, 4.2 - b) if b < 4.2 else d
+        T += [clip(b - .004, "djembe-low" if l else "djembe-mid", .040 if l else .026, 0, d, 3800, 45, **{"in": .002, "out": min(.25, d * .4)}), clip(b + .20, "beads-a", .0075, (.05 + .29 * i) % 3.9, .32, 9000, 500, v=[[0, .3], [.35, 1], [1, .1]], **{"in": .05, "out": .15})]
+    for b in (4.55, 5.85, 7.15, 8.45): T.append(clip(b - .004, "djembe-low", .034, 0, .84 if b > 8 else 1.02, 480, 35, **{"in": .004, "out": .3}))
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.05, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
