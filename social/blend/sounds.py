@@ -211,10 +211,10 @@ def loft():
     return {"dur": 13.8, "tail": .3, "drive": 1., "abs": True, "gain": 2.15, "tracks": T}
 def yarn():
     # fibres slide out of each other, a weight lands on a board; a bearing turns; the finished thread creaks a little under the load
-    T = [["room", 0, 13.2, {"g": .006, "in": .3, "out": .5}], clip(1.35, "wool-strokes", .012, 0, .7, 6000, 200, **{"in": .2, "out": .2}), clip(1.78, "thread-part", .018, 0, .55, 8000, 200, **{"in": .1, "out": .15}), clip(2.161, "weight-wood", .050, 0, .82, 4200, 45, **{"in": .004, "out": .3})]
-    T += [clip(4.40, "head-spin", .019, 0, 3.75, 3600, 120, v=[[0, 0], [.22, .8], [.5, 1], [.8, .5], [1, 0]], **{"in": .3, "out": .6}), clip(4.7, "wool-strokes", .009, .1, 1.0, 5000, 200, **{"in": .3, "out": .3}), clip(6.3, "thread-part", .008, 0, .5, 6000, 200, **{"in": .1, "out": .2})]
-    T += [clip(9.44, "rope-load", .017, 0, .78, 4500, 90, **{"in": .02, "out": .3}), clip(11.1, "rope-creak", .010, 0, .54, 4000, 90, **{"in": .03, "out": .2}), clip(12.1, "rope-creak", .006, .05, .45, 3500, 90, **{"in": .05, "out": .2})]
-    return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.35, "tracks": T}
+    T = [["room", 0, 11.1, {"g": .006, "in": .3, "out": .5}], clip(0.65, "wool-strokes", .012, 0, .7, 6000, 200, **{"in": .2, "out": .2}), clip(1.08, "thread-part", .018, 0, .55, 8000, 200, **{"in": .1, "out": .15}), clip(1.461, "weight-wood", .050, 0, .82, 4200, 45, **{"in": .004, "out": .3})]
+    T += [clip(2.9, "head-spin", .019, 0, 3.75, 3600, 120, v=[[0, 0], [.22, .8], [.5, 1], [.8, .5], [1, 0]], **{"in": .3, "out": .6}), clip(3.2, "wool-strokes", .009, .1, 1.0, 5000, 200, **{"in": .3, "out": .3}), clip(4.8, "thread-part", .008, 0, .5, 6000, 200, **{"in": .1, "out": .2})]
+    T += [clip(7.94, "rope-load", .017, 0, .78, 4500, 90, **{"in": .02, "out": .3}), clip(9.6, "rope-creak", .010, 0, .54, 4000, 90, **{"in": .03, "out": .2}), clip(10.6, "rope-creak", .006, .05, .45, 3500, 90, **{"in": .05, "out": .2})]
+    return {"dur": 11.1, "tail": .3, "drive": 1., "abs": True, "gain": 1.35, "tracks": T}
 def balance():
     # a drum out of balance and a trembling mug; a clasp snaps shut; the same kind of motor running smoothly, the mug silent
     T = [["room", 0, 13.0, {"g": .006, "in": .3, "out": .5}], clip(0, "washer-shakes", .032, 0, 4.62, 2200, 35, v=[[0, .55], [.3, .6], [.62, 1], [.97, 1], [1, .4]], **{"in": .15, "out": .08}), clip(.1, "mug-trembles", .016, 0, 3.5, 8000, 200, v=[[0, 1], [.35, 1], [.8, .35], [1, .3]], **{"in": .02, "out": .3})]

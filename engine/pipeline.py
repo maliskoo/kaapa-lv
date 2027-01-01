@@ -490,7 +490,7 @@ def eur(v):
 SITEMAP_MAX = 45000  # Google reads at most 50,000 addresses (and 50 MB) per sitemap file
 
 
-def write_sitemaps(urls, updated):
+def write_sitemaps(urls, updated, days={}):
     """sitemap.xml is an index; the addresses go in sitemap-1.xml, sitemap-2.xml ... (root folder, so every
     address sits below its sitemap). The electronics sitemap is listed in the index too."""
     parts = [urls[i:i + SITEMAP_MAX] for i in range(0, len(urls), SITEMAP_MAX)] or [[]]
@@ -500,7 +500,7 @@ def write_sitemaps(urls, updated):
         names.append(name)
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-            f.writelines(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n" for u in chunk)
+            f.writelines(f"<url><loc>{u}</loc><lastmod>{days.get(u, updated)}</lastmod></url>\n" for u in chunk)
             f.write("</urlset>\n")
     for f in os.listdir(ROOT):  # drop parts left over from a bigger catalogue
         m = re.fullmatch(r"sitemap-(\d+)\.xml", f)
@@ -538,8 +538,8 @@ def write_site(products, updated):
     except Exception as e:  # a category page problem must never stop the daily save
         print("category pages failed:", e)
         kurls = []
-    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/ka-salidzinam.html", f"{SITE}/cenu-kritumi.html", f"{SITE}/elektronika.html", f"{SITE}/riepas.html", f"{SITE}/skaistums.html"] + kurls + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in live]
-    write_sitemaps(urls, updated)
+    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/ka-salidzinam.html", f"{SITE}/cenu-kritumi.html", f"{SITE}/elektronika.html", f"{SITE}/riepas.html", f"{SITE}/skaistums.html"] + kurls + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in sorted(live, key=lambda p: -len({o["shop"] for o in p["offers"]}))]
+    write_sitemaps(urls, updated, {f'{SITE}/p/{p["id"]}.html': max([str(o["checked"])[:10] for o in p["offers"] if o.get("checked")], default=updated) for p in live})
     ping_indexnow(urls)
     deals = []
     for p in live:
@@ -603,10 +603,14 @@ def write_pages(live, updated):
         lo, hi = offs[0]["price"], offs[-1]["price"]
         img = p.get("image") or next((o.get("image") for o in offs if o.get("image")), "")
         cl = colour_lv(p["color"])
-        full = f'{p["brand"]} {p["name"]}'
+        full = p["name"] if p["name"].lower().startswith(p["brand"].lower() + " ") else f'{p["brand"]} {p["name"]}'  # never "Lasocki Lasocki"
+        tc = "" if cl[:4].lower() in p["name"].lower() else f" ({cl})"  # the colour once: "Melns" in the name is enough
         ns = nshops_lv(len(offs))
-        title = f'{full} ({cl}) cena: no {eur(lo)}, {ns} | kaapa'
-        desc = f'{full}, krāsa {cl}: salīdzini cenas {ns} Latvijā, lētākā {eur(lo)}. Cenas pārbaudītas {updated}.'
+        one = len(offs) == 1  # sold by one shop so far: nothing to compare, so the page says so and stays short
+        shop = SHOPNAMES.get(offs[0]["shop"], offs[0]["shop"])
+        seen = lvd(max(str(o.get("checked") or "") for o in offs))  # not today's date: pages change only when something on them did
+        title = f'{full}{tc}, {eur(lo)} veikalā {shop} | kaapa' if one else f'{full}{tc} cena: no {eur(lo)}, {ns} | kaapa'
+        desc = f'{full}, krāsa {cl}: {eur(lo)} veikalā {shop}. Cena pārbaudīta {seen}' if one else f'{full}, krāsa {cl}: salīdzini cenas {ns} Latvijā, lētākā {eur(lo)}. Cenas pārbaudītas {seen}'
         canon = f'{SITE}/p/{p["id"]}.html'
         ld = {"@context": "https://schema.org", "@type": "Product", "name": full, "brand": {"@type": "Brand", "name": p["brand"]}, "color": cl,
               "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": f"{lo:.2f}", "highPrice": f"{hi:.2f}", "offerCount": len(offs),
@@ -638,15 +642,15 @@ def write_pages(live, updated):
                     break
             rel_cache[key] = ranked
         rel = [x for x in rel_cache[key] if x["fam"] != p["fam"]][:8]
-        rels = "".join(f'<a href="{x["id"]}.html">{escape(x["name"])} <b>{eur(lowest(x))}</b></a>' for x in rel)
+        rels = "".join(f'<a href="{x["id"]}.html">{escape(x["name"])}{"" if one else f" <b>{eur(lowest(x))}</b>"}</a>' for x in rel)
         body = f"""<div class="crumb"><a href="../">kaapa</a> / <a href="../b/{brand_slug(p["brand"])}.html">{escape(p["brand"])}</a> / {escape(CAT_LV.get(p["cat"], p["cat"]))}</div>
 <div class="top"><div class="fig">{f'<img src="{escape(img)}" alt="{escape(full)}, {escape(cl)}" referrerpolicy="no-referrer">' if img else ''}</div><div>
 <h1>{escape(full)}</h1><div class="crumb">Krāsa: <b>{escape(cl)}</b>{f", artikula nr. <b>{escape(p['code'])}</b>" if p.get("code") else ""}</div>
-<div class="price"><b>{eur(lo)}</b><span>lētākā cena, {ns} Latvijā</span></div>{FR.axis([o["price"] for o in offs])}{save}
-<div class="offs">{rows}</div>
-<a class="cta" href="../#p-{p['id']}">Salīdzināt ar piegādi un atlaižu kodiem</a></div></div>
+<div class="price"><b>{eur(lo)}</b><span>{f"cena veikalā {escape(shop)}" if one else f"lētākā cena, {ns} Latvijā"}</span></div>{FR.axis([o["price"] for o in offs])}{save}
+<div class="offs">{rows}</div>{f'<p class="note">Citos veikalos šo pašu preci tādā pašā krāsā pagaidām neesam atraduši.</p>' if one else ""}
+<a class="cta" href="../#p-{p['id']}">{"Skatīt kaapa katalogā" if one else "Salīdzināt ar piegādi un atlaižu kodiem"}</a></div></div>
 {f'<h2>Citas krāsas</h2><div class="cols">{cols}</div>' if cols else ''}{f'<h2>Vēl {escape(p["brand"])} {escape(CAT_LV.get(p["cat"], "").lower())}</h2><div class="rel">{rels}</div>' if rels else ''}
-<p class="note">Cenas un preču sasaisti kaapa veic automātiski, tāpēc retos gadījumos iespējamas neatbilstības. Pirms pirkuma pārbaudi preci veikala lapā. Cenas pārbaudītas {lvd(updated)}</p>"""
+<p class="note">Cenas un preču sasaisti kaapa veic automātiski, tāpēc retos gadījumos iespējamas neatbilstības. Pirms pirkuma pārbaudi preci veikala lapā.</p>"""
         with open(os.path.join(ROOT, "p", f'{p["id"]}.html'), "w", encoding="utf-8") as f:
             f.write(page_shell(title, desc, canon, body, [ld, crumbs], img))
     for f in os.listdir(os.path.join(ROOT, "b")):

@@ -3,7 +3,7 @@ from kit import *
 import numpy as np
 from s_velvet import hairs, move
 from s_pleat import smooth
-DUR = 13.2; SPP = 44; SHUTTER = .35; S = {}; CUTS = (0., 4.1, 8.8); BG = "#4f78bd"; TAU = 2 * math.pi
+DUR = 11.1; SPP = 44; SHUTTER = .35; S = {}; CUTS = (0., 4.1, 8.8); BG = "#4f78bd"; TAU = 2 * math.pi
 LEN, TOP, NF, NP, STAPLE = 17., 17., 15000, 20, 3.1     # strand, height of the upper clamp above the weight's, fibres, points on each, their length
 R0, R1, TWIST = .58, .185, 2.75                          # loose and twisted radius, turn per centimetre of the finished yarn
 BRK = 8.2
@@ -44,6 +44,7 @@ def strand(R, phi, g, pos, mess=1.):
     k = np.clip(1 - np.minimum(lc, LEN - lc) / 1.3, 0, 1) ** 2; e_ = np.where(lc > LEN / 2, float(phi(np.array([LEN]))[0]), 0.); co, si = np.cos(e_), np.sin(e_); A_, B_ = a * co + b * si, b * co - a * si; B_ = B_ * (1 - k) + np.clip(B_, -.10, .10) * k; A_ = A_ * (1 + .25 * k); a, b = A_ * co - B_ * si, A_ * si + B_ * co; move(S["str"], pos(l, a, b))
 def loose(l): return R0 * (1 + sum(h * np.sin(f * l + p) for f, p, h in S["q"]["lump"]))
 def frame(t):
+    t += .70 if t < 2.6 - 1e-6 else 1.50          # no waiting before the thread parts and after it
     k = max(i for i in range(3) if t >= CUTS[i] - 1e-6); c = S["cam"]; u = t - CUTS[k]
     for o in (*S["A"], *S["LA"]): o.hide_render = k == 1
     for o in (*S["B"], *S["LB"]): o.hide_render = k != 1
