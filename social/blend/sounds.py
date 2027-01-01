@@ -514,11 +514,12 @@ def shimmer():
     return {"dur": 13.6, "tail": .35, "drive": 1., "abs": True, "gain": 1.9, "tracks": T}
 def runflat():
     # a tyre set down in a garage, air leaving a real tyre valve, getting weaker; rubber dragged over metal; the thick one only creaks; a tyre hit for the rim that sits on the floor
-    K = lambda t, n, r, a, d, lp, hp=60, i=.05, o=.1, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 13.4, {"g": .007, "in": .3, "out": .5}], K(0, "tyre-shop", .006, 0, 13.4, 5000, 60, .3, .6)]
-    T += [K(1.06, "tyre-thud", .034, 0, 1.0, 2600, 40, .003, .5), K(1.08, "tyre-air", .020, 0, 3.3, 6500, 250, .02, .6, v=[[0, 1], [.35, .8], [.7, .45], [1, .15]]), K(3.9, "rubber-pulls", .012, 0, 1.0, 3500, 80, .2, .4)]
-    T += [K(5.16, "rubber-drag", .020, 0, 2.8, 5000, 100, .1, .3), K(8.34, "rubber-pulls", .016, 0, .7, 3800, 80, .05, .2), K(9.14, "rubber-pulls", .016, .1, .7, 3600, 80, .05, .2)]
-    for b in (11.60, 12.40): T += [K(b - .02, "tyre-hit2", .034, 0, .4, 2200, 45, .003, .25), K(b - .36, "rubber-pulls", .012, .2, .6, 3600, 80, .05, .2)]
-    return {"dur": 13.4, "tail": .35, "drive": 1., "abs": True, "gain": 1.25, "tracks": T}
+    K = lambda t, n, r, a, d, lp, hp=60, i=.05, o=.1, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 12.0, {"g": .007, "in": .3, "out": .5}], K(0, "tyre-shop", .006, 0, 12.0, 5000, 60, .3, .6)]
+    T += [K(1.06, "tyre-thud", .034, 0, 1.0, 2600, 40, .003, .5), K(1.08, "tyre-air", .020, 0, 3.3, 6500, 250, .02, .6, v=[[0, 1], [.35, .8], [.7, .45], [1, .15]]), K(3.75, "rubber-pulls", .012, 0, 1.0, 3500, 80, .2, .4)]
+    T += [K(4.76, "rubber-drag", .015, 0, 2.15, 5000, 100, .1, .3)]
+    for b in (4.96, 5.56, 6.20, 9.56, 10.16, 10.80): T += [K(b + .32, "tyre-hit2", .026 if b < 9 else .022, 0, .4, 2200, 45, .003, .25)]
+    for i, b in enumerate((7.16, 7.76, 8.40, 9.56, 10.16, 10.80)): T += [K(b - .04, "rubber-pulls", .015 if b < 9 else .008, (0, .1, .25)[i % 3], .55, 3700, 80, .05, .2)]
+    return {"dur": 12.0, "tail": .35, "drive": 1., "abs": True, "gain": 1.25, "tracks": T}
 def cable():
     # a paper cutter's blade, copper wire clipped twice, two plastic plugs falling; fine bristles for the wires that spread; a phone that buzzes once when its charger is plugged in
     K = lambda t, n, r, a, d, lp, hp=90, i=.01, o=.12, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 13.6, {"g": .008, "in": .3, "out": .5}]]
@@ -526,6 +527,13 @@ def cable():
     T += [K(2.45, "bristles-once", .010, 0, .9, 7500, 250, .2, .4), K(3.05, "bristles-back", .009, 0, .9, 7000, 250, .2, .4)]
     T += [K(7.62, "phone-pip", .010, 0, .35, 6000, 300, .004, .15), K(10.70, "phone-buzz", .020, 0, .5, 3000, 60, .01, .15)]
     return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.9, "tracks": T}
+def quilt():
+    # a real jacket shaken by hand, down falling softly; the beep of a camera that is switched on; thread pulled through cloth, once for every seam
+    K = lambda t, n, r, a, d, lp, hp=60, i=.03, o=.15, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 12.2, {"g": .006, "in": .3, "out": .5}]]
+    for i, t in enumerate((.55, 1.10, 1.65, 10.75, 11.25)): T += [K(t - .12, "shake-%d" % (i % 3 + 1), (.026, .024, .027)[i % 3], 0, .68, 8500, 90, .02, .2), K(t, "hanger-clink", .005, 0, .6, 7000, 500, .01, .3)]
+    T += [K(.8, "down-rise", .010, 0, 1.7, 6000, 60, .2, .5), K(3.0, "cloth-glide", .007, 0, .6, 5000, 100, .1, .2), K(3.84, "screen-beep", .009, 0, .21, 6000, 400, .004, .05), K(5.0, "cloth-lift", .005, 0, .6, 4500, 100, .1, .2)]
+    for i in range(6): T += [K(7.26 + i * .47, "thread-part", .013 + .002 * (i % 2), .02 + .03 * (i % 3), .44, 8000, 200, .05, .12)]
+    return {"dur": 12.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]

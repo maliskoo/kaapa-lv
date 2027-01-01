@@ -2,7 +2,7 @@
 from kit import *
 import numpy as np
 from scipy.ndimage import gaussian_filter1d as g1
-DUR = 13.4; SPP = 34; SHUTTER = .4; S = {}; TAU = 2 * math.pi; BG = "#ffcb1f"; CUTS = (0., 5.12, 8.0, 10.56); ZF = (2.5, -27.0); R0 = 31.8; NA = 46; NTH = 60; NTR = 220
+DUR = 12.0; SPP = 34; SHUTTER = .4; S = {}; TAU = 2 * math.pi; BG = "#ffcb1f"; CUTS = (0., 4.72, 6.96, 9.08); ZF = (2.5, -27.0); R0 = 31.8; NA = 46; NTH = 60; NTR = 220
 TEAL = "#12b7b2"
 def ss(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
 B1, B0 = np.array((9.0, 22.9)), np.array((8.15, 20.95)); SH = np.array((9.5, 30.0)); ELL = 7.85
@@ -48,11 +48,12 @@ def scene():
     w_ = obj("wallb", box(900, 2, 900), mat("wallb", bg, .9, 0, Emission_Color=bg, Emission_Strength=.18)); w_.location = (0, 110, 0); area((-36, -46, 44), (0, 0, -6), 24, 62000, (1., .98, .95)); area((42, -40, 6), (0, 0, -6), 22, 26000, (.94, .97, 1.)); area((0, -30, -40), (0, 0, -10), 20, 9000, (1., .97, .92)); area((10, 60, 50), (0, 20, 0), 26, 26000, (1., 1., 1.)); S["cam"] = Cam(30)
 def ballm(r, n=20): return lathe([(r * math.sin(a), -r * math.cos(a)) for a in np.linspace(0, math.pi, n // 2 + 2)], n)
 DN = (.35, 1.15)
+HOP = ((1.5, 4.96), (1.2, 5.56), (1.5, 6.20), (1.5, 7.16), (1.2, 7.76), (1.5, 8.40), (1.3, 9.56), (1.1, 10.16), (1.3, 10.80))
 def height(j, t):
     """axle over the road"""
     down = lerp(R0 + 4.0, R0 - 1.35, io(seg(t, *DN))) - .30 * math.exp(-max(0, t - DN[1]) * 6) * math.sin(max(0, t - DN[1]) * 22)
-    if j == 0: d = keys(t, (1.45, 1.35), (4.35, 5.75)) - (.9 * math.sin(math.pi * seg(t, 11.2, 11.6)) + .7 * math.sin(math.pi * seg(t, 12.0, 12.4))) * (t > 11); d += .10 * math.sin((t - 5.1) * 21) * (5.1 < t < 8)
-    else: d = keys(t, (1.45, 1.35), (4.35, 2.75)) + .95 * (math.sin(math.pi * seg(t, 8.35, 8.95)) + math.sin(math.pi * seg(t, 9.15, 9.75))) + .8 * (math.sin(math.pi * seg(t, 11.2, 11.6)) + math.sin(math.pi * seg(t, 12.0, 12.4)))
+    if j == 0: d = keys(t, (1.45, 1.35), (4.2, 5.75)) - sum(a * math.sin(math.pi * seg(t, b, b + .34)) for a, b in HOP)
+    else: d = keys(t, (1.45, 1.35), (4.2, 2.75)) + sum(a * 1.05 * math.sin(math.pi * seg(t, b, b + .34)) for a, b in HOP)
     return down if t < 1.45 else R0 - d
 def frame(t):
     w = math.sin; G = {}
@@ -73,9 +74,9 @@ def frame(t):
     for o, j, x, y, s_, tl, v in S["air"]:
         C, N_, za, H = G[j]; lo = za - C[len(C) // 2, 1] + .85; hi = za - 17.8; X = x * 7.2; Z = lerp(lo, hi - (abs(X) > 3.2) * 2.6, .08 + .88 * y) if hi > lo + .6 else lo; X += .35 * w(t * 5 * s_ + v[0] * 9); Z += .30 * w(t * 6 * s_ + v[1] * 9); g = float(ss((t - tl) / .42)); X = lerp(X, hole[0], g); Z = lerp(Z, lo - .6, g); o.location = (X, .9 + .5 * v[2] * .5, Z); k_ = (1 - ss((t - tl - .30) / .14)); o.scale = (max(.001, k_ * (.7 + .5 * s_)),) * 3; o.hide_render = bool(k_ < .02 or Z > hi)
     for o, j, u0, sx, v in S["puff"]: on = 1.35 < t < 4.7; u = (t * 1.9 + u0) % 1.; fz = 1 - float(ss((t - 3.6) / 1.1)); o.hide_render = not on or u0 > fz; o.location = (hole[0] + v[0] * .15 + sx * (.3 + 1.2 * u) * (1 + .2 * v[1]), -.3 - 3.6 * u - .4 * abs(v[2]), ZF[j] + .18 + 1.0 * u * abs(v[1])); o.scale = (1 - u + .15,) * 3
-    for o, sx, v, r in S["crumb"]: t0 = 5.3 + 2.4 * (r - .05) / .11; q = t - t0; o.hide_render = not (0 < q) or t > 10.5; q = max(q, 0); fl = ZF[0] + r; z0 = ZF[0] + 2.6; z = z0 + 2. * q - 60 * q * q; o.location = (sx * (11.6 + .5 * v[0] * .5) + sx * min(q, .35) * (3 + v[1]), -.4 - min(q, .35) * (3 + abs(v[2]) * 2), max(fl, z))
+    for o, sx, v, r in S["crumb"]: t0 = 5.24 + 1.5 * (r - .05) / .11; q = t - t0; o.hide_render = not (0 < q) or t > 9.0; q = max(q, 0); fl = ZF[0] + r; z0 = ZF[0] + 2.6; z = z0 + 2. * q - 60 * q * q; o.location = (sx * (11.6 + .5 * v[0] * .5) + sx * min(q, .35) * (3 + v[1]), -.4 - min(q, .35) * (3 + abs(v[2]) * 2), max(fl, z))
     cam = S["cam"]; k = max(i for i, c in enumerate(CUTS) if t >= c - 1e-6)
-    if k == 0: d = io(seg(t, 0, 5.12)); cam.at((lerp(-22, -9, d), lerp(-95, -87, d), lerp(13, 9, d)), (0, 1, -5.8), 35, focus=(0, 0, -7), fstop=5.)
-    elif k == 1: d = seg(t, 5.12, 8.); cam.at((lerp(22, 18, d), lerp(-40, -35, d), ZF[0] + 9.), (lerp(8.6, 9.6, d), 0, ZF[0] + 4.4), 27, focus=(10, -.2, ZF[0] + 3), fstop=3.2)
-    elif k == 2: d = seg(t, 8., 10.56); cam.at((lerp(20, 16, d), lerp(-42, -37, d), ZF[1] + 10.), (lerp(7.6, 8.6, d), 0, ZF[1] + 6.2), 27, focus=(10, -.2, ZF[1] + 5), fstop=3.2)
-    else: d = io(seg(t, 10.56, 13.4)); cam.at((lerp(11, 2, d), lerp(-91, -85, d), 8.), (0, 1, -5.8), 35, focus=(0, 0, -7), fstop=5.)
+    if k == 0: d = io(seg(t, 0, 4.72)); cam.at((lerp(-22, -9, d), lerp(-95, -87, d), lerp(13, 9, d)), (0, 1, -5.8), 35, focus=(0, 0, -7), fstop=5.)
+    elif k == 1: d = seg(t, 4.72, 6.96); cam.at((lerp(22, 18, d), lerp(-40, -35, d), ZF[0] + 9.), (lerp(8.6, 9.6, d), 0, ZF[0] + 4.4), 27, focus=(10, -.2, ZF[0] + 3), fstop=3.2)
+    elif k == 2: d = seg(t, 6.96, 9.08); cam.at((lerp(20, 16, d), lerp(-42, -37, d), ZF[1] + 10.), (lerp(7.6, 8.6, d), 0, ZF[1] + 6.2), 27, focus=(10, -.2, ZF[1] + 5), fstop=3.2)
+    else: d = io(seg(t, 9.08, 12.0)); cam.at((lerp(11, 2, d), lerp(-91, -85, d), 8.), (0, 1, -5.8), 35, focus=(0, 0, -7), fstop=5.)
