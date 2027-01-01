@@ -299,7 +299,7 @@
 "2027-01-06 14:30",
 "picture",
 "jeans",
-"light blue"
+"light blue; new picture without the name on the jeans"
 ],
 [
 "2027-01-06 18:00",
@@ -365,7 +365,7 @@
 "2027-01-09 11:00",
 "picture",
 "sole",
-"peach"
+"peach; new picture without the name on the shoe"
 ],
 [
 "2027-01-09 12:30",
@@ -384,12 +384,6 @@
 "film",
 "usbc (black core of the plug repaired, sound of a real phone and cable)",
 "teal"
-],
-[
-"2027-01-10 11:00",
-"picture",
-"hairs",
-"yellow"
 ],
 [
 "2027-01-10 12:30",
@@ -440,10 +434,46 @@
 "dark green"
 ],
 [
+"2027-01-13 12:30",
+"film",
+"loft",
+"rust, white down, glass, yellow jacket; TikTok 2027-01-12 12:30"
+],
+[
 "2027-01-13 18:00",
 "film",
 "velcro",
 "lilac"
+],
+[
+"2027-01-14 12:30",
+"film",
+"pulse",
+"navy, green light; TikTok 2027-01-10 18:30"
+],
+[
+"2027-01-14 18:00",
+"film",
+"ink",
+"white paper, four colours, peach dog; TikTok 2027-01-11 12:30"
+],
+[
+"2027-01-15 12:30",
+"film",
+"stripe",
+"amber, white and blue paste, red brush; TikTok 2027-01-11 18:30"
+],
+[
+"2027-01-15 18:00",
+"film",
+"powder",
+"plum, rose, gold"
+],
+[
+"2027-01-16 12:30",
+"film",
+"vent",
+"lime, black tyre"
 ]
 ],
 "moved_to_drafts": [
@@ -456,7 +486,10 @@
 "old rain film (30 Dec)",
 "lipstick, first version (paper sound on the wall)",
 "hdd (31 Dec, replaced by snap)",
-"usbc, first version with a missing part (31 Dec)"
+"usbc, first version with a missing part (31 Dec)",
+"jeans picture, first version (name on the leather patch)",
+"sole picture, first version (name on the shoe)",
+"hairs picture (10 Jan 11:00): the film vent of 16 Jan shows the same"
 ],
 "ready_unused": [
 "discount",
@@ -517,7 +550,7 @@
 "snap (TikTok 12:30)",
 "kettle (TikTok 18:30)"
 ],
-"not_on_tiktok": "flap, shades, escalator: they show the kaapa name, TikTok wants own-brand posts marked and Oskars has not decided",
+"not_on_tiktok": "flap, shades, escalator, three, scan: they show the kaapa name, TikTok wants own-brand posts marked and Oskars has not decided",
 "youtube_waiting": {
 "_": "YouTube takes 10 films in 24 hours until Oskars verifies his phone number (youtube.com/verify). The next ones can go up from 1 January 17:40, planned for the days and hours written here; only the chat that has the files uploads them.",
 "order": [
@@ -539,7 +572,14 @@
 "sipe 10 Jan 18:00",
 "heel 11 Jan 12:00",
 "touch 11 Jan 18:00",
-"belt 12 Jan 12:00"
+"belt 12 Jan 12:00",
+"pulse 12 Jan 18:00",
+"ink 13 Jan 12:00",
+"stripe 13 Jan 18:00",
+"powder 14 Jan 12:00",
+"vent 14 Jan 18:00",
+"three 15 Jan 12:00",
+"loft 15 Jan 18:00"
 ]
 },
 "2027-01-07": [
@@ -555,10 +595,16 @@
 "touch (TikTok 18:30)"
 ],
 "2027-01-10": [
-"belt (TikTok 12:30)"
+"belt (TikTok 12:30)",
+"pulse (TikTok 18:30)"
+],
+"2027-01-12": [
+"loft (planned for TikTok 12:30, not scheduled yet: TikTok takes ten days ahead)"
+],
+"2027-01-11": [
+"ink (TikTok 12:30)",
+"stripe (TikTok 18:30)"
 ]
 },
-"to_do_in_meta": [
-"6 Jan 14:30, picture jeans: the planned picture shows the name kaapa on the leather patch of a pair of jeans (Kappa owns that class). Replace it with social/ready/jeans.jpg (stars instead of the name), same caption, before 6 January; move the old one to Drafts."
-]
+"to_do_in_meta": []
 }
