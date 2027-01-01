@@ -1,0 +1,1 @@
+{"dur": 13.8, "tail": 0.4, "drive": 1.0, "abs": true, "gain": 2.4, "tracks": [["room", 0, 13.8, {"g": 0.007, "in": 0.4, "out": 0.5}], ["file", 0.0, "sfx/real/wall-clock.ogg", {"g": 1, "r": 0.006, "from": 0, "len": 13.8, "hp": 150, "lp": 7000, "in": 0.2, "out": 0.6}], ["file", 0.93, "sfx/real/spray.ogg", {"g": 0.13, "lp": 9000}]]}
