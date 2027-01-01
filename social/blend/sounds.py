@@ -404,6 +404,13 @@ def oled():
     T += [K(3.98, "blinds-close", .018, 0, 1.03, 8500, 150, .05, .25)] + [K(6.74 + .135 * i, f"bulb-click{1 + i % 2}", .0105 * (1 - .035 * i), 0, .2, 8500 - 250 * i, 300, .003, .1) for i in range(11)]
     T += [K(b - .02, "glass-tap", .013, 0, .35, 5200, 150, .006, .15) for b in (10.50, 11.50, 12.40)] + [K(10.9, "cat-trill", .010, 0, .6, 7000, 200), K(11.7, "purr", .011, .8, 1.6, 2500, 50, .2, .5)]
     return {"dur": 13.4, "tail": .4, "drive": 1., "abs": True, "gain": 1.9, "tracks": T}
+def gel():
+    # three strokes of a soft brush; the thick liquid, a switch, links clicking together, slower and firmer; a spoon on the hard nail three times; a laugh, the cat is not amused
+    K = lambda t, n, r, a, d, lp, hp=100, i=.02, o=.1: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}); T = [["room", 0, 13.4, {"g": .007, "in": .4, "out": .5}]] + [K(b, "makeup-brush", .014, 0, .5, 7500, 150, .05, .2) for b in (.42, 1.02, 1.62)]
+    T += [K(2.60, "under-water", .012, 0, 5.3, 1500, 60, .15, .5), K(2.9, "squish", .007, 0, 1.0, 2500, 80, .1, .3), K(3.78, "lamp-off", .018, 0, .31, 9000, 150, .004, .15)]
+    T += [K(4.42 + i * .28, ("snap-in2", "popper-close", "snap-in")[i % 3], .0070 + .0004 * i, 0, .2, 4200 + 250 * i, 250, .004, .08) for i in range(11)]
+    T += [K(b - .01, f"spoon-tap{1 + i % 2}", (.018, .016, .020)[i], 0, .27, 9500, 180, .003, .12) for i, b in enumerate((8.62, 9.12, 9.50))] + [K(10.55, "woman-giggle", .016, 0, .52, 8000, 160), K(11.75, "cat-annoyed", .015, 0, 1.3, 8000, 200, .04, .3)]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.9, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
