@@ -496,7 +496,7 @@ def barcode():
     T += [K(0, "carton-slide", .022, 0, 1.6, 6500, 80, .06, .25, v=[[0, 1], [.5, .7], [1, .9]]), K(1.06, "till-beep", .026, 0, .48, 9000, 400, .003, .15), K(1.86, "carton-slide", .018, .1, 1.45, 1500, 60, .1, .5), K(3.2, "carton-slide", .008, 0, 1.4, 1200, 60, .4, .5)]
     import numpy as np; X = np.linspace(4.72, 9.24, 1000); D = -3.5 + np.cumsum(np.interp(X, (4.72, 4.95, 6.4, 7.4, 8.9, 9.24), (11., 14., 16.5, 27., 34., 20.))) * (X[1] - X[0])
     for i in range(13): x1 = -.5 if i == 0 else (10 + 7 * (i - 1) if i < 7 else 57 + 7 * (i - 7)); t = float(np.interp(x1 + 3.2, D, X)); T.append(K(t - .01, ("pen-down", "snap-in2", "phone-down")[i % 3] if False else "pen-down", .0135 * (1 - .15 * (i % 2)), 0, .22, 7000, 150, .004, .10, rate=1 + .03 * ((i * 5) % 4 - 1.5)))
-    T += [K(9.22, "box-slides", .022, .1, 1.05, 5500, 80, .05, .3, v=[[0, 1], [.6, .8], [1, .1]]), K(10.80, "box-thump", .026, 0, .5, 4500, 50, .004, .2), K(10.98, "carton-slide", .014, .3, .5, 6000, 80, .06, .2), K(12.58, "till-beep", .026, 0, .48, 9000, 400, .003, .15)]
+    T += [K(9.20, "box-slides", .022, .1, .95, 5500, 80, .05, .3, v=[[0, 1], [.6, .8], [1, .1]]), K(10.80, "box-thump", .026, 0, .5, 4500, 50, .004, .2), K(10.98, "carton-slide", .014, .3, .5, 6000, 80, .06, .2), K(12.58, "till-beep", .026, 0, .48, 9000, 400, .003, .15)]
     return {"dur": 13.6, "tail": .35, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower

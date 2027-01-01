@@ -76,6 +76,11 @@ def put_ball(m, r, x, y, z, sc, rot):
 Z_ = np.linspace(ZTOP, 14., 1200); RF = RC + (RT - RC) * sm(Z_, ZTOP - .1, ZTOP + 2.3) ** .85; VOL = np.concatenate([[0], np.cumsum(.5 * (RF[1:] ** 2 + RF[:-1] ** 2) * np.diff(Z_))])
 def ribbon(P, r, twist, on, front=None):
     V, st = sweep(P, r, twist, on, 1., front); setv(S["rib"], V); S["rib"].attributes["st"].data.foreach_set("value", st.astype("f4")); S["rib"].update()
+def relax(P, *C, sg=.29):
+    """the same rope with even steps and no sharp bend: thick paste never folds"""
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1) + 1e-7)]); u = np.linspace(0, s[-1], NR); I = lambda c: np.interp(u, s, c); Q = np.stack([I(P[:, i]) for i in range(3)], -1); w = max(1, int(round(sg / s[-1] * NR))); k = np.exp(-.5 * (np.arange(-3 * w, 3 * w + 1) / w) ** 2); k /= k.sum(); n = 3 * w
+    if n >= NR - 1: n = NR - 2; k = np.exp(-.5 * (np.arange(-n, n + 1) / w) ** 2); k /= k.sum()
+    E = np.concatenate([2 * Q[0] - Q[n:0:-1], Q, 2 * Q[-1] - Q[-2:-n - 2:-1]]); return np.stack([np.convolve(E[:, i], k, "valid") for i in range(3)], -1), u, *[np.convolve(np.concatenate([2 * c_[0] - c_[n:0:-1], c_, 2 * c_[-1] - c_[-2:-n - 2:-1]]), k, "valid") for c_ in map(I, C)]
 def frame(t):
     k = shot(t); [setattr(o, "hide_render", k != 1) for o in S["A"]]; [setattr(o, "hide_render", k == 1) for o in S["B"]]; [setattr(o, "hide_render", k == 1) for o in [S["brush"], *S["brush"].children]]; S["cap"].hide_render = True; c = S["cam"]; f = flow(t)
     if k == 1:
@@ -95,12 +100,12 @@ def frame(t):
         # brush glides left under the nozzle, the paste lies down in a soft wave
         T0 = 0. if k == 0 else CUTS[2]; end = t > 12.0 and k == 2; f0 = f; bx = -(-1.30 + .80 * f0) + .10; drop = 0.; lift = 0.
         if k == 2: u = max(0., t - 12.0); drop = .95 * io(cl((u - .05) / .7)); bx -= 0.; 
-        S["brush"].location = (bx, 0, -drop); L = max(.05, f0 - .62); m = np.concatenate([np.linspace(0, L, NR - 120), np.linspace(L, f0, 121)[1:]]); G = laid(m); G[:, 0] += bx; G[:, 2] -= drop; w = np.clip((m - L) / (f0 - L), 0, 1); lay = G[NR - 121]; top = np.array((0., 0., .02)); d1 = np.array((.80, 0, 0)) * .55; u_ = w[:, None]; H = (2 * u_ ** 3 - 3 * u_ ** 2 + 1) * lay + (u_ ** 3 - 2 * u_ ** 2 + u_) * d1 + (3 * u_ ** 2 - 2 * u_ ** 3) * top + (u_ ** 3 - u_ ** 2) * np.array((0, 0, 1.5)); P = np.where(m[:, None] <= L, G, H); r = np.full(NR, RC * 1.03); r = np.where(m < .42, RC * np.sqrt(np.clip(1 - ((.42 - m) / .42) ** 2, .002, 1)), r)
+        S["brush"].location = (bx, 0, -drop); L = max(.05, f0 - .62); m = np.concatenate([np.linspace(0, L, NR - 120), np.linspace(L, f0, 121)[1:]]); G = laid(m); G[:, 0] += bx; G[:, 2] -= drop; w = np.clip((m - L) / (f0 - L), 0, 1); lay = G[NR - 121]; top = np.array((0., 0., .02)); d1 = np.array((.80, 0, 0)) * .55; u_ = w[:, None]; H = (2 * u_ ** 3 - 3 * u_ ** 2 + 1) * lay + (u_ ** 3 - 2 * u_ ** 2 + u_) * d1 + (3 * u_ ** 2 - 2 * u_ ** 3) * top + (u_ ** 3 - u_ ** 2) * np.array((0, 0, 1.5)); P = np.where(m[:, None] <= L, G, H); r = np.full(NR, RC * 1.03)
         if end:
             # the last bit is pulled thin, breaks and leaves a tip that leans over
             q = cl((t - 12.05) / .55); thin = np.exp(-((w - .52) / .16) ** 2); r = r * (1 - np.clip(q * 1.25, 0, 1) * thin); br = w > .52
             if q > .8: tip = lay + np.array((.42, 0, .55)); g = cl((t - 12.5) / .6); u2 = np.clip(w / .52, 0, 1)[:, None]; Q = (1 - u2) ** 2 * lay + 2 * u2 * (1 - u2) * (lay + np.array((.34, 0, .02))) + u2 ** 2 * (tip + np.array((.20, 0, -.30)) * io(g)); P = np.where((m > L)[:, None], Q, P); r = np.where(m > L, RC * 1.03 * np.clip(1 - u2[:, 0], .02, 1) ** .62, r)
-        on = np.ones(NR); ribbon(P, r, .35 * np.sin(m * .8), on); S["cap"].hide_render = not (end and (t - 12.05) / .55 > .8)
+        on = np.ones(NR); P, s_, r, m = relax(P, r, m); r = np.maximum(r, 1e-4); r = np.where(s_ < .44, np.minimum(r, RC * 1.03 * np.sqrt(np.clip(1 - ((.44 - s_) / .44) ** 2, .0004, 1))), r); ribbon(P, r, .35 * np.sin(m * .8), on); S["cap"].hide_render = not (end and (t - 12.05) / .55 > .8)
         if end: S["cap"].location = (0, 0, .10); S["cap"].scale = (RC, RC, .16); 
         K = ((0., (-2.4, -7.6, .9), (-.35, 0, -1.24), 27., 4.), (2.72, (-1.0, -7.2, .55), (-.25, 0, -1.20), 27., 4.)) if k == 0 else ((9.72, (1.7, -9.6, .15), (.05, 0, -.98), 27., 4.5), (12.0, (-1.5, -8.6, .9), (-.35, 0, -1.40), 27., 4.5), (13.4, (-2.2, -8.0, 1.0), (-.65, 0, -2.02), 27., 4.5))
     g = lambda i: smooth(t, [q[0] for q in K], [q[i] for q in K]); c.at(tuple(g(1)), tuple(g(2)), float(g(3)[0]), focus=(g(2)[0], -.35, g(2)[2]), fstop=float(g(4)[0]))
