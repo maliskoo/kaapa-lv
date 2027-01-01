@@ -2,7 +2,7 @@
 from kit import *
 import numpy as np, s_key as K
 from s_key import halves
-DUR = 14.4; SPP = 36; SHUTTER = .4; S = {}; BG = "#f7785a"; Z0 = 118.; SL = .055; UP = 8.2; NOSE = 6.
+DUR = 13.6; SPP = 36; SHUTTER = .4; S = {}; BG = "#f7785a"; Z0 = 118.; SL = .055; UP = 8.2; NOSE = 6.
 C0 = 2.2; SLOTW = 11.6; WALL = 56.
 def guide(a):
     """lower edge of the fixed crown at angle a (degrees): a deep slot, a slope up to a step, a slope into the next slot"""
@@ -82,7 +82,8 @@ def scene():
     S["la"] = [area((-130, -150, 210), (0, 0, 100), 70, 520000, (1, .97, .93)), area((150, -70, 120), (0, 0, 100), 50, 260000, (.92, .97, 1), 160), area((-70, 150, 170), (0, 0, 100), 70, 420000, (1, .95, .88))]; S["lb"] = [area((600 - 34, 26, 40), (600, 0, 0), 18, 17000, (1, .96, .9)), area((600 + 40, -30, 34), (600, 0, 4), 24, 9000, (.94, .97, 1))]
 OPEN = [(2.35, 0.), (3.45, 1.)]
 def frame(t):
-    wr = t >= 11.6; PEN = S["PEN"]; c, z, p = state(t if not wr else 11.55); op = 0. if wr else keys(t, *OPEN); cut = op > .001; far = op > .985; cam = S["cam"]
+    if t >= 11.6: t -= 11.6   # the end is the beginning again: the whole pen, out and in (the written line looked ragged, 1 Jan)
+    wr = False; PEN = S["PEN"]; c, z, p = state(t if not wr else 11.55); op = 0. if wr else keys(t, *OPEN); cut = op > .001; far = op > .985; cam = S["cam"]
     for o, bk, fr in S["parts"]: o.hide_render = cut; bk.hide_render = not cut; fr.hide_render = not cut or far; fr.location = (0, -46 * op ** 1.6, 0)
     S["logo"].hide_render = far or wr; S["logo"].location = (0, -46 * op ** 1.6, 0); S["guide"].hide_render = wr; S["cam_"].location.z = Z0 + z; S["cam_"].rotation_euler.z = math.radians(c - 90 + 0.); S["guide"].rotation_euler.z = math.radians(-90 - 0.); S["but"].rotation_euler.z = math.radians(-90); S["but"].location.z = Z0 + p; S["ref"].location.z = z - UP; K.setspring(88.3, Z0 + z - 9.7)
     for q in (S["paper"], S["line"], *S["lb"]): q.hide_render = not wr

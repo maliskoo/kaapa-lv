@@ -42,12 +42,12 @@ def clip(t, n, r, a, d, lp, hp=140, **k):
     return ["file", round(t, 3), Q + n + ".ogg", {"g": 1, "r": r, "from": a, "len": d, "hp": hp, "lp": lp, "in": .012, "out": min(.14, d * .4), **k}]
 def rustle(a, b, r, v=((0, 0), (.4, 1), (1, 0)), lp=3000): return ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 220, "lp": lp, "in": .05, "out": .08, "v": [list(x) for x in v]}]
 def pen():
-    # one real spring click, down and up, at every press; at the end a ballpoint scribbling on paper
+    # one real spring click, down and up, at every press; at the end the two clicks of the beginning again
     import s_pen as P
-    T = [["room", 0, 14.4, {"g": .008, "in": .3, "out": .5}]]
-    for t in P.FAST: T += [clip(t + .075, "pen-down", .024, 0, .20, 7000), clip(t + .205, "pen-up", .026, 0, .22, 7000)]
-    T += [clip(4.86, "pen-down", .024, 0, .20, 5200), clip(6.16, "pen-up", .024, 0, .22, 5000), clip(7.93, "pen-down", .024, 0, .20, 5200), clip(9.36, "pen-up", .030, 0, .24, 6000), clip(11.66, "pen-writes", .020, 0, 2.6, 10000, 150, **{"in": .06, "out": .2})]
-    return {"dur": 14.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+    T = [["room", 0, 13.6, {"g": .008, "in": .3, "out": .5}]]
+    for t in (*P.FAST, 11.6 + P.FAST[0], 11.6 + P.FAST[1]): T += [clip(t + .075, "pen-down", .024, 0, .20, 7000), clip(t + .205, "pen-up", .026, 0, .22, 7000)]
+    T += [clip(4.86, "pen-down", .024, 0, .20, 5200), clip(6.16, "pen-up", .024, 0, .22, 5000), clip(7.93, "pen-down", .024, 0, .20, 5200), clip(9.36, "pen-up", .030, 0, .24, 6000)]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def tube():
     # a bathroom: thin plastic, scissors, wet cream, a dressing gown; recordings only
     c = lambda a, b, r, v=((0, 0), (.4, 1), (1, 0)): ["grain", a, b, Q + "cloth-slide.ogg", {"r": r, "hp": 220, "lp": 3000, "in": .05, "out": .08, "v": [list(x) for x in v]}]
