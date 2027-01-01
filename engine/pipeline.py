@@ -538,7 +538,7 @@ def write_site(products, updated):
     except Exception as e:  # a category page problem must never stop the daily save
         print("category pages failed:", e)
         kurls = []
-    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/ka-salidzinam.html", f"{SITE}/cenu-kritumi.html", f"{SITE}/elektronika.html", f"{SITE}/riepas.html", f"{SITE}/skaistums.html"] + kurls + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in sorted(live, key=lambda p: -len({o["shop"] for o in p["offers"]}))]
+    urls = [f"{SITE}/", f"{SITE}/en.html", f"{SITE}/about.html", f"{SITE}/ka-salidzinam.html", f"{SITE}/ka-tas-strada.html", f"{SITE}/cenu-kritumi.html", f"{SITE}/elektronika.html", f"{SITE}/riepas.html", f"{SITE}/skaistums.html"] + kurls + [f'{SITE}/b/{b}.html' for b in sorted({brand_slug(p["brand"]) for p in live})] + [f'{SITE}/p/{p["id"]}.html' for p in sorted(live, key=lambda p: -len({o["shop"] for o in p["offers"]}))]
     write_sitemaps(urls, updated, {f'{SITE}/p/{p["id"]}.html': max([str(o["checked"])[:10] for o in p["offers"] if o.get("checked")], default=updated) for p in live})
     ping_indexnow(urls)
     deals = []

@@ -1,0 +1,27 @@
+/* kaapa: our short films. The page ka-tas-strada.html and the row of four on every section page */
+.kin-p{position:relative;display:block;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#e9e2de;color:#fff}
+.kin-p img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.kin-p i{position:absolute;left:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:#16110f;display:grid;place-items:center}.kin-p svg{width:12px;height:14px;margin-left:2px;display:block}
+@media(hover:hover){.kin-p:hover img,a:hover>.kin-p img{transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.kin-p img{transition:none;transform:none!important}}
+.kin-s{padding:clamp(40px,5vw,72px) 0 0}.kin-s:last-child{padding-bottom:clamp(50px,7vw,100px)}
+.kin-s>.w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px}.kin-h{grid-column:1/4}.kin-g{grid-column:4/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+.kin-h p{margin:12px 0 0;font-weight:600}
+.kin-i{scroll-margin-top:20px}.kin-i h3{font-size:18px;line-height:1.3;margin:14px 0 6px;text-wrap:balance}.kin-i p{margin:0;font-size:16px;line-height:1.45;color:var(--mute)}
+@media(max-width:1000px){.kin-h,.kin-g{grid-column:1/-1}.kin-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.kin-g{grid-template-columns:1fr;gap:18px}.kin-i{display:grid;grid-template-columns:38% 1fr;gap:16px;align-items:start}.kin-i h3{margin:4px 0 8px}}
+/* one film, large */
+.kin-k{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#16110f;color:#fff}
+.kin-k::backdrop{background:#16110f}.kin-b{height:100%;display:grid;grid-template-columns:auto minmax(0,400px);gap:clamp(24px,4vw,64px);align-items:center;justify-content:center;padding:max(3vh,16px) 24px}
+.kin-k video{display:block;height:94vh;max-height:1100px;aspect-ratio:9/16;width:auto;border-radius:10px;background:#000;outline-offset:4px}
+.kin-k h2{font:800 clamp(22px,2.2vw,32px)/1.15 Unbounded,sans-serif;letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}.kin-k p{font-size:18px;line-height:1.55;margin:0 0 28px;color:#e6dfdb}
+.kin-k nav{display:flex;gap:12px;flex-wrap:wrap}.kin-k button{font:600 16px/1 "Inter Tight",sans-serif;color:#fff;background:none;border:1px solid #8b807b;border-radius:999px;padding:13px 20px;cursor:pointer}
+@media(hover:hover){.kin-k button:hover{background:#fff;color:#16110f;border-color:#fff}}.kin-k :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.kin-k .kin-x{position:fixed;right:18px;top:18px;background:#16110f}
+@media(max-width:760px),(max-aspect-ratio:1/1){.kin-b{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;padding:0 0 18px;justify-items:center;overflow:auto;align-items:start}.kin-k video{height:auto;width:min(100vw,calc(70dvh*9/16));border-radius:0}.kin-t{padding:0 18px;width:100%}.kin-k h2{font-size:21px;margin-bottom:8px}.kin-k p{font-size:16px;line-height:1.45;margin-bottom:16px}.kin-k .kin-x{right:10px;top:10px}}
+/* the row of four on a section page */
+.kin4{padding:clamp(44px,6vw,88px) 0}.kin4 .kw{max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;padding:0 max(5vw,16px)}
+.kin4t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}.kin4 h2{font:800 clamp(24px,2.5vw,34px)/1.12 Unbounded,sans-serif;letter-spacing:-.03em;margin:0;padding:0}.kin4t a{font:600 16px/1.4 "Inter Tight",sans-serif;color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;white-space:nowrap}
+.kin4g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}.kin4g a{color:inherit;text-decoration:none;display:block}.kin4g b{display:block;margin-top:12px;font:600 18px/1.3 "Inter Tight",sans-serif;text-wrap:balance}
+.kin4g .kin-p{aspect-ratio:4/5}@media(hover:hover){.kin4g a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:860px){.kin4g{grid-template-columns:1fr 1fr;gap:20px 12px}.kin4g b{font-size:16px;margin-top:10px}}

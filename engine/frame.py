@@ -21,7 +21,7 @@ def foot(name="info", base=""):
     data = [a("privacy.html", "Privātuma politika")] + (['<button data-act="ck-open">Sīkdatņu iestatījumi</button>', '<button data-act="ck-forget">Dzēst saglabātos datus</button>', '<button data-act="report" data-v="">Ziņot par kļūdu</button>'] if name == "apgerbi" else [RPT])
     return (f'<footer class="kf" style="--kb:{THEME[name]}"><div class="kw"><div class="kg"><div><p>Tieši tā pati prece, tikai lētāk.</p></div>'
             f'<div><h3>Sadaļas</h3>{li([a(u, n) for u, n in SEC] + own)}</div>'
-            f'<div><h3>Par kaapa</h3>{li([a("about.html", "Par kaapa"), a("ka-salidzinam.html", "Kā salīdzinām"), a("bot.html", "Kā nolasām cenas"), a("about.html#veikaliem", "Tev ir veikals?")] + data)}</div>'
+            f'<div><h3>Par kaapa</h3>{li([a("about.html", "Par kaapa"), a("ka-salidzinam.html", "Kā salīdzinām"), a("ka-tas-strada.html", "Kā tas strādā"), a("bot.html", "Kā nolasām cenas"), a("about.html#veikaliem", "Tev ir veikals?")] + data)}</div>'
             f'<div><h3>Seko līdzi</h3>{li([a(u, n, chr(32) + "rel=" + chr(34) + "noopener" + chr(34)) for n, u in SOC])}</div></div>'
             f'<div class="kb"><p>Cenas nolasām un preces salīdzinām automātiski, tāpēc var gadīties kļūda. Der tā cena, kas ir veikalā pirkuma brīdī.{" Ja pērc veikalā, ko atvēri no kaapa.lv, varam par to saņemt komisiju. Cenu secību tā neietekmē." }</p>'
             f'<p>© 2027 kaapa. Visas tiesības aizsargātas. Zīmolu nosaukumi un preču foto pieder to īpašniekiem.{" <span id=" + chr(34) + "fstamp" + chr(34) + "></span>" if name == "apgerbi" else ""}</p></div>'
