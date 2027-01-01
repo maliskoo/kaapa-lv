@@ -1,7 +1,7 @@
 """Why some jeans go baggy at the knee: two pieces of denim in steel rings, a steel ball pushes up into both like a knee; the upper cloth keeps the bump, the lower one jumps back flat. Large: two blue yarns are pulled; the cotton one stays long and hangs, the one with a rubbery core (elastane) pulls itself back. Cloth unit 1 mm x 1.6, yarn shots far to the side."""
 from kit import *
 import numpy as np
-DUR = 13.6; SPP = 38; SHUTTER = .4; S = {}; TAU = 2 * math.pi; CUTS = (0., 4.48, 9.92); BG = "#f6c3cf"; R = 27.; RB = 11.; PI_ = .50; ZT, ZL = 34., -30.; XY = 1000.
+DUR = 12.96; SPP = 38; SHUTTER = .4; S = {}; TAU = 2 * math.pi; CUTS = (0., 3.84, 9.28); BG = "#f6c3cf"; R = 27.; RB = 11.; PI_ = .50; ZT, ZL = 34., -30.; XY = 1000.
 BLUE, PALE, WHITE = np.array([.012, .030, .105]), np.array([.10, .17, .33]), np.array([.74, .71, .64])
 def ss(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
 def rounds(P, r, k):
@@ -67,7 +67,8 @@ def hub(t):
     return z
 def ystretch(t): return keys(t, (4.48, 0.), (5.0, 0.), (6.25, 1.), (6.75, 1.), (7.35, 0.), (7.9, 0.), (8.55, 1.), (8.85, 1.), (9.35, 0.))
 def frame(t):
-    w = math.sin; cam = S["cam"]; k = 1 if CUTS[1] <= t + 1e-6 < CUTS[2] else 0; [setattr(o, "hide_render", k == 1) for o in S["A"]]; [setattr(o, "hide_render", k == 0) for o in S["Y"]]
+    if t >= CUTS[1] - 1e-6: t += .64                            # the first look at the cloth was too long
+    w = math.sin; cam = S["cam"]; k = 1 if 4.48 <= t + 1e-6 < 9.92 else 0; [setattr(o, "hide_render", k == 1) for o in S["A"]]; [setattr(o, "hide_render", k == 0) for o in S["Y"]]
     if k == 0:
         H = hub(t); c, u, z1, z2 = S["W"]
         for i, (q, z0) in enumerate(S["cl"]):
@@ -82,7 +83,7 @@ def frame(t):
             for o, x, y, h in ((q[0], c, u, z1), (q[1], u, c, z2)):
                 e = .05; z = zf(x, y); nx = -(zf(x + e, y) - zf(x - e, y)) / (2 * e); ny = -(zf(x, y + e) - zf(x, y - e)) / (2 * e); ln = np.sqrt(nx ** 2 + ny ** 2 + 1); P = np.stack([x + h * nx / ln, y + h * ny / ln, z0 + z + h / ln], -1); setv(o.data, rounds(P, np.full(x.shape, PI_ * .47), KT).reshape(-1, 3))
         for b, r, z0 in S["ball"]: b.location = (0, 0, z0 + H - RB - .1); r.location = (0, 0, z0 + H - 2 * RB + .8); b.rotation_euler = (0, 0, t * .2)
-        d = io(seg(t, 0, 4.48)) if t < 5 else io(seg(t, 9.92, 13.6)); cam.at((lerp(34, 14, d), lerp(-226, -200, d), lerp(112, 100, d)) if t < 5 else (lerp(-28, -12, d), lerp(-208, -188, d), 98), (0, 0, 3.), 33, focus=(0, -18, 2), fstop=7.); return
+        d = io(seg(t, 0, 4.48)) if t < 4.47 else io(seg(t, 9.92, 13.6)); cam.at((lerp(34, 14, d), lerp(-226, -200, d), lerp(112, 100, d)) if t < 4.47 else (lerp(-28, -12, d), lerp(-208, -188, d), 98), (0, 0, 3.), 33, focus=(0, -18, 2), fstop=7.); return
     s = ystretch(t); L0 = 12.4; L = L0 * (1 + .36 * s); NX = S["NX"]; U = np.linspace(0, 1, NX); first = t < 7.0; perm = .25 * (float(ss((t - 5.2) / 1.0)))
     for e, sx, zc in S["jaw"]: e.location = (XY + (-7.4 + 1.7 if sx < 0 else -7.4 + L - 1.7), 0, zc)
     for y in S["yn"]:

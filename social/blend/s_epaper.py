@@ -57,7 +57,7 @@ def frame(t):
     for o in (*S["A"], *S["LA"]): o.hide_render = k == 1
     for o in (*S["B"], *S["LB"]): o.hide_render = k != 1
     if k != 1:
-        p1, p2 = S["pg"]; fl = ss((t - 1.95) / .16); put_image(S["img"], p1 * (1 - fl) if k == 0 else p2); G = S["dev"]
+        p1, p2 = S["pg"]; fl = ss((t - 1.95) / .16); fw = float(ss((t - 2.20) / .14)); put_image(S["img"], p1 * (1 - fl) * (1 - fw) + fw if k == 0 else p2); G = S["dev"]
         if k == 0: G.rotation_euler = (math.pi / 2 - .06 + .02 * w(t * 1.1), .02 * w(t * .8), -.20 + .03 * w(t * .9)); G.location = (0, 0, .15 * w(t * 1.3)); e = io(seg(t, 1.55, 2.7)); c.at((lerp(0, -2.0, e), lerp(-43, -7.5, e), lerp(2.5, 3.6, e)), (lerp(0, -1.9, e), 0, lerp(-.2, 2.7, e)), 30, focus=(-1, -.5, 1), fstop=4.)
         else: u = io(seg(t, 9.9, 11.)); G.rotation_euler = (math.pi / 2 - .05 + .02 * w(t * 1.1), .02 * w(t * .8), .34 + .03 * w(t * .9)); v = io(seg(t, 11.9, 13.4)); G.location = (lerp(-1.3, .25, v), 0, lerp(2.9, .2, v) + .12 * w(t * 1.3)); c.at((lerp(1.5, .6, u), lerp(-44, -57, u), 1.2), (.35, 0, -1.5), 30, focus=(0, -1, 2), fstop=5.)
         # the battery: hangs on its cable, is pulled off at 11.3
