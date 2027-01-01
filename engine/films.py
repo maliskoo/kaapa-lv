@@ -11,6 +11,7 @@ FILMS = {
   ("denim", 7.4, "Kāpēc džinsi ārpusē ir zili, bet iekšpusē gandrīz balti?", "Zilais diegs iet pāri trim baltajiem un tikai tad zem viena. Tāpēc zilais paliek ārpusē, bet baltais iekšpusē."),
   ("knit", 6.5, "Kā salabot noskrējušu aci džemperī?", "Paņem tamboradatu. Sāc ar apakšējo cilpu un velc tai cauri nākamo diegu, un tā rindu pa rindai līdz augšai. Pēdējo cilpu piešuj, lai acs nenoskrien vēlreiz."),
   ("rain", None, "Kā jaka nelaiž cauri lietu, bet pati elpo?", "Zem auduma ir plāna membrāna ar sīkām porām. Lietus pilienam tās ir daudz par mazu, bet sviedru tvaiks tiek cauri."),
+  ("salt", None, "Kāpēc uz zābakiem ziemā paliek balti traipi?", "Izkusušais sniegs iesūcas ādā, ūdens izžūst, bet ielas sāls paliek. Sajauc divas daļas ūdens ar vienu daļu galda etiķa un noslauki zābakus ar mitru drānu. Pēc tam iezied tos ar ādas krēmu."),
   ("heel", None, "Kāpēc tievs papēdis nenolūzt?", "Plastmasa viena pati salūztu. Papēža iekšpusē ir tērauda caurulīte, un tā notur visu svaru."),
   ("pleat", None, "Kā top plisēti svārki?", "Audumu ieliek starp divām salocītām kartona loksnēm, saspiež un karsē ar tvaiku. Kad tas atdziest, ieloces paliek."),
   ("snap", None, "Kas klikšķ spiedpogā?", "Tajā ir atsperīgs stieples gredzens. Kad pogu aizspiež, gredzens pārlec pāri tapai un to satur."),
@@ -47,6 +48,7 @@ FILMS = {
  "ikdiena": [
   ("reflect", None, "Kāpēc atstarotājs tumsā tā spīd?", "Iekšā ir sīki stūrīši. Gaisma no tiem atlec tieši atpakaļ pie mašīnas, no kuras nāca. Bez atstarotāja šoferis gājēju tumsā ierauga tikai no kādiem 30 metriem, ar atstarotāju jau no 100 līdz 150 metriem."),
   ("pen", None, "Kā pildspalva atceras, vai gals ir ārā?", "Ar katru klikšķi dzeltenā detaļa pagriežas par astotdaļu apļa. Vienreiz tā nostājas uz pakāpiena, nākamreiz ieslīd rievā, un gals pazūd."),
+  ("barcode", None, "Ko kase redz svītrkodā?", "Baltās svītras atstaro sarkano gaismu, melnās to uzsūc. No tā kase nolasa 13 ciparus. Parasti vienai un tai pašai precei tie visos veikalos ir vienādi."),
   ("coin", None, "Kāpēc iepirkumu ratiņos jāieliek monēta?", "Tā atspiež divas sviras, un atslēga tiek vaļā. Kad atslēgu iespraudīsi atpakaļ, tā izstums monētu ārā."),
   ("lock", None, "Kāpēc slēdzeni atver tikai īstā atslēga?", "Slēdzenē ir piecas tapiņas. Pareizā atslēga paceļ katru tieši vajadzīgajā augstumā, un tikai tad cilindrs var pagriezties."),
   ("escalator", None, "Kur paliek eskalatora pakāpieni?", "Augšā tie kļūst plakani, pabrauc zem grīdas, apgriežas apkārt lielam zobratam un ar kājām gaisā brauc atpakaļ lejā."),

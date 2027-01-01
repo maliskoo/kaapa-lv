@@ -591,7 +591,9 @@
 "loft 15 Jan 18:00",
 "rain 16 Jan 12:00",
 "frost 5 Jan 08:00",
-"pen 16 Jan 18:00"
+"pen 16 Jan 18:00",
+"salt 7 Jan 08:00",
+"barcode 17 Jan 12:00"
 ]
 },
 "2027-01-07": [
@@ -619,9 +621,11 @@
 ]
 },
 "to_do_in_meta": [
-"rain: 16 Jan 18:00 (kaapa-rain.mp4, cover-rain.jpg)",
-"frost: 5 Jan 07:30 (kaapa-frost.mp4, cover-frost.jpg), TikTok 5 Jan 16:30",
-"pen: 17 Jan 12:30 (kaapa-pen.mp4, cover-pen.jpg)",
-"all in /home/claude/up; Chrome was offline on 1 Jan from 14:12; after planning: python3 farm/logit.py"
+"frost: 5 Jan 07:30 (TikTok 5 Jan 16:30)",
+"salt: 7 Jan 07:30 (TikTok 7 Jan 16:30)",
+"rain: 16 Jan 18:00",
+"pen: 17 Jan 12:30",
+"barcode: 17 Jan 18:00 (TikTok 12 Jan 18:30)",
+"files /home/claude/up/kaapa-NAME.mp4 and cover-NAME.jpg; Chrome was offline on 1 Jan from 14:12; after planning: python3 farm/logit.py"
 ]
 }
