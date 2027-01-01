@@ -519,6 +519,13 @@ def runflat():
     T += [K(5.16, "rubber-drag", .020, 0, 2.8, 5000, 100, .1, .3), K(8.34, "rubber-pulls", .016, 0, .7, 3800, 80, .05, .2), K(9.14, "rubber-pulls", .016, .1, .7, 3600, 80, .05, .2)]
     for b in (11.60, 12.40): T += [K(b - .02, "tyre-hit2", .034, 0, .4, 2200, 45, .003, .25), K(b - .36, "rubber-pulls", .012, .2, .6, 3600, 80, .05, .2)]
     return {"dur": 13.4, "tail": .35, "drive": 1., "abs": True, "gain": 1.25, "tracks": T}
+def cable():
+    # a paper cutter's blade, copper wire clipped twice, two plastic plugs falling; fine bristles for the wires that spread; a phone that buzzes once when its charger is plugged in
+    K = lambda t, n, r, a, d, lp, hp=90, i=.01, o=.12, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 13.6, {"g": .008, "in": .3, "out": .5}]]
+    T += [K(.74, "blade-slice", .020, 0, .5, 8000, 150, .03, .12), K(1.02, "wire-clip", .034, 0, .5, 9000, 110, .003, .2), K(1.13, "wire-clip", .026, 0, .5, 7500, 100, .003, .2), K(1.62, "plastic-falls", .012, 0, .9, 5000, 120, .01, .4)]
+    T += [K(2.45, "bristles-once", .010, 0, .9, 7500, 250, .2, .4), K(3.05, "bristles-back", .009, 0, .9, 7000, 250, .2, .4)]
+    T += [K(7.62, "phone-pip", .010, 0, .35, 6000, 300, .004, .15), K(10.70, "phone-buzz", .020, 0, .5, 3000, 60, .01, .15)]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.9, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
