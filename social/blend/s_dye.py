@@ -1,0 +1,93 @@
+"""How dye gets into hair: cream is brushed on a lock; one hair, cut lengthwise: the cream lifts its scales, small balls slip in under them, inside they join into big coloured ones; the scales close and the big ones are too big to come out. Brown lock and copper lock side by side. Unit cm; the hair stands at x = 1000, its root up."""
+from kit import *
+import numpy as np
+from s_velvet import hairs, move
+from s_kettle import tris
+DUR = 13.6; SPP = 40; SHUTTER = .4; S = {}; CUTS = (0., 3.3, 10.3); OX, TAU = 1000., 2 * math.pi; BG = "#8ccabd"; R = 2.5
+def ss(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
+NL, NK = 9000, 34
+def lock(q, gw, X0, u=None, Y0=-1.):
+    """a lock that hangs; u = seconds since it swung in"""
+    g = gw[q["g"]]; s = np.linspace(0, 1, NK)[None]; L = 19.5 * q["L"][:, None]; sw = 0. if u is None else 4.2 * math.exp(-.95 * u) * math.cos(4.0 * u + .15); lag = 0. if u is None else 1.5 * math.exp(-.95 * u) * math.sin(4.0 * u + .15); wd = 1.5 * (1 + .30 * np.sin(math.pi * np.clip(s * 1.1, 0, 1)) - .42 * s ** 3) * np.clip(.55 + 2.4 * s, 0, 1); wave = .32 * np.sin(5.2 * s + 1.) * s + .20 * g[:, 0:1] * np.sin(4.4 * s + g[:, 1:2]) * s + .05 * q["c"][:, 0:1] * np.sin(9 * s + q["w"][:, 0:1]) * s; wy = .22 * g[:, 2:3] * np.sin(4. * s + g[:, 3:4]) * s + .05 * q["c"][:, 1:2] * np.sin(8 * s + q["w"][:, 1:2]) * s; fly = np.where(np.abs(q["c"][:, 2:3]) > 2.2, .45 * q["c"][:, 2:3] * s ** 2, 0)
+    X = X0 + q["x"][:, None] * wd + wave + sw * s ** 1.7 + lag * np.sin(math.pi * s) + fly; Y = Y0 + q["y"][:, None] * wd * .62 + wy; Z = 23.6 - L * s * (1 - .028 * (sw * s / 5) ** 2); return np.stack([X, Y, Z], -1)
+def hairmat(name, c, rough=.19):
+    hb = D.materials.new(name); hb.use_nodes = True; nn, l = hb.node_tree.nodes, hb.node_tree.links; nn.clear(); ou = N(nn, "OutputMaterial"); ph = nn.new("ShaderNodeBsdfHairPrincipled"); ph.parametrization = "COLOR"; ph.inputs["Color"].default_value = (*c, 1); ph.inputs["Roughness"].default_value = rough; ph.inputs["Radial Roughness"].default_value = .28; [setattr(i_, "default_value", .25) for i_ in ph.inputs if i_.name == "Random Color"]; l.new(ph.outputs[0], ou.inputs[0]); return hb
+# --- the hair: rows of scales, hinge at the top, free edge down
+NR, PZ, LT, TH, NT, NA, NSG = 20, 1.5, 2.75, .15, 5, 14, 9
+STRK = ((.45, 1.35, -.72), (1.75, 2.65, .72)); ZT, ZB = 18.6, 8.2     # two strokes of the brush: from, to, where across
+BD = Vector((.60, -.52, -.61)).normalized(); BW = (Vector((1, 0, 0)) - BD * BD.x).normalized(); BN = BW.cross(BD).normalized()
+def brushpos(t):
+    """tip of the brush and how hard it lies on the hair"""
+    k = keys(t, (.0, (9., -9., 21.)), (.45, (-.72, -2.35, ZT)), ); return k
+def scene():
+    rng = np.random.default_rng(23); vs = bpy.context.scene.view_settings; vs.view_transform = "Khronos PBR Neutral"; vs.look = "None"; bg = hexc(BG); world("studio", .46, rot=1.4, tint=(1., .985, .97), bg=bg); A, B, C = [], [], []
+    fm = mat("back", (0, 0, 0), 1., 0, Specular_IOR_Level=0., Emission_Color=bg, Emission_Strength=.95); o = obj("back", box(400, 1, 400), fm); o.location = (0, 60, 10); A.append(o); C.append(o)
+    mk = lambda: dict(x=0, y=0, L=rng.normal(1., .035, NL), w=rng.uniform(0, TAU, (NL, 3)), c=rng.normal(0, 1, (NL, 3)), g=rng.integers(0, 26, NL))
+    S["q"], S["gw"] = [], []
+    for i in range(2): r = np.sqrt(rng.random(NL)); a = rng.uniform(0, TAU, NL); q = mk(); q["x"], q["y"] = r * np.cos(a), r * np.sin(a); q["L"] = q["L"] - .10 * r ** 3; S["q"].append(q); S["gw"].append(rng.normal(0, 1, (26, 4)))
+    S["l0"] = hairs("lock0", lock(S["q"][0], S["gw"][0], 0.), .0085, .005, hairmat("brown", (.115, .040, .016))); S["l1"] = hairs("lock1", np.zeros((NL, NK, 3)), .0085, .005, hairmat("copper", (.40, .048, .013))); A.append(S["l0"]); C += [S["l0"], S["l1"]]
+    # cream: a thick coat on the front of the lock, with the furrows the bristles leave
+    S["nu"], S["nv"] = 150, 420; cr = mat("cream", (.86, .66, .74), .26, 0, Subsurface_Weight=.5, Subsurface_Radius=(1., .6, .7), Subsurface_Scale=.15, Coat_Weight=.7, Coat_Roughness=.10); S["cream"] = []
+    for i in range(2): o = fast(np.random.rand(S["nu"] * S["nv"], 3), lattice(S["nv"], S["nu"], False), "coat", cr); A.append(o); S["cream"].append((o, np.convolve(rng.normal(0, 1, S["nu"] + 8), np.ones(5) / 5, "same")[4:-4], rng.normal(0, 1, 6)))
+    # the tinting brush: black handle with the name, white bristles loaded with cream
+    G = S["brush"] = link(D.objects.new("brush", None)); G.rotation_mode = "QUATERNION"; G.rotation_quaternion = Matrix((BW, BD, BN)).transposed().to_quaternion(); blk = mat("blackp", (.022, .022, .027), .24, 0, Coat_Weight=.8, Coat_Roughness=.06); E = lambda o: (setattr(o, "parent", G), A.append(o), o)[-1]
+    sh = [(-2.05, 3.3), (2.05, 3.3), (2.12, 4.6), (1.75, 5.6), (1.15, 6.6), (.98, 8.), (1.02, 12.), (1.08, 17.5), (.9, 19.3), (.30, 23.5), (.14, 24.2), (-.14, 24.2), (-.30, 23.5), (-.9, 19.3), (-1.08, 17.5), (-1.02, 12.), (-.98, 8.), (-1.15, 6.6), (-1.75, 5.6), (-2.12, 4.6)]; sh = [tuple(p[:2]) for p in spline([(x, y, 0) for x, y in sh] + [(*sh[0], 0)], 5)[:-1]]; E(obj("handle", prism(sh, -.33, .33, "handle", .20, 5), blk, 50))
+    E(decal("logo", lambda u, v: ((u - .5) * 3.05, 4.72 - (v - .5) * .774, 0 * u - .345), (.92, .91, .88), .35, 0, 60, 16)); br = []; n = 2600; bx, bz = rng.uniform(-1.9, 1.9, n), rng.uniform(-.26, .26, n); S["bx"], S["bz"], S["bq"] = bx, bz, rng.normal(0, 1, (n, 3)); S["bri"] = E(hairs("bri", np.zeros((n, 8, 3)), .019, .012, mat("nylon", (.80, .80, .78), .35, 0))); S["load"] = E(fast(np.random.rand(60 * 40, 3), lattice(60, 40, True), "load", cr))
+    S["LA"] = [area((-26, -24, 34), (0, 0, 10), 16, 15000, (1., .97, .92)), area((30, -16, 20), (0, 0, 10), 16, 8000, (.94, .97, 1.)), area((-4, 40, 34), (0, 0, 11), 20, 15000, (1., .97, .94)), area((0, -50, 8), (0, 0, 10), 26, 4600, (1., .98, .96))]
+    # --- one hair, cut lengthwise
+    pk = hexc("#efd6df"); o = obj("back2", box(400, 1, 400), mat("back2", (0, 0, 0), 1., 0, Specular_IOR_Level=0., Emission_Color=pk, Emission_Strength=.96)); o.location = (OX, 40, 0); B.append(o)
+    cm = mat("cuticle", (.34, .165, .075), .34, 0, Coat_Weight=.5, Coat_Roughness=.15, Subsurface_Weight=.25, Subsurface_Radius=(1., .5, .25), Subsurface_Scale=.3); S["cm"] = cm; n, l, b = nodes(cm); at = N(n, "Attribute"); at.attribute_name = "col"; l.new(at.outputs[0], b.inputs["Base Color"])
+    S["tiles"] = []; e0 = np.linspace(0, math.pi, NT + 1)
+    for k in range(NR):
+        ed = e0 + np.r_[0, rng.normal(0, .07, NT - 1), 0]; 
+        for j in range(NT): S["tiles"].append((k, ed[j] + (.02 if j else 0), ed[j + 1] - (.02 if j < NT - 1 else 0), rng.uniform(.90, 1.06), rng.uniform(0, TAU, 2), rng.normal(0, .06)))
+    m = len(S["tiles"]); q = NSG * NA; F1 = []
+    for i in range(NSG - 1):
+        for j in range(NA - 1): a = i * NA + j; F1 += [(a, a + 1, a + NA + 1, a + NA), (a + q, a + q + NA, a + q + NA + 1, a + q + 1)]
+    for i in range(NSG - 1): a = i * NA; F1 += [(a, a + NA, a + NA + q, a + q), (a + NA - 1, a + NA - 1 + q, a + 2 * NA - 1 + q, a + 2 * NA - 1)]
+    for j in range(NA - 1): a = (NSG - 1) * NA + j; F1 += [(a, a + 1, a + 1 + q, a + q), (j, j + q, j + 1 + q, j + 1)]
+    S["sc"] = fast(np.random.rand(m * 2 * q, 3), (np.array(F1)[None] + (np.arange(m) * 2 * q)[:, None, None]).reshape(-1, 4), "scales", cm); shade(S["sc"], 40); S["sc"].data.attributes.new("col", "FLOAT_COLOR", "POINT"); B.append(S["sc"])
+    # the inside: bundles of fibres running along the hair, seen on the cut
+    xm = mat("cortex", (.4, .25, .15), .48, 0, Coat_Weight=.25, Coat_Roughness=.3, Subsurface_Weight=.15, Subsurface_Scale=.3); n, l, b = nodes(xm); at = N(n, "Attribute"); at.attribute_name = "col"; c = N(n, "TexCoord"); mp = N(n, "Mapping"); mp.inputs["Scale"].default_value = (3.4, 3.4, .14); no = N(n, "TexNoise"); no.inputs["Scale"].default_value = 1.5; no.inputs["Detail"].default_value = 7; l.new(c.outputs["Object"], mp.inputs[0]); l.new(mp.outputs[0], no.inputs["Vector"]); r = N(n, "MapRange"); r.inputs[1].default_value = .3; r.inputs[2].default_value = .7; r.inputs[3].default_value = .62; r.inputs[4].default_value = 1.22; l.new(no.outputs[0], r.inputs[0]); mu = N(n, "VectorMath", operation="SCALE"); l.new(at.outputs[0], mu.inputs[0]); l.new(r.outputs[0], mu.inputs["Scale"]); l.new(mu.outputs[0], b.inputs["Base Color"]); bp = N(n, "Bump"); bp.inputs["Strength"].default_value = .6; bp.inputs["Distance"].default_value = .08; l.new(no.outputs[0], bp.inputs["Height"]); l.new(bp.outputs[0], b.inputs["Normal"])
+    gx, gz = np.meshgrid(np.linspace(-R, R, 90), np.linspace(-13, 13, 320)); S["gx"], S["gz"] = gx.ravel(), gz.ravel(); me = grid(90, 320, "cut"); setv(me, np.stack([S["gx"], 0 * S["gx"] + .0, S["gz"]], -1)); me.flip_normals(); o = S["ctx"] = obj("cut", me, xm); me.attributes.new("col", "FLOAT_COLOR", "POINT"); o.location = (OX, 0, 0); B.append(o)
+    # the balls: four to a clump
+    rows = 7; cen = []
+    while len(cen) < 27:
+        p = np.array((rng.uniform(-1.95, 1.95), rng.uniform(-7.6, 7.2)))
+        if all(np.hypot(*(p - c_)) > 1.22 for c_ in cen): cen.append(p)
+    cen = np.array(sorted(cen, key=lambda p: abs(p[0]) * -1 + rng.uniform(0, 1.5))); nc = len(cen); S["cen"] = cen; nb = nc * 4; ns = 70; n_ = nb + ns; S["nb"] = nb; cx, cz = np.repeat(cen[:, 0], 4), np.repeat(cen[:, 1], 4); sg = np.where(np.abs(cx) > .5, np.sign(cx), rng.choice([-1, 1], nb)); k = np.round((12. - (cz + rng.uniform(.3, 1.6, nb) + 1.45)) / PZ).astype(int); hz = 12. - k * PZ; t0 = np.repeat(np.linspace(4.35, 6.05, nc), 4) + rng.uniform(0, .5, nb); S["t0"] = t0; S["du"] = du = rng.uniform(1.35, 1.75, nb); tf = (t0 + du).reshape(nc, 4).max(1) + .06; S["tf"] = tf; an = np.tile(np.arange(4) * TAU / 4, nc) + np.repeat(rng.uniform(0, TAU, nc), 4); S["an"] = an; ox, oz = np.cos(an), np.sin(an)
+    P0 = np.stack([sg * rng.uniform(5.4, 8.5, nb), rng.uniform(-2.5, .3, nb), hz - rng.uniform(2.6, 5.5, nb)], -1); P1 = np.stack([sg * (R + .78), 0 * cx - .05, hz - 2.0], -1); P2 = np.stack([sg * (R - .10), 0 * cx - .10, hz - 1.33], -1); P3 = np.stack([cx + .46 * ox, 0 * cx - .16, cz + .46 * oz], -1); S["P"] = np.stack([P0, P1, P2, P3], 1); S["sP"] = np.c_[rng.choice([-1, 1], ns) * rng.uniform(4.0, 7., ns), rng.uniform(-3., .5, ns), rng.uniform(-9, 9, ns)]; S["ph"] = rng.uniform(0, TAU, (n_, 3))
+    b_ = bmesh.new(); bmesh.ops.create_icosphere(b_, subdivisions=4, radius=1.); b_.verts.ensure_lookup_table(); IV = S["IV"] = np.array([v.co[:] for v in b_.verts]); IF = np.array([[v.index for v in f.verts] for f in b_.faces]); b_.free(); bm_ = mat("ball", (.9, .7, .3), .16, 0, Coat_Weight=.8, Coat_Roughness=.04, Subsurface_Weight=.2, Subsurface_Scale=.1); n, l, b = nodes(bm_); at = N(n, "Attribute"); at.attribute_name = "col"; l.new(at.outputs[0], b.inputs["Base Color"]); o = S["balls"] = tris(np.random.rand(n_ * len(IV), 3), (IF[None] + (np.arange(n_) * len(IV))[:, None, None]).reshape(-1, 3), "balls", bm_); shade(o, 180); o.data.attributes.new("col", "FLOAT_COLOR", "POINT"); B.append(o)
+    S["LB"] = [area((OX - 16, -24, 15), (OX, 0, 0), 12, 8600, (1., .97, .92)), area((OX + 20, -18, 4), (OX, 0, 0), 12, 4600, (.94, .97, 1.)), area((OX + 4, 20, 16), (OX, 0, 1), 12, 4200, (1., .98, .95)), area((OX - 2, -30, -12), (OX, 0, 0), 14, 2200, (1., .97, .95))]; S["A"], S["B"], S["C"] = A, B, C; S["cam"] = Cam(28)
+def setcol(o, c): a = np.ones((len(c), 4), "f4"); a[:, :3] = c; o.data.attributes["col"].data.foreach_set("color", a.ravel())
+BRN, COP = np.array([.185, .088, .042]), np.array([.66, .125, .022]); YEL, RED = np.array([.95, .74, .26]), np.array([.66, .040, .012])
+def frame(t):
+    k = 0 if t < CUTS[1] else 1 if t < CUTS[2] else 2; c = S["cam"]
+    for o in {*S["A"], *S["B"], *S["C"], *S["LA"], *S["LB"]}: o.hide_render = True
+    for o in ((*S["A"], *S["LA"]), (*S["B"], *S["LB"]), (*S["C"], *S["LA"]))[k]: o.hide_render = False
+    if k == 0:
+        # the brush: in, down, off, back up, down, out
+        YF = -2.02; (a0, a1, x0), (b0, b1, x1) = STRK; z = lambda t, p, q: lerp(ZT, ZB, io(cl((t - p) / (q - p)))); off = lambda s: Vector((.9 * s, -3.2 * s, 1.4 * s))
+        if t < a0: e = out(cl(t / a0)); p = Vector((x0, YF, ZT)) + Vector((9., -8., 2.5)) * (1 - e)
+        elif t < a1: p = Vector((x0, YF, z(t, a0, a1)))
+        elif t < b0: e = cl((t - a1) / (b0 - a1)); p = Vector((lerp(x0, x1, io(e)), YF, lerp(ZB, ZT, io(e)))) + off(math.sin(math.pi * e))
+        elif t < b1: p = Vector((x1, YF, z(t, b0, b1)))
+        else: e = cl((t - b1) / .62); p = Vector((x1, YF, ZB)) + Vector((9., -6.5, -5.)) * e ** 2
+        on = (a0 <= t < a1) or (b0 <= t < b1); bend = .95 if on else .95 * (math.exp(-max(0, t - (a1 if t < b0 else b1)) * 9) if t > a1 else 0); S["brush"].location = p + BN * bend; s = np.linspace(0, 1, 8)[None]; bx, bz, bq = S["bx"][:, None], S["bz"][:, None], S["bq"]; L = 3.45 + .07 * bq[:, :1]; fl = 1 + .10 * s ** 2; move(S["bri"], np.stack([bx * fl + .03 * bq[:, 1:2] * s, 3.4 - L * s * (1 - .06 * bend), bz * (1 + .5 * s * (1 - s)) - bend * 1.0 * s ** 2.2], -1))
+        # cream that sits on the bristles
+        u = np.linspace(0, 1, 60); a = np.arange(40) * TAU / 40; U, A_ = np.meshgrid(u, a, indexing="ij"); left = lerp(1., .55, cl((t - a0) / (b1 - a0))); w_ = np.sqrt(np.clip(1 - (2 * U - 1) ** 6, 0, 1)); th = (.16 + .36 * left * np.sin(math.pi * U) * (1 + .15 * np.sin(5 * A_ + 3 * U))); yb = 3.4 - 3.45 * (U * .74 + .24) * (1 - .06 * bend); setv(S["load"].data, np.stack([1.86 * w_ * np.sign(np.cos(A_)) * np.abs(np.cos(A_)) ** .6, yb, th * w_ * np.sin(A_) * .95 - bend * 1.0 * (U * .74 + .24) ** 2.2], -1).reshape(-1, 3))
+        for i, (o, st, w3) in enumerate(S["cream"]):
+            p0, p1, xc = STRK[i]; zn = z(t, p0, p1) + .25 if t >= p0 else 99; o.hide_render = t < p0 + .02
+            if t < p0 + .02: continue
+            nu, nv = S["nu"], S["nv"]; u = np.linspace(-1, 1, nu)[None]; zz = np.linspace(ZT + .25, min(zn, ZT + .2), nv)[:, None]; v = (ZT + .25 - zz); le = np.clip((v - .32 * np.abs(st[None]) - .10 * (1 + np.sin(u * 7 + w3[3]))) / .5, 0, 1); te = np.clip((zz - zn) / .22, 0, 1); ends = np.sqrt(np.clip(le * (2 - le), 0, 1)) * np.sqrt(np.clip(te * (2 - te), 0, 1)); s_ = (23.6 - zz) / 19.5; xw = .32 * np.sin(5.2 * s_ + 1.) * s_; wd = .98 * (1 + .035 * np.sin(zz * 1.7 + w3[0]) + .02 * np.sin(zz * 4.3 + w3[1])); h = (.34 + .05 * np.sin(zz * .9 + w3[2])) * (1 - np.abs(u) ** 5) ** .5 * (1 + .30 * st[None] + .06 * np.sin(zz * 2.7 + 3 * u)) * ends; x = xc + xw + u * wd; rl = 1.5 * (1 + .30 * np.sin(math.pi * np.clip(s_ * 1.1, 0, 1)) - .42 * s_ ** 3); yf = -1. - .62 * rl * np.sqrt(np.clip(1 - ((x - xw) / (rl * 1.12)) ** 2, .02, 1)); setv(o.data, np.stack([x, yf + .20 - h * 1.05, zz + 0 * u], -1).reshape(-1, 3))
+        z_ = io(cl(t / 3.3)); c.at((-3.5 + 1.2 * z_, -41 + 5. * z_, 13.5 - .5 * z_), (1.0, 0, 13.2 - .5 * z_), 27, focus=(0, -2.2, 13), fstop=4.); return
+    if k == 1:
+        # scales: lift from the top down, close again
+        T_ = S["tiles"]; kk = np.array([q[0] for q in T_]); op = ss((t - 3.95 - .035 * kk) / .9) * (1 - ss((t - 8.15 - .035 * kk) / .9)); al = np.radians(6.4 + (25. + 60 * np.array([q[5] for q in T_])) * op + .8 * np.sin(t * 2.2 + kk) * op); th0, th1, ln, ph, _ = (np.array([q[i] for q in T_]) for i in (1, 2, 3, 4, 5)); s = np.linspace(0, 1, NSG); f = np.linspace(0, 1, NA); A_ = th0[:, None, None] + (th1 - th0)[:, None, None] * f[None, None]; jag = 1 + .05 * np.sin(A_ * 9 + ph[:, :1, None]) + .035 * np.sin(A_ * 23 + ph[:, 1:2, None]); L = LT * ln[:, None, None] * jag * s[None, :, None]; cur = .10 * s[None, :, None] ** 2 * op[:, None, None]; r0 = R + .04 + L * np.sin(al)[:, None, None] - cur; z = 12. - kk[:, None, None] * PZ - L * np.cos(al)[:, None, None]; tk = TH * (1 - .45 * s[None, :, None] ** 3); V = np.concatenate([np.stack(np.broadcast_arrays((r0 + d * tk * np.cos(al)[:, None, None]) * np.cos(A_), (r0 + d * tk * np.cos(al)[:, None, None]) * np.sin(A_), z + d * tk * np.sin(al)[:, None, None]), -1).reshape(len(T_), -1, 3) for d in (1, 0)], 1); S["sc"].location = (OX, 0, 0); setv(S["sc"].data, V.reshape(-1, 3))
+        tf = S["tf"]; cen = S["cen"]; g = ss((t - tf) / .45); fld = np.zeros(len(S["gx"]))
+        for (x, z_), q in zip(cen, ss((t - tf) / 1.5)): fld += q * np.exp(-((S["gx"] - x) ** 2 + (S["gz"] - z_) ** 2) / (2 * .95 ** 2))
+        fld = np.clip(fld * 1.15, 0, 1)[:, None]; setcol(S["ctx"], BRN * 1.45 * (1 - fld) + COP * 1.05 * fld); S["ctx"].data.update(); cz = 12. - kk * PZ - 1.2; q = np.array([np.clip((ss((t - tf) / 1.8) * np.exp(-((z_ - cen[:, 1]) / 1.6) ** 2)).sum() * .6, 0, 1) for z_ in cz]); ct = BRN * (1 - q[:, None]) + COP * .9 * q[:, None]; setcol(S["sc"], np.repeat(ct, 2 * NSG * NA, 0)); S["sc"].data.update()
+        nb = S["nb"]; P = S["P"]; e = np.clip((t - S["t0"]) / S["du"], 0, 1); e = (e * .55 + .45 * ss(e)) * 3; i = np.minimum(e.astype(int), 2); f_ = (e - i)[:, None]; ix = np.arange(nb); p_ = lambda j: P[ix, np.clip(j, 0, 3)]; a, b, c_, d = p_(i - 1), p_(i), p_(i + 1), p_(i + 2); pos = .5 * (2 * b + (c_ - a) * f_ + (2 * a - 5 * b + 4 * c_ - d) * f_ ** 2 + (3 * b - a - 3 * c_ + d) * f_ ** 3); ph_ = S["ph"]; free = np.clip(1 - e[:, None], 0, 1); pos = pos + free * .25 * np.sin(t * 1.3 + ph_[:nb]) + np.array((0, 0, 0)); G4 = np.repeat(g, 4); inn = (1 - ss((t - np.repeat(tf, 4)) / .45)); pos[:, 0] += (1 - inn) * -.24 * np.cos(S["an"]); pos[:, 2] += (1 - inn) * -.24 * np.sin(S["an"]); wig = (e >= 2.99) * inn; pos[:, 0] += wig * .05 * np.sin(t * 7 + ph_[:nb, 0]); pos[:, 2] += wig * .05 * np.sin(t * 8 + ph_[:nb, 1]); pop = np.repeat(np.exp(-np.maximum(0, t - tf - .2) * 6) * (t > tf + .2), 4); rad = .175 * (1 + .62 * G4 + .22 * pop); col = YEL * (1 - G4[:, None]) + RED * G4[:, None]
+        sp = S["sP"] + .35 * np.sin(t * np.array((.7, .6, .8)) + ph_[nb:]); w = max(0., t - 8.6); sp[:, 2] -= 5.5 * w ** 2; sp[:, 0] += np.sign(sp[:, 0]) * .6 * (w > 0) * w; pos = np.concatenate([pos, sp]); rad = np.r_[rad, np.full(len(sp), .175)]; col = np.concatenate([col, np.repeat(YEL[None], len(sp), 0)]); IV = S["IV"]; setv(S["balls"].data, (pos[:, None] + rad[:, None, None] * IV[None]).reshape(-1, 3)); setcol(S["balls"], np.repeat(col, len(IV), 0)); S["balls"].location = (OX, 0, 0); S["balls"].data.update()
+        u = io(cl((t - 3.3) / 6.8)); c.at((OX - 7.5 + 4.5 * u, -35. + 3.5 * u, 3. - 2. * u), (OX, 0, .3 - .5 * u), 28, focus=(OX, -.1, 0), fstop=2.8); return
+    u = t - CUTS[2]; move(S["l0"], lock(S["q"][0], S["gw"][0], -2.35, u + .12)); move(S["l1"], lock(S["q"][1], S["gw"][1], 2.35, u)); z_ = io(cl(u / 3.3)); c.at((-5 + 1.6 * z_, -41 + 2. * z_, 13.4 - .6 * z_), (.1, 0, 11.6), 29, focus=(0, -1.8, 11), fstop=5.6)

@@ -418,6 +418,24 @@ def fit():
     T += [clip(6.90, "tyre-air", .017, 0, 3.32, 4800, 200, **{"in": .05, "out": .05}), clip(8.50, "bead-pop1", .075, 0, .8, 6000, 50, **{"in": .002, "out": .4}), clip(8.51, "tyre-thud", .030, 0, .8, 1200, 40, **{"in": .003, "out": .4}), clip(9.26, "bead-pop2", .085, 0, .8, 6500, 50, **{"in": .002, "out": .4}), clip(9.27, "tyre-thud", .034, 0, .8, 1200, 40, **{"in": .003, "out": .4})]
     T += [clip(10.72, "tyre-rolls", .026, 0, 1.3, 2200, 40, v=[[0, 1], [.6, .7], [1, 0]], **{"in": .02, "out": .3}), clip(12.66, "tyre-rolls2", .026, 0, .94, 2400, 40, v=[[0, 0], [.4, .6], [1, 1]], **{"in": .1, "out": .1})]
     return {"dur": 13.6, "tail": .25, "drive": 1., "abs": True, "gain": .92, "tracks": T}
+def focus():
+    # a real camera lens hunting for its focus, one recorded move for every move in the picture; a phone's own signal when it has found it and its shutter
+    T = [["room", 0, 13.8, {"g": .009, "in": .4, "out": .5}]]; M = lambda t, i, g: clip(t, f"af-move{i}", g, 0, .36, 9000, 400, **{"in": .006, "out": .05})
+    T += [M(.93, 1, .014), M(1.64, 3, .014), M(4.57, 2, .034), M(5.48, 4, .036), M(5.76, 1, .026), M(6.54, 2, .034), M(6.86, 3, .030)]
+    T += [clip(11.06, "phone-pip", .014, 0, .38, 9000, 800, **{"in": .004, "out": .1}), clip(11.96, "phone-snap", .055, 0, .38, 10000, 400, **{"in": .003, "out": .12})]
+    return {"dur": 13.8, "tail": .22, "drive": 1., "abs": True, "gain": .95, "tracks": T}
+def indigo():
+    # a cloth dipped into a bucket of water, a wet mop lifted out and dripping; a piece of pumice; a hand-sized thing rubbed over jeans, one recorded stroke for every stroke
+    T = [["room", 0, 13.8, {"g": .009, "in": .4, "out": .5}], clip(.52, "cloth-dips", .026, 0, 1.75, 9000, 90, **{"in": .05, "out": .5}), clip(1.98, "mop-drips", .030, 0, 3.0, 9000, 90, v=[[0, .6], [.06, 1], [.35, .8], [1, .5]], **{"in": .12, "out": .25})]
+    T += [clip(6.30, "pumice1", .026, 0, 1.0, 7000, 150, v=[[0, .2], [.3, 1], [.8, 1], [1, .2]], **{"in": .1, "out": .2}), clip(7.38, "pumice2", .028, 0, 1.0, 7000, 150, v=[[0, .2], [.3, 1], [.8, 1], [1, .2]], **{"in": .1, "out": .2})]
+    T += [clip(a + .04, f"jeans-rub{i + 1}", .040, 0, .45, 9000, 70, **{"in": .03, "out": .08}) for i, a in enumerate((9.35, 9.9, 10.45, 11.0, 11.55))]
+    return {"dur": 13.8, "tail": .25, "drive": 1., "abs": True, "gain": 1.2, "tracks": T}
+def dye():
+    # a loaded brush drawn twice over canvas; under water for the close-up, a shower for the rinse; fingers through thick hair for the two locks
+    T = [["room", 0, 13.6, {"g": .008, "in": .3, "out": .5}], clip(.40, "cream-stroke1", .026, 0, 1.1, 5200, 120, **{"in": .08, "out": .2}), clip(1.72, "cream-stroke2", .026, 0, .95, 5200, 120, **{"in": .08, "out": .15})]
+    T += [clip(3.3, "under-water", .012, 0, 5.6, 1500, 60, **{"in": .2, "out": .4}), clip(8.55, "shower-near", .012, 0, 1.8, 5000, 120, **{"in": .35, "out": .35})]
+    T += [clip(10.28, "hair-swish1", .022, 0, .8, 8000, 150, **{"in": .05, "out": .3}), clip(11.15, "hair-swish2", .014, 0, .62, 8000, 150, **{"in": .05, "out": .3})]
+    return {"dur": 13.6, "tail": .25, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
