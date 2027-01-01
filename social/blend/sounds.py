@@ -449,6 +449,11 @@ def navy():
     # the chain of a real lamp, pulled and let go
     T = [["room", 0, 13.4, {"g": .011, "in": .4, "out": .5}], clip(6.38 - .15, "chain-light", .050, 0, .78, 10000, 120, **{"in": .01, "out": .2})]
     return {"dur": 13.4, "tail": .25, "drive": 1., "abs": True, "gain": .8, "tracks": T}
+def swim():
+    # inside a car that drives through rain; tyres on a very wet street for the new one; under water when the worn one swims
+    T = [clip(0., "rain-drive", .016, 0, 13.8, 4200, 60, v=[[0, 1], [.46, 1], [.56, .45], [.76, .45], [.87, 1], [1, 1]], **{"in": .3, "out": .6}), clip(1.9, "wet-tyre", .019, 0, 4.4, 6500, 90, **{"in": .8, "out": .9}), clip(10.9, "wet-tyre2", .016, 0, 2.9, 6500, 90, **{"in": .8, "out": .7})]
+    T += [clip(6.3, "under-water", .024, 0, 4.9, 1700, 60, **{"in": .7, "out": .8})]
+    return {"dur": 13.8, "tail": .5, "drive": 1., "abs": True, "gain": 1.3, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
