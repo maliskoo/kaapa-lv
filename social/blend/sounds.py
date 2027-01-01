@@ -388,6 +388,16 @@ def soft():
     T += [K(3.04, "snow-roll", .018, .5, 1.55, 3800, 60, .06, .25), K(4.40, "ice-split", .016, 0, .6, 8000, 200, .01, .2), K(4.62, "ice-scrape", .020, 0, 1.90, 8000, 150, .08, .05), K(6.48, "snow-roll", .020, 3.0, 2.84, 3200, 60, .05, .1)] + [K(6.75 + i * .58, "rubber-pulls", .0055, .1, .3, 2500, 80, .08, .12) for i in range(4)]
     T += [K(9.26, "small-car2", .016, .2, 3.0, 5000, 60, .06, .9), K(10.3, "sled-snow", .016, 0, 3.05, 7000, 90, .6, .35), K(11.5, "dog-yip", .018, 0, .42, 7500, 200, .01, .1), K(12.1, "dog-pant", .011, 0, 1.25, 8000, 150, .1, .25)]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.45, "tracks": T}
+def three():
+    # running over snow three times, coins set down, a gasp, a rattling shutter; an armchair, a tap; cards and coins on the phone; the shutter goes up, steps, a zip, a laugh, coins in a hand, the cat
+    K = lambda t, n, r, a, d, lp, hp=100, i=.02, o=.1: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}); T = [["room", 0, 13.8, {"g": .006, "in": .3, "out": .5}]]
+    for j, b in enumerate((0., 1.36, 2.64)): T.append(K(b, "snow-run", .022, .9 * j, .52, 6500, 90, .03, .12))
+    T += [K(.62, "woman-gasp", .013, 0, .36, 7000, 180), K(1.92, "woman-gasp2", .014, 0, .42, 7000, 180), K(2.62, "wind-winter", .012, .5, 1.66, 2600, 60, .1, .2), K(2.66, "shutter-run", .014, 0, .55, 6000, 100, .03, .25), K(3.28, "woman-sigh", .014, 0, .9, 6500, 180, .05, .3)]
+    T += [K(4.45, "purr", .010, .5, 1.1, 2500, 50, .2, .2), K(5.05, "glass-tap", .011, 0, .2, 6500, 200, .005, .08)]
+    for i in range(3): t1 = 5.72 + i * .34; T += [K(t1 + .22, "card-lands", .017, 0, .4, 7000, 100, .01, .15)] + [K(t1 + .30 + j * .105, "coin-dull1" if j % 2 else "coin-dull2", .0060, 0, .16, 9000, 400, .004, .08) for j in range((3, 4, 2)[i])]
+    T += [K(7.0, "card-folds", .012, 0, .5, 7000, 120, .03, .15), K(7.42, "card-lands", .014, 0, .4, 7000, 100, .01, .15), K(8.33, "glass-tap", .018, 0, .3, 6500, 200, .005, .12), K(8.42, "snap-in2", .010, 0, .2, 7000, 250, .004, .08)]
+    T += [K(9.30, "shutter-up", .020, 0, .66, 7000, 90, .03, .15), K(9.74, "snow-step", .014, 0, .3, 6500, 80), K(10.14, "snow-step", .014, 0, .3, 6000, 80), K(10.50, "zip", .015, 0, .62, 9000, 250, .03, .1), K(11.02, "jacket", .014, 0, .5, 8500, 120, .05, .2), K(11.15, "woman-giggle", .016, 0, .52, 8000, 160), K(12.28, "coin-in", .013, 0, .4, 10000, 350, .01, .12), K(13.02, "coin-in", .013, 0, .4, 9000, 350, .01, .12), K(12.5, "cat-trill", .015, 0, .8, 8500, 200)]
+    return {"dur": 13.8, "tail": .3, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
