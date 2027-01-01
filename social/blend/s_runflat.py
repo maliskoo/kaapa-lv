@@ -13,7 +13,7 @@ def wall(d):
 GRV = ((-5.9, .75), (-2.1, .85), (2.1, .85), (5.9, .75))
 def base(d):
     """middle line of the whole section, left edge to right edge; (x, r), its outward normal and two thicknesses"""
-    w = wall(d); b = np.stack([np.linspace(B0[0], B1[0], 9)[:-1], np.linspace(B0[1], B1[1], 9)[:-1]], 1); right = np.concatenate([b, w]); right = np.concatenate([right[:1], g1(right, 3.2, axis=0, mode="nearest")[1:-6], right[-6:]]); left = right * (-1, 1); x = np.linspace(-SH[0], SH[0], NTR)[1:-1]; r = SH[1] - d + .62 * (1 - np.abs(x / SH[0]) ** 2.6) * (1 - ss(d / 1.5)) + .0 * x; C = np.concatenate([left, np.stack([x, r], 1), right[::-1]]); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True) + 1e-9; N_ = np.stack([-T[:, 1], T[:, 0]], 1); k = 9
+    w = wall(d); b = np.stack([np.linspace(B0[0], B1[0], 9)[:-1], np.linspace(B0[1], B1[1], 9)[:-1]], 1); right = np.concatenate([b, w]); right = np.concatenate([right[:1], g1(right, 3.2, axis=0, mode="nearest")[1:-6], right[-6:]]); left = right * (-1, 1); x = np.linspace(-SH[0], SH[0], NTR)[1:-1]; r = SH[1] - d + .62 * (1 - np.abs(x / SH[0]) ** 2.6) * (1 - ss(d / 1.5)) + .0 * x; C = np.concatenate([left, np.stack([x, r], 1), right[::-1]]); q_ = np.arange(len(C)); m_ = np.maximum(np.exp(-((q_ - len(right)) / 11.) ** 4), np.exp(-((q_ - len(C) + len(right)) / 11.) ** 4))[:, None]; C = C * (1 - m_) + g1(C, 5., axis=0, mode='nearest') * m_; T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True) + 1e-9; N_ = np.stack([-T[:, 1], T[:, 0]], 1); k = 9
     N_ = g1(N_, 3, axis=0, mode="nearest"); N_ /= np.linalg.norm(N_, axis=1, keepdims=True); return C, N_
 nL = 8 + NA; NN = 2 * nL + NTR - 2; IX = np.arange(NN); _x = np.linspace(-SH[0], SH[0], NTR)[1:-1]; _gr = np.zeros(NTR - 2)
 for g_, w_ in GRV: _gr = np.maximum(_gr, ss((w_ / 2 - np.abs(_x - g_)) / .09 + .5))
@@ -25,21 +25,24 @@ def loft(n, m, name, mm, closed=True):
     """skin over n slices of m points and the cut face in front made of strips between two lines of m/2 points"""
     F = lattice(n, m, closed); h = m // 2; i = np.arange(h - 1); cap = np.stack([i, i + 1, m - 2 - i, m - 1 - i], -1); F = np.concatenate([F, cap]); o = fast(np.random.rand(n * m, 3), F, name, mm[0]); o.data.materials.append(mm[1]); ix = np.zeros(len(F), "i4"); ix[-len(cap):] = 1; o.data.polygons.foreach_set("material_index", ix); sm = np.ones(len(F), bool); sm[-len(cap):] = False; o.data.polygons.foreach_set("use_smooth", sm); o.data.update(); return o
 def solid(C, N_, a, b): return np.concatenate([C + N_ * a[:, None], (C - N_ * b[:, None])[::-1]])
-RIMP = [(-9.95, 21.3), (-9.9, 22.15), (-9.55, 22.35), (-9.2, 22.1), (-9.05, 21.2), (-8.9, 20.55), (-6.4, 20.35), (-5.9, 20.75), (-5.4, 20.3), (-4.2, 18.0), (-3.0, 17.2), (1.5, 17.2), (2.8, 18.2), (4.2, 19.9), (5.4, 20.35), (5.9, 20.75), (6.4, 20.35), (8.9, 20.55), (9.05, 21.2), (9.2, 22.1), (9.55, 22.35), (9.9, 22.15), (9.95, 21.3)]
+def wedge(C, N_, ti, w):
+    """rubber on the inside of the side wall: its inner line follows the smoothed wall, so a tight bend cannot fold it over itself"""
+    out = C - N_ * (ti - .004)[:, None]; cs = g1(C, 9., axis=0, mode="nearest"); T = np.gradient(cs, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); n_ = np.stack([-T[:, 1], T[:, 0]], 1); tap = ss(np.arange(len(C)) / 9.) * ss(np.arange(len(C))[::-1] / 9.); inn = out - n_ * (w * .92)[:, None]; f = g1(inn, 6., axis=0, mode="nearest"); inn = inn * (1 - tap[:, None]) + f * tap[:, None]; return np.concatenate([out, inn[::-1]])
+_RR = [(0, 17.2), (1.5, 17.2), (2.7, 17.25), (3.3, 17.9), (4.1, 19.6), (4.7, 20.2), (5.5, 20.34), (6.1, 20.56), (6.7, 20.38), (7.6, 20.40), (8.5, 20.52), (8.98, 20.95), (9.12, 21.6), (9.45, 22.1), (9.95, 22.2), (10.35, 21.95)]; RIMP = [(-a, b) for a, b in _RR[:0:-1]] + _RR
 def scene():
     vs = bpy.context.scene.view_settings; vs.view_transform = "Khronos PBR Neutral"; vs.look = "None"; bg = hexc(BG); world("studio", .80, rot=1.5, tint=(1., .99, .96), bg=bg); rng = np.random.default_rng(3); rub = grime(mat("rubber", (.0125, .012, .0125), .52, 0, Specular_IOR_Level=.42), .8, .08, .08); rc = grime(mat("rcut", (.034, .033, .034), .62, 0, Specular_IOR_Level=.3), 1.2, .06, .06); tl = grime(mat("wedge", hexc(TEAL), .40, 0, Coat_Weight=.3), 1.2, .05, .03); alu = grime(mat("alu", (.66, .67, .70), .42, .80), 1.5, .03); ac = grime(mat("acut", (.78, .79, .82), .36, .8), 1., .05); S["T"] = []
-    wire = mat("wire", (.80, .47, .26), .28, .9); stl = mat("steel", (.66, .67, .70), .25, 1.); ply = mat("ply", (.86, .70, .46), .6)
+    wire = mat("wire", (.80, .47, .26), .28, .9); stl = mat("steel", (.66, .67, .70), .25, 1.); blt = mat("belt", (.62, .64, .68), .45, 0); ply = mat("ply", (.86, .70, .46), .6)
     for j in (0, 1):
-        d = dict(j=j, o=loft(NTH, 2 * NN, "tyre", (rub, rc)), rft=j == 1); d["rim"] = None
-        rp = np.array(spline([(a, b, 0) for a, b in RIMP], 5))[:, :2]; T = np.gradient(rp, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); n_ = np.stack([-T[:, 1], T[:, 0]], 1); th_ = np.full(len(rp), .30); sec = solid(rp, n_, th_ * .5, th_ * 1.5); d["rim"] = loft(NTH, len(sec), "rim", (alu, ac)); d["rs"] = sec
+        was = set(D.objects); d = dict(j=j, o=loft(NTH, 2 * NN, "tyre", (rub, rc)), rft=j == 1); d["rim"] = None
+        rp = np.array(spline([(a, b, 0) for a, b in RIMP], 8))[:, :2]; _l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(rp, axis=0), axis=1))]; _u = np.linspace(0, _l[-1], 260); rp = np.stack([np.interp(_u, _l, rp[:, k]) for k in (0, 1)], 1); rp = np.concatenate([rp[:1], g1(rp, 1.2, axis=0, mode='nearest')[1:-1], rp[-1:]]); T = np.gradient(rp, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True); n_ = np.stack([-T[:, 1], T[:, 0]], 1); th_ = np.full(len(rp), .30); sec = solid(rp, n_, th_ * .5, th_ * .9); d["rim"] = loft(NTH, len(sec), "rim", (alu, ac)); d["rim"].location = (0, -.05, 0); d["rs"] = sec
         if j:
             d["w"] = []
             for a, b in ((7, 9 + NA), (NN - 9 - NA, NN - 7)): d["w"].append((loft(NTH, 2 * (b - a), "wedge", (tl, tl)), a, b))
         # belts, cords and bead wires on the cut
-        d["belt"] = [fast(np.random.rand((NTR - 34) * 2, 3), lattice(NTR - 34, 2, False), "belt", stl, False) for _ in (0, 1)]; d["cord"] = fast(np.random.rand(NN * 2, 3), lattice(NN, 2, False), "cord", ply, False); d["bead"] = [obj("bead", lathe([(0, -.06), (.085, -.05), (.1, 0), (0, .01)], 14), wire, 40) for _ in range(24)]
+        d["belt"] = [fast(np.random.rand((NTR - 34) * 2, 3), lattice(NTR - 34, 2, False), "belt", blt, False) for _ in (0, 1)]; d["cord"] = fast(np.random.rand(NN * 2, 3), lattice(NN, 2, False), "cord", ply, False); d["bead"] = [obj("bead", lathe([(0, -.06), (.085, -.05), (.1, 0), (0, .01)], 14), wire, 40) for _ in range(24)]
         # a slab of road with the name on its edge, the nail
         zf = ZF[j]; as_ = S.get("asph") or S.setdefault("asph", grime(mat("asph", (.075, .078, .085), .82, 0), 2.6, .10, .55)); o = obj("road", box(29., 46., 1.9, .18, 3), as_, 40); o.location = (0, 20.6, zf - .95); decal("logo", lambda u, v, zf=zf: (-13.6 + 5.0 * u, -2.43 + 0 * u, zf - .98 + (v - .5) * 1.27), hexc("#ffffff"), .5)
-        nl = obj("nail", lathe([(0, .0), (.62, .0), (.64, .07), (.60, .14), (.17, .20), (.155, 3.6), (.06, 4.15), (0, 4.3)], 40), stl, 35); nl.location = (1.25, .55, zf); d["nail"] = nl; S["T"].append(d)
+        nl = obj("nail", lathe([(0, .0), (.62, .0), (.64, .07), (.60, .14), (.17, .20), (.155, 3.6), (.06, 4.15), (0, 4.3)], 40), stl, 35); nl.location = (1.25, .55, zf); d["nail"] = nl; d["all"] = [o for o in D.objects if o not in was]; S["T"].append(d); [setattr(b.cycles, "use_motion_blur", False) for b in d["bead"]]
     am = mat("airb", (.72, .90, 1.), .18, 0, Coat_Weight=1., Emission_Color=(.5, .82, 1.), Emission_Strength=.25); bm_ = ballm(.30); bm_.materials.append(am); S["air"] = []
     for j in (0, 1):
         for i in range(70): o = obj("air", bm_, None); S["air"].append((o, j, rng.uniform(-1, 1), rng.uniform(0, 1), rng.uniform(.3, 1.) , rng.uniform(1.15, 4.6), rng.normal(0, 1, 3)))
@@ -62,7 +65,7 @@ def frame(t):
         for th in TH:
             dl = max(0., R0 - H / math.cos(th)) if th < .95 else 0.; C, N_ = base(dl); sec = solid(C, N_, TO, TI); tr = slice(nL, nL + NTR - 2); lim = H / math.cos(th); sec[tr, 1] = np.minimum(sec[tr, 1], lim) if th < .95 else sec[tr, 1]; V.append(place(sec, za, th)); RV.append(place(d["rs"], za, th))
             if d["rft"]:
-                for q, (o, a, b) in enumerate(d["w"]): W0[q].append(place(solid(C[a:b], N_[a:b], -TI[a:b] + .004, TI[a:b] + WED[a:b] + .02), za, th))
+                for q, (o, a, b) in enumerate(d["w"]): W0[q].append(place(wedge(C[a:b], N_[a:b], TI[a:b], WED[a:b]), za, th))
             if th == 0: C0 = (C, N_)
         setv(d["o"].data, np.concatenate(V)); setv(d["rim"].data, np.concatenate(RV))
         if d["rft"]: [setv(o.data, np.concatenate(W0[q])) for q, (o, a, b) in enumerate(d["w"])]
@@ -76,6 +79,8 @@ def frame(t):
     for o, j, u0, sx, v in S["puff"]: on = 1.35 < t < 4.7; u = (t * 1.9 + u0) % 1.; fz = 1 - float(ss((t - 3.6) / 1.1)); o.hide_render = not on or u0 > fz; o.location = (hole[0] + v[0] * .15 + sx * (.3 + 1.2 * u) * (1 + .2 * v[1]), -.3 - 3.6 * u - .4 * abs(v[2]), ZF[j] + .18 + 1.0 * u * abs(v[1])); o.scale = (1 - u + .15,) * 3
     for o, sx, v, r in S["crumb"]: t0 = 5.24 + 1.5 * (r - .05) / .11; q = t - t0; o.hide_render = not (0 < q) or t > 9.0; q = max(q, 0); fl = ZF[0] + r; z0 = ZF[0] + 2.6; z = z0 + 2. * q - 60 * q * q; o.location = (sx * (11.6 + .5 * v[0] * .5) + sx * min(q, .35) * (3 + v[1]), -.4 - min(q, .35) * (3 + abs(v[2]) * 2), max(fl, z))
     cam = S["cam"]; k = max(i for i, c in enumerate(CUTS) if t >= c - 1e-6)
+    for d in S["T"]:
+        for o in d["all"]: o.hide_render = k in (1, 2) and d["j"] != k - 1
     if k == 0: d = io(seg(t, 0, 4.72)); cam.at((lerp(-22, -9, d), lerp(-95, -87, d), lerp(13, 9, d)), (0, 1, -5.8), 35, focus=(0, 0, -7), fstop=5.)
     elif k == 1: d = seg(t, 4.72, 6.96); cam.at((lerp(22, 18, d), lerp(-40, -35, d), ZF[0] + 9.), (lerp(8.6, 9.6, d), 0, ZF[0] + 4.4), 27, focus=(10, -.2, ZF[0] + 3), fstop=3.2)
     elif k == 2: d = seg(t, 6.96, 9.08); cam.at((lerp(20, 16, d), lerp(-42, -37, d), ZF[1] + 10.), (lerp(7.6, 8.6, d), 0, ZF[1] + 6.2), 27, focus=(10, -.2, ZF[1] + 5), fstop=3.2)
