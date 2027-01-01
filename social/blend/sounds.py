@@ -448,7 +448,7 @@ def silk():
 def navy():
     # the chain of a real lamp, pulled and let go
     T = [["room", 0, 13.4, {"g": .011, "in": .4, "out": .5}], clip(6.38 - .15, "chain-light", .050, 0, .78, 10000, 120, **{"in": .01, "out": .2})]
-    return {"dur": 13.4, "tail": .25, "drive": 1., "abs": True, "gain": 1.7, "tracks": T}
+    return {"dur": 13.4, "tail": .25, "drive": 1., "abs": True, "gain": .8, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
