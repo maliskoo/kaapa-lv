@@ -256,5 +256,11 @@
 "Every film shows the kaapa logo on a real object in the scene (Oskars, 31 Dec): decal() in blend/kit.py; never on clothes. run.py NAME mark adds it to frames that are already rendered.",
 "Hashtag of the how-it-works films: #kātasstrādā (the older #kākastrādā was misspelt).",
 "At most 18 films of 14 parts in one start of the workflow (GitHub allows 256 machines per run). Waiting outside the line on 1 Jan: mouse, velvet."
+],
+"notes_1_jan": [
+"Pulse is finished (out/, uploaded copy only in the session of 31 Dec): goes to Meta 13 Jan 12:30 and TikTok 10 Jan 18:30.",
+"TikTok: choose the cover with 'Edit cover' (drag the marker on the strip, Save); the default is the first frame.",
+"three is our own film: Instagram, Facebook, YouTube; not TikTok.",
+"Clay line in lane -z, order: three, frost, static, salt, tennis, layers, oled, coin2, soft, micel, fan, cold, gel."
 ]
 }
