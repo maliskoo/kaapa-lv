@@ -43,7 +43,7 @@ class Person:
         bead = mat("bead", "#0d0b0c", .06, 0, Coat_Weight=1.); s.eyes = []; s.lids = []; s.brows = []; s.gap = gap; dark = claymat("#4a2f22", .6, .2, .0, "brow"); s.browm = dark
         for sx in (-1, 1): y = -math.sqrt(max(.01, 1 - (gap / r) ** 2)) * r * .93; e = put(ball(eye, eye * .8, eye * 1.12, 32, "eye", 0.), bead, h, (sx * gap, y * .985, .28)); s.eyes.append((e, sx, y)); ld = put(ball(eye * 1.42, eye * 1.2, eye * 1.42, 32, "lid", .0), s.sk, h, (sx * gap, y * .97, .28)); s.lids.append(ld); b = Limb(.075, dark, 3, [.7, 1.1, .7], h); s.brows.append(b)
         if lashes:
-            for (e, sx, y) in s.eyes: [Limb(.030, dark, 3, [1.2, 1, .5], e).at((sx * eye * a, -.02, eye * .95), (sx * eye * (a + .45), -.10, eye * (1.25 + .12 * k)), (sx * eye * (a + .95), -.12, eye * (1.42 + .25 * k))) for k, a in enumerate((.75, .35, -.05))]
+            for (e, sx, y) in s.eyes: [Limb(.022, dark, 3, [1.3, 1, .4], e).at((sx * eye * a, -.03, eye * z), (sx * eye * (a + .30), -.09, eye * (z + .06)), (sx * eye * (a + .66), -.10, eye * (z + .30))) for a, z in ((.90, .22), (.74, .58))]          # two short ones at the outer corner: a fan of three above the eye looked like an angry brow
         s.mouth = Limb(.062, claymat("#7a2b26", .5, .1, .1, "lip"), 5, None, h); s.face()
         return h
     def face(s, smile=.5, brow=0., tilt=0., look=(0., 0.), lid=0., wide=.42, mz=-.72, skew=0.):

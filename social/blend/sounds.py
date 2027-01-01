@@ -537,7 +537,7 @@ def quilt():
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
-    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.3, "tracks": T}
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.52, "tracks": T}
 def sequin():
     # hundreds of small hard discs brushed by hand: strings of beads being parted, three whole pieces of one recording
     v = [[0, .25], [.12, .8], [.5, 1], [.85, .8], [1, .2]]; T = [["room", 0, 12.6, {"g": .008, "in": .4, "out": .5}], clip(.05, "beads-a", .017, 0, 4.38, 11000, 300, v=v, **{"in": .2, "out": .06}), clip(4.38, "beads-b", .012, 0, 4.24, 6500, 300, **{"in": .05, "out": .06}), clip(8.56, "beads-a", .017, .2, 4.0, 11000, 300, v=[[0, .5], [.4, 1], [.8, .8], [1, .1]], **{"in": .05, "out": .5})]
