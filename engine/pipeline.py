@@ -473,7 +473,7 @@ def check_links(products):
 SHOPNAMES = {}
 
 
-CAT_LV = {"shoes": "Apavi", "jeans": "Džinsi", "jacket": "Jakas", "hoodie": "Džemperi", "apparel": "Citi"}
+CAT_LV = {"shoes": "Apavi", "jeans": "Džinsi", "jacket": "Jakas", "hoodie": "Džemperi", "apparel": "Apģērbi"}
 COLOUR_LV = {"dark blue": "tumši zila", "light blue": "gaiši zila", "cream": "krēmkrāsa", "off white": "pienbalta", "off-white": "pienbalta",
              "dark grey": "tumši pelēka", "light grey": "gaiši pelēka", "olive": "olīvzaļa", "khaki": "haki", "burgundy": "bordo", "white": "balta", "black": "melna", "grey": "pelēka", "navy": "tumši zila", "blue": "zila", "green": "zaļa", "beige": "bēša",
              "red": "sarkana", "brown": "brūna", "pink": "rozā", "yellow": "dzeltena", "orange": "oranža", "purple": "violeta", "multi": "daudzkrāsaina"}
@@ -649,7 +649,7 @@ def write_pages(live, updated):
 <div class="price"><b>{eur(lo)}</b><span>{f"cena veikalā {escape(shop)}" if one else f"lētākā cena, {ns} Latvijā"}</span></div>{FR.axis([o["price"] for o in offs])}{save}
 <div class="offs">{rows}</div>{f'<p class="note">Citos veikalos šo pašu preci tādā pašā krāsā pagaidām neesam atraduši.</p>' if one else ""}
 <a class="cta" href="../#p-{p['id']}">{"Skatīt kaapa katalogā" if one else "Salīdzināt ar piegādi un atlaižu kodiem"}</a></div></div>
-{f'<h2>Citas krāsas</h2><div class="cols">{cols}</div>' if cols else ''}{f'<h2>Vēl {escape(p["brand"])} {escape(CAT_LV.get(p["cat"], "").lower())}</h2><div class="rel">{rels}</div>' if rels else ''}
+{f'<h2>Citas krāsas</h2><div class="cols">{cols}</div>' if cols else ''}{f'<h2>Vēl no {escape(p["brand"])}</h2><div class="rel">{rels}</div>' if rels else ''}
 <p class="note">Cenas un preču sasaisti kaapa veic automātiski, tāpēc retos gadījumos iespējamas neatbilstības. Pirms pirkuma pārbaudi preci veikala lapā.</p>"""
         with open(os.path.join(ROOT, "p", f'{p["id"]}.html'), "w", encoding="utf-8") as f:
             f.write(page_shell(title, desc, canon, body, [ld, crumbs], img))
