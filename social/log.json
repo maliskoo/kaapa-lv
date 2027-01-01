@@ -603,7 +603,9 @@
 "barcode 17 Jan 12:00",
 "quilt 8 Jan 08:00",
 "static 6 Jan 08:00",
-"stretch 18 Jan 12:00"
+"stretch 18 Jan 12:00",
+"sock 9 Jan 12:00",
+"cable 18 Jan 18:00"
 ]
 },
 "2027-01-07": [
@@ -633,14 +635,15 @@
 "to_do_in_meta": [
 "robot: 3 Jan 20:00 (TikTok 3 Jan 20:30), one of the best, so early",
 "frost: 5 Jan 07:30 (TikTok 5 Jan 16:30)",
-"static: 6 Jan 07:30 (TikTok 6 Jan 16:30), when finished",
+"static: 6 Jan 07:30 (TikTok 6 Jan 16:30)",
 "salt: 7 Jan 07:30 (TikTok 7 Jan 16:30)",
 "quilt: 8 Jan 07:30 (TikTok 8 Jan 16:30)",
-"sock: 9 Jan 11:00?, when finished (sole picture is there: take 9 Jan 20:00)",
+"sock: 9 Jan 20:00 (TikTok 9 Jan 20:30)",
 "rain: 16 Jan 18:00",
 "pen: 17 Jan 12:30",
 "barcode: 17 Jan 18:00 (TikTok 12 Jan 18:30)",
 "stretch: 18 Jan 12:30",
+"cable: 18 Jan 18:00 (TikTok 12 Jan 12:30 if loft goes to 13 Jan)",
 "files /home/claude/up/kaapa-NAME.mp4 and cover-NAME.jpg; Chrome was offline on 1 Jan from 14:12; after planning: python3 farm/logit.py"
 ]
 }
