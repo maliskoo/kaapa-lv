@@ -544,6 +544,13 @@ def drift():
     for i, t in enumerate((8.80, 9.30, 9.80)): T.append(K(t, "stick-knock%d" % (i % 2 + 1), .009, 0, .3, 5500, 80, .004, .12))
     T += [K(10.42, "stick-snap", .014, 0, .5, 6000, 80, .004, .2), K(11.70, "stick-knock1", .010, 0, .3, 6000, 80, .004, .12), K(12.50, "stick-snap", .014, 0, .5, 6500, 80, .004, .2)]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 2.7, "tracks": T}
+def wifi():
+    # a quiet evening room, a finger on glass, granny sighs; router and cat are picked up and set on wood, the cat protests, the dog barks twice; she laughs
+    K = lambda t, n, r, a, d, lp, hp=60, i=.01, o=.1, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 13.2, {"g": .007, "in": .3, "out": .5}], K(0, "purr", .006, 0, 3.2, 1500, 40, .2, .3)]
+    T += [K(3.62 + .285 * i, "glass-tap", .010, 0, .16, 6000, 200, .003, .06) for i in range(3)] + [K(4.62, "woman-sigh", .018, 0, 1.0, 6000, 120, .03, .3)]
+    T += [K(6.24, "phone-handling", .012, 0, .7, 6000, 100, .03, .2), K(6.72, "cat-annoyed", .016, 0, .8, 7000, 200, .02, .2), K(7.27, "dog-bark", .018, 0, .28, 6000, 120, .01, .08), K(7.52, "dog-bark", .015, 0, .28, 6000, 120, .01, .08), K(8.30, "frame-knock", .026, 0, .4, 4000, 60, .004, .2), K(8.75, "hanger-slide", .004, 0, .3, 4000, 100, .05, .1)]
+    T += [K(9.85, "woman-giggle", .018, 0, 1.3, 7000, 150, .03, .4), K(10.27, "dog-bark", .012, 0, .28, 6000, 120, .01, .08), K(10.52, "dog-bark", .011, 0, .28, 6000, 120, .01, .08), K(11.3, "purr2", .009, 0, 1.9, 1600, 40, .3, .5), K(12.0, "cat-trill", .011, 0, .5, 7000, 200, .02, .15)]
+    return {"dur": 13.2, "tail": .35, "drive": 1., "abs": True, "gain": 1.9, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
