@@ -589,7 +589,9 @@
 "vent 14 Jan 18:00",
 "three 15 Jan 12:00",
 "loft 15 Jan 18:00",
-"rain 16 Jan 12:00"
+"rain 16 Jan 12:00",
+"frost 5 Jan 08:00",
+"pen 16 Jan 18:00"
 ]
 },
 "2027-01-07": [
@@ -617,6 +619,9 @@
 ]
 },
 "to_do_in_meta": [
-"rain: 16 Jan 18:00, /home/claude/up/kaapa-rain.mp4 and cover-rain.jpg (Chrome was offline on 1 Jan at 14:12); then python3 farm/logit.py rain ..."
+"rain: 16 Jan 18:00 (kaapa-rain.mp4, cover-rain.jpg)",
+"frost: 5 Jan 07:30 (kaapa-frost.mp4, cover-frost.jpg), TikTok 5 Jan 16:30",
+"pen: 17 Jan 12:30 (kaapa-pen.mp4, cover-pen.jpg)",
+"all in /home/claude/up; Chrome was offline on 1 Jan from 14:12; after planning: python3 farm/logit.py"
 ]
 }

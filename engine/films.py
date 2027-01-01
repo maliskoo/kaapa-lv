@@ -21,6 +21,7 @@ FILMS = {
   ("pulse", None, "Kāpēc viedpulksteņa aizmugurē mirgo zaļa gaisma?", "Asinis zaļo gaismu uzsūc. Ar katru sirdspukstu asiņu ir vairāk, un atpakaļ atstarojas mazāk gaismas. Tā pulkstenis saskaita pulsu."),
   ("usbc", None, "Kāpēc USB-C var iespraust uz abām pusēm?", "Kontakti ir divās vienādās rindās, tāpēc tie sakrīt arī tad, ja vadu apgriež otrādi."),
   ("pixel", 4.3, "Kā telefona ekrāns parāda baltu krāsu?", "Balta punktiņa tajā nav neviena. Ir tikai sarkani, zaļi un zili. Kad tie visi spīd kopā, acs redz baltu."),
+  ("frost", None, "Kāpēc telefons salā pēkšņi izslēdzas?", "Aukstumā baterija dod mazāk strāvas, un telefons izslēdzas, kaut gan baterija vēl nav tukša. Sasildi to iekškabatā, un tas atkal strādās. Lādē tikai tad, kad telefons ir sasilis."),
   ("tilt", None, "Kā telefons zina, ka to pagrieza?", "Tajā ir sīks sensors ar kustīgu silīcija plāksnīti. Kad telefonu pagriež, plāksnīte nobīdās uz leju un ekrāns pagriežas līdzi."),
   ("touch", None, "Kāpēc telefons nejūt cimdu?", "Zem stikla ir vadiņu režģis, kas sajūt elektrību pirkstā. Vilna notur pirkstu par tālu. Cimdā ar vara diegu pirkstgalā telefons strādā."),
   ("vibro", 2.0, "Kāpēc telefons zvanot rāpo pa galdu?", "Tajā ir mazs atsvars uz atsperēm. Elektromagnēts to rausta šurpu turpu 150 līdz 300 reižu sekundē, un līdzi trīc viss telefons."),
@@ -45,6 +46,7 @@ FILMS = {
   ("tube", None, "Vai krēms tūbiņā tiešām ir beidzies?", "Pārgriez tūbiņu, un iekšā vēl atradīsi krēmu vairākām reizēm.")],
  "ikdiena": [
   ("reflect", None, "Kāpēc atstarotājs tumsā tā spīd?", "Iekšā ir sīki stūrīši. Gaisma no tiem atlec tieši atpakaļ pie mašīnas, no kuras nāca. Bez atstarotāja šoferis gājēju tumsā ierauga tikai no kādiem 30 metriem, ar atstarotāju jau no 100 līdz 150 metriem."),
+  ("pen", None, "Kā pildspalva atceras, vai gals ir ārā?", "Ar katru klikšķi dzeltenā detaļa pagriežas par astotdaļu apļa. Vienreiz tā nostājas uz pakāpiena, nākamreiz ieslīd rievā, un gals pazūd."),
   ("coin", None, "Kāpēc iepirkumu ratiņos jāieliek monēta?", "Tā atspiež divas sviras, un atslēga tiek vaļā. Kad atslēgu iespraudīsi atpakaļ, tā izstums monētu ārā."),
   ("lock", None, "Kāpēc slēdzeni atver tikai īstā atslēga?", "Slēdzenē ir piecas tapiņas. Pareizā atslēga paceļ katru tieši vajadzīgajā augstumā, un tikai tad cilindrs var pagriezties."),
   ("escalator", None, "Kur paliek eskalatora pakāpieni?", "Augšā tie kļūst plakani, pabrauc zem grīdas, apgriežas apkārt lielam zobratam un ar kājām gaisā brauc atpakaļ lejā."),
