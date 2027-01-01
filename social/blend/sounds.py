@@ -440,6 +440,11 @@ def epaper():
     # fingers moving through glass beads while the grains change places; the plug of a real cable pulled out
     T = [["room", 0, 13.6, {"g": .009, "in": .4, "out": .5}], clip(4.95, "beads-shift", .020, 0, 2.5, 6500, 200, v=[[0, .1], [.15, .8], [.45, 1], [.8, .5], [1, 0]], **{"in": .15, "out": .5}), clip(11.16, "phone-unplug", .032, 0, .45, 9000, 90, **{"in": .005, "out": .12})]
     return {"dur": 13.6, "tail": .25, "drive": 1., "abs": True, "gain": 2.1, "tracks": T}
+def silk():
+    # a real spinning wheel, water swishing gently; for the scarf a satin dress moved by hand
+    T = [["room", 0, 13.8, {"g": .008, "in": .4, "out": .5}], clip(0., "spinning-wheel", .016, 0, 5.1, 6000, 80, **{"in": .25, "out": .15}), clip(.1, "bowl-water", .014, 0, 4.9, 7000, 100, **{"in": .3, "out": .2})]
+    T += [clip(9.32, "satin-moves1", .024, 0, 3.0, 8000, 120, **{"in": .15, "out": .4}), clip(12.2, "satin-moves2", .020, 0, 1.3, 8000, 120, **{"in": .2, "out": .5})]
+    return {"dur": 13.8, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
