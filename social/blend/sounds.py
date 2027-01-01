@@ -490,6 +490,14 @@ def reflect():
     T += [K(6.05, "night-drive", .019, 4., 2.28, 5000, 40, .05, .15, v=[[0, 1], [.5, .8], [1, .45]]), K(8.28, "night-drive", .010, 8., 3.02, 420, 40, .15, .15)]
     T += [K(11.24, "small-car2", .016, .2, 1.9, 5000, 60, .08, .9), K(12.16, "cat-trill", .016, 0, .8, 8500, 200, .01, .15), K(12.55, "dog-pant2", .011, 0, 1.05, 8500, 150, .1, .3), K(11.9, "wind-winter", .010, 1.2, 1.7, 2800, 60, .4, .4)]
     return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
+def barcode():
+    # a cardboard box pushed over a counter, a shop's barcode reader; the same box from below, duller; small plastic things set down for the numbers; two boxes on a table, the reader again
+    K = lambda t, n, r, a, d, lp, hp=70, i=.05, o=.1, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 13.6, {"g": .008, "in": .3, "out": .5}]]
+    T += [K(0, "carton-slide", .022, 0, 1.6, 6500, 80, .06, .25, v=[[0, 1], [.5, .7], [1, .9]]), K(1.06, "till-beep", .026, 0, .48, 9000, 400, .003, .15), K(1.86, "carton-slide", .018, .1, 1.45, 1500, 60, .1, .5), K(3.2, "carton-slide", .008, 0, 1.4, 1200, 60, .4, .5)]
+    import numpy as np; X = np.linspace(4.72, 9.24, 1000); D = -3.5 + np.cumsum(np.interp(X, (4.72, 4.95, 6.4, 7.4, 8.9, 9.24), (11., 14., 16.5, 27., 34., 20.))) * (X[1] - X[0])
+    for i in range(13): x1 = -.5 if i == 0 else (10 + 7 * (i - 1) if i < 7 else 57 + 7 * (i - 7)); t = float(np.interp(x1 + 3.2, D, X)); T.append(K(t - .01, ("pen-down", "snap-in2", "phone-down")[i % 3] if False else "pen-down", .0135 * (1 - .15 * (i % 2)), 0, .22, 7000, 150, .004, .10, rate=1 + .03 * ((i * 5) % 4 - 1.5)))
+    T += [K(9.22, "box-slides", .022, .1, 1.05, 5500, 80, .05, .3, v=[[0, 1], [.6, .8], [1, .1]]), K(10.80, "box-thump", .026, 0, .5, 4500, 50, .004, .2), K(10.98, "carton-slide", .014, .3, .5, 6000, 80, .06, .2), K(12.58, "till-beep", .026, 0, .48, 9000, 400, .003, .15)]
+    return {"dur": 13.6, "tail": .35, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
