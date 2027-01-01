@@ -467,6 +467,11 @@ def lint():
     T = [["room", 0, 13.8, {"g": .008, "in": .3, "out": .5}]] + [clip(a - .02, "sticky-rolls", .013, 0, 1.2, 5200, 150, v=[[0, .2], [.2, .8], [.85, 1], [1, .1]], **{"in": .1, "out": .12}) for a in (.35, 1.75, 3.15)]
     T += [clip(4.27, "sticky-crackles", .012, 0, 3.6, 6500, 150, **{"in": .1, "out": .15}), clip(7.79, "sheet-peels", .024, 0, 2.6, 9000, 120, **{"in": .05, "out": .2}), clip(11.05, "purr", .020, 0, 2.7, 2500, 40, **{"in": .5, "out": .8})]
     return {"dur": 13.8, "tail": .25, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+def glass():
+    # glass touching glass, glass pushed over a smooth table for the card, tape pulled off
+    T = [["room", 0, 13.8, {"g": .009, "in": .4, "out": .5}], clip(.93, "glass-tap", .030, 0, .3, 7000, 120, **{"in": .004, "out": .14}), clip(4.10, "card-slides1", .024, 0, 1.1, 5000, 120, **{"in": .1, "out": .2}), clip(5.52, "card-slides2", .024, 0, 1.05, 5000, 120, **{"in": .1, "out": .2})]
+    T += [clip(9.12, "phone-down", .010, 0, .25, 3500, 100, **{"in": .01, "out": .1}), clip(9.42, "tape-lifts", .030, 0, .32, 9000, 150, **{"in": .02, "out": .08})]
+    return {"dur": 13.8, "tail": .25, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
