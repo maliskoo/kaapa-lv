@@ -22,8 +22,8 @@ elif mode == "strip":
     for x in a: go(float(x)); p = f"/tmp/b-{name}-{x}.png"; quiet(p); fs.append(p)
     subprocess.run(["montage", *fs, "-tile", os.environ.get("TILE", "x1"), "-geometry", "+4+4", "/tmp/strip.jpg"]); print(len(fs), "frames", round(time.time() - t0, 1), "s")
 elif mode == "draft":                                             # small moving preview, every second frame: /tmp/d-SCENE.mp4
-    s = reset(270, 480, 8); M.scene(); drive(getattr(M, 'FPS', 25)); s.render.use_motion_blur = False; d = f"/tmp/d-{name}"; os.makedirs(d, exist_ok=True); lo, hi = [float(x) for x in a[0].split(",")] if a else (0, M.DUR); t0 = time.time()
-    for k, i in enumerate(range(round(lo * FPS), round(hi * FPS), 1 if FPS < 20 else 2)): s.frame_set(i); quiet(f"{d}/{k:04d}.png")
+    Q = int(os.environ.get("STEP", "0")); s = reset(*((216, 384, 5) if Q else (270, 480, 8))); M.scene(); drive(getattr(M, 'FPS', 25)); s.render.use_motion_blur = False; d = f"/tmp/d-{name}"; os.makedirs(d, exist_ok=True); lo, hi = [float(x) for x in a[0].split(",")] if a else (0, M.DUR); t0 = time.time()
+    for k, i in enumerate(range(round(lo * FPS), round(hi * FPS), Q or (1 if FPS < 20 else 2))): s.frame_set(i); quiet(f"{d}/{k:04d}.png")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "12.5", "-i", f"{d}/%04d.png", "-pix_fmt", "yuv420p", "-crf", "18", f"/tmp/d-{name}.mp4"]); print("draft", k + 1, "frames", round(time.time() - t0), "s")
 elif mode == "mark":                                              # python3 run.py NAME mark FRAMESDIR FROM TO: renders only the small area round the logo (objects called logo...) and lays it into pictures that exist already
     from bpy_extras.object_utils import world_to_camera_view as wcv; from PIL import Image, ImageFilter; import shutil
