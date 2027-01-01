@@ -2,6 +2,7 @@
 from kit import *
 import numpy as np
 from s_velvet import hairs, move
+TRIM = ((0, .5), (4.25, 4.7), (8.7, 9.1), (12.5, 13.2))
 DUR = 13.2; SPP = 40; SHUTTER = .45; S = {}; CUTS = (0., 4.7, 9.1); OX, TAU = 1000., 2 * math.pi; K = .40
 LILA = (.42, .27, .52); HEAD = 2.75
 ST = ((3.7, -10.5, 10.5, .25, 2.10), (-1.35, 10.5, -10.5, 2.45, 4.60), (-6.1, -10.5, 5.2, 9.15, 10.95))     # y, x from, x to, start, end

@@ -2,6 +2,11 @@
 import sys, os, time, math, importlib, subprocess, logging
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kit import *
 name, mode, a = sys.argv[1], sys.argv[2], sys.argv[3:]; name, _, only = name.partition("@"); M = importlib.import_module("s_" + name)
+if getattr(M, "TRIM", ()):                                        # pieces of the scene's own time that are left out of the film: ((from, to), ...)
+    def _src(t):
+        for a_, b_ in M.TRIM: t += (b_ - a_) if t >= a_ - 1e-6 else 0.
+        return t
+    _at = lambda t: t - sum(max(0., min(t, b_) - a_) for a_, b_ in M.TRIM); _f = M.frame; M.frame = lambda t: _f(_src(t)); M.DUR = round(_at(M.DUR), 3); M.CUTS = tuple(_at(c) for c in getattr(M, "CUTS", ()))
 def quiet(p):
     fd = os.dup(1); nul = os.open(os.devnull, os.O_WRONLY); os.dup2(nul, 1); e = os.dup(2); os.dup2(nul, 2)
     try: render(p)

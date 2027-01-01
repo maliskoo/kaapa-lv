@@ -622,5 +622,20 @@ def parcel():
     T += [clip(1.98, "woman-gasp", .030, 0, .36, 7000), clip(6.18, "woman-sigh", .015, 0, 1.0, 6000), clip(10.42, "cat-trill", .026, 0, .82, 6000), clip(11.5, "girl-giggle", .024, 0, .9, 9000)]
     return {"dur": 13.2, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 
+def trim(n, J):
+    """a scene may leave out pieces of its time, TRIM = ((a, b), ...): the sounds move with the picture"""
+    import re
+    m = re.search(r"^TRIM = (\(.*?\)) *(?:#.*)?$", open(os.path.join(HERE, "s_" + n + ".py")).read(), re.M) if os.path.exists(os.path.join(HERE, "s_" + n + ".py")) else None
+    if not m: return J
+    C = eval(m[1]); at = lambda t: t - sum(max(0, min(t, b) - a) for a, b in C); J["dur"] = round(at(J["dur"]), 3); T = []
+    for q in J["tracks"]:
+        if q[0] in ("room", "grain"): q = [q[0], round(at(q[1]), 3), round(at(q[2]), 3), *q[3:]]
+        else:
+            o = dict(q[3]) if isinstance(q[-1], dict) else {}; t = q[1]; cut = next((b - t for a, b in C if a <= t < b), 0.); L = o.get("len")
+            if L: e = at(t + L) - at(t); o["from"] = round(o.get("from", 0) + cut, 3); o["len"] = round(e, 3); o["out"] = min(o.get("out", .1), max(.02, e * .4)); o["in"] = min(o.get("in", .01), max(.003, e * .4))
+            if L and o["len"] < .05: continue
+            q = [q[0], round(at(t), 3), q[2], o]
+        T.append(q)
+    J["tracks"] = T; return J
 if __name__ == "__main__":
-    n = sys.argv[1]; json.dump(globals()[n](), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")
+    n = sys.argv[1]; json.dump(trim(n, globals()[n]()), open(os.path.join(HERE, "..", "data", n + "-sound.json"), "w")); print(n, "ok")

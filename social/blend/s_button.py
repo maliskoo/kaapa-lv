@@ -2,6 +2,7 @@
 from kit import *
 import numpy as np
 from s_velvet import hairs, move
+TRIM = ((12.4, 13.4),)
 DUR = 13.4; SPP = 42; SHUTTER = .4; S = {}; CUTS = (0., 4.5, 8.9); TAU = 2 * math.pi
 RB, TB, H0, GAP = 1.30, .30, .235, .46                            # button: radius, thickness, holes off the middle; its height above the cloth when it stands
 TH = .034; UP = ((-1, -1), (-1, 1), (-1, -1), (-1, 1)); T0 = (.25, 1.35, 2.20, 2.95, 3.60)      # stitches start; the match goes at the last one
