@@ -454,6 +454,10 @@ def swim():
     T = [clip(0., "rain-drive", .016, 0, 13.8, 4200, 60, v=[[0, 1], [.46, 1], [.56, .45], [.76, .45], [.87, 1], [1, 1]], **{"in": .3, "out": .6}), clip(1.9, "wet-tyre", .019, 0, 4.4, 6500, 90, **{"in": .8, "out": .9}), clip(10.9, "wet-tyre2", .016, 0, 2.9, 6500, 90, **{"in": .8, "out": .7})]
     T += [clip(6.3, "under-water", .024, 0, 4.9, 1700, 60, **{"in": .7, "out": .8})]
     return {"dur": 13.8, "tail": .5, "drive": 1., "abs": True, "gain": 1.3, "tracks": T}
+def charge():
+    # a phone put down, pushed over a table, its own short buzz when the current comes
+    T = [["room", 0, 13.6, {"g": .008, "in": .4, "out": .5}], clip(1.08, "phone-down", .050, 0, .33, 7000, 60, **{"in": .004, "out": .12}), clip(6.45, "mouse-slide2", .007, .1, .85, 2600, 120, **{"in": .2, "out": .3}), clip(7.42, "phone-buzz", .034, 0, .66, 6000, 60, **{"in": .02, "out": .25})]
+    return {"dur": 13.6, "tail": .25, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
