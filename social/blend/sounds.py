@@ -442,9 +442,9 @@ def epaper():
     return {"dur": 13.6, "tail": .25, "drive": 1., "abs": True, "gain": 2.1, "tracks": T}
 def silk():
     # a real spinning wheel, water swishing gently; for the scarf a satin dress moved by hand
-    T = [["room", 0, 13.8, {"g": .008, "in": .4, "out": .5}], clip(0., "spinning-wheel", .016, 0, 5.1, 6000, 80, **{"in": .25, "out": .15}), clip(.1, "bowl-water", .014, 0, 4.9, 7000, 100, **{"in": .3, "out": .2})]
-    T += [clip(9.32, "satin-moves1", .024, 0, 3.0, 8000, 120, **{"in": .15, "out": .4}), clip(12.2, "satin-moves2", .020, 0, 1.3, 8000, 120, **{"in": .2, "out": .5})]
-    return {"dur": 13.8, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+    T = [["room", 0, 12.4, {"g": .008, "in": .4, "out": .5}], clip(0., "spinning-wheel", .016, 0, 3.7, 6000, 80, **{"in": .25, "out": .15}), clip(.1, "bowl-water", .014, 0, 3.5, 7000, 100, **{"in": .3, "out": .2})]
+    T += [clip(7.92, "satin-moves1", .024, 0, 3.0, 8000, 120, **{"in": .15, "out": .4}), clip(10.8, "satin-moves2", .020, 0, 1.3, 8000, 120, **{"in": .2, "out": .5})]
+    return {"dur": 12.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def navy():
     # the chain of a real lamp, pulled and let go
     T = [["room", 0, 13.4, {"g": .011, "in": .4, "out": .5}], clip(.50 - .15, "chain-light", .050, 0, .78, 10000, 120, **{"in": .01, "out": .2}), clip(6.38 - .15, "chain-light", .050, 0, .78, 10000, 120, **{"in": .01, "out": .2})]
@@ -512,6 +512,13 @@ def shimmer():
     K = lambda t, n, r, a, d, lp, hp=90, i=.05, o=.15, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 13.6, {"g": .008, "in": .3, "out": .5}]]
     T += [K(1.32, "makeup-brush", .022, 0, 1.55, 8000, 120, .08, .25), K(5.95, "foam-press", .016, 0, .9, 3800, 70, .15, .3), K(6.55, "makeup-brush2", .014, 0, 1.15, 4200, 90, .25, .4)]
     return {"dur": 13.6, "tail": .35, "drive": 1., "abs": True, "gain": 1.9, "tracks": T}
+def runflat():
+    # a tyre set down in a garage, air leaving a real tyre valve, getting weaker; rubber dragged over metal; the thick one only creaks; a tyre hit for the rim that sits on the floor
+    K = lambda t, n, r, a, d, lp, hp=60, i=.05, o=.1, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 13.4, {"g": .007, "in": .3, "out": .5}], K(0, "tyre-shop", .006, 0, 13.4, 5000, 60, .3, .6)]
+    T += [K(1.06, "tyre-thud", .034, 0, 1.0, 2600, 40, .003, .5), K(1.08, "tyre-air", .020, 0, 3.3, 6500, 250, .02, .6, v=[[0, 1], [.35, .8], [.7, .45], [1, .15]]), K(3.9, "rubber-pulls", .012, 0, 1.0, 3500, 80, .2, .4)]
+    T += [K(5.16, "rubber-drag", .020, 0, 2.8, 5000, 100, .1, .3), K(8.34, "rubber-pulls", .016, 0, .7, 3800, 80, .05, .2), K(9.14, "rubber-pulls", .016, .1, .7, 3600, 80, .05, .2)]
+    for b in (11.60, 12.40): T += [K(b - .02, "tyre-hit2", .034, 0, .4, 2200, 45, .003, .25), K(b - .36, "rubber-pulls", .012, .2, .6, 3600, 80, .05, .2)]
+    return {"dur": 13.4, "tail": .35, "drive": 1., "abs": True, "gain": 1.25, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
