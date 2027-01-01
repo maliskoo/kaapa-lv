@@ -21,6 +21,7 @@ FILMS = {
   ("stitch", None, "Kā šujmašīna izveido vienu dūrienu?", "Adata ieved augšējo diegu zem auduma, āķis to apved apkārt spolītei, un abi diegi saķeras kopā.")],
  "elektronika": [
   ("pulse", None, "Kāpēc viedpulksteņa aizmugurē mirgo zaļa gaisma?", "Asinis zaļo gaismu uzsūc. Ar katru sirdspukstu asiņu ir vairāk, un atpakaļ atstarojas mazāk gaismas. Tā pulkstenis saskaita pulsu."),
+  ("robot", None, "Kā robots putekļsūcējs zina, kur ir siena?", "Tornītī griežas lāzers un mēra attālumu uz visām pusēm. No šiem punktiem robots izveido istabas karti un apbrauc apkārt pat sunim."),
   ("usbc", None, "Kāpēc USB-C var iespraust uz abām pusēm?", "Kontakti ir divās vienādās rindās, tāpēc tie sakrīt arī tad, ja vadu apgriež otrādi."),
   ("pixel", 4.3, "Kā telefona ekrāns parāda baltu krāsu?", "Balta punktiņa tajā nav neviena. Ir tikai sarkani, zaļi un zili. Kad tie visi spīd kopā, acs redz baltu."),
   ("frost", None, "Kāpēc telefons salā pēkšņi izslēdzas?", "Aukstumā baterija dod mazāk strāvas, un telefons izslēdzas, kaut gan baterija vēl nav tukša. Sasildi to iekškabatā, un tas atkal strādās. Lādē tikai tad, kad telefons ir sasilis."),
