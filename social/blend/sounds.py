@@ -436,6 +436,10 @@ def dye():
     T += [clip(3.3, "under-water", .012, 0, 5.6, 1500, 60, **{"in": .2, "out": .4}), clip(8.55, "shower-near", .012, 0, 1.8, 5000, 120, **{"in": .35, "out": .35})]
     T += [clip(10.28, "hair-swish1", .022, 0, .8, 8000, 150, **{"in": .05, "out": .3}), clip(11.15, "hair-swish2", .014, 0, .62, 8000, 150, **{"in": .05, "out": .3})]
     return {"dur": 13.6, "tail": .25, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+def epaper():
+    # fingers moving through glass beads while the grains change places; the plug of a real cable pulled out
+    T = [["room", 0, 13.6, {"g": .009, "in": .4, "out": .5}], clip(4.95, "beads-shift", .020, 0, 2.5, 6500, 200, v=[[0, .1], [.15, .8], [.45, 1], [.8, .5], [1, 0]], **{"in": .15, "out": .5}), clip(11.16, "phone-unplug", .032, 0, .45, 9000, 90, **{"in": .005, "out": .12})]
+    return {"dur": 13.6, "tail": .25, "drive": 1., "abs": True, "gain": 2.1, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
