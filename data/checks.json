@@ -1,6 +1,6 @@
 {
 "updated": "2027-01-01",
-"count": 2459,
+"count": 2528,
 "items": [
 {
 "id": "campb",
@@ -420,12 +420,12 @@
 {
 "id": "tamaris-jatnieku-stila-puszabaki-1-25056-41-tumsi-besa-shoes",
 "why": "price gap 45.44 to 104.99",
-"name": "Tamaris Klasiski"
+"name": "Tamaris Čelsijas"
 },
 {
 "id": "tamaris-jatnieku-stila-puszabaki-1-25056-41-tumsi-zala-shoes",
 "why": "price gap 41.93 to 79.99",
-"name": "Tamaris Klasiski"
+"name": "Tamaris Čelsijas"
 },
 {
 "id": "tamaris-jatnieku-stila-puszabaki-1-25026-41-melns-shoes-blac",
@@ -686,6 +686,11 @@
 "id": "only-poptrash-apparel-black",
 "why": "price gap 19.00 to 44.99",
 "name": "ONLY Poptrash Brīvs Fit Coated"
+},
+{
+"id": "tamaris-kurpes-shoes-black",
+"why": "price gap 23.16 to 49.95",
+"name": "Tamaris Augstpapēžu Kurpes"
 },
 {
 "id": "only-nella-apparel-blue",
@@ -1023,6 +1028,11 @@
 "name": "ECCO MX"
 },
 {
+"id": "roxy-shadow-wave-erjjk03724-tumsi-peleka-relaxed-fit-jacket-",
+"why": "price gap 73.99 to 159.00",
+"name": "Roxy Shadow Wave ERJJK03724 Tumši Pelēka Relaxed Fit"
+},
+{
 "id": "guess-jostas-latona-travel-twhb92-11080-melns-apparel-black",
 "why": "price gap 69.99 to 126.65",
 "name": "GUESS Jostas Latona Travel twhb92 11080 Melns"
@@ -1046,6 +1056,21 @@
 "id": "gant-jatnieku-stila-puszabaki-kelliin-33553439-bruns-shoes-b",
 "why": "price gap 97.99 to 179.90",
 "name": "GANT Jātnieku Stila Puszābaki Kelliin 33553439 Brūns"
+},
+{
+"id": "tamaris-augstpapezu-kurpes-1-22445-47-melns-shoes-black",
+"why": "price gap 37.91 to 79.95",
+"name": "Tamaris Augstpapēžu Kurpes 1-22445-47 Melns"
+},
+{
+"id": "tamaris-augstpapezu-kurpes-1-22456-47-melns-shoes-black",
+"why": "price gap 35.69 to 79.95",
+"name": "Tamaris Augstpapēžu Kurpes 1-22456-47 Melns"
+},
+{
+"id": "tamaris-augstpapezu-kurpes-1-29620-46-melns-shoes-black",
+"why": "price gap 43.99 to 79.95",
+"name": "Tamaris Augstpapēžu Kurpes 1-29620-46 Melns"
 },
 {
 "id": "salomon-xa-cepure-apparel-black",
@@ -1336,6 +1361,11 @@
 "id": "chantelle-chantelle-boksersorti-day-to-night-c15f40-melns-ap",
 "why": "price gap 13.16 to 26.99",
 "name": "Chantelle Chantelle Bokseršorti Day To Night c15f40 Melns"
+},
+{
+"id": "wonderbra-wonderbra-bardot-krusturis-wb00032d-melns-apparel-",
+"why": "price gap 23.60 to 42.99",
+"name": "Wonderbra Wonderbra Bardot Krūšturis WB00032D Melns"
 },
 {
 "id": "chantelle-chantelle-krusturis-tops-soft-stretch-c16a20-melns",
@@ -1783,6 +1813,16 @@
 "name": "Rieker Īsie N6352-60 Bēšs"
 },
 {
+"id": "tamaris-laivinas-1-22410-41-bruns-apparel-brown",
+"why": "price gap 37.99 to 69.95",
+"name": "Tamaris Augstpapēžu Kurpes"
+},
+{
+"id": "tamaris-laivinas-1-22312-43-gaisi-zils-apparel-blue",
+"why": "price gap 36.99 to 69.95",
+"name": "Tamaris Laiviņas 1-22312-43 Gaiši Zils"
+},
+{
 "id": "dr-martens-snorzabaki-serena-21797001-melns-shoes-black",
 "why": "price gap 79.00 to 209.00",
 "name": "Dr. Martens Šņorzābaki Serena 21797001 Melns"
@@ -1791,6 +1831,11 @@
 "id": "rieker-isi-41356-60-bess-shoes-beige",
 "why": "price gap 41.50 to 79.95",
 "name": "Rieker Īsi 41356-60 Bēšs"
+},
+{
+"id": "tamaris-isi-1-24316-43-bruns-shoes-brown",
+"why": "price gap 32.40 to 69.95",
+"name": "Tamaris Īsi 1-24316-43 Brūns"
 },
 {
 "id": "ralph-lauren-krekla-kleita-211928804002-zils-straight-fit-ap",
@@ -2006,6 +2051,11 @@
 "id": "vans-snikeri-slp-ballet-light-vn000z6xgsf1-gaisi-roza-shoes-",
 "why": "price gap 23.60 to 69.99",
 "name": "Vans Snīkeri SLP Ballet Light VN000Z6XGSF1 Gaiši Rozā"
+},
+{
+"id": "tamaris-snikeri-1-23623-46-roza-shoes-pink",
+"why": "price gap 44.90 to 89.95",
+"name": "Tamaris Snīkeri 1-23623-46 Rozā"
 },
 {
 "id": "tamaris-trapper-stila-1-25230-41-melns-shoes-black",
@@ -2451,56 +2501,6 @@
 "id": "vero-moda-josie-10315150-bess-oversize-apparel-beige",
 "why": "price gap 11.56 to 21.99",
 "name": "VERO MODA Josie 10315150 Bēšs Oversize"
-},
-{
-"id": "only-bluze-lennyo-15366732-balts-regular-fit-apparel-white",
-"why": "price gap 15.99 to 29.99",
-"name": "ONLY Lennyo Blūze"
-},
-{
-"id": "ralph-lauren-lauren-200699152001-balts-regular-fit-apparel-w",
-"why": "price gap 62.00 to 125.10",
-"name": "Ralph Lauren Lauren 200699152001 Balts Regular Fit"
-},
-{
-"id": "vero-moda-eliza-10342754-gaisi-roza-regular-fit-apparel-pink",
-"why": "price gap 14.95 to 34.99",
-"name": "VERO MODA Eliza 10342754 Gaiši Rozā Regular Fit"
-},
-{
-"id": "vero-moda-elina-10336329-zils-loose-fit-apparel-blue",
-"why": "price gap 15.33 to 36.99",
-"name": "VERO MODA Elina 10336329 Zils Loose Fit"
-},
-{
-"id": "only-bluze-ravenna-15318506-melns-regular-fit-apparel-black",
-"why": "price gap 13.99 to 26.99",
-"name": "ONLY Ravenna Blūze"
-},
-{
-"id": "vero-moda-bluze-bella-10327551-melns-regular-fit-apparel-bla",
-"why": "price gap 7.96 to 14.99",
-"name": "VERO MODA Blūze Bella 10327551 Melns Regular Fit"
-},
-{
-"id": "vero-moda-bluze-milla-10226072-melns-regular-fit-apparel-bla",
-"why": "price gap 12.99 to 24.99",
-"name": "VERO MODA Milla Augša"
-},
-{
-"id": "boss-saturday-50543800-balts-oversize-apparel-white",
-"why": "price gap 89.99 to 179.95",
-"name": "BOSS Saturday 50543800 Balts Oversize"
-},
-{
-"id": "vero-moda-kardigans-maybe-10348316-bess-regular-fit-apparel-",
-"why": "price gap 19.43 to 34.99",
-"name": "VERO MODA Maybe Adīt Kardigānu"
-},
-{
-"id": "calvin-klein-smooth-lv047e304g-melns-regular-fit-jeans-black",
-"why": "price gap 64.99 to 129.90",
-"name": "Calvin Klein Long Sleeve Smooth Sweater"
 }
 ]
 }
