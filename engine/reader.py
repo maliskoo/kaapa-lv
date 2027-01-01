@@ -102,6 +102,11 @@ SHOPS = {
                      listing=r"^/en-LV/(woman|man|girl|boy|kids)/[a-z_]+/([a-z_-]+/)?$", page_fmt="?page={n}",
                      link_rx=r'href="(/en-LV/[a-z0-9_-]+-[A-Z0-9]{16}\.html)"',
                      product=r"^https://www\.geox\.com/en-LV/[a-z0-9_-]+-[A-Z0-9]{16}\.html$"),
+    # Tamaris' own shop for Latvia (tamaris.com/en-LV, EUR, LV prices and delivery): ~3,300 shoes in its Latvian product sitemap,
+    # one address per style + season + colour ("/1-25358-45-341.html"), every size's barcode in the page. Eapavi and About You
+    # list the same barcodes, Weekend the same code. Bags, jewellery and clothing (other code forms) are not read yet.
+    "tamaris":  dict(base="https://tamaris.com", sitemaps=["https://tamaris.com/en-ES/sitemap-products_sitemap_tamaris_en_LV.xml"],
+                     render="static", all_pages=True, product=r"^https://tamaris\.com/en-LV/[a-z0-9%_-]+/\d-\d{5}-\d{2}-\d{3}\.html$"),
     # Liu Jo's own shop for Latvia (EUR, LV prices): one address per size ("...-TF6082MS63L22222XS.html"); one of them is read
     # per style and colour ("key"). No barcodes; the code is the one Modivo and Eapavi print ("TF6082 MS63L")
     "liujo":    dict(never=r"cart", base="https://www.liujo.com", sitemaps=["https://www.liujo.com/sitemap_index.xml"], render="static", all_pages=True,
@@ -783,6 +788,35 @@ def _liberi(html, url, cat="shoes"):
     return r
 
 
+def _tamaris(html, url):
+    """Tamaris' own shop for Latvia (tamaris.com/en-LV): no JSON-LD. A hidden "product-information" block holds the page's
+    own item as JSON (style + season + colour "1-25358-45-341", price now, list price, colour, gender, categories) and every
+    size's barcode in data-eans (4064..., the same barcodes About You and Eapavi list). Recommended items further down the
+    page have their own blocks and prices, so only this one is read."""
+    if not isinstance(html, str):
+        return None
+    m = re.search(r'class="product-information[^"]*"[^>]*?data-product="([^"]*)"([^>]*)>', html)
+    if not m:
+        return None
+    try:
+        d = json.loads(unescape(m.group(1)))
+    except ValueError:
+        return None
+    code, price = str(d.get("masterIDColor") or d.get("id") or ""), _num(d.get("priceGross"))
+    if not re.fullmatch(r"\d-\d{5}-\d{2}-\d{3}", code) or not price or str(d.get("currency") or "EUR") != "EUR" or code not in (url or ""):
+        return None
+    eans = re.search(r'data-eans="([^"]*)"', m.group(2))
+    gt = sorted({g for g in (Q.gtin(x) for x in re.findall(r"\d{8,14}", unescape(eans.group(1)) if eans else "")) if g})
+    kind, _, colour = str(d.get("productName") or "").partition(" - ")
+    style = re.sub(r"_\d+$", "", str(d.get("styleName") or "")).strip().title()
+    stock = d.get("stock")
+    return dict(name=re.sub(r"\s+", " ", f"Tamaris {kind} {style}").strip(), brand="Tamaris", price=round(price, 2), currency="EUR",
+                image=str(d.get("productImageUrl") or "").split("?")[0], gtin=gt[0] if gt else "", gtins=gt, mpn=code,
+                color=colour.strip() or str(d.get("colorName") or ""), shade=str(d.get("colorName") or "").title(), sizes={},
+                in_stock=(int(stock) > 0 and int(d.get("availableSizes") or 0) > 0) if isinstance(stock, (int, float)) else None,
+                crumbs=" > ".join(str(x) for x in (d.get("gender"), d.get("parentCategory"), d.get("primaryCategory")) if x))
+
+
 def sale_on(pairs):
     """Did a shop-wide sale start (or end) after its prices were read? pairs = [(price kept, price now)] of offers read
     yesterday or today. On an ordinary day nearly none of them move (0 of 427, 3 of 605); when About You's Christmas sale
@@ -805,6 +839,8 @@ def parse_page(html, url, cat="shoes"):
         return _eiropas(r, html) if r else r
     if isinstance(html, str) and "www.pinko.com/" in (url or ""):
         return _pinko(html, url)
+    if "//tamaris.com/" in (url or ""):
+        return _tamaris(html, url)
     if isinstance(html, str) and "//www.soliver.eu/" in (url or ""):
         r = _parse_page(_soliver_ld(html, url), url, cat)
         return _soliver(r, html) if r else None

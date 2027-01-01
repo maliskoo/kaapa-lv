@@ -216,8 +216,9 @@ def parse_style_code(brand: str, *texts: str | None) -> tuple[str | None, str | 
                       lambda m: m.group(1) + (m.group(2).zfill(5) if m.group(2).isdigit() else m.group(2)) + m.group(3), blob)
     if brand == "tamaris":  # Eapavi "1-25411-47", full "1-1-25411-41-001", Weekend "12510741-001" / "112691127-546":
         # width digit(s) + style (5) + season (2) [+ colour (3)] -> "T2541147" (+ colour)
-        blob = re.sub(r"\b1[-\s]+(?:1[-\s]+)?(\d{5})[-\s]+(\d{2})\b", r"T\1\2", blob)
-        blob = re.sub(r"\b1{1,2}(\d{5})(\d{2})[-\s]+(\d{3})\b", r"T\1\2-\3", blob)
+        # the width digit is 1 (standard) or 8 (Comfort line: Tamaris' own shop "8-84710-48-425", Weekend "88520045-001")
+        blob = re.sub(r"\b[18][-\s]+(?:[18][-\s]+)?(\d{5})[-\s]+(\d{2})\b", r"T\1\2", blob)
+        blob = re.sub(r"\b[18]{1,2}(\d{5})(\d{2})[-\s]+(\d{3})\b", r"T\1\2-\3", blob)
     if brand in ("icepeak", "luhta", "rukka"):  # Liberi "2-50004-553I-618", Weekend "354078339I-990" / "54060542IO-990", MySport "54004 542 390"
         # the single digit in front is the season; the fabric stays, one number comes in two fabrics (Argonia 542, Athens 543)
         blob = re.sub(r"\b(?:\d-?)?(\d{5})-?(\d{3})[A-Z]{1,2}-(\d{3})\b", r"LF\1\2-\3", blob)
