@@ -12,7 +12,7 @@
 @media(max-width:700px){.kin-g{grid-template-columns:1fr;gap:18px}.kin-i{display:grid;grid-template-columns:38% 1fr;gap:16px;align-items:start}.kin-i h3{margin:4px 0 8px}}
 /* one film, large */
 .kin-k{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#16110f;color:#fff}
-.kin-k::backdrop{background:#16110f}.kin-b{height:100%;display:grid;grid-template-columns:auto minmax(0,400px);gap:clamp(24px,4vw,64px);align-items:center;justify-content:center;padding:max(3vh,16px) 24px}
+.kin-k:focus{outline:0}.kin-k::backdrop{background:#16110f}.kin-b{height:100%;display:grid;grid-template-columns:auto minmax(0,400px);gap:clamp(24px,4vw,64px);align-items:center;justify-content:center;padding:max(3vh,16px) 24px}
 .kin-k video{display:block;height:94vh;max-height:1100px;aspect-ratio:9/16;width:auto;border-radius:10px;background:#000;outline-offset:4px}
 .kin-k h2{font:800 clamp(22px,2.2vw,32px)/1.15 Unbounded,sans-serif;letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}.kin-k p{font-size:18px;line-height:1.55;margin:0 0 28px;color:#e6dfdb}
 .kin-k nav{display:flex;gap:12px;flex-wrap:wrap}.kin-k button{font:600 16px/1 "Inter Tight",sans-serif;color:#fff;background:none;border:1px solid #8b807b;border-radius:999px;padding:13px 20px;cursor:pointer}

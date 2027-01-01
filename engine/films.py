@@ -43,6 +43,7 @@ FILMS = {
   ("stripe", None, "Kā zobu pastā rodas svītras?", "Baltā pasta tek pa caurulīti tūbiņas vidū, un zilā tai pievienojas pa maziem caurumiņiem. Šo paņēmienu izgudroja 1955. gadā."),
   ("tube", None, "Vai krēms tūbiņā tiešām ir beidzies?", "Pārgriez tūbiņu, un iekšā vēl atradīsi krēmu vairākām reizēm.")],
  "ikdiena": [
+  ("reflect", None, "Kāpēc atstarotājs tumsā tā spīd?", "Iekšā ir sīki stūrīši. Gaisma no tiem atlec tieši atpakaļ pie mašīnas, no kuras nāca. Bez atstarotāja šoferis gājēju tumsā ierauga tikai no kādiem 30 metriem, ar atstarotāju jau no 100 līdz 150 metriem."),
   ("coin", None, "Kāpēc iepirkumu ratiņos jāieliek monēta?", "Tā atspiež divas sviras, un atslēga tiek vaļā. Kad atslēgu iespraudīsi atpakaļ, tā izstums monētu ārā."),
   ("lock", None, "Kāpēc slēdzeni atver tikai īstā atslēga?", "Slēdzenē ir piecas tapiņas. Pareizā atslēga paceļ katru tieši vajadzīgajā augstumā, un tikai tad cilindrs var pagriezties."),
   ("escalator", None, "Kur paliek eskalatora pakāpieni?", "Augšā tie kļūst plakani, pabrauc zem grīdas, apgriežas apkārt lielam zobratam un ar kājām gaisā brauc atpakaļ lejā."),
@@ -95,7 +96,7 @@ def page():
 {"".join(secs)}
 </main>
 {keep("<!--foot info-->", "<!--/foot-->")}
-<script src="films.js?v=1" defer></script></body></html>
+<script src="films.js?v=2" defer></script></body></html>
 '''
     open(p, "w", encoding="utf-8").write(s)
 def rows():
