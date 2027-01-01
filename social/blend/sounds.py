@@ -382,6 +382,12 @@ def fan():
     T = [["room", 0, 13.4, {"g": .006, "in": .3, "out": .5}], H(0, 0, 2.94, .017, 6500, .35), clip(.2, "purr", .010, 0, 2.6, 2500, 50, **{"in": .3, "out": .2}), H(2.88, 2.9, 3.75, .019, 1500, .04, .1, .90), H(6.5, 1., 1.75, .015, 1500, .1, .2, .90), H(8.12, 3., 1.22, .012, 5000, .3, .08, 1.0), P(6.96, 1, .026, 5500), P(7.52, 2, .026, 5500), P(8.08, 3, .026, 5500)]
     T += [H(9.28, 5., .75, .012, 5000, .04, .25), H(9.95, 0., 3.4, .0035, 2200, .2, .5, .92), P(9.60, 1, .022, 8500), P(9.92, 3, .022, 8500), clip(10.50, "cat-trill", .017, 0, .8, 8500, 200), clip(11.38, "man-laugh", .016, 0, 1.0, 7000, 120, **{"in": .03, "out": .25}), clip(12.70, "cat-sneeze", .020, 0, .33, 9000, 180, **{"in": .01, "out": .06})]
     return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.3, "tracks": T}
+def soft():
+    # a small car climbs, its wheels spin on ice; a tyre rolling over snow, the cold cracks, hard blocks scrape over the ice; the soft tyre rolls again; the car once more, a sledge over snow, the dog
+    K = lambda t, n, r, a, d, lp, hp=60, i=.05, o=.1: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}); T = [["room", 0, 13.4, {"g": .006, "in": .3, "out": .5}], K(0, "small-car1", .016, .3, 1.75, 5000, 60, .25, .3), K(1.46, "wheel-spin", .020, 0, 1.64, 6000, 80, .08, .06), K(1.9, "cat-annoyed", .010, 0, .9, 7000, 200, .05, .2)]
+    T += [K(3.04, "snow-roll", .018, .5, 1.55, 3800, 60, .06, .25), K(4.40, "ice-split", .016, 0, .6, 8000, 200, .01, .2), K(4.62, "ice-scrape", .020, 0, 1.90, 8000, 150, .08, .05), K(6.48, "snow-roll", .020, 3.0, 2.84, 3200, 60, .05, .1)] + [K(6.75 + i * .58, "rubber-pulls", .0055, .1, .3, 2500, 80, .08, .12) for i in range(4)]
+    T += [K(9.26, "small-car2", .016, .2, 3.0, 5000, 60, .06, .9), K(10.3, "sled-snow", .016, 0, 3.05, 7000, 90, .6, .35), K(11.5, "dog-yip", .018, 0, .42, 7500, 200, .01, .1), K(12.1, "dog-pant", .011, 0, 1.25, 8000, 150, .1, .25)]
+    return {"dur": 13.4, "tail": .3, "drive": 1., "abs": True, "gain": 1.45, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
