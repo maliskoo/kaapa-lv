@@ -522,7 +522,7 @@ def runflat():
 def cable():
     # a paper cutter's blade, copper wire clipped twice, two plastic plugs falling; fine bristles for the wires that spread; a phone that buzzes once when its charger is plugged in
     K = lambda t, n, r, a, d, lp, hp=90, i=.01, o=.12, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 13.6, {"g": .008, "in": .3, "out": .5}]]
-    T += [K(.74, "blade-slice", .020, 0, .5, 8000, 150, .03, .12), K(1.02, "wire-clip", .034, 0, .5, 9000, 110, .003, .2), K(1.13, "wire-clip", .026, 0, .5, 7500, 100, .003, .2), K(1.62, "plastic-falls", .012, 0, .9, 5000, 120, .01, .4)]
+    T += [K(.74, "blade-slice", .020, 0, .5, 8000, 150, .03, .12), K(1.02, "wire-clip", .019, 0, .5, 9000, 110, .003, .2), K(1.13, "wire-clip", .015, 0, .5, 7500, 100, .003, .2), K(1.62, "plastic-falls", .012, 0, .9, 5000, 120, .01, .4)]
     T += [K(2.45, "bristles-once", .010, 0, .9, 7500, 250, .2, .4), K(3.05, "bristles-back", .009, 0, .9, 7000, 250, .2, .4)]
     T += [K(7.62, "phone-pip", .010, 0, .35, 6000, 300, .004, .15), K(10.70, "phone-buzz", .020, 0, .5, 3000, 60, .01, .15)]
     return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.9, "tracks": T}
