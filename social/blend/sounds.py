@@ -447,7 +447,7 @@ def silk():
     return {"dur": 13.8, "tail": .3, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def navy():
     # the chain of a real lamp, pulled and let go
-    T = [["room", 0, 13.4, {"g": .011, "in": .4, "out": .5}], clip(6.38 - .15, "chain-light", .050, 0, .78, 10000, 120, **{"in": .01, "out": .2})]
+    T = [["room", 0, 13.4, {"g": .011, "in": .4, "out": .5}], clip(.50 - .15, "chain-light", .050, 0, .78, 10000, 120, **{"in": .01, "out": .2}), clip(6.38 - .15, "chain-light", .050, 0, .78, 10000, 120, **{"in": .01, "out": .2})]
     return {"dur": 13.4, "tail": .25, "drive": 1., "abs": True, "gain": .8, "tracks": T}
 def swim():
     # inside a car that drives through rain; tyres on a very wet street for the new one; under water when the worn one swims
