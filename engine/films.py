@@ -10,6 +10,7 @@ FILMS = {
   ("loft", None, "Ko nozīmē skaitlis 700 uz dūnu jakas?", "Dūnas saspiež zem diska un atlaiž. Jo augstāk tās to paceļ, jo lielāks skaitlis. Silda gaiss starp dūnām, tāpēc silta jaka var būt viegla."),
   ("denim", 7.4, "Kāpēc džinsi ārpusē ir zili, bet iekšpusē gandrīz balti?", "Zilais diegs iet pāri trim baltajiem un tikai tad zem viena. Tāpēc zilais paliek ārpusē, bet baltais iekšpusē."),
   ("knit", 6.5, "Kā salabot noskrējušu aci džemperī?", "Paņem tamboradatu. Sāc ar apakšējo cilpu un velc tai cauri nākamo diegu, un tā rindu pa rindai līdz augšai. Pēdējo cilpu piešuj, lai acs nenoskrien vēlreiz."),
+  ("rain", None, "Kā jaka nelaiž cauri lietu, bet pati elpo?", "Zem auduma ir plāna membrāna ar sīkām porām. Lietus pilienam tās ir daudz par mazu, bet sviedru tvaiks tiek cauri."),
   ("heel", None, "Kāpēc tievs papēdis nenolūzt?", "Plastmasa viena pati salūztu. Papēža iekšpusē ir tērauda caurulīte, un tā notur visu svaru."),
   ("pleat", None, "Kā top plisēti svārki?", "Audumu ieliek starp divām salocītām kartona loksnēm, saspiež un karsē ar tvaiku. Kad tas atdziest, ieloces paliek."),
   ("snap", None, "Kas klikšķ spiedpogā?", "Tajā ir atsperīgs stieples gredzens. Kad pogu aizspiež, gredzens pārlec pāri tapai un to satur."),

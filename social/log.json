@@ -588,7 +588,8 @@
 "powder 14 Jan 12:00",
 "vent 14 Jan 18:00",
 "three 15 Jan 12:00",
-"loft 15 Jan 18:00"
+"loft 15 Jan 18:00",
+"rain 16 Jan 12:00"
 ]
 },
 "2027-01-07": [
@@ -615,5 +616,7 @@
 "stripe (TikTok 18:30)"
 ]
 },
-"to_do_in_meta": []
+"to_do_in_meta": [
+"rain: 16 Jan 18:00, /home/claude/up/kaapa-rain.mp4 and cover-rain.jpg (Chrome was offline on 1 Jan at 14:12); then python3 farm/logit.py rain ..."
+]
 }
