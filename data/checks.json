@@ -1,6 +1,6 @@
 {
 "updated": "2027-01-01",
-"count": 2366,
+"count": 2459,
 "items": [
 {
 "id": "campb",
@@ -253,6 +253,11 @@
 "name": "Jack & Jones Barry"
 },
 {
+"id": "crocs-crocband-apparel-black",
+"why": "price gap 21.25 to 39.90",
+"name": "Crocs Crocband"
+},
+{
 "id": "guess-jostas-apparel-black",
 "why": "price gap 38.99 to 79.19",
 "name": "GUESS Jostas"
@@ -316,11 +321,6 @@
 "id": "guess-ls-apparel-green",
 "why": "odd model name",
 "name": "GUESS Ls"
-},
-{
-"id": "guess-logotips-lace-apparel-pink",
-"why": "price gap 20.99 to 37.90",
-"name": "GUESS Logotips Lace"
 },
 {
 "id": "guess-3d-apparel-beige",
@@ -546,6 +546,11 @@
 "id": "vero-moda-dzinsa-sophia-apparel-white",
 "why": "price gap 16.40 to 39.99",
 "name": "VERO MODA Sophia Augstceltne Izdilis Fit"
+},
+{
+"id": "vero-moda-curve-dzinsa-phia-apparel-navy",
+"why": "price gap 21.99 to 49.99",
+"name": "VERO MODA Curve Džinsa Phia"
 },
 {
 "id": "only-adijums-geena-hoodie-green",
@@ -1493,6 +1498,11 @@
 "name": "Calvin Klein LV047H640G Melns Flare Fit"
 },
 {
+"id": "calvin-klein-lv047e626g-zils-barrel-fit-jeans-blue",
+"why": "price gap 29.99 to 59.90",
+"name": "Calvin Klein Eu Barrel"
+},
+{
 "id": "guess-v2yq16-kb3p2-melns-regular-fit-hoodie-black",
 "why": "price gap 41.85 to 89.90",
 "name": "GUESS v2yq16 kb3p2 Melns Regular Fit"
@@ -1636,11 +1646,6 @@
 "id": "ralph-lauren-lauren-jacket-navy-4",
 "why": "price gap 107.25 to 195.99",
 "name": "Ralph Lauren LAUREN 297P18069005 Tumši Zils Regular Fit"
-},
-{
-"id": "levi-s-baggy-barrel-jeans-black",
-"why": "price gap 51.60 to 97.75",
-"name": "Levi's Baggy Barrel"
 },
 {
 "id": "levi-s-ribcage-shorts-apparel-black",
@@ -1853,6 +1858,11 @@
 "name": "GUESS Jodi hwdg97 69220 Gaiši Zila"
 },
 {
+"id": "liu-jo-aa6045-e1120-melns-apparel-black",
+"why": "price gap 76.99 to 149.00",
+"name": "Liu Jo aa6045 e1120 Melns"
+},
+{
 "id": "calvin-klein-underwear-korigejosas-velas-apaksdala-lv00qf817",
 "why": "price gap 33.99 to 62.91",
 "name": "Calvin Klein Underwear Figūru Koriģējošas"
@@ -1861,11 +1871,6 @@
 "id": "calvin-klein-underwear-pidzamas-000qs6799e-peleks-regular-fi",
 "why": "price gap 20.94 to 52.00",
 "name": "Calvin Klein Heritage"
-},
-{
-"id": "only-bleizers-lita-15370275-melns-regular-fit-apparel-black",
-"why": "price gap 26.18 to 49.99",
-"name": "ONLY Ita Veļa Žakete"
 },
 {
 "id": "hugo-bleizers-atana-2-50516447-melns-regular-fit-apparel-bla",
@@ -2051,16 +2056,6 @@
 "id": "new-balance-snikeri-wl574evg-peleks-shoes-grey",
 "why": "price gap 55.93 to 115.00",
 "name": "New Balance Snīkeri WL574EVG Pelēks"
-},
-{
-"id": "keen-seanik-h2-w-1030384-peleks-apparel-grey",
-"why": "price gap 51.99 to 94.95",
-"name": "KEEN Seanik h2 W 1030384 Pelēks"
-},
-{
-"id": "keen-astoria-west-1023594-melns-apparel-black",
-"why": "price gap 60.99 to 110.00",
-"name": "KEEN Astoria West 1023594 Melns"
 },
 {
 "id": "michael-kors-michael-greer-mule-40f6grfp1s-bruns-shoes-brown",
@@ -2438,11 +2433,6 @@
 "name": "Ralph Lauren LAUREN Auduma 200965654003 Zils Regular Fit"
 },
 {
-"id": "adidas-sporta-adicolor-holiday-jv7503-melns-loose-fit-appare",
-"why": "price gap 27.96 to 69.30",
-"name": "adidas Sporta Adicolor Holiday jv7503 Melns Loose Fit"
-},
-{
 "id": "guess-bluze-w6gh28-w1844-bess-regular-fit-apparel-beige",
 "why": "price gap 55.99 to 107.96",
 "name": "GUESS Blūze w6gh28 w1844 Bēšs Regular Fit"
@@ -2501,6 +2491,16 @@
 "id": "boss-saturday-50543800-balts-oversize-apparel-white",
 "why": "price gap 89.99 to 179.95",
 "name": "BOSS Saturday 50543800 Balts Oversize"
+},
+{
+"id": "vero-moda-kardigans-maybe-10348316-bess-regular-fit-apparel-",
+"why": "price gap 19.43 to 34.99",
+"name": "VERO MODA Maybe Adīt Kardigānu"
+},
+{
+"id": "calvin-klein-smooth-lv047e304g-melns-regular-fit-jeans-black",
+"why": "price gap 64.99 to 129.90",
+"name": "Calvin Klein Long Sleeve Smooth Sweater"
 }
 ]
 }
