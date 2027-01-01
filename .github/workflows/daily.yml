@@ -59,7 +59,7 @@ jobs:
           - { name: brands, shops: 'tommy,calvinklein,levis,guess,puma,geox,soliver', minutes: 285 }
           - { name: fashion, shops: 'liujo,pinko,stevemadden,armani,stockmann', minutes: 285 }   # brands' own shops with Latvian prices; Stockmann's fashion pages
           - { name: slow, shops: zalando, minutes: 285 }   # one page per 30 s: it refuses faster reading (Boozt refuses even at 45 s: not read, needs a feed)
-          - { name: apavi, shops: 'eiropasapavi,liberi', minutes: 285 }   # shoe shops without barcodes: Eiropas Apavi (own codes), Liberi (maker's codes)
+          - { name: apavi, shops: 'eiropasapavi,liberi,tamaris', minutes: 285 }   # shoe shops: Eiropas Apavi (own codes), Liberi (maker's codes), Tamaris (own shop, barcodes)
           - { name: other, shops: "answear,sinsay,house,pigu220,varuste,aio", minutes: 45 }
     steps:
       - uses: actions/checkout@v4

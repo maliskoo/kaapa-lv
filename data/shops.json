@@ -859,6 +859,31 @@
    }
   },
   {
+   "id": "tamaris",
+   "name": "Tamaris",
+   "type": "web",
+   "url": "https://tamaris.com/en-LV/",
+   "where": "Internetā",
+   "where_en": "Online",
+   "group": "tamaris",
+   "note": "Zīmola Tamaris oficiālais interneta veikals Latvijai. Cenas nolasām no tamaris.com.",
+   "note_en": "Tamaris' official online shop for Latvia. Prices read from tamaris.com.",
+   "delivery": {},
+   "feed": "",
+   "affiliate": {
+    "network": "",
+    "link": ""
+   },
+   "promo": {
+    "code": "",
+    "text": "",
+    "percent": null,
+    "minSpend": null,
+    "expires": "",
+    "terms": ""
+   }
+  },
+  {
    "id": "liujo",
    "name": "Liu Jo",
    "type": "web",
