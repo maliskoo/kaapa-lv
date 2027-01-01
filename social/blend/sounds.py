@@ -482,6 +482,14 @@ def scan():
     T = [clip(0., "conveyor", .016, 0, 13.8, 1700, 60, v=[[0, 1], [.72, 1], [.8, .7], [1, .55]], **{"in": .3, "out": .6})] + [clip(t, "scan-beep", .016, 0, .18, 6000, 500, **{"in": .004, "out": .05}) for t in (2.33, 4.83, 7.33)]
     T += [clip(10.28, "air-puff1", .020, 0, .5, 5000, 120, **{"in": .01, "out": .2}), clip(10.45, "box-slides", .026, 0, 1.75, 5500, 80, v=[[0, .3], [.2, 1], [.6, .9], [1, 0]], **{"in": .1, "out": .3})]
     return {"dur": 13.8, "tail": .4, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+def reflect():
+    # inside a car at night, its tyres skid, a gasp, the dog; wind, a hand in a coat pocket, a small ring jingles, the dog; the car again, slowing down; only its hum for the corners; a small car rolls up, the cat, the dog
+    K = lambda t, n, r, a, d, lp, hp=60, i=.05, o=.1, **k: clip(t, n, r, a, d, lp, hp, **{"in": i, "out": o}, **k); T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}]]
+    T += [K(0, "night-drive", .020, 0, 2.55, 5000, 40, .25, .35), K(2.20, "skid", .022, 0, 1.03, 6500, 150, .03, .06), K(3.00, "man-gasp", .016, 0, .6, 8000, 150, .01, .1), K(3.62, "dog-yip", .012, 0, .42, 7500, 200, .01, .1)]
+    T += [K(3.24, "wind-winter", .011, .4, 2.9, 2800, 60, .1, .2), K(4.36, "jacket", .014, 0, .62, 8500, 120, .04, .2), K(4.90, "chain-jingle", .0075, 0, .70, 11000, 300, .01, .2), K(5.12, "dog-pant", .010, 0, .95, 8000, 150, .1, .2)]
+    T += [K(6.05, "night-drive", .019, 4., 2.28, 5000, 40, .05, .15, v=[[0, 1], [.5, .8], [1, .45]]), K(8.28, "night-drive", .010, 8., 3.02, 420, 40, .15, .15)]
+    T += [K(11.24, "small-car2", .016, .2, 1.9, 5000, 60, .08, .9), K(12.16, "cat-trill", .016, 0, .8, 8500, 200, .01, .15), K(12.55, "dog-pant2", .011, 0, 1.05, 8500, 150, .1, .3), K(11.9, "wind-winter", .010, 1.2, 1.7, 2800, 60, .4, .4)]
+    return {"dur": 13.6, "tail": .3, "drive": 1., "abs": True, "gain": 1.6, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]

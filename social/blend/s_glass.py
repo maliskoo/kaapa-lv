@@ -53,7 +53,7 @@ def scene():
     [setattr(q, "visible_glossy", False) for q in (area((-160, 120, 240), (0, 0, 0), 110, 760000, (1., .98, .95)), area((220, -40, 130), (0, 0, 0), 70, 300000, (.94, .97, 1.)))]; S["gl"] = area((0, 260, 210), (0, 0, 0), 46, 90000, (1, 1, 1)); S["cam"] = Cam(30)
 def frame(t):
     w = math.sin; h = gap(t); S["fo"].hide_render = h is None
-    if h is not None: S["film"].pixels.foreach_set(film(h).ravel()); S["film"].update()
+    if h is not None: S["film"].pixels.foreach_set((film(h) * (1. if t > LAND + .3 else float(ss((t - LAND + .02) / .30)))).astype("f4").ravel()); S["film"].update()
     q = cl(t / LAND); z = 46 * (1 - q) ** 1.5 + .6 * (1 - float(ss((t - LAND) / 1.2))); S["pane"].location = (0, 3. * (1 - q), z); li = float(ss((t - 8.15) / .5)) * (1 - float(ss((t - 10.35) / .55))); S["pane"].rotation_euler = (.16 * (1 - q) + .022 * li, -.05 * (1 - q) - .03 * li, .03 * (1 - q)); S["pane"].location.z += .7 * li
     # the card: lies on its edge, leans back and is drawn towards us
     c = cardy(t); ca = S["card"]; [setattr(o, "hide_render", not 3.5 < t < 7.1) for o in S["cp"]]
