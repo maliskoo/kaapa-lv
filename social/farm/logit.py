@@ -2,6 +2,7 @@
 import json,sys,os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 k,meta,note,tt=sys.argv[1:5]; p=R+'log.json'; raw=open(p).read(); l=json.loads(raw)
+if any(x[0]==meta and x[2]!=k for x in l['scheduled']): sys.exit('that time is taken in log.json: '+str([x for x in l['scheduled'] if x[0]==meta])+', nothing written')
 if meta!='-' and not any(x[0]==meta for x in l['scheduled']): l['scheduled'].append([meta,"film",k,note+("; TikTok "+tt if tt!='-' else '')]); l['scheduled'].sort(key=lambda x:x[0])
 ty=l['tiktok_youtube']
 if tt!='-': d,h=tt.split(); ty.setdefault(d,[]).append(f"{k} (TikTok {h})")

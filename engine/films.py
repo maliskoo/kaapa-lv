@@ -9,6 +9,7 @@ FILMS = {
   ("zipper", 1.6, "Kā strādā rāvējslēdzējs?", "Katram zobiņam vienā pusē ir izcilnis, otrā pusē bedrīte. Slīdnis tos saspiež kopā, un katrs izcilnis ieguļas blakus zobiņa bedrītē."),
   ("loft", None, "Ko nozīmē skaitlis 700 uz dūnu jakas?", "Dūnas saspiež zem diska un atlaiž. Jo augstāk tās to paceļ, jo lielāks skaitlis. Silda gaiss starp dūnām, tāpēc silta jaka var būt viegla."),
   ("denim", 7.4, "Kāpēc džinsi ārpusē ir zili, bet iekšpusē gandrīz balti?", "Zilais diegs iet pāri trim baltajiem un tikai tad zem viena. Tāpēc zilais paliek ārpusē, bet baltais iekšpusē."),
+  ("stretch", None, "Kāpēc vieni džinsi pie ceļiem izstaipās, bet citi atkal saraujas?", "Paskaties uz etiķetes, vai tur ir elastāns. Tas ir gumijots pavediens, ap kuru aptīta kokvilna. Kad to pastiepj un atlaiž, tas savelk audumu atpakaļ. Parasti pietiek ar vienu vai diviem procentiem."),
   ("knit", 6.5, "Kā salabot noskrējušu aci džemperī?", "Paņem tamboradatu. Sāc ar apakšējo cilpu un velc tai cauri nākamo diegu, un tā rindu pa rindai līdz augšai. Pēdējo cilpu piešuj, lai acs nenoskrien vēlreiz."),
   ("quilt", None, "Kāpēc dūnu jaka ir sašūta rindās?", "Bez šuvēm dūnas sakrīt apakšā, un augša paliek tukša. Siltuma kamerā redzams, ka tieši tur siltums iet prom. Šuves notur dūnas savās vietās."),
   ("rain", None, "Kā jaka nelaiž cauri lietu, bet pati elpo?", "Zem auduma ir plāna membrāna ar sīkām porām. Lietus pilienam tās ir daudz par mazu, bet sviedru tvaiks tiek cauri."),
