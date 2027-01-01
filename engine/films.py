@@ -6,10 +6,10 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 # key, second of the picture, question, answer
 FILMS = {
  "apgerbi": [
-  ("zipper", 2.0, "Kā strādā rāvējslēdzējs?", "Katram zobiņam vienā pusē ir izcilnis, otrā pusē bedrīte. Slīdnis tos saspiež kopā, un katrs izcilnis ieguļas blakus zobiņa bedrītē."),
+  ("zipper", 1.6, "Kā strādā rāvējslēdzējs?", "Katram zobiņam vienā pusē ir izcilnis, otrā pusē bedrīte. Slīdnis tos saspiež kopā, un katrs izcilnis ieguļas blakus zobiņa bedrītē."),
   ("loft", None, "Ko nozīmē skaitlis 700 uz dūnu jakas?", "Dūnas saspiež zem diska un atlaiž. Jo augstāk tās to paceļ, jo lielāks skaitlis. Silda gaiss starp dūnām, tāpēc silta jaka var būt viegla."),
   ("denim", 7.4, "Kāpēc džinsi ārpusē ir zili, bet iekšpusē gandrīz balti?", "Zilais diegs iet pāri trim baltajiem un tikai tad zem viena. Tāpēc zilais paliek ārpusē, bet baltais iekšpusē."),
-  ("knit", None, "Kā salabot noskrējušu aci džemperī?", "Paņem tamboradatu. Sāc ar apakšējo cilpu un velc tai cauri nākamo diegu, un tā rindu pa rindai līdz augšai. Pēdējo cilpu piešuj, lai acs nenoskrien vēlreiz."),
+  ("knit", 6.5, "Kā salabot noskrējušu aci džemperī?", "Paņem tamboradatu. Sāc ar apakšējo cilpu un velc tai cauri nākamo diegu, un tā rindu pa rindai līdz augšai. Pēdējo cilpu piešuj, lai acs nenoskrien vēlreiz."),
   ("heel", None, "Kāpēc tievs papēdis nenolūzt?", "Plastmasa viena pati salūztu. Papēža iekšpusē ir tērauda caurulīte, un tā notur visu svaru."),
   ("pleat", None, "Kā top plisēti svārki?", "Audumu ieliek starp divām salocītām kartona loksnēm, saspiež un karsē ar tvaiku. Kad tas atdziest, ieloces paliek."),
   ("snap", None, "Kas klikšķ spiedpogā?", "Tajā ir atsperīgs stieples gredzens. Kad pogu aizspiež, gredzens pārlec pāri tapai un to satur."),
@@ -50,6 +50,7 @@ FILMS = {
 GROUP = {"apgerbi": ("Apģērbi un apavi", "./", "Apģērbu un apavu cenas"), "elektronika": ("Tehnika", "elektronika.html", "Tehnikas cenas"), "riepas": ("Riepas", "riepas.html", "Riepu cenas"),
          "skaistums": ("Skaistums", "skaistums.html", "Kosmētikas cenas"), "ikdiena": ("Ikdiena", "", "")}
 ROW = {"apgerbi": ["loft", "zipper", "denim", "heel"], "elektronika": ["pulse", "usbc", "tilt", "touch"], "riepas": ["belt", "sipe", "valve", "vent"], "skaistums": ["laka", "powder", "lash", "stripe"]}
+CUT = {"zipper": (["-ss", "3.1", "-to", "12.0"], "", "afade=t=in:d=0.15,afade=t=out:st=8.5:d=0.4"), "knit": ([], "crop=iw*.8:ih*.8:iw*.1:0,", "")}   # on the site without the name on a jacket and a jumper: clothing with this name belongs to another brand
 ALL = {k: (q, a) for L in FILMS.values() for k, _, q, a in L}
 e = lambda s: html.escape(s, quote=True)
 nb = lambda s: e(s).replace("USB-C", '<span style="white-space:nowrap">USB-C</span>')
@@ -60,11 +61,12 @@ def media(names):
     for L in FILMS.values():
         for k, t, _, _ in L:
             if names and k not in names: continue
+            cut = CUT.get(k, ([], "", ""))
             big = next((p for p in (f"{out}/{k}.mp4", f"{out}/{k}-post.mp4") if os.path.exists(p)), None); mp4, pic = f"{R}/f/{k}.mp4", f"{R}/f/{k}.webp"
             if big and not os.path.exists(mp4):
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", big, "-vf", "scale=540:960:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-maxrate", "1100k", "-bufsize", "2200k", "-g", "50", "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-movflags", "+faststart", "-map_metadata", "-1", mp4], check=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", *cut[0], "-i", big, "-vf", cut[1] + "scale=540:960:flags=lanczos,format=yuv420p", *(["-af", cut[2]] if cut[2] else []), "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-maxrate", "1100k", "-bufsize", "2200k", "-g", "50", "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-movflags", "+faststart", "-map_metadata", "-1", mp4], check=True)
             cover = f"{out}/{k}-cover.jpg"
-            src = ["-i", cover] if t is None and os.path.exists(cover) else ["-ss", str(t or 1), "-i", big or mp4]
+            src = ["-i", cover] if t is None and os.path.exists(cover) and k not in CUT else ["-ss", str(t or 1), "-i", mp4 if k in CUT else big or mp4]
             subprocess.run(["ffmpeg", "-v", "error", "-y", *src, "-frames:v", "1", "-vf", "scale=540:960:flags=lanczos", "-c:v", "libwebp", "-quality", "80", pic], check=True)
 PLAY = '<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1v12l10-6z" fill="currentColor"/></svg>'
 def pic(k, sizes): return f'<img src="f/{k}.webp" alt="" width="540" height="960" loading="lazy" decoding="async">'
