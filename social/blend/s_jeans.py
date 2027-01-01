@@ -17,7 +17,7 @@ def twill():
     ind = np.array([.010, .019, .055]); hi = np.array([.070, .115, .235]); w = np.clip(.26 + .11 * tone[wx] + .10 * slub[wy, wx] + .10 * f1 + .34 * (hw * arch) ** 3, 0, 1)[..., None]; warp_ = ind * (1 - w) + hi * w; weft = np.array([.52, .53, .52]) * (.80 + .07 * tw[wy] + .08 * f2)[..., None]
     c = np.where(up[..., None], warp_, weft * .60); c = np.clip(c, 0, 1) ** (1 / 2.2); Image.fromarray((c * 255).astype("u1")).save("/tmp/tw-c.png"); Image.fromarray((np.clip(h, 0, 1) * 255).astype("u1")).save("/tmp/tw-h.png")
 def patchart():
-    W, H = 2800, 1840; im = Image.new("L", (W, H), 0); d = ImageDraw.Draw(im); f = ImageFont.truetype(FT + "/kaapa-pdf-display.ttf", 560); s = "kaapa"; b = d.textbbox((0, 0), s, font=f); d.text(((W - b[2] - b[0]) / 2, 1050 - b[1]), s, font=f, fill=255)
+    W, H = 2800, 1840; im = Image.new("L", (W, H), 0); d = ImageDraw.Draw(im); f = ImageFont.truetype(FT + "/kaapa-pdf-display.ttf", 560); [d.polygon([(W / 2 + (q - 1) * 620 + R_ * math.sin(math.pi * i / 5), 1290 - R_ * math.cos(math.pi * i / 5)) for i, R_ in enumerate((230, 96) * 5)], fill=255) for q in range(3)]   # never the name kaapa on clothes (Kappa, class 25)
     f = ImageFont.truetype(FT + "/LiberationSansNarrow-Bold.ttf", 520)
     for t, x in (("W32", W * .30), ("L34", W * .70)): b = d.textbbox((0, 0), t, font=f); d.text((x - (b[0] + b[2]) / 2, 330 - b[1]), t, font=f, fill=255)
     d.line([(330, 870), (W - 330, 870)], fill=255, width=16); im.filter(ImageFilter.GaussianBlur(3)).save("/tmp/patch.png")

@@ -44,7 +44,6 @@ def scene():
     # insole: cupped heel, raised arch, cloth on top
     cup = lambda y, u: .95 * np.exp(-(y / 6.) ** 2) * np.abs(u) ** 3 + 1.25 * np.exp(-((y - 10.) / 4.2) ** 2) * np.clip(-u, 0, 1) ** 2.2 + .22 * np.abs(u) ** 5
     slab("insole", und, .36, lambda y, u: G["ins"] + rock(y) * .7 + cup(y, u) * .93, lambda y, u: G["ins"] + rock(y) * .7 + cup(y, u) + .42, 7.); slab("instop", ins, .40, lambda y, u: G["ins"] + rock(y) * .7 + cup(y, u) + .36, lambda y, u: G["ins"] + rock(y) * .7 + cup(y, u) + .47, 7.)
-    lg = obj("logo", text("kaapa", 1.25, "kaapa-pdf-display.ttf", .03, .004), mat("ink", "#fff3ea", .8)); lg.rotation_euler = (0, 0, math.pi / 2); lg.location = (.15, -8.6, G["ins"] + .48)
     f = obj("floor", box(300, 300, .1), mat("floor", (.8, .8, .8), .9)); f.location.z = -1.9; f.is_shadow_catcher = True
     area((-34, -30, 44), (0, 0, 6), 24, 16500, (1, .97, .92)); area((40, -14, 26), (0, 0, 6), 26, 6500, (.92, .96, 1)); L = area((10, 40, 30), (0, 0, 8), 24, 5200, (1, 1, 1)); S["cam"] = Cam(28)
 def frame(t): S["cam"].at((44, -40, 40.), (1.9, 1.5, 7.9), 35., focus=(3, -3, 9), fstop=4.5)
