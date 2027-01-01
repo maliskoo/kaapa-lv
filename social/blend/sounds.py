@@ -477,6 +477,11 @@ def sponge():
     T = [["room", 0, 13.8, {"g": .008, "in": .4, "out": .5}]] + [clip(a - .02, f"sponge-rub{i + 1}", .020, 0, b - a + .08, 5200, 90, v=[[0, .2], [.25, 1], [.75, 1], [1, .2]], **{"in": .06, "out": .12}) for i, (a, b) in enumerate(((.75, 1.75), (1.95, 2.85), (3.05, 4.1), (8.7, 9.6), (9.75, 10.6), (10.75, 11.7)))]
     T += [clip(4.75, "sponge-slow", .014, 0, 2.4, 3200, 70, rate=.72, **{"in": .3, "out": .4})]
     return {"dur": 13.8, "tail": .25, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
+def scan():
+    # the luggage belt of an airport, a shop's barcode reader, a puff of air for the pusher, a cardboard box sliding
+    T = [clip(0., "conveyor", .016, 0, 13.8, 1700, 60, v=[[0, 1], [.72, 1], [.8, .7], [1, .55]], **{"in": .3, "out": .6})] + [clip(t, "scan-beep", .016, 0, .18, 6000, 500, **{"in": .004, "out": .05}) for t in (2.33, 4.83, 7.33)]
+    T += [clip(10.28, "air-puff1", .020, 0, .5, 5000, 120, **{"in": .01, "out": .2}), clip(10.45, "box-slides", .026, 0, 1.75, 5500, 80, v=[[0, .3], [.2, 1], [.6, .9], [1, 0]], **{"in": .1, "out": .3})]
+    return {"dur": 13.8, "tail": .4, "drive": 1., "abs": True, "gain": 1.5, "tracks": T}
 def ink():
     # inkjet printers at work: every sweep of the head in the picture is a sweep in the recording; inside the head the same printer, lower
     T = [["room", 0, 13.6, {"g": .006, "in": .3, "out": .5}], clip(0., "inkjet-slow", .018, 0, 2.66, 11000, 90, **{"in": .06, "out": .04}), clip(2.62, "inkjet-slow", .011, 2.62, 4.78, 1700, 90, **{"in": .04, "out": .05}), clip(7.36, "inkjet-fast", .020, 0, 5.05, 11000, 90, **{"in": .04, "out": .12}), clip(12.38, "inkjet-end", .020, 0, 1.0, 9000, 90, **{"in": .05, "out": .3})]
