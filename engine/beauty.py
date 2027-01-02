@@ -201,7 +201,7 @@ def plain(s):
 
 
 def tidy(s):
-    s = re.sub(r"[\u200b-\u200f\u202a-\u202e\ufeff]", "", unescape(str(s or "")))
+    s = re.sub(r"[\u200b-\u200f\u202a-\u202e\ufeff]", "", unescape(re.sub(r"&[A-Za-z]{2,6};", lambda m: m[0].lower(), str(s or ""))))   # also «&APOS;» from a shade in capitals
     return re.sub(r"\s+", " ", s.replace("`", "’").replace("´", "’").replace("'", "’")).strip(" ,;-")
 
 
