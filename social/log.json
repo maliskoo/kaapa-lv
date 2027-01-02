@@ -616,7 +616,9 @@
 "shimmer 13 Jan 20:00",
 "oled 7 Jan 20:00",
 "drift 11 Jan 20:00",
-"ladder 14 Jan 20:00"
+"ladder 14 Jan 20:00",
+"foot 15 Jan 20:00",
+"port 16 Jan 20:00"
 ]
 },
 "2027-01-07": [
@@ -666,6 +668,8 @@
 "oled: 7 Jan 20:00 (TikTok later, from 13 Jan)",
 "drift: 11 Jan 20:00 (TikTok later, from 13 Jan)",
 "ladder: 14 Jan 20:00 (TikTok later, from 13 Jan)",
+"foot: 15 Jan 20:00 (TikTok later, from 13 Jan)",
+"port: 16 Jan 20:00 (TikTok later, from 13 Jan)",
 "files: /home/claude/up/kaapa-NAME.mp4 and cover-NAME.jpg; Chrome has been offline since 1 Jan 14:12; after planning: python3 farm/logit.py"
 ]
 }
