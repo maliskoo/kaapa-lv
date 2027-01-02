@@ -330,7 +330,7 @@ COLOUR = (r"(?:tumši |gaiši |spilgti |koši )?(?:meln[sai]|balt[sai]|brūn[sai
 TAIL = re.compile(r"(?:\s+" + COLOUR + r")\s*$", re.I)
 FIT_EN = {"skinny": "skinny", "slim": "slim", "super skinny": "skinny", "flared": "flared", "flare": "flared", "bootcut": "flared", "loose": "loose", "oversize": "over", "oversized": "over", "relaxed": "loose",
           "straight": "straight", "straight leg": "straight", "wide leg": "wide", "wide": "wide", "tapered": "taper", "baggy": "baggy", "barrel": "barrel", "mom": "mom", "regular": "", "comfortable": "", "comfort": "", "classic": "", "extra slim": "slim",
-          "boxy": "boxy", "cropped": "", "modern": "", "basic": "", "tailored": "", "balloon": "balloon", "curvy": "", "curve": ""}
+          "boxy": "boxy", "cropped": "", "modern": "", "basic": "", "tailored": "", "balloon": "balloon", "curvy": "", "curve": "", "a-line": "", "box": "", "pencil": "", "carrot": "taper", "cigarette": "slim", "girlfriend": "", "boyfriend": "loose", "dad": "loose"}
 FITS = re.compile(r"\b(" + "|".join(sorted(map(re.escape, FIT_EN), key=len, reverse=True)) + r")\s+(?:fit|leg)\b|\b(oversized?)\b", re.I)
 # the cut, after the name: (ms, fs, mp, fp), or one wording for all
 CUT = {"skinny": ("šaurs", "šaura", "šauri", "šauras"), "slim": ("pieguļošs", "pieguļoša", "pieguļoši", "pieguļošas"), "loose": ("vaļīgs", "vaļīga", "vaļīgi", "vaļīgas"), "over": "oversize",
@@ -377,6 +377,8 @@ balons fit|@balloon
 balonu fit|@balloon
 potītes garums|@ankle
 mamma fit|@mom
+burkānu fit|@taper
+cigaretes? fit|@slim
 garā kleita|#Gara kleita/fs
 īsa kleita|#Īsa kleita/fs
 mini kleita|#Īsa kleita/fs
@@ -561,7 +563,7 @@ for l in B.strip().splitlines():
 PH.sort(key=lambda x: -len(x[0].pattern))
 WHO = re.compile(r"\b(sieviešu|vīriešu|bērnu|meiteņu|zēnu|jauniešu|unisex|boys|girls|mens?['’`]?s?|womens?['’`]?s?|kids?['’`]?s?|junior|youth|toddlers?|jnr|noos|wmns|wns?['’`]s)\b(?![-’'])", re.I)
 CODE = re.compile(r"^(?:(?=\S*\d\S*\d)[A-Z0-9]+(?:[-_/.][A-Z0-9()]+)+|[A-Z]{0,6}\d{5,}[A-Z0-9]*|(?=(?:[A-Z]*\d){2})(?=[A-Z0-9]*[A-Z])[A-Z0-9]{5,})$", re.I)
-NOTCODE = re.compile(r"^(?:GT-?\d{4}|GEL-?\S+|XT-?\d|P-?\d{4}|RS-?\w{1,3}|ZX-?\d+|SL-?\d{2}|MT-?\d+|MR-?\d+|KD\d+|MB[.]?\d+|GEN-?\d+|\d+[a-z]{1,2}|\d+-(?:stripes?|pack|gab)|[a-z]+[-_]\d{1,2}|3/4|\d+/\d+|20\d\d|19\d\d[a-z]?|\d{3,4}[a-z]?v?\d?|\d+-in-\d+|\d+[.,]\d+[a-z]*|\d+-[a-z]{4,})$|^(?-i:[A-Za-z][a-z]+\d{1,2})$", re.I)
+NOTCODE = re.compile(r"^(?:GT-?\d{4}|GEL-?\S+|XT-?\d|P-?\d{4}|RS-?\w{1,3}|ZX-?\d+|SL-?\d{2}|MT-?\d+|MR-?\d+|KD\d+|MB[.]?\d+|GEN-?\d+|\d{1,3}[a-z]{1,2}|\d+-(?:stripes?|pack|gab)|[a-z]+[-_]\d{1,2}|3/4|\d+/\d+|20\d\d|19\d\d[a-z]?|\d{3,4}[a-z]?v?\d?|\d+-in-\d+|\d+[.,]\d+[a-z]*|\d+-[a-z]{4,})$|^(?-i:[A-Za-z][a-z]+\d{1,2})$", re.I)
 # the letters some makers put in front of a model's name: ONLPower, VMBUMPY, JJIchris. Strong ones may go even from a word in capitals
 STRONG = {"only & sons": "OSJ ONS", "only": "ONL KOG KMG OLM JDY CAR MMD", "jdy": "JDY", "vero moda": "VM CUR", "selected": "SLF SLH SLM SLW", "mama.licious": "VMM ML", "jack & jones": "JAC(?!K) JPRC JPST JPR JOR JCO JWH JJX JJ", "jjxx": "JX",
           "noisy may": "NM", "pieces": "PC LP PK", "name it": "NMF NMM NKF NKM NBF NBM NLF NLM", "freequent": "FQ", "y.a.s": "YAS", "object": "OBJ", "topshop": "TS", "ichi": "IH", "b.young": "BY"}
@@ -611,7 +613,7 @@ ALIAS = {"only": ["ONLY PLAY", "Only Play", "ONLY GIRLS", "ONLY KIDS", "ONLY Car
 def strip_brand(t, brand):
     """The title without the brand and the lines of it («Calvin Klein Jeans», «Polo Ralph Lauren», «adidas Originals»)."""
     for b in (*ALIAS.get(brand.lower(), ()), brand, brand.replace(" & ", "&"), brand.replace("&", "and"), brand.replace(".", ""), fold(brand)):
-        if b: t = re.sub(r"(?<!\w)" + re.escape(b) + r"(?:\s+(?:jeans|underwear|performance|originals|sportswear|kids|junior|girls|swimwear|outlet|men|woman|eve|black label|carmakoma|curve|plus|tall|petite|maternity|golf|tailored|mini))*(?!\w)", " ", t, flags=re.I)
+        if b: t = re.sub(r"(?<![\w-])" + re.escape(b) + r"(?!-)(?:\s+(?:jeans|underwear|performance|originals|sportswear|kids|junior|girls|swimwear|outlet|men|woman|eve|black label|carmakoma|curve|plus|tall|petite|maternity|golf|tailored|mini))*(?!\w)", " ", t, flags=re.I)
     return re.sub(r"\s+", " ", t).strip(" -,|")
 
 
