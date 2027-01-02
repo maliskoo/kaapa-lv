@@ -64,7 +64,7 @@ PAIRS=[
 ('aria-label="Previous item"','aria-label="Iepriekšējā prece"'),('aria-label="Next item"','aria-label="Nākamā prece"'),
 ('aria-label="Saved items and alerts"><div class="drin"','aria-label="Saglabātie un brīdinājumi"><div class="drin"'),
 # ---- JS
-("const CATN={shoes:'Sneakers',jeans:'Jeans',jacket:'Jackets',hoodie:'Hoodies',apparel:'Other'};","const CATN={shoes:'Apavi',jeans:'Džinsi',jacket:'Jakas',hoodie:'Džemperi',apparel:'Citi'};\nconst CLV={white:'balta',black:'melna',grey:'pelēka',navy:'tumši zila',blue:'zila',green:'zaļa',beige:'bēša',red:'sarkana',brown:'brūna',pink:'rozā',yellow:'dzeltena',orange:'oranža',purple:'violeta',multi:'daudzkrāsaina',cream:'krēmkrāsa',indigo:'indigo',rinse:'tumši zila',stone:'gaiša'};\nconst col=c=>String(c||'').split('/').map(x=>CLV[x.trim().toLowerCase()]||x).join(' / ');"),
+("const CATN={shoes:'Sneakers',jeans:'Jeans',jacket:'Jackets',hoodie:'Hoodies',apparel:'Other'};","const CATN={shoes:'Apavi',jeans:'Džinsi',jacket:'Jakas',hoodie:'Džemperi',apparel:'Citi'};\nconst CLV={white:'balta',black:'melna',grey:'pelēka',navy:'tumši zila',blue:'zila',green:'zaļa',beige:'bēša',red:'sarkana',brown:'brūna',pink:'rozā',yellow:'dzeltena',orange:'oranža',purple:'violeta',multi:'daudzkrāsaina',cream:'krēmkrāsa',indigo:'indigo',rinse:'tumši zila',stone:'gaiša','dark blue':'tumši zila','light blue':'gaiši zila','stone blue':'gaiši zila'};\nconst col=c=>String(c||'').split('/').map(x=>CLV[x.trim().toLowerCase()]||x).join(' / ');"),
 ("hudijs:'hoodie',hoody:'hoodie'};","hudijs:'hoodie',hoody:'hoodie',apavi:'shoes',dzemperis:'hoodie',dzemperi:'hoodie',jakas:'jacket',kurpes:'shoes',bals:'white',balti:'white',melni:'black',sarkans:'red',sarkana:'red',bezs:'beige',besa:'beige',bruns:'brown',zala:'green',zali:'green',peleki:'grey',peleka:'grey',roza:'pink'};"),
 ("const SW={white:'#f4f3ef',black:'#1c1c1e',navy:'#24305a',grey:'#8d8d92',green:'#4f6a45',blue:'#5e7fae'};","const SW={white:'#f4f3ef',black:'#1c1c1e',navy:'#24305a',grey:'#8d8d92',green:'#4f6a45',blue:'#5e7fae',beige:'#c8b79a',red:'#a3242f',brown:'#6b4a33',pink:'#e7b7c0',yellow:'#e3c34f',orange:'#e07b39',purple:'#7a5b9a'};"),
 ("const TIER={A:'Barcode match',B:'Article no. match',N:'At this shop'};","const TIER={A:'Sakrīt svītrkods',B:'Sakrīt artikula nr.',N:'Šajā veikalā'};"),
@@ -206,6 +206,7 @@ def build():
             continue
         else:
             s = s.replace(a, b)
+    s = s.replace('<script src="kat.js?v=1"></script>', '<script src="names-en.js?v=1"></script>\n<script src="kat.js?v=1"></script>')   # «Gara kleita Marjorie» -> «Long dress Marjorie»
     s = re.sub(r"<!--films-->.*?<!--/films-->\n?", "", s, flags=re.S).replace('<link rel="stylesheet" href="films.css?v=1">', "")   # the films are written in Latvian
     open(os.path.join(ROOT, "en.html"), "w", encoding="utf-8").write(s)
     print("en.html written", "(with gaps)" if miss else "")

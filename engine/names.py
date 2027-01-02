@@ -610,7 +610,7 @@ ALIAS = {"only": ["ONLY PLAY", "Only Play", "ONLY GIRLS", "ONLY KIDS", "ONLY Car
 
 def strip_brand(t, brand):
     """The title without the brand and the lines of it («Calvin Klein Jeans», «Polo Ralph Lauren», «adidas Originals»)."""
-    for b in (*ALIAS.get(brand.lower(), ()), brand, brand.replace(" & ", "&"), brand.replace("&", "and"), fold(brand)):
+    for b in (*ALIAS.get(brand.lower(), ()), brand, brand.replace(" & ", "&"), brand.replace("&", "and"), brand.replace(".", ""), fold(brand)):
         if b: t = re.sub(r"(?<!\w)" + re.escape(b) + r"(?:\s+(?:jeans|underwear|performance|originals|sportswear|kids|junior|girls|swimwear|outlet|men|woman|eve|black label|carmakoma|curve|plus|tall|petite|maternity|golf|tailored|mini))*(?!\w)", " ", t, flags=re.I)
     return re.sub(r"\s+", " ", t).strip(" -,|")
 

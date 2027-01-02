@@ -462,7 +462,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BG='#f6f3f1';
 const CATN={shoes:'Apavi',jeans:'Džinsi',jacket:'Jakas',hoodie:'Džemperi',apparel:'Citi'};
-const CLV={white:'balta',black:'melna',grey:'pelēka',navy:'tumši zila',blue:'zila',green:'zaļa',beige:'bēša',red:'sarkana',brown:'brūna',pink:'rozā',yellow:'dzeltena',orange:'oranža',purple:'violeta',multi:'daudzkrāsaina',cream:'krēmkrāsa',indigo:'indigo',rinse:'tumši zila',stone:'gaiša'};
+const CLV={white:'balta',black:'melna',grey:'pelēka',navy:'tumši zila',blue:'zila',green:'zaļa',beige:'bēša',red:'sarkana',brown:'brūna',pink:'rozā',yellow:'dzeltena',orange:'oranža',purple:'violeta',multi:'daudzkrāsaina',cream:'krēmkrāsa',indigo:'indigo',rinse:'tumši zila',stone:'gaiša','dark blue':'tumši zila','light blue':'gaiši zila','stone blue':'gaiši zila'};
 const col=c=>String(c||'').split('/').map(x=>CLV[x.trim().toLowerCase()]||x).join(' / ');
 const SYN={weiss:'white',balts:'white',balta:'white',schwarz:'black',melns:'black',melna:'black',grau:'grey',gray:'grey',peleks:'grey',zils:'blue',zila:'blue',denim:'jeans',zals:'green',sneakers:'shoes',sneaker:'shoes',trainers:'shoes',kedas:'shoes',dzinsi:'jeans',jaka:'jacket',puffer:'jacket',hudijs:'hoodie',hoody:'hoodie',apavi:'shoes',dzemperis:'hoodie',dzemperi:'hoodie',jakas:'jacket',kurpes:'shoes',bals:'white',balti:'white',melni:'black',sarkans:'red',sarkana:'red',bezs:'beige',besa:'beige',bruns:'brown',zala:'green',zali:'green',peleki:'grey',peleka:'grey',roza:'pink'};
 const {BASE,szMap,norm}=KAT;
@@ -490,7 +490,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 // KN: the products this page has met so far (the first screen, search results, opened things). The whole catalogue stays in a thread
 // of its own (kat.js), so that nothing here stops while it is read, searched and sorted.
 let KN=new Map(),FM=null,SHOPS={},SHOPLIST=[],META={updated:''},DEMO=false,DRAFT=false;
-const byId=id=>KN.get(id),meet=l=>l.map(p=>{if(!KN.has(p.id))KN.set(p.id,p);return p.id});
+const byId=id=>KN.get(id),NMS=n=>self.NM?self.NM(n):n,meet=l=>l.map(p=>{if(!KN.has(p.id)){p.name=NMS(p.name);KN.set(p.id,p)}return p.id});/* NM: names-en.js, on the English page only */
 const shopOf=o=>SHOPS[o.shop]||{name:o.shop,delivery:{},affiliate:{},promo:{}};
 function promoOf(shop){const pr=shop.promo||{};if(!pr.code)return null;if(pr.expires&&pr.expires<today)return null;return pr}
 function promoApplies(pr,price){return pr&&pr.percent>0&&(!pr.minSpend||price>=pr.minSpend)}
@@ -688,7 +688,7 @@ function navState(){const i=NAV?NAV.indexOf(cur):-1;document.querySelectorAll('#
 function step(d){const i=NAV?NAV.indexOf(cur):-1,id=i<0?null:NAV[i+d];if(!id)return;try{history.replaceState(null,'','#p-'+id)}catch(e){}openProduct(id)}
 /* everything about one product comes from its own small part (data/i, engine/webdata.py) */
 const PARTS={},partOf=id=>{let h=0;for(let i=0;i<id.length;i++)h=(Math.imul(h,31)+id.charCodeAt(i))>>>0;return String(h%1024).padStart(4,'0')};
-async function fullOf(id){const p=byId(id);if(p&&p._full)return p;const k=partOf(id),part=await(PARTS[k]||(PARTS[k]=getJSON('data/i/'+k+'.json').catch(e=>{delete PARTS[k];throw e}))),f=part[id];if(!f)return null;f._full=true;KN.set(id,f);return f}
+async function fullOf(id){const p=byId(id);if(p&&p._full)return p;const k=partOf(id),part=await(PARTS[k]||(PARTS[k]=getJSON('data/i/'+k+'.json').catch(e=>{delete PARTS[k];throw e}))),f=part[id];if(!f)return null;if(!f._full)f.name=NMS(f.name);f._full=true;KN.set(id,f);return f}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-act=open]');if(b)fullOf(b.dataset.id).catch(()=>{})},{passive:true});
 function openProduct(id){const p=byId(id);if(!p||!p._full){OPENING=id;fullOf(id).then(f=>{if(OPENING!==id)return;if(f)openProduct(id);else toast(GONE)}).catch(()=>toast(NONET));return}OPENING=null;remember('v',id);cur=id;if(!NAV||!NAV.includes(id))navList(id);renderProduct();const d=$('#pd');if(!d.open)d.showModal();d.scrollTop=0;$('#pdin').scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0;$('#pdin').scrollTop=0});if(location.hash!=='#p-'+id)location.hash='p-'+id}
 function sizeLine(p){const m={};p.offers.forEach(o=>Object.entries(o.sizes||{}).forEach(([s,ok])=>{if(ok)(m[s]=m[s]||[]).push(shopOf(o).name)}));const ks=Object.keys(m).sort((a,b)=>parseFloat(a.replace(/[^0-9.]/g,''))-parseFloat(b.replace(/[^0-9.]/g,''))||a.localeCompare(b));
