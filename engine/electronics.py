@@ -149,6 +149,13 @@ ESHOPS = {
     # (Latvian /lv/shop/ pages only), read a part at a time
     "proline": dict(base="https://proline.lv", sitemaps=["https://proline.lv/sitemap-index.xml"], child=r"sitemap-products-\d+\.xml",
                     product=r"^https://proline\.lv/lv/shop/\d+-\d+/[^/?#]+/[^/?#]+\.html$", cache_urls=True),
+    # Bite (bite.lv, BITE Latvija, mobile operator's shop; robots allows product pages, crawl-delay 2 s). The sitemap's root
+    # answers 403, its parts ?page=1..8 are open (~16,000 addresses in lv/ru/lt, Latvian /lv/ read only). JSON-LD sku is Bite's
+    # own code and says InStock even on sold-out pages, so only the page's "product-react-data" block is used: per colour
+    # variation the maker code (mpn), EAN and the price "Pērkot uzreiz" (prices.default; "lease" is a monthly instalment).
+    # Sold-out pages have no such block. Open-box goods ("Izpakota ierīce", RET_ codes) are skipped.
+    "bite":     dict(base="https://www.bite.lv", sitemaps=[f"https://www.bite.lv/sitemap.xml?page={n}" for n in range(1, 9)],
+                     product=r"^https://www\.bite\.lv/lv/[a-z0-9-]+/[a-z0-9-]+$", leaf_only=True),
     "ksenukai": dict(base="https://www.ksenukai.lv", product=r"^https://www\.ksenukai\.lv/p/[a-z0-9-]+/[a-z0-9]+$",
                      seeds=r"^/c/datortehnika-preces-birojam(/[a-z0-9-]+)+$", mpn_label="Modelis"),
 }
@@ -417,11 +424,48 @@ def parse_multicore(html, url):
     return r
 
 
+def parse_bite(html, url):
+    """Bite: the page's own variation (currentVariationId) in "product-react-data": maker code, EAN, the full price
+    (prices.default.amount; never the monthly "lease" price) and stock. No block = sold out or not a product page."""
+    if not isinstance(html, str):
+        return None
+    m = re.search(r'<script type="application/json" id="product-react-data">(.*?)</script>', html, re.S)
+    if not m:
+        return None
+    try:
+        d = json.loads(m.group(1))
+    except ValueError:
+        return None
+    v = (d.get("variations") or {}).get(str(d.get("currentVariationId")))
+    if not v:
+        return None
+    sku, title = str(v.get("sku") or ""), str(v.get("title") or "")
+    if sku.upper().startswith("RET") or re.search(r"(?i)izpakot", title):
+        return None
+    pd = ((v.get("prices") or {}).get("default") or {})
+    price = pd.get("amount")
+    if not isinstance(price, (int, float)) or price <= 0 or pd.get("isMonthly"):
+        return None
+    ld = R.parse_page(html, url, "electronics") or {}
+    g = Q.gtin(str(v.get("ean") or "").strip()) if re.fullmatch(r"\d{8,14}", str(v.get("ean") or "").strip()) else ""
+    mpn = str(v.get("mpn") or "").strip()
+    brand = (d.get("product") or {}).get("brand") or ld.get("brand") or ""
+    name = ld.get("name") or title
+    if brand and not str(name).lower().startswith(str(brand).lower()):
+        name = f"{brand} {name}"
+    leaf = url.rstrip("/").split("/")[-2].replace("-", " ")
+    return dict(name=name, brand=brand, price=round(float(price), 2), currency="EUR", image=ld.get("image") or "",
+                gtin=g, gtins=[g] if g else [], mpn=mpn if mpn != sku else "", color="", sizes={},
+                in_stock=bool(v.get("inStock")), crumbs=leaf)
+
+
 def parse(html, url):
     if "://www.balticdata.lv/" in (url or ""):
         return parse_balticdata(html, url)
     if "://multicore.lv/" in (url or ""):
         return parse_multicore(html, url)
+    if "://www.bite.lv/" in (url or ""):
+        return parse_bite(html, url)
     if isinstance(html, str) and "ld&#" in html:  # Euronics writes type="application/ld&#x2B;json" (an HTML-encoded "+")
         html = re.sub(r"ld&#(?:x2[bB]|0*43);json", "ld+json", html)
     r = R.parse_page(html, url, "electronics")
@@ -706,7 +750,7 @@ def history(rows, day):
 
 
 SHOP_LV = {"m79": "M79", "euronics": "Euronics", "dateks": "Dateks.lv", "1a": "1a.lv", "rdveikals": "RD Electronics", "aio": "AIO.lv",
-           "itworkshop": "ITworkshop.lv", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto", "balticdata": "Baltic Data", "multicore": "Multicore", "proline": "Proline"}
+           "itworkshop": "ITworkshop.lv", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto", "balticdata": "Baltic Data", "multicore": "Multicore", "proline": "Proline", "bite": "Bite"}
 
 
 def _eur(v):
