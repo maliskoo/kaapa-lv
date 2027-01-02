@@ -1,5 +1,6 @@
 #!/bin/bash
 # finish.sh SCENE FRAMESDIR [FPS] [COVER second]: frames + scene sound -> out/SCENE.mp4 (master), out/SCENE-post.mp4 (under 3.7 MB for upload), out/SCENE-cover.jpg
+exec < /dev/null   # ffmpeg reads the keyboard input: in a "while read" loop it would eat the list
 cd "$(dirname "$0")/.."; n=$1; d=$2; f=${3:-25}; c=${4:-1}; o=out/$n
 python3 blend/sounds.py $n
 ffmpeg -y -v error -framerate $f -pattern_type glob -i "$d/*.jpg" -r 25 -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 /tmp/$n-v.mp4
