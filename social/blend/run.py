@@ -30,20 +30,23 @@ elif mode == "draft":                                             # small moving
     Q = int(os.environ.get("STEP", "0")); s = reset(*((216, 384, 5) if Q else (270, 480, 8))); M.scene(); drive(getattr(M, 'FPS', 25)); s.render.use_motion_blur = False; d = f"/tmp/d-{name}"; os.makedirs(d, exist_ok=True); lo, hi = [float(x) for x in a[0].split(",")] if a else (0, M.DUR); t0 = time.time()
     for k, i in enumerate(range(round(lo * FPS), round(hi * FPS), Q or (1 if FPS < 20 else 2))): s.frame_set(i); quiet(f"{d}/{k:04d}.png")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "12.5", "-i", f"{d}/%04d.png", "-pix_fmt", "yuv420p", "-crf", "18", f"/tmp/d-{name}.mp4"]); print("draft", k + 1, "frames", round(time.time() - t0), "s")
-elif mode == "mark":                                              # python3 run.py NAME mark FRAMESDIR FROM TO: renders only the small area round the logo (objects called logo...) and lays it into pictures that exist already
-    from bpy_extras.object_utils import world_to_camera_view as wcv; from PIL import Image, ImageFilter; import shutil
-    d, lo, hi = a[0], int(a[1]), int(a[2]); fps = getattr(M, 'FPS', 25); W, H = getattr(M, "SIZE", (1080, 1920)); s = reset(W, H, int(os.environ.get("SPP", getattr(M, "SPP", 40)))); M.scene(); drive(fps); r = s.render; r.use_border = r.use_crop_to_border = True; L = [o for o in D.objects if o.name.startswith("logo")]; keep = d.rstrip("/") + "-plain"; os.makedirs(keep, exist_ok=True); t0 = time.time(); k = 0
+elif mode == "mark":                                              # python3 run.py NAME mark FRAMESDIR FROM TO: renders only the small area round some objects (MARK=name,name; else those called logo...) and lays it into pictures that exist already; EDGE = pixels round it
+    from bpy_extras.object_utils import world_to_camera_view as wcv; from mathutils import Vector; from PIL import Image, ImageFilter; import shutil
+    d, lo, hi = a[0], int(a[1]), int(a[2]); fps = getattr(M, 'FPS', 25); W, H = getattr(M, "SIZE", (1080, 1920)); s = reset(W, H, int(os.environ.get("SPP", getattr(M, "SPP", 40)))); M.scene(); drive(fps); r = s.render; r.use_border = r.use_crop_to_border = True; r.use_persistent_data = True
+    G = [[o for o in D.objects if o.name.startswith(n)] for n in os.environ.get("MARK", "logo").split(",")]; m = int(os.environ.get("EDGE", 26)); keep = d.rstrip("/") + "-plain"; os.makedirs(keep, exist_ok=True); t0 = time.time(); k = 0
     for i in range(lo, hi + 1):
-        f = f"{d}/{i:04d}.jpg"
+        f = f"{d}/{i:04d}.jpg"; g = f"{keep}/{i:04d}.jpg"; im = None
         if not os.path.exists(f): print("no", f); continue
-        r.use_motion_blur = not hasattr(M, "FPS") and not any(abs(i - c * fps) < .75 for c in getattr(M, "CUTS", ()) if c > 0); s.frame_set(i); bpy.context.view_layer.update(); Q = [wcv(s, s.camera, o.matrix_world @ v.co) for o in L if not o.hide_render for v in o.data.vertices]; Q = [(q.x * W, (1 - q.y) * H) for q in Q if q.z > 0]
-        if not Q: continue
-        m = 26; x0, y0, x1, y1 = max(0, min(q[0] for q in Q) - m), max(0, min(q[1] for q in Q) - m), min(W, max(q[0] for q in Q) + m), min(H, max(q[1] for q in Q) + m)
-        if x1 - x0 < 30 or y1 - y0 < 30: continue
-        x0, y0, x1, y1 = map(round, (x0, y0, x1, y1)); r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / W, x1 / W, 1 - y1 / H, 1 - y0 / H; quiet("/tmp/mk.png"); q = Image.open("/tmp/mk.png").convert("RGB"); g = f"{keep}/{i:04d}.jpg"
-        if not os.path.exists(g): shutil.copy(f, g)
-        im = Image.open(g).convert("RGB"); e = Image.new("L", q.size, 0); e.paste(255, (0 if x0 == 0 else 9, 0 if y0 == 0 else 9, q.size[0] - (0 if x1 == W else 9), q.size[1] - (0 if y1 == H else 9))); im.paste(q, (x0, y0), e.filter(ImageFilter.GaussianBlur(4))); im.save(f, quality=98, subsampling=0); k += 1
-    print("marked", k, round((time.time() - t0) / max(k, 1), 1), "s each")
+        r.use_motion_blur = not hasattr(M, "FPS") and not any(abs(i - c * fps) < .75 for c in getattr(M, "CUTS", ()) if c > 0); s.frame_set(i); bpy.context.view_layer.update()
+        for L in G:
+            Q = [wcv(s, s.camera, o.matrix_world @ Vector(v)) for o in L if not o.hide_render for v in o.bound_box]; Q = [(q.x * W, (1 - q.y) * H) for q in Q if q.z > 0]
+            if not Q: continue
+            x0, y0, x1, y1 = max(0, min(q[0] for q in Q) - m), max(0, min(q[1] for q in Q) - m), min(W, max(q[0] for q in Q) + m), min(H, max(q[1] for q in Q) + m)
+            if x1 - x0 < 30 or y1 - y0 < 30: continue
+            x0, y0, x1, y1 = map(round, (x0, y0, x1, y1)); r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x0 / W, x1 / W, 1 - y1 / H, 1 - y0 / H; quiet("/tmp/mk.png"); q = Image.open("/tmp/mk.png").convert("RGB")
+            if not os.path.exists(g): shutil.copy(f, g)
+            im = im or Image.open(g).convert("RGB"); e = Image.new("L", q.size, 0); e.paste(255, (0 if x0 == 0 else 9, 0 if y0 == 0 else 9, q.size[0] - (0 if x1 == W else 9), q.size[1] - (0 if y1 == H else 9))); im.paste(q, (x0, y0), e.filter(ImageFilter.GaussianBlur(4)))
+        if im: im.save(f, quality=98, subsampling=0); k += 1; print("marked", i, round((time.time() - t0) / k, 1), "s each", flush=True)
 elif mode == "farm":                                              # part i of n, every n-th frame, as very light JPEG
     i0, n0 = int(a[0]), int(a[1]); fps = getattr(M, 'FPS', 25); s = reset(*getattr(M, "SIZE", (1080, 1920)), getattr(M, "SPP", 40)); M.scene(); drive(fps); s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 98; d = f"{OUT}/fr-{name}"; os.makedirs(d, exist_ok=True); fr = [round(float(x) * fps) for x in a[2:]] or ([i for p in only.split(',') for i in range(round(float(p.split('-')[0]) * fps), round(float(p.split('-')[1]) * fps) + 1)] if only else list(range(round(M.DUR * fps))))
     for i in fr[i0::n0]: t0 = time.time(); s.render.use_motion_blur = os.environ.get("BLUR", "1") == "1" and not hasattr(M, "FPS") and not any(abs(i - c * fps) < .75 for c in getattr(M, "CUTS", ()) if c > 0); s.frame_set(i); quiet(f"{d}/{i:04d}.jpg"); print(i, round(time.time() - t0, 1), "s", flush=True)

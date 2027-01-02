@@ -32,6 +32,8 @@ FILMS = {
   ("quiet", None, "Kā austiņas noklusina troksni?", "Mazs mikrofons dzird skaņu no ārpuses, un austiņas uzreiz atskaņo tās spoguļattēlu. Abas skaņas viena otru dzēš, un ausī paliek klusums."),
   ("pixel", 4.3, "Kā telefona ekrāns parāda baltu krāsu?", "Balta punktiņa tajā nav neviena. Ir tikai sarkani, zaļi un zili. Kad tie visi spīd kopā, acs redz baltu."),
   ("frost", None, "Kāpēc telefons salā pēkšņi izslēdzas?", "Aukstumā baterija dod mazāk strāvas, un telefons izslēdzas, kaut gan baterija vēl nav tukša. Sasildi to iekškabatā, un tas atkal strādās. Lādē tikai tad, kad telefons ir sasilis."),
+  ("oled", None, "Kāpēc viens televizors tumsā rāda pelēku, bet otrs īsti melnu?", "LCD ekrānam gaisma deg aiz attēla, un mazliet tās vienmēr izlien cauri. OLED ekrānā katrs punktiņš spīd pats un var nodzist pavisam."),
+  ("drift", None, "Kāpēc spēles varonis iet pats, kaut sviru neviens neaiztiek?", "Zem sviras sīka birstīte slīd pa melnu celiņu un ar laiku to nodeldē. Pults tad jūt kustību, kuras nav. Svirās ar magnētu (Hall Effect) nekas neberžas, tāpēc tās kalpo ilgāk."),
   ("tilt", None, "Kā telefons zina, ka to pagrieza?", "Tajā ir sīks sensors ar kustīgu silīcija plāksnīti. Kad telefonu pagriež, plāksnīte nobīdās uz leju un ekrāns pagriežas līdzi."),
   ("touch", None, "Kāpēc telefons nejūt cimdu?", "Zem stikla ir vadiņu režģis, kas sajūt elektrību pirkstā. Vilna notur pirkstu par tālu. Cimdā ar vara diegu pirkstgalā telefons strādā."),
   ("vibro", 2.0, "Kāpēc telefons zvanot rāpo pa galdu?", "Tajā ir mazs atsvars uz atsperēm. Elektromagnēts to rausta šurpu turpu 150 līdz 300 reižu sekundē, un līdzi trīc viss telefons."),
