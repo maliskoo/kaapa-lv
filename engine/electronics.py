@@ -204,6 +204,14 @@ DESKTOP = re.compile(r"^(?:person[aā]lais|stacion[aā]rais|sp[eē][lļ]u) dator
 NOTEBOOK = re.compile(r"^portat[iī]v\w+ dator|kl[eē]pjdators\b|\b(?:thinkpad|ideapad|elitebook|probook|zbook|vivobook|zenbook|latitude|macbook|expertbook)\b", re.I)
 
 
+NOPIC = re.compile(r"://(?:multicore\.lv|(?:www\.)?electrobase\.lv|static2\.m79\.lv)/")   # Multicore gives every picture a new address each day, the other two no longer answer
+
+
+def picture(u):
+    """A picture address that will still open tomorrow, or nothing: then the next shop that sells the same part gives one."""
+    return "" if not u or NOPIC.search(u) else u
+
+
 def whole(n):
     """A complete computer is no SSD, cooler or processor, although its name lists them all: it names a processor and gigabytes."""
     if not (CPU.search(n) and re.search(r"\d ?[GT]B\b|\b\d{1,2}GB|/\d{1,2}/\d{3}", n, re.I)) or PARTS.search(n):
@@ -711,13 +719,13 @@ def apply(folder):
                 p = items.get(key)
                 if p is None:
                     p = items[key] = dict(key=key, id=R.slug(f"{it['brand']} {it['mpn'] or it['name']}")[:70], brand=it["brand"], name=it["name"],
-                                          sub=it["sub"], mpn=it["mpn"], eans=[], image=it["image"], offers=[], since=TODAY)
+                                          sub=it["sub"], mpn=it["mpn"], eans=[], image=picture(it["image"]), offers=[], since=TODAY)
                 for e in it["eans"]:
                     if e not in p["eans"]:
                         p["eans"].append(e)
                     ean_key.setdefault(e, key)
-                if not p.get("image") and it.get("image"):
-                    p["image"] = it["image"]
+                if not picture(p.get("image")) and "image" in it:
+                    p["image"] = picture(it["image"])
                 o = next((o for o in p["offers"] if o["shop"] == x["shop"] and o["url"] == x["url"]), None)
                 if o is None:
                     o = dict(shop=x["shop"], url=x["url"], title=x.get("title", ""), match="A" if any(e in ean_key for e in it["eans"]) and key.startswith("ean:") else "B")
@@ -1028,7 +1036,7 @@ def build(pj=None):
                 continue
         if p["sub"] == "televizori" and re.search(r"soundbar|ska[nņ]as josla|ska[lļ]ru", p["name"], re.I):
             p["sub"] = "skalruni"
-        rows.append(dict(id=p["id"], brand=p["brand"], name=best_name(p), sub=p["sub"], mpn=p["mpn"], image=p.get("image", ""),
+        rows.append(dict(id=p["id"], brand=p["brand"], name=best_name(p), sub=p["sub"], mpn=p["mpn"], image=picture(p.get("image")),
                          **({"ean": p["eans"][0]} if p.get("eans") else {}),
                          offers=[dict(shop=o["shop"], price=o["price"], url=o["url"], stock=o.get("stock"), m=o.get("match", "B")) for o in offers]))
     owners = lambda r: len({Q.owner(o["shop"]) for o in r["offers"]})

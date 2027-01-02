@@ -80,3 +80,8 @@ def test_whole_computers():
                             ("CHERRY XTRFY M64 bezvadu austiņas", "peles", "peles"), ("CoolerMaster barošanas bloks ELITE Platinum 850FM 850 vati", "dzesetaji", "barosana"),
                             ("HP datora plate eMMC 16GB", "ram", "ram"), ("Apple Watch SE 3 GPS 44 mm pusnakts alumīnija korpuss", "korpusi", "viedpulksteni")):
         assert E.settle(dict(name=name, sub=sub)) == want, name
+
+
+def test_pictures_that_last():
+    import electronics as E
+    assert E.picture("https://multicore.lv/image/260842140/a.jpg") == "" and E.picture("https://pictures.m79.lv/a.jpg") == "https://pictures.m79.lv/a.jpg" and E.picture(None) == ""
