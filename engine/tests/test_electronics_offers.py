@@ -69,3 +69,14 @@ def test_used_goods_are_not_compared_with_new():
     r = dict(name=used["title"], brand="Gigabyte", mpn="GP-P650SS ICE GEU1", gtins=[], price=51.1)
     assert E.describe("", r, "https://multicore.lv/product/x", "multicore") == (None, "used or refurbished")
     assert not E.USED.search("Kabelis Goobay, can be used outdoors")
+
+
+def test_whole_computers():
+    """A complete computer is no SSD or cooler, whatever its name lists; machine-translated mice («austiņas») stay mice."""
+    import electronics as E
+    for name, sub, want in (("Lenovo ThinkCentre M70s Gen 6 Intel Core Ultra 5 225 16 GB DDR5-SDRAM 512 GB SSD Windows 11 Pro SFF PC Black", "ssd", "datori"),
+                            ("Portatīvais dators Lenovo Yoga Slim 7 14IPH11 Ultra 7 355 32GB 1TB W11H Seashell", "ssd", "klepjdatori"),
+                            ("Personālais dators MSI PRO AP242P 14M i5-14400 16GB 512GB", "dzesetaji", "datori"), ("Samsung 990 PRO 2TB NVMe SSD", "ssd", "ssd"),
+                            ("CHERRY XTRFY M64 bezvadu austiņas", "peles", "peles"), ("CoolerMaster barošanas bloks ELITE Platinum 850FM 850 vati", "dzesetaji", "barosana"),
+                            ("HP datora plate eMMC 16GB", "ram", "ram"), ("Apple Watch SE 3 GPS 44 mm pusnakts alumīnija korpuss", "korpusi", "viedpulksteni")):
+        assert E.settle(dict(name=name, sub=sub)) == want, name

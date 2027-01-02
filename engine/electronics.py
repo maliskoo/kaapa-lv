@@ -198,15 +198,38 @@ COVERS = re.compile(r"\b3mk\b|magcase|flexible ?glass|comfortduo|\bfolio\b|aizsa
 SPECS = re.compile(r"\d ?[GT]B\b|\bSSD\b|\bW1[01]", re.I)
 
 
+CPU = re.compile(r"\bi[3579][- ]?\d{4,5}|\bi[3579]\b.*\bGB\b|core\W{0,3}(?:tm\W{0,3})?ultra|\bultra ?[579] \d{3}|ryzen|\bceleron|\bpentium|\bxeon|\bM[1-5](?: pro| max)?\b.*\bGB\b|\bN[19]\d{2}\b", re.I)
+DESKTOP = re.compile(r"^(?:person[aā]lais|stacion[aā]rais|sp[eē][lļ]u) dators|^dators\b|thinkcentre|optiplex|prodesk|elitedesk|proone|eliteone|\bveriton\b|expertcenter|thinkstation|\bzbox\b|\bmini[- ]?pc\b|"
+                     r"\bSFF\b|\btower\b|\bAI?O\b|all-in-one|dell pro (?:slim|micro|tower|max)|\b(?:mini|micro) - ", re.I)
+NOTEBOOK = re.compile(r"^portat[iī]v\w+ dator|kl[eē]pjdators\b|\b(?:thinkpad|ideapad|elitebook|probook|zbook|vivobook|zenbook|latitude|macbook|expertbook)\b", re.I)
+
+
+def whole(n):
+    """A complete computer is no SSD, cooler or processor, although its name lists them all: it names a processor and gigabytes."""
+    if not (CPU.search(n) and re.search(r"\d ?[GT]B\b|\b\d{1,2}GB|/\d{1,2}/\d{3}", n, re.I)) or PARTS.search(n):
+        return None
+    return "klepjdatori" if NOTEBOOK.search(n) else "datori" if DESKTOP.search(n) else None
+
+
 def settle(p):
     """What stands in a device's row but is not one: covers and glass, spare parts and service plans get their own two rows."""
     n, s = p["name"], p["sub"]
     if PARTS.search(n) and s != "akumulatori":
         return "dalas"
-    if SERVICE.search(n) and not SPECS.search(n):
+    if SERVICE.search(n) and not SPECS.search(n) and not re.search(r"\d ?Hz\b|router", n, re.I):
         return "dalas"
     if COVERS.search(n) and s in DEVICES | {"monitori", "austinas", "ladetaji", "akumulatori"}:
         return "piederumi"
+    if s in ("ssd", "hdd", "ram", "dzesetaji", "cpu", "gpu", "korpusi", "matesplates", "peles", "tastaturas", "kabeli", "barosana", "printeri", "ladetaji") and whole(n):
+        return whole(n)
+    if s in ("dzesetaji", "korpusi") and re.search(r"baro[sš]anas bloks|\bPSU\b|power supply", n, re.I) and re.search(r"\b\d{3,4} ?(?:W|vat)", n, re.I) and not re.search(r"korpuss\b|\bcase\b|chassis", n, re.I):
+        return "barosana"
+    if s == "korpusi" and re.search(r"viedpulksten|smart ?watch|apple watch", n, re.I):
+        return "viedpulksteni"
+    if s == "konsoles" and re.search(r"austi[nņ]as\b|\bheadset\b|headphones", n, re.I) and not re.search(r"\bpele|\bmouse|speakerphone|ska[lļ]ru|virtu[aā]l|\bVR", n, re.I):
+        return "austinas"
+    if s in ("skalruni", "televizori") and re.search(r"^(?:\S+ )?monitors\b|portable.*monitor|datora monitors|viedais .*monitor", n, re.I):
+        return "monitori"
     if s in DEVICES and not SPECS.search(n):
         if re.search(r"power supply|baro[sš]anas (?:bloks|avot)", n, re.I):
             return "barosana"
