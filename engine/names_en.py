@@ -245,7 +245,7 @@ balloon(?:[- ](?:leg|fit))|balloon
 """.strip().splitlines())]
 STOP = re.compile(r"\s(?:with|in|made|from|for|featuring|and|without|at|on|of|by|plus)\s|[,:|]", re.I)
 END = {"ms": ("s", "š"), "fs": ("a", "a"), "mp": ("i", "i"), "fp": ("as", "as")}
-COMMON = re.compile(r"^(?:T-?shirts?|T|V|V-?neck\S*|O|A|X|U|Plus|The|With|In|And|Of|For|I|II|III|French|Kent|Bermuda|Chelsea|Milano|Punto|Jogg|Fit|Slim|Regular|Loose|Relaxed|Oversized|Logo|Lurex|Oxford|Piqué|Pima|Breton|Norwegian|Christmas|Mid|High|Low|Leg|Rise|Straight|Wide|Flared|Tapered|Skinny|Resort|Comfort|Modern|Extra|Boxy|Lady|Man|Woman|PU|UV|Maxi|Mini|Midi|Size|Mix|Pattern|Elasticated|Structured|Textured|Soft|Cozy|Fitted|Unisex|New|Pack|Set|Basic|Essential|Classic|Winter|Colou?red|Print|Detail|Leather|JOGG|Series|Capsule)$", re.I)
+COMMON = re.compile(r"^(?:T-?shirts?|T|V|V-?neck\S*|O|A|X|U|Plus|The|With|In|And|Of|For|I|II|III|French|Kent|Bermuda|Chelsea|Milano|Punto|Jogg|Fit|Slim|Regular|Loose|Relaxed|Oversized|Logo|Lurex|Oxford|Piqué|Pima|Breton|Norwegian|Christmas|Mid|High|Low|Leg|Rise|Straight|Wide|Flared|Tapered|Skinny|Resort|Comfort|Modern|Extra|Boxy|Lady|Man|Woman|PU|UV|Maxi|Mini|Midi|Size|Mix|Pattern|Elasticated|Structured|Textured|Soft|Cozy|Fitted|Unisex|New|Pack|Set|Basic|Essential|Classic|Winter|Colou?red|Print|Detail|Leather|JOGG|Series|Capsule|Collection)$", re.I)
 
 
 def known(w):
