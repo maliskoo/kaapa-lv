@@ -1,6 +1,6 @@
 {
 "updated": "2027-01-02",
-"count": 2570,
+"count": 2638,
 "items": [
 {
 "id": "campb",
@@ -308,11 +308,6 @@
 "name": "Jack & Jones Logotips"
 },
 {
-"id": "jack-jones-adijums-emil-apparel-brown",
-"why": "price gap 20.50 to 39.99",
-"name": "Jack & Jones Vienkrāsains"
-},
-{
 "id": "jack-jones-dover-apparel-black",
 "why": "price gap 9.99 to 24.26",
 "name": "Jack & Jones Dover"
@@ -406,6 +401,11 @@
 "id": "adidas-hoops-4-0-mid-winte-apparel-black",
 "why": "price gap 39.00 to 74.99",
 "name": "adidas Hoops 4.0 Mid Winte"
+},
+{
+"id": "liu-jo-jatnieku-stila-puszabaki-maxi-wonder-104-bf6071-p0304-2",
+"why": "price gap 94.50 to 189.00",
+"name": "Liu Jo Jātnieku Stila Puszābaki Maxi Wonder 104 bf6071 p0304 Melns"
 },
 {
 "id": "converse-chuck-taylor-all-star-lugged-shoes-white",
@@ -971,6 +971,11 @@
 "id": "michael-kors-laivinas-michael-piper-40s6pimp1l-melns-apparel",
 "why": "price gap 81.75 to 149.99",
 "name": "Michael Kors Laiviņas Michael Piper 40S6PIMP1L Melns"
+},
+{
+"id": "liu-jo-dublin-10-sf6095-px241-melns-shoes-black",
+"why": "price gap 99.50 to 199.00",
+"name": "Liu Jo Dublin 10 sf6095 px241 Melns"
 },
 {
 "id": "tommy-hilfiger-pidzama-uw0uw06605-gaisi-peleka-regular-fit-a",
@@ -1918,6 +1923,11 @@
 "name": "Liu Jo Sniega Jane 01 sa4051 px002 Brūns"
 },
 {
+"id": "liu-jo-2f6037-e0218-melns-apparel-black",
+"why": "price gap 54.50 to 108.99",
+"name": "Liu Jo 2f6037 e0218 Melns"
+},
+{
 "id": "michael-kors-michael-30t6auem8s-bruns-apparel-brown",
 "why": "price gap 156.00 to 394.99",
 "name": "Michael Kors Michael 30T6AUEM8S Brūns"
@@ -1931,6 +1941,11 @@
 "id": "liu-jo-aa6045-e1120-melns-apparel-black",
 "why": "price gap 76.99 to 149.00",
 "name": "Liu Jo aa6045 e1120 Melns"
+},
+{
+"id": "liu-jo-sallite-2f6004-ma31s-bess-apparel-beige",
+"why": "price gap 44.50 to 80.99",
+"name": "Liu Jo Šallīte 2f6004 ma31s Bēšs"
 },
 {
 "id": "calvin-klein-underwear-korigejosas-velas-apaksdala-lv00qf817",
@@ -2068,6 +2083,11 @@
 "name": "Birkenstock Snīkeri Bend Low II 1017722 Melns"
 },
 {
+"id": "liu-jo-snikeri-maxi-wonder-104-bf6107-px962-melns-shoes-blac",
+"why": "price gap 89.50 to 179.00",
+"name": "Liu Jo Snīkeri Maxi Wonder 104 bf6107 px962 Melns"
+},
+{
 "id": "calvin-klein-snikeri-basket-cups-lup-wt-lth-su-hw0hw02984-me",
 "why": "price gap 39.96 to 90.99",
 "name": "Calvin Klein Snīkeri Basket Cups Lup Wt Lth Su HW0HW02984 Melns"
@@ -2084,7 +2104,7 @@
 },
 {
 "id": "tamaris-snikeri-1-23623-46-roza-shoes-pink",
-"why": "price gap 44.90 to 89.95",
+"why": "price gap 48.99 to 89.95",
 "name": "Tamaris Snīkeri 1-23623-46 Rozā"
 },
 {
@@ -2126,11 +2146,6 @@
 "id": "tory-burch-tory-burch-balerinas-cap-toe-ballet-154511-melns-",
 "why": "price gap 165.99 to 310.00",
 "name": "Tory Burch Tory Burch Balerīnas Cap-Toe Ballet 154511 Melns"
-},
-{
-"id": "ralph-lauren-lauren-802982883002-melns-shoes-black",
-"why": "price gap 43.60 to 90.99",
-"name": "Ralph Lauren Lauren 802982883002 Melns"
 },
 {
 "id": "new-balance-snikeri-u204lsc-gaisi-besa-shoes-beige",
@@ -2486,21 +2501,6 @@
 "id": "vero-moda-auduma-elisa-10347961-bruns-loose-fit-apparel-brow",
 "why": "price gap 21.99 to 39.99",
 "name": "VERO MODA Elisa"
-},
-{
-"id": "ralph-lauren-lauren-auduma-200735138001-balts-wide-leg-appar",
-"why": "price gap 86.00 to 182.75",
-"name": "Ralph Lauren Jovonie"
-},
-{
-"id": "vero-moda-auduma-milly-10331924-melns-wide-leg-apparel-black",
-"why": "price gap 11.56 to 20.99",
-"name": "VERO MODA Auduma Milly 10331924 Melns Wide Leg"
-},
-{
-"id": "only-sporta-15203946-bess-regular-fit-apparel-beige",
-"why": "price gap 17.94 to 39.99",
-"name": "ONLY Kelda-EMERY Regulāra Piemērotība Ar Platām Kājām"
 }
 ]
 }

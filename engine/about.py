@@ -5,7 +5,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 def J(p, d=None):
     try: return json.load(open(os.path.join(R, p), encoding="utf-8"))
     except Exception: return d
-ESH = {"m79": "M79", "euronics": "Euronics", "dateks": "Dateks", "1a": "1a.lv", "rdveikals": "RD Electronics", "aio": "AIO", "itworkshop": "ITworkshop", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto", "balticdata": "Baltic Data", "multicore": "Multicore", "proline": "Proline"}
+ESH = {"m79": "M79", "euronics": "Euronics", "dateks": "Dateks", "1a": "1a.lv", "rdveikals": "RD Electronics", "aio": "AIO", "itworkshop": "ITworkshop", "ksenukai": "Ksenukai", "electrobase": "Electro Base", "smartech": "Smartech", "masterfoto": "Master Foto", "balticdata": "Baltic Data", "multicore": "Multicore", "proline": "Proline", "bite": "Bite"}
 def one(of):
     """cheapest price of every shop, cheapest first"""
     b = {}

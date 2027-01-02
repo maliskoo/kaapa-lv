@@ -3,7 +3,7 @@
 (()=>{const top=document.querySelector(".ph"),cv=document.getElementById("plate"),box=document.getElementById("ebar"),word=document.getElementById("kw"),cap=document.getElementById("ecap");if(!top||!cv||!box)return;
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,$=s=>document.querySelector(s);
 const NOUN={klepjdatori:"klēpjdators",datori:"dators",telefoni:"telefons",plansetes:"planšetdators",televizori:"televizors",viedpulksteni:"pulkstenis",printeri:"printeris",skalruni:"skaļrunis",ssd:"SSD disks",hdd:"cietais disks",cpu:"procesors",monitori:"monitors",dzesetaji:"dzesētājs",korpusi:"korpuss",ladetaji:"lādētājs",kabeli:"kabelis",tikls:"rūteris"};
-const SH={m79:"M79",euronics:"Euronics",dateks:"Dateks.lv","1a":"1a.lv",rdveikals:"RD Electronics",aio:"AIO.lv",ksenukai:"Ksenukai",smartech:"Smartech",electrobase:"Electro Base",masterfoto:"Master Foto",itworkshop:"ITworkshop",balticdata:"Baltic Data",multicore:"Multicore",proline:"Proline"};
+const SH={m79:"M79",euronics:"Euronics",dateks:"Dateks.lv","1a":"1a.lv",rdveikals:"RD Electronics",aio:"AIO.lv",ksenukai:"Ksenukai",smartech:"Smartech",electrobase:"Electro Base",masterfoto:"Master Foto",itworkshop:"ITworkshop",balticdata:"Baltic Data",multicore:"Multicore",proline:"Proline",bite:"Bite"};
 const eur=v=>v.toLocaleString("lv-LV",{minimumFractionDigits:2,maximumFractionDigits:2})+" €",esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),wait=ms=>new Promise(r=>setTimeout(r,ms));
 let list=[],cur=0,P0=null;
 /* ---------- the board ---------- */
