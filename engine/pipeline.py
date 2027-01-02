@@ -517,6 +517,17 @@ def write_sitemaps(urls, updated, days={}):
     return names
 
 
+SHY = re.compile(r"www\.weekend\.lv/.*\.(?:JPG|JPEG|PNG)$")      # Weekend's server guards picture addresses that end in capitals and may send a check page instead of the picture
+
+
+def shown(p):
+    """The product as the pages show it: a name people can read, and a picture that surely opens when another shop has one."""
+    q = names.named(p)
+    if SHY.search(q.get("image") or ""):
+        q["image"] = next((o["image"] for o in q["offers"] if o.get("image") and not SHY.search(o["image"])), q["image"])
+    return q
+
+
 def write_site(products, updated):
     """Everything built from the data: product and brand pages, live numbers (stats.json), checks, sitemap, RSS, price drops."""
     os.makedirs(os.path.join(ROOT, "p"), exist_ok=True)
@@ -525,7 +536,7 @@ def write_site(products, updated):
             SHOPNAMES[s_["id"]] = s_["name"]
     except Exception:
         pass
-    live = [names.named(p) for p in products if p["offers"]]        # from here on only for showing: «Gara kleita Marjorie», not "Marjorie Garā Kleita"
+    live = [shown(p) for p in products if p["offers"]]        # from here on only for showing: «Gara kleita Marjorie», not "Marjorie Garā Kleita"
     keep = {f'{p["id"]}.html' for p in live}
     for f in os.listdir(os.path.join(ROOT, "p")):
         if f.endswith(".html") and f not in keep:
