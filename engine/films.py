@@ -11,6 +11,7 @@ FILMS = {
   ("denim", 7.4, "Kāpēc džinsi ārpusē ir zili, bet iekšpusē gandrīz balti?", "Zilais diegs iet pāri trim baltajiem un tikai tad zem viena. Tāpēc zilais paliek ārpusē, bet baltais iekšpusē."),
   ("stretch", None, "Kāpēc vieni džinsi pie ceļiem izstaipās, bet citi atkal saraujas?", "Paskaties uz etiķetes, vai tur ir elastāns. Tas ir gumijots pavediens, ap kuru aptīta kokvilna. Kad to pastiepj un atlaiž, tas savelk audumu atpakaļ. Parasti pietiek ar vienu vai diviem procentiem."),
   ("knit", 6.5, "Kā salabot noskrējušu aci džemperī?", "Paņem tamboradatu. Sāc ar apakšējo cilpu un velc tai cauri nākamo diegu, un tā rindu pa rindai līdz augšai. Pēdējo cilpu piešuj, lai acs nenoskrien vēlreiz."),
+  ("ladder", 12.6, "Kā apturēt noskrējušu aci zeķbiksēs?", "Uzpilini tai galā mazliet caurspīdīgas nagu lakas. Laka salīmē diegus, un acs tālāk neskrien. Ļauj lakai nožūt, pirms velc zeķbikses."),
   ("quilt", None, "Kāpēc dūnu jaka ir sašūta rindās?", "Bez šuvēm dūnas sakrīt apakšā, un augša paliek tukša. Siltuma kamerā redzams, ka tieši tur siltums iet prom. Šuves notur dūnas savās vietās."),
   ("layers", None, "Kāpēc trīs plānas kārtas silda labāk nekā viena bieza?", "Siltumu notur gaiss starp kārtām. Pirmā kārta ir plāna un piegulst ādai, otrā ir mīksta un pūkaina, bet trešā aiztur vēju."),
   ("tennis", None, "Kāpēc dūnu jaka pēc mazgāšanas ir plakana?", "Slapjas dūnas salīp kunkuļos. Žāvē jaku veļas žāvētājā zemā temperatūrā un iemet klāt trīs tīras tenisa bumbiņas, tās kunkuļus izsit. Vispirms gan ieskaties etiķetē, vai to drīkst žāvēt."),
