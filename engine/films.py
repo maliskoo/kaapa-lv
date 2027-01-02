@@ -69,7 +69,7 @@ FILMS = {
   ("tick", None, "Kas pulkstenī tikšķ?", "Zobratu pārmaiņus aptur divi mazi rubīni. Katrs tikšķis ir zobs, kas atsitas pret rubīnu.")]}
 GROUP = {"apgerbi": ("Apģērbi un apavi", "./", "Apģērbu un apavu cenas"), "elektronika": ("Tehnika", "elektronika.html", "Tehnikas cenas"), "riepas": ("Riepas", "riepas.html", "Riepu cenas"),
          "skaistums": ("Skaistums", "skaistums.html", "Kosmētikas cenas"), "ikdiena": ("Ikdiena", "", "")}
-ROW = {"apgerbi": ["loft", "zipper", "denim", "heel"], "elektronika": ["pulse", "usbc", "tilt", "touch"], "riepas": ["belt", "sipe", "valve", "vent"], "skaistums": ["laka", "powder", "lash", "stripe"]}
+ROW = {"apgerbi": ["static", "zipper", "quilt", "loft"], "elektronika": ["robot", "pulse", "cable", "tilt"], "riepas": ["black", "belt", "sipe", "valve"], "skaistums": ["laka", "micel", "shimmer", "powder"]}
 CUT = {"zipper": (["-ss", "3.1", "-to", "12.0"], "", "afade=t=in:d=0.15,afade=t=out:st=8.5:d=0.4"), "knit": ([], "crop=iw*.8:ih*.8:iw*.1:0,", "")}   # on the site without the name on a jacket and a jumper: clothing with this name belongs to another brand
 ALL = {k: (q, a) for L in FILMS.values() for k, _, q, a in L}
 e = lambda s: html.escape(s, quote=True)
