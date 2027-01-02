@@ -722,6 +722,8 @@ def from_best(t, brand):
     m = re.sub(r"\s+", " ", t.split("|")[0]).strip(); m, c2, _ = clean(m)
     if c2: cut.append(c2)
     m = re.sub(r"\b(JJORIGINAL|JJBASIC|JJI\w+|SBD|AT|SN|CJ|GE|AM|MF|SQ|RA|CB|AKM|IG|NA|PCW)\b.*$", "", m).strip()
+    w = m.split()
+    if kind and len(w) > 1 and re.search(r"[āčēģīķļņšūž]", w[-1].lower()) and " " not in kind: kind, m = w[-1].capitalize() + " " + low(kind), " ".join(w[:-1])     # «Althea Stepēta jaka»
     return kind, g, model(m, brand), cut, ""
 
 
