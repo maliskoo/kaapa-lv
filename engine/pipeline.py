@@ -38,6 +38,7 @@ from matcher import normalize as N  # noqa: E402
 from catalog import article_code, canon_brand  # noqa: E402
 import store  # noqa: E402
 import frame as FR  # noqa: E402
+import names  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(ROOT, "data")
@@ -524,7 +525,7 @@ def write_site(products, updated):
             SHOPNAMES[s_["id"]] = s_["name"]
     except Exception:
         pass
-    live = [p for p in products if p["offers"]]
+    live = [names.named(p) for p in products if p["offers"]]        # from here on only for showing: «Gara kleita Marjorie», not "Marjorie Garā Kleita"
     keep = {f'{p["id"]}.html' for p in live}
     for f in os.listdir(os.path.join(ROOT, "p")):
         if f.endswith(".html") and f not in keep:
@@ -550,7 +551,7 @@ def write_site(products, updated):
     from email.utils import format_datetime
     from datetime import datetime, timezone
     rfc = lambda d: format_datetime(datetime.strptime(str(d or updated)[:10], "%Y-%m-%d").replace(hour=6, tzinfo=timezone.utc))
-    items = "".join(f"""<item><title>{escape(f'-{round(d*100)}% {p["brand"]} {p["name"]} ({colour_lv(p["color"])}) {eur(o["price"])}')}</title>
+    items = "".join(f"""<item><title>{escape(f'-{round(d*100)}% {names.full(p["brand"], p["name"])} ({colour_lv(p["color"])}) {eur(o["price"])}')}</title>
 <link>{SITE}/p/{p['id']}.html</link><guid isPermaLink="false">{p['id']}-{o['shop']}-{o['price']}</guid><pubDate>{rfc(o.get("checked"))}</pubDate>
 <description>{escape(f'{eur(o["price"])}, iepriekš {eur(o["ref"])}, {SHOPNAMES.get(o["shop"], o["shop"])}')}</description>{f'<enclosure url="{escape(p["image"])}" type="image/jpeg" length="0"/>' if p.get("image") else ''}</item>\n""" for d, p, o in deals[:40])
     with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
@@ -603,7 +604,7 @@ def write_pages(live, updated):
         lo, hi = offs[0]["price"], offs[-1]["price"]
         img = p.get("image") or next((o.get("image") for o in offs if o.get("image")), "")
         cl = colour_lv(p["color"])
-        full = p["name"] if p["name"].lower().startswith(p["brand"].lower() + " ") else f'{p["brand"]} {p["name"]}'  # never "Lasocki Lasocki"
+        full = names.full(p["brand"], p["name"])
         tc = "" if cl[:4].lower() in p["name"].lower() else f" ({cl})"  # the colour once: "Melns" in the name is enough
         ns = nshops_lv(len(offs))
         one = len(offs) == 1  # sold by one shop so far: nothing to compare, so the page says so and stays short
@@ -715,7 +716,7 @@ def write_categories(live, updated):
                 f'{f", {big} ar starpību virs 5 €" if big else ""}. Cenas pārbaudītas {lvd(updated)}')
         cards = "".join(
             f'<a href="../p/{escape(p["id"])}.html">{f"""<img src="{escape(p["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">""" if p.get("image") else ""}'
-            f'<b>{escape(p["name"] if p["name"].lower().startswith(p["brand"].lower()) else p["brand"] + " " + p["name"])}</b><span>{escape(colour_lv(p["color"]))}, {len(o)} veikalos</span>'
+            f'<b>{escape(names.full(p["brand"], p["name"]))}</b><span>{escape(colour_lv(p["color"]))}, {len(o)} veikalos</span>'
             f'<em>no {eur(o[0]["price"])}{f" <s>{eur(o[-1]["price"])}</s>" if gap >= 1 else ""}</em></a>'
             for gap, p, o in rows[:300])
         body = f"""<div class="crumb"><a href="../">kaapa</a> / <a href="index.html">Kategorijas</a> / {escape(name)}</div>
@@ -771,10 +772,10 @@ def write_stats(live, updated):
         pr = [o["price"] for o in p["offers"]]
         return max(pr) - min(pr)
     ex = sorted((p for p in multi if p.get("image") and spread(p) < 0.6 * min(o["price"] for o in p["offers"])), key=lambda p: (-len(shops_of(p)), -spread(p)))[:6]
-    pics = [{"img": p["image"], "name": f'{p["brand"]} {p["name"]}', "id": p["id"]} for p in sorted((p for p in live if p.get("image")), key=lambda p: (-len(shops_of(p)), p["id"]))[:40]]
+    pics = [{"img": p["image"], "name": names.full(p["brand"], p["name"]), "id": p["id"]} for p in sorted((p for p in live if p.get("image")), key=lambda p: (-len(shops_of(p)), p["id"]))[:40]]
     out = {"updated": updated, "built": BUILT, "products": len(live), "offers": sum(len(p["offers"]) for p in live), "shops": len(per_shop), "comparable": sum(1 for p in multi if len(__import__("quality").owners_of(p)) > 1), "comparableStorefronts": len(multi),
            "perShop": sorted(([SHOPNAMES.get(k, k), v] for k, v in per_shop.items()), key=lambda x: -x[1]),
-           "examples": [{"id": p["id"], "name": f'{p["brand"]} {p["name"]}', "color": colour_lv(p["color"]), "img": p.get("image", ""),
+           "examples": [{"id": p["id"], "name": names.full(p["brand"], p["name"]), "color": colour_lv(p["color"]), "img": p.get("image", ""),
                          "offers": sorted(({"shop": SHOPNAMES.get(sh, sh), "price": min(o["price"] for o in p["offers"] if o["shop"] == sh)} for sh in shops_of(p)), key=lambda x: x["price"])} for p in ex],
            "photos": pics}
     with open(os.path.join(ROOT, "data", "stats.json"), "w", encoding="utf-8") as f:
@@ -788,9 +789,9 @@ def write_checks(live, updated):
         pr = sorted(o["price"] for o in p["offers"])
         shops = {o["shop"] for o in p["offers"]}
         if len(shops) > 1 and pr[-1] > pr[0] * 1.8:
-            out.append({"id": p["id"], "why": f"price gap {pr[0]:.2f} to {pr[-1]:.2f}", "name": f'{p["brand"]} {p["name"]}'})
+            out.append({"id": p["id"], "why": f"price gap {pr[0]:.2f} to {pr[-1]:.2f}", "name": names.full(p["brand"], p["name"])})
         if len(p["name"]) < 3 or re.search(r"[()]", p["name"]):
-            out.append({"id": p["id"], "why": "odd model name", "name": f'{p["brand"]} {p["name"]}'})
+            out.append({"id": p["id"], "why": "odd model name", "name": names.full(p["brand"], p["name"])})
     with open(os.path.join(ROOT, "data", "checks.json"), "w", encoding="utf-8") as f:
         json.dump({"updated": updated, "count": len(out), "items": out[:500]}, f, ensure_ascii=False, indent=0)
     print(f"checks: {len(out)} matches to look at (data/checks.json)")
@@ -993,7 +994,7 @@ def main(argv=None):
     ACTIONS.update(nameRule=dropped, wrongKind=wrong_kind, collectionName=weak, mergedBarcode=merged_ean, mergedArticle=merged_code)
     from ptypes import type_and_style, named, GROUPS, gender
     shoe_types = set(GROUPS[0][1])
-    fix = {"jakas": "jacket", "dzemperi": "hoodie", "dzinsi": "jeans"}
+    fix, moved = {"jakas": "jacket", "dzemperi": "hoodie", "dzinsi": "jeans"}, 0
     for p in products:  # practical type (kedas, šorti, ...) and style (sport / casual) for browsing
         if not p["offers"]:
             continue
@@ -1002,9 +1003,15 @@ def main(argv=None):
         p["sub"], p["style"] = type_and_style(p["cat"], texts, sizes)
         if p["sub"] not in shoe_types:
             p["sub"] = named(p.get("name", ""), p["sub"])
+        said = names.shelf(p)               # the shop's own word for the thing wins: a «Džemperis» is no jacket, a blouse in sizes 34 to 46 is no trainer
+        if said:
+            p["sub"], moved = said, moved + 1
+            if (said in shoe_types) != (p["cat"] == "shoes"):
+                p["cat"] = "shoes" if said in shoe_types else fix.get(said, "apparel")
         if p["cat"] == "apparel":  # an item the broad sorting left among "other": put it where people look for it
             p["cat"] = "shoes" if p["sub"] in shoe_types else fix.get(p["sub"], "apparel")
         p["gender"] = gender(texts, sizes, p["cat"])
+    print(f"{moved} products moved to the shelf their shop names")
     pj["products"] = products
     pj["built"] = BUILT
     live = {p["id"] for p in products}
