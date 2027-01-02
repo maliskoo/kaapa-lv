@@ -1,6 +1,6 @@
 {
-"updated": "2027-01-01",
-"count": 2528,
+"updated": "2027-01-02",
+"count": 2570,
 "items": [
 {
 "id": "campb",
@@ -224,7 +224,7 @@
 },
 {
 "id": "guess-elba-shoes-black",
-"why": "price gap 51.60 to 99.99",
+"why": "price gap 51.60 to 125.00",
 "name": "GUESS Snīkeri Elba Fmpvib lea12 Melns"
 },
 {
@@ -728,6 +728,11 @@
 "name": "ONLY My"
 },
 {
+"id": "tamaris-mokasini-shoes-green",
+"why": "price gap 51.50 to 99.95",
+"name": "Tamaris Leather Slipper Patrick"
+},
+{
 "id": "name-it-mini-bluze-villy-apparel-green",
 "why": "price gap 7.50 to 13.99",
 "name": "name it NmmVilly Slim Fit Trikotāžas"
@@ -861,6 +866,21 @@
 "id": "didriksons-bus-2-apparel-navy",
 "why": "price gap 9.97 to 19.95",
 "name": "Didriksons Bus 2"
+},
+{
+"id": "tamaris-loferi-apparel-beige",
+"why": "price gap 46.35 to 99.95",
+"name": "Tamaris Leather Low Kay"
+},
+{
+"id": "tamaris-balerinas-shoes-red",
+"why": "price gap 26.00 to 49.95",
+"name": "Tamaris Ballerina Nanala"
+},
+{
+"id": "tamaris-loferi-apparel-pink",
+"why": "price gap 41.50 to 79.95",
+"name": "Tamaris Leather Slipper Careen"
 },
 {
 "id": "only-siesta-apparel-beige",
@@ -1633,6 +1653,11 @@
 "name": "ONLY Hope 15343018 Zils Wide Leg"
 },
 {
+"id": "object-dzinsa-rosie-apparel-blue",
+"why": "price gap 27.60 to 55.92",
+"name": "OBJECT Džinsa Rosie"
+},
+{
 "id": "vero-moda-bluze-tassa-apparel-navy",
 "why": "price gap 8.40 to 19.99",
 "name": "VERO MODA Tassa"
@@ -1993,6 +2018,11 @@
 "name": "ONLY Yasmin Vidukļa Vidusdaļa Plaša Kāju Piegulšana"
 },
 {
+"id": "adidas-dress-with-balloon-apparel-black",
+"why": "price gap 34.00 to 74.90",
+"name": "adidas Dress With Balloon Sleeves"
+},
+{
 "id": "boss-augstpapezu-kurpes-miah-50573425-bruns-shoes-brown",
 "why": "price gap 109.99 to 199.00",
 "name": "BOSS Augstpapēžu Kurpes Miah 50573425 Brūns"
@@ -2056,6 +2086,11 @@
 "id": "tamaris-snikeri-1-23623-46-roza-shoes-pink",
 "why": "price gap 44.90 to 89.95",
 "name": "Tamaris Snīkeri 1-23623-46 Rozā"
+},
+{
+"id": "tamaris-snikeri-1-23704-47-bess-shoes-beige",
+"why": "price gap 37.91 to 99.95",
+"name": "Tamaris Snīkeri 1-23704-47 Bēšs"
 },
 {
 "id": "tamaris-trapper-stila-1-25230-41-melns-shoes-black",
@@ -2466,41 +2501,6 @@
 "id": "only-sporta-15203946-bess-regular-fit-apparel-beige",
 "why": "price gap 17.94 to 39.99",
 "name": "ONLY Kelda-EMERY Regulāra Piemērotība Ar Platām Kājām"
-},
-{
-"id": "only-trikotazas-thyra-15296375-bess-comfort-fit-apparel-beig",
-"why": "price gap 10.36 to 19.99",
-"name": "ONLY Trikotāžas Thyra 15296375 Bēšs Comfort Fit"
-},
-{
-"id": "vila-kiloti-plisa-14096324-zals-regular-fit-apparel-green",
-"why": "price gap 21.99 to 39.99",
-"name": "VILA Kiloti Plisa 14096324 Zaļš Regular Fit"
-},
-{
-"id": "ralph-lauren-lauren-auduma-200965654003-zils-regular-fit-app",
-"why": "price gap 101.99 to 199.00",
-"name": "Ralph Lauren LAUREN Auduma 200965654003 Zils Regular Fit"
-},
-{
-"id": "guess-bluze-w6gh28-w1844-bess-regular-fit-apparel-beige",
-"why": "price gap 55.99 to 107.96",
-"name": "GUESS Blūze w6gh28 w1844 Bēšs Regular Fit"
-},
-{
-"id": "ralph-lauren-lauren-bluze-200701085001-melns-slim-fit-appare",
-"why": "price gap 29.94 to 59.99",
-"name": "Ralph Lauren Judy"
-},
-{
-"id": "vero-moda-josie-10315150-tumsi-zils-oversize-apparel-navy",
-"why": "price gap 10.36 to 21.99",
-"name": "VERO MODA Josie 10315150 Tumši Zils Oversize"
-},
-{
-"id": "vero-moda-josie-10315150-bess-oversize-apparel-beige",
-"why": "price gap 11.56 to 21.99",
-"name": "VERO MODA Josie 10315150 Bēšs Oversize"
 }
 ]
 }
