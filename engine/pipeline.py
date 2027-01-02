@@ -30,6 +30,7 @@ import re
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import Counter
 from datetime import date
 from html import escape
 
@@ -528,6 +529,18 @@ def shown(p):
     return q
 
 
+def one_spelling(live):
+    """One way to write each brand: shops have «comma» and «Comma», «GAP» and «Gap»; the spelling most products carry wins (ALDO writes itself in capitals)."""
+    key = lambda b: re.sub(r"[^a-z0-9]", "", N.strip_accents(b or "").lower())
+    votes = {}
+    for p in live:
+        votes.setdefault(key(p["brand"]), Counter())[p["brand"]] += 1
+    best = {k: max(c, key=lambda b: (b == "ALDO", c[b], b)) for k, c in votes.items() if k and len(c) > 1}
+    for p in live:
+        p["brand"] = best.get(key(p["brand"]), p["brand"])
+    return live
+
+
 def write_site(products, updated):
     """Everything built from the data: product and brand pages, live numbers (stats.json), checks, sitemap, RSS, price drops."""
     os.makedirs(os.path.join(ROOT, "p"), exist_ok=True)
@@ -536,7 +549,7 @@ def write_site(products, updated):
             SHOPNAMES[s_["id"]] = s_["name"]
     except Exception:
         pass
-    live = [shown(p) for p in products if p["offers"]]        # from here on only for showing: «Gara kleita Marjorie», not "Marjorie Garā Kleita"
+    live = one_spelling([shown(p) for p in products if p["offers"]])        # from here on only for showing: «Gara kleita Marjorie», not "Marjorie Garā Kleita"
     keep = {f'{p["id"]}.html' for p in live}
     for f in os.listdir(os.path.join(ROOT, "p")):
         if f.endswith(".html") and f not in keep:
